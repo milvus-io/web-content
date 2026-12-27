@@ -1,12 +1,12 @@
 ---
 id: aws_layer7.md
-title: Configurar um balanceador de carga de camada 7 para o Milvus no AWS
+title: Configurar um balanceador de carga de Camada 7 para o Milvus na AWS
 related_key: cluster
 summary: >-
-  Saiba como implantar um cluster Milvus por trás de um balanceador de carga
-  Layer-7 no AWS.
+  Saiba como implementar um cluster Milvus atrás de um equilibrador de carga de
+  Camada 7 na AWS.
 ---
-<h1 id="Set-up-a-Layer-7-Load-Balancer-for-Milvus-on-AWS" class="common-anchor-header">Configurar um balanceador de carga de camada 7 para o Milvus no AWS<button data-href="#Set-up-a-Layer-7-Load-Balancer-for-Milvus-on-AWS" class="anchor-icon" translate="no">
+<h1 id="Set-up-a-Layer-7-Load-Balancer-for-Milvus-on-AWS" class="common-anchor-header">Configurar um balanceador de carga de Camada 7 para o Milvus na AWS<button data-href="#Set-up-a-Layer-7-Load-Balancer-for-Milvus-on-AWS" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -21,8 +21,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Quando comparado a um balanceador de carga de camada 4, um balanceador de carga de camada 7 oferece recursos inteligentes de balanceamento de carga e armazenamento em cache e é uma ótima opção para serviços nativos da nuvem.</p>
-<p>Este guia orienta-o na configuração de um balanceador de carga de camada 7 para um cluster Milvus já em execução atrás de um balanceador de carga de camada 4.</p>
+    </button></h1><p>Quando comparado com um balanceador de carga de Camada 4, um balanceador de carga de Camada 7 oferece funcionalidades inteligentes de balanceamento de carga e cache, sendo uma excelente escolha para serviços nativos da nuvem.</p>
+<p>Este guia orienta-o na configuração de um balanceador de carga de camada 7 para um cluster Milvus que já esteja a funcionar atrás de um balanceador de carga de camada 4.</p>
 <h3 id="Before-your-start" class="common-anchor-header">Antes de começar<button data-href="#Before-your-start" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -39,7 +39,7 @@ summary: >-
         ></path>
       </svg>
     </button></h3><ul>
-<li>Você implantou <a href="/docs/pt/eks.md">um cluster do Milvus por trás de um balanceador de carga de camada 4 no AWS</a>.</li>
+<li>Já <a href="/docs/pt/eks.md">implementou um cluster Milvus atrás de um balanceador de carga de Camada 4 na AWS</a>.</li>
 </ul>
 <h3 id="Tweak-Milvus-configurations" class="common-anchor-header">Ajustar as configurações do Milvus<button data-href="#Tweak-Milvus-configurations" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -56,8 +56,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Este guia pressupõe que você já implantou <a href="/docs/pt/eks.md">um cluster Milvus por trás de um balanceador de carga de camada 4 no AWS</a>.</p>
-<p>Antes de configurar um balanceador de carga da Camada 7 para esse cluster do Milvus, execute o seguinte comando para remover o balanceador de carga da Camada 4.</p>
+    </button></h3><p>Este guia pressupõe que já <a href="/docs/pt/eks.md">implementou um cluster Milvus atrás de um balanceador de carga de Camada 4 na AWS</a>.</p>
+<p>Antes de configurar um balanceador de carga de camada 7 para este cluster Milvus, execute o seguinte comando para remover o balanceador de carga de camada 4.</p>
 <pre><code translate="no" class="language-bash">helm upgrade milvus-demo milvus/milvus -n milvus --<span class="hljs-built_in">set</span> service.type=ClusterIP
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="Prepare-TLS-certificates" class="common-anchor-header">Preparar certificados TLS<button data-href="#Prepare-TLS-certificates" class="anchor-icon" translate="no">
@@ -75,13 +75,13 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>O TLS requer certificados para funcionar. Estamos a usar <a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html">o ACM</a> para gerir certificados e precisamos de importar um certificado existente para o ACM. Consulte <a href="https://docs.aws.amazon.com/acm/latest/userguide/import-certificate-api-cli.html#import-certificate-api">Importar certificado</a>. A seguir, um exemplo.</p>
+    </button></h3><p>O TLS requer certificados para funcionar. Estamos a utilizar <a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html">o ACM</a> para gerir certificados e precisamos de importar um certificado existente para o ACM. Consulte <a href="https://docs.aws.amazon.com/acm/latest/userguide/import-certificate-api-cli.html#import-certificate-api">Importar certificado</a>. Segue-se um exemplo.</p>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># If the import-certificate command is successful, it returns the arn of the imported certificate.</span>
 aws acm import-certificate --certificate fileb://Certificate.pem \
       --certificate-chain fileb://CertificateChain.pem \
       --private-key fileb://PrivateKey.pem  
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Create-an-Ingress-to-generate-a-Layer-7-Load-Balancer" class="common-anchor-header">Criar um Ingress para gerar um balanceador de carga de camada 7<button data-href="#Create-an-Ingress-to-generate-a-Layer-7-Load-Balancer" class="anchor-icon" translate="no">
+<h3 id="Create-an-Ingress-to-generate-a-Layer-7-Load-Balancer" class="common-anchor-header">Criar um Ingress para gerar um balanceador de carga de Camada 7<button data-href="#Create-an-Ingress-to-generate-a-Layer-7-Load-Balancer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -96,7 +96,7 @@ aws acm import-certificate --certificate fileb://Certificate.pem \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Prepare o ficheiro de entrada da seguinte forma e dê-lhe o nome de <code translate="no">ingress.yaml</code>. <strong>Substitua o arn do certificado e o host pelo seu próprio.</strong></p>
+    </button></h3><p>Prepare o ficheiro de Ingress da seguinte forma e nomeie-o « <code translate="no">ingress.yaml</code> ». <strong>Substitua o ARN do certificado e o host pelos seus próprios.</strong></p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">networking.k8s.io/v1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Ingress</span>
 <span class="hljs-attr">metadata:</span>
@@ -123,18 +123,18 @@ aws acm import-certificate --certificate fileb://Certificate.pem \
               <span class="hljs-attr">port:</span>
                 <span class="hljs-attr">number:</span> <span class="hljs-number">19530</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Em seguida, você pode criar o Ingress aplicando o arquivo ao cluster do EKS.</p>
+<p>Em seguida, pode criar o Ingress aplicando o ficheiro ao seu cluster EKS.</p>
 <pre><code translate="no" class="language-bash">kubectl apply -f ingress.yaml
 <button class="copy-code-btn"></button></code></pre>
-<p>Agora, aguarde até que o AWS configure o balanceador de carga de camada 7. Você pode verificar o progresso executando</p>
+<p>Agora, aguarde até que a AWS configure o balanceador de carga de Camada 7. Pode verificar o progresso executando</p>
 <pre><code translate="no" class="language-bash">kubectl -f ingress.yaml get -w
 <button class="copy-code-btn"></button></code></pre>
-<p>A saída deve ser semelhante à seguinte:</p>
+<p>A saída deverá ser semelhante à seguinte:</p>
 <pre><code translate="no" class="language-shell">NAME          CLASS   HOSTS                   ADDRESS                                                                PORTS   AGE
 milvus-demo   alb     milvus-demo.milvus.io   k8s-milvus-milvusde-2f72215c02-778371620.us-east-2.elb.amazonaws.com   80      10m
 <button class="copy-code-btn"></button></code></pre>
-<p>Quando um endereço for exibido no campo <strong>ENDEREÇO</strong>, o balanceador de carga da Camada 7 estará pronto para uso.</p>
-<h2 id="Verify-the-connection-through-the-Layer-7-load-balancer" class="common-anchor-header">Verificar a conexão através do balanceador de carga Layer-7<button data-href="#Verify-the-connection-through-the-Layer-7-load-balancer" class="anchor-icon" translate="no">
+<p>Assim que for apresentado um endereço no campo <strong>ADDRESS</strong>, o balanceador de carga de Camada 7 estará pronto a utilizar.</p>
+<h2 id="Verify-the-connection-through-the-Layer-7-load-balancer" class="common-anchor-header">Verificar a ligação através do balanceador de carga de Camada 7<button data-href="#Verify-the-connection-through-the-Layer-7-load-balancer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -149,21 +149,17 @@ milvus-demo   alb     milvus-demo.milvus.io   k8s-milvus-milvusde-2f72215c02-778
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Este guia usa o PyMilvus para verificar a conexão com o serviço Milvus por trás do balanceador de carga Layer-7 que acabamos de criar. Para obter etapas detalhadas, <a href="https://milvus.io/docs/v2.3.x/example_code.md">leia isto</a>.</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> (
-    connections,
-    utility,
-    FieldSchema,
-    CollectionSchema,
-    DataType,
-    Collection,
-)
+    </button></h2><p>Este guia utiliza o PyMilvus para verificar a ligação ao serviço Milvus por trás do balanceador de carga de Camada 7 que acabámos de criar. Para obter passos detalhados, consulte o <a href="/docs/pt/quickstart.md">Guia de Início Rápido</a>.</p>
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
-connections.connect(<span class="hljs-string">&quot;default&quot;</span>, host=<span class="hljs-string">&quot;k8s-milvus-milvusde-2f72215c02-778371620.us-east-2.elb.amazonaws.com&quot;</span>, port=<span class="hljs-string">&quot;443&quot;</span>, secure=<span class="hljs-literal">True</span>, server_name=<span class="hljs-string">&quot;milvus-demo.milvus.io&quot;</span>)
+client = MilvusClient(
+    uri=<span class="hljs-string">&quot;https://k8s-milvus-milvusde-2f72215c02-778371620.us-east-2.elb.amazonaws.com:443&quot;</span>,
+    server_name=<span class="hljs-string">&quot;milvus-demo.milvus.io&quot;</span>,
+)
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
 <ul>
-<li>O <strong>host</strong> e <strong>o nome_do_servidor</strong> devem ser substituídos pelo seu próprio nome.</li>
-<li>Se tiver configurado um registo DNS para mapear o nome de domínio para o alb, substitua o <strong>anfitrião</strong> pelo nome de domínio e omita <strong>server_name</strong>.</li>
+<li>Substitua o nome do anfitrião em <strong>`uri</strong> ` e ` <strong>server_name</strong> ` pelo seu próprio.</li>
+<li>Se tiver configurado um registo DNS para mapear o seu nome de domínio para o ALB, utilize o nome de domínio em <strong>`uri`</strong> e omita <strong>`server_name`</strong>.</li>
 </ul>
 </div>

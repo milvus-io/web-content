@@ -231,7 +231,7 @@ schema.verify()
 <tbody>
 <tr><td>JSON, JSONL</td><td>El valor del campo es una lista de objetos, uno por cada elemento de Struct, con claves que corresponden a los nombres de los subcampos: <code translate="no">&quot;chunks&quot;: [{&quot;text&quot;: &quot;...&quot;, &quot;section&quot;: &quot;index&quot;, &quot;emb&quot;: [0.1, 0.2]}, ...]</code>.</td></tr>
 <tr><td>CSV</td><td>La celda contiene el mismo texto JSON que el formato JSON. El <code translate="no">nullkey</code> configurado para el trabajo de importación o un JSON <code translate="no">null</code> marca un valor StructArray nulo.</td></tr>
-<tr><td>Parquet</td><td>Una columna por cada campo de StructArray con el tipo <code translate="no">list&lt;struct&lt;...&gt;&gt;</code>, un elemento secundario de tipo «struct» por cada subcampo. Un subcampo escalar es un elemento secundario escalar, un subcampo vectorial es una lista del tipo de sus elementos, como <code translate="no">list&lt;float32&gt;</code>, y un subcampo de matriz (Milvus 3.0.6 y posteriores) es un elemento secundario de tipo « <code translate="no">list&lt;T&gt;</code> ».</td></tr>
+<tr><td>Parquet</td><td>Una columna por cada campo de StructArray con el tipo <code translate="no">list&lt;struct&lt;...&gt;&gt;</code>, un elemento secundario de tipo struct por cada subcampo. Un subcampo escalar es un elemento secundario escalar, un subcampo vectorial es una lista del tipo de sus elementos, como <code translate="no">list&lt;float32&gt;</code>, y un subcampo de matriz (Milvus 3.0.6 y posteriores) es un elemento secundario de tipo <code translate="no">list&lt;T&gt;</code>.</td></tr>
 <tr><td>NumPy</td><td>No es compatible. Los archivos NumPy contienen un archivo por cada campo de nivel superior y no admiten la representación de un campo StructArray. Utiliza archivos JSON, CSV o Parquet para las colecciones que tengan un campo StructArray.</td></tr>
 </tbody>
 </table>
@@ -240,12 +240,45 @@ schema.verify()
 <li><p>Utilice nombres de subcampos dentro de cada elemento Struct, no rutas como <code translate="no">chunks[text]</code>. Se rechazan las columnas planas o las claves denominadas <code translate="no">chunks[text]</code>.</p></li>
 <li><p>Un elemento Struct en sí mismo no puede ser nulo, como por ejemplo <code translate="no">[null, {...}]</code>. Un valor StructArray completo solo puede ser nulo cuando el campo StructArray sea nulo. Antes de Milvus 3.0.6, cada elemento Struct debía proporcionar todos los subcampos.</p></li>
 <li><p>Se ignoran las claves o los elementos secundarios de Parquet que no sean subcampos de la colección, incluidos los subcampos omitidos.</p></li>
-<li><p>A partir de Milvus 3.0.6, una clave que falte o un valor ` <code translate="no">null</code> ` para un subcampo en el que el elemento pueda ser nulo se importa como un valor nulo para ese elemento `Struct`, por lo que los archivos escritos antes de que se añadiera un subcampo se importan sin él. Un « <code translate="no">null</code> » en cualquier otro lugar provoca el fallo de la importación. Para un subcampo de tipo matriz, « <code translate="no">null</code> » es una matriz interna nula, y « <code translate="no">null</code> » dentro de la matriz interna es un valor interno nulo cuando el subcampo lo permite.</p></li>
-<li><p>A partir de Milvus 3.0.6, se rechazan la importación de binlog (como la restauración de una copia de seguridad) y la importación desde una fuente de instantánea para aquellas colecciones que tengan subcampos con elementos nulos o subcampos de matriz escalar.</p></li>
+<li><p>A partir de Milvus 3.0.6, una clave que falte o un valor ` <code translate="no">null</code> ` para un subcampo en el que el elemento pueda ser nulo se importa como un valor nulo para ese elemento `Struct`, por lo que los archivos escritos antes de que se añadiera un subcampo se importan sin él. Un « <code translate="no">null</code> » en cualquier otro lugar provoca un error en la importación. Para un subcampo de tipo matriz, « <code translate="no">null</code> » es una matriz interna nula, y « <code translate="no">null</code> » dentro de la matriz interna es un valor interno nulo cuando el subcampo lo permite.</p></li>
+<li><p>A partir de Milvus 3.0.8, la importación de binlog (una restauración desde una copia de seguridad) acepta colecciones que tengan subcampos con elementos nulos, subcampos de matriz escalar y subcampos añadidos o eliminados. Véase <a href="#Backup-restore-sources">«Fuentes de restauración de copias de seguridad</a>».</p></li>
 </ul>
-<p>pymilvus <a href="#Set-up-BulkWriter">BulkWriter</a> admite las estructuras de StructArray anteriores en todos los formatos compatibles, incluidos los subcampos con elementos nulos y los valores de StructArray nulos. Utiliza las mismas estructuras de fila en las llamadas ` <code translate="no">add_row()</code> ` del escritor.</p>
-<p>Para conocer los límites del lado del esquema, consulta <a href="/docs/es/structarray-limits.md#Import-and-storage-limits">Límites de StructArray</a>.</p>
-<h2 id="Set-up-BulkWriter" class="common-anchor-header">Configuración de BulkWriter<button data-href="#Set-up-BulkWriter" class="anchor-icon" translate="no">
+<p>pymilvus <a href="#Set-up-BulkWriter">BulkWriter</a> admite las estructuras StructArray anteriores en todos los formatos compatibles, incluidos los subcampos con elementos nulos y los valores StructArray nulos. Utiliza las mismas estructuras de fila en las llamadas ` <code translate="no">add_row()</code> ` del escritor.</p>
+<h3 id="Backup-restore-sources" class="common-anchor-header">Fuentes de restauración de copias de seguridad<button data-href="#Backup-restore-sources" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>La importación de binlog copia datos de segmentos almacenados en lugar de leer archivos de filas, por lo que sigue reglas diferentes a las de los formatos de archivo anteriores. A partir de Milvus 3.0.8, la importación de binlog admite colecciones que contengan subcampos con elementos nulos, subcampos de matrices escalares y subcampos añadidos o eliminados.</p>
+<table>
+<thead>
+<tr><th>Fuente</th><th>Subcampos con elementos nulos y subcampos de matriz escalar</th><th>Subcampos añadidos o eliminados</th><th>Eliminaciones en los datos de origen</th></tr>
+</thead>
+<tbody>
+<tr><td>Restauración mediante binlog de segmentos de Storage V1</td><td>Compatible desde la versión 3.0.8. Los segmentos V1 no pueden almacenar estos subcampos, pero una copia de seguridad heredada de V1 se puede restaurar en una colección de destino que los contenga.</td><td>Compatible desde la versión 3.0.8, bajo las condiciones que se indican a continuación</td><td>Se reproducen los registros eliminados almacenados con la copia de seguridad; las eliminaciones más recientes (que aún no se han fusionado en los archivos de datos de la copia de seguridad) no se reproducen, por lo que algunas entidades eliminadas pueden reaparecer</td></tr>
+<tr><td>Restauración del binlog de segmentos de almacenamiento V2</td><td>Compatible desde la versión 3.0.8</td><td>Compatible desde la versión 3.0.8, bajo las condiciones que se indican a continuación</td><td>Los registros de eliminación almacenados con la copia de seguridad se reproducen; las eliminaciones más recientes (que aún no se han fusionado en los archivos de datos de la copia de seguridad) no se reproducen, por lo que algunas entidades eliminadas pueden reaparecer</td></tr>
+</tbody>
+</table>
+<p>Se aplican las siguientes condiciones al restaurar una colección de este tipo:</p>
+<ul>
+<li><p><strong>Vuelve a crear el destino con los ID de campo del origen.</strong> Ambos orígenes identifican las columnas mediante el ID de campo físico almacenado con los datos, nunca por el nombre del campo. Las herramientas de copia de seguridad conservan los ID de campo originales al recrear la colección; de lo contrario, reproduce la misma secuencia de cambios de esquema en un esquema inicial idéntico.</p></li>
+<li><p><strong>Averigua qué se comprueba antes de la lectura.</strong> La restauración del binlog no compara los esquemas con el destino: en las copias de seguridad de Storage V1, la comprobación de columnas faltantes se ejecuta por adelantado, mientras que en los segmentos de Storage V2 la comprobación previa solo abarca los campos vectoriales, y una columna escalar obligatoria que falte se detecta como un error de lectura.</p></li>
+<li><p><strong>Es de esperar que se rellenen con valores nulos los subcampos añadidos.</strong> Los segmentos escritos antes de que se añadiera un subcampo no almacenan su columna. Cuando el subcampo que falta es de tipo «element-nullable», la importación reconstruye cada elemento Struct con el recuento de elementos de un subcampo hermano almacenado y rellena ese número de valores nulos; en el caso de un subcampo de matriz anidada, se rellenan con ese número de matrices internas nulas. Un campo StructArray que admita valores nulos y cuyos subcampos estén todos ausentes de un segmento se restaura con valores nulos.</p></li>
+<li><p><strong>Sepa cuándo se rechaza la importación.</strong> La importación falla cuando una columna obligatoria carece de datos de origen: un campo de destino que no sea nulo, no tenga valor por defecto y no sea un campo dinámico —incluidos los campos de salida de funciones, ya que las funciones no se vuelven a ejecutar durante una restauración—; una columna vectorial que no sea ni nula ni con elementos nulos; o un campo StructArray cuyos datos almacenados carezcan de un subcampo que no sea de elementos nulos. Un campo StructArray en el que no se haya almacenado ninguno de sus subcampos se rechaza cuando el campo no es nulo.</p></li>
+<li><p><strong>Tenga en cuenta las eliminaciones.</strong> Una restauración de copia de seguridad reproduce los registros eliminados incluidos en la copia de seguridad, pero no las eliminaciones más recientes que aún no se habían fusionado con los archivos de datos de la copia de seguridad, por lo que las filas eliminadas en el origen pueden reaparecer tras la restauración. Para reducir este intervalo, compacte el origen antes de realizar la copia de seguridad.</p></li>
+</ul>
+<p>Para conocer los límites del esquema, consulta <a href="/docs/es/structarray-limits.md#Import-and-storage-limits">«Límites de StructArray</a>».</p>
+<h2 id="Set-up-BulkWriter" class="common-anchor-header">Configurar BulkWriter<button data-href="#Set-up-BulkWriter" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

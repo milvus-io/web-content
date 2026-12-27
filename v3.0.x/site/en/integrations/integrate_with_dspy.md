@@ -74,7 +74,7 @@ os.environ["OPENAI_API_KEY"] = "<YOUR_OPENAI_API_KEY>"
 MILVUS_URI = "example.db"
 MILVUS_TOKEN = ""
 
-from pymilvus import MilvusClient, DataType, Collection
+from pymilvus import MilvusClient, DataType
 from dspy.retrieve.milvus_rm import openai_embedding_function
 
 client = MilvusClient(uri=MILVUS_URI, token=MILVUS_TOKEN)

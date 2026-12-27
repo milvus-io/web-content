@@ -59,10 +59,10 @@ summary: >-
     </button></h3><p>IVFは、本に索引を作成するようなものです。すべてのページ（この場合はすべてのベクトル）をスキャンする代わりに、索引で特定のキーワード（クラスター）を検索することで、関連するページ（ベクトル）を素早く見つけることができます。 このシナリオでは、ベクトルはクラスターにグループ化されており、アルゴリズムはクエリベクトルに近い数個のクラスター内を検索します。</p>
 <p>その仕組みは以下の通りです：</p>
 <ol>
-<li><p><strong>クラスタリング：</strong>ベクトルデータセットは、k-means などのクラスタリングアルゴリズムを用いて、指定された数のクラスタに分割されます。各クラスタには中心点（そのクラスタを代表するベクトル）があります。</p></li>
+<li><p><strong>クラスタリング：</strong>ベクトルデータセットは、k-means などのクラスタリングアルゴリズムを用いて、指定された数のクラスタに分割されます。各クラスタには、中心点（そのクラスタを代表するベクトル）があります。</p></li>
 <li><p><strong>割り当て：</strong>各ベクトルは、そのベクトルに最も近いセントロイドを持つクラスターに割り当てられます。</p></li>
 <li><p><strong>逆インデックス：</strong>各クラスターのセントロイドを、そのクラスターに割り当てられたベクトルのリストにマッピングするインデックスが作成されます。</p></li>
-<li><p><strong>検索：</strong>最近傍を検索する際、検索アルゴリズムはクエリベクトルを各クラスターのセントロイドと比較し、最も有望なクラスターを1つまたは複数選択します。その後、検索範囲は選択されたクラスター内のベクトルに絞り込まれます。</p></li>
+<li><p><strong>検索：</strong>最近傍検索を行う際、検索アルゴリズムはクエリベクトルを各クラスターのセントロイドと比較し、最も有望なクラスターを1つまたは複数選択します。その後、検索範囲は選択されたクラスター内のベクトルに絞り込まれます。</p></li>
 </ol>
 <p>技術的な詳細については、<a href="/docs/ja/ivf-flat.md">IVF_FLAT</a>を参照してください。</p>
 <h3 id="SQ8" class="common-anchor-header">SQ8<button data-href="#SQ8" class="anchor-icon" translate="no">
@@ -81,13 +81,14 @@ summary: >-
         ></path>
       </svg>
     </button></h3><p>スカラー量子化（SQ）は、高次元ベクトルの値を、より小さくコンパクトな表現に置き換えることで、そのサイズを縮小する手法です。<strong>SQ8</strong>バリアントでは、ベクトルの各次元の値を格納するために、一般的な 32 ビット浮動小数点数の代わりに 8 ビット整数を使用します。これにより、データの格納に必要なメモリ量が大幅に削減されます。</p>
-<p>SQ8 の仕組みは以下の通りです。</p>
+<p>Milvus では、デフォルトで 8 ビットのバリアントが適用されます。メモリが極端に不足している場合は、インデックス構築パラメータ `<code translate="no">sq_type</code> ` を使用して、精度を多少犠牲にする代わりに、より軽量な `<code translate="no">SQ6</code> ` または `<code translate="no">SQ4</code> ` バリアントに切り替えることもできます。詳細については、<a href="/docs/ja/ivf-sq8.md#Index-building-params">「インデックス構築パラメータ」</a>を参照してください。</p>
+<p>SQ8の動作は以下の通りです：</p>
 <ol>
 <li><p><strong>範囲の特定：</strong>まず、ベクトル内の最小値と最大値を特定します。この範囲が量子化の境界を定義します。</p></li>
-<li><p><strong>正規化：</strong>次の式を用いて、ベクトルの値を0から1の範囲に正規化します：</p>
+<li><p><strong>正規化：</strong>次の式を使用して、ベクトルの値を 0 から 1 の範囲に正規化します：</p>
 <p><span class="katex-display" translate="no"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>normalized_value</mtext><mo>=</mo><mfrac><mrow><mtext>value</mtext><mo>−</mo><mtext>min</mtext></mrow><mrow><mtext>max</mtext><mo>−</mo><mtext>min</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{normalized\_value} = \frac{\text{value} - \text{min}}{\text{max} - \text{min}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0044em;vertical-align:-0.31em;"></span><span class="mord text"><span class="mord">normalized_value</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1408em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">max</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">min</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">value</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">min</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
 <p>これにより、すべての値が標準化された範囲内で比例的にマッピングされ、圧縮の準備が整います。</p></li>
-<li><p><strong>8ビット圧縮：</strong>正規化された値に255（8ビット整数の最大値）を掛け、その結果を最も近い整数に丸めます。これにより、各値が効果的に8ビット表現に圧縮されます。</p></li>
+<li><p><strong>8ビット圧縮：</strong>正規化された値に255（8ビット整数の最大値）を掛け、その結果を最も近い整数に丸めます。これにより、各値が実質的に8ビット表現に圧縮されます。</p></li>
 </ol>
 <p>次元値が 1.2 で、最小値が -1.7、最大値が 2.3 であると仮定します。次の図は、SQ8 を適用して float32 値を int8 整数に変換する方法を示しています。</p>
 <p><span class="img-wrapper">
@@ -114,7 +115,7 @@ summary: >-
     </button></h3><p>IVF_SQ8 インデックスは、IVF と SQ8 を組み合わせて、類似性検索を効率的に実行します。</p>
 <ol>
 <li><p><strong>IVFは検索範囲を絞り込みます</strong>：データセットはクラスターに分割され、クエリが発行されると、IVFはまずクエリをクラスターの中心点と比較し、最も関連性の高いクラスターを選択します。</p></li>
-<li><p><strong>SQ8は距離計算を高速化します</strong>。選択されたクラスタ内で、SQ8はベクトルを8ビット整数に圧縮し、メモリ使用量を削減して距離計算を高速化します。</p></li>
+<li><p><strong>SQ8は距離計算を高速化します</strong>。選択されたクラスタ内で、SQ8はベクトルを8ビットの整数に圧縮し、メモリ使用量を削減して距離計算を高速化します。</p></li>
 </ol>
 <p>IVF を使用して検索範囲を絞り込み、SQ8 を使用して計算を高速化することで、IVF_SQ8 は高速な検索とメモリ効率の両方を実現します。</p>
 <h2 id="Build-index" class="common-anchor-header">インデックスの構築<button data-href="#Build-index" class="anchor-icon" translate="no">
@@ -132,7 +133,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvusのベクトルフィールドに<code translate="no">IVF_SQ8</code> インデックスを構築するには、<code translate="no">add_index()</code> メソッドを使用し、<code translate="no">index_type</code> 、<code translate="no">metric_type</code> 、およびインデックスの追加パラメータを指定します。</p>
+    </button></h2><p>Milvus のベクトルフィールドに<code translate="no">IVF_SQ8</code> インデックスを構築するには、<code translate="no">add_index()</code> メソッドを使用し、<code translate="no">index_type</code> 、<code translate="no">metric_type</code> 、およびインデックスの追加パラメータを指定します。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 <span class="hljs-comment"># Prepare index building params</span>
@@ -247,7 +248,35 @@ res = MilvusClient.search(
      <td><p><code translate="no">nlist</code> の値を大きくすると、より精細なクラスターが作成されリコール率が向上しますが、インデックス構築時間が長くなります。データセットのサイズと利用可能なリソースに基づいて最適化してください。
  ほとんどの場合、[32, 4096]の範囲内の値を設定することを推奨します。</p></td>
    </tr>
+   <tr>
+     <td rowspan="3"><p>SQ</p></td>
+     <td><p><code translate="no">sq_type</code></p></td>
+     <td><p>ベクトルの圧縮に使用されるスカラー量子化のバリエーションです。<code translate="no">SQ8</code> は各次元の値を8ビット整数として格納します。<code translate="no">SQ6</code> および<code translate="no">SQ4</code> は、精度を犠牲にする代わりに、メモリ使用量を削減するために、それぞれ6ビットおよび4ビットのコードを格納します。</p></td>
+     <td><p><strong>型</strong>: 文字列
+<strong>範囲</strong>: [<code translate="no">SQ4</code>,<code translate="no">SQ6</code>,<code translate="no">SQ8</code>]</p>
+<p><strong>デフォルト値</strong>：<code translate="no">SQ8</code></p></td>
+     <td><p>デフォルトの `<code translate="no">SQ8</code> ` は、メモリ使用量と精度のバランスが取れています。
+ メモリ負荷が極めて高く、わずかな精度の低下が許容できる場合にのみ、`<code translate="no">SQ6</code> ` または `<code translate="no">SQ4</code> ` を選択してください。</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">refine</code></p></td>
+     <td><p>検索中に精緻化ステップを適用するかどうかを制御するブール値のフラグです。精緻化では、クエリベクトルと候補ベクトル間の正確な距離を計算することで、初期の結果を再ランク付けします。</p></td>
+     <td><p><strong>型</strong>: ブール値
+<strong>範囲</strong>: [<code translate="no">true</code>,<code translate="no">false</code>]</p>
+<p><strong>デフォルト値</strong>：<code translate="no">false</code></p></td>
+     <td><p>高い精度が不可欠であり、検索時間のわずかな遅延を許容できる場合は、<code translate="no">true</code> に設定してください。速度を優先し、精度のわずかな低下を許容できる場合は、<code translate="no">false</code> を使用してください。</p>
+<p><code translate="no">refine</code> が<code translate="no">true</code> に設定されている場合、<code translate="no">refine_type</code> も設定する必要があります。そうしないと、精緻化は行われません。</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">refine_type</code></p></td>
+     <td><p>絞り込み処理中に使用されるデータの精度を決定します。この精度は、圧縮ベクトルの精度（<code translate="no">sq_type</code> パラメータで設定されたもの）よりも高くなければなりません。<code translate="no">refine</code> が<code translate="no">true</code> に設定されている場合に必須です。</p></td>
+     <td><p><strong>型</strong>: 文字列
+<strong>範囲</strong>: [<code translate="no">SQ6</code>,<code translate="no">SQ8</code>,<code translate="no">BF16</code>,<code translate="no">FP16</code>,<code translate="no">FP32</code>,<code translate="no">FLAT</code>]</p>
+<p><strong>デフォルト値</strong>：なし</p></td>
+     <td><p>メモリ消費量は増えますが、最高の精度を求める場合は<code translate="no">FP32</code> または<code translate="no">FLAT</code> を、より優れた圧縮率を求める場合は<code translate="no">SQ6</code>/<code translate="no">SQ8</code> を使用してください。<code translate="no">BF16</code> および<code translate="no">FP16</code> は、両者のバランスが取れた選択肢となります。</p></td>
+   </tr>
 </table>
+<p>デフォルトでは、IVF_SQ8は、最適化されたk-means実装<strong>であるSuperKMeans</strong>（<code translate="no">use_super_kmeans</code> のデフォルトは<code translate="no">true</code> ）を使用して、<code translate="no">nlist</code> パーティションを作成するk-meansクラスタリングを学習します。ベクトルの次元が32未満の場合、インデックス構築は自動的に標準のk-meansクラスタリングに切り替わります。 SuperKMeansを無効にするには、インデックス構築の<code translate="no">params</code> 内で、<code translate="no">use_super_kmeans</code> を<code translate="no">false</code> に設定してください。</p>
 <h3 id="Index-specific-search-params" class="common-anchor-header">インデックス固有の検索パラメータ<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -281,6 +310,15 @@ res = MilvusClient.search(
 <p><strong>デフォルト値</strong>：<code translate="no">8</code></p></td>
      <td><p>値を大きくすると、検索対象となるクラスタの数が増え、検索範囲を広げることでリコール率が向上しますが、その代償としてクエリのレイテンシが増加します。
 速度と精度のバランスをとるには、<code translate="no">nprobe</code> を<code translate="no">nlist</code> に比例して設定してください。</p>
-<p>ほとんどの場合、この範囲 [1, nlist] 内の値を設定することをお勧めします。</p></td>
+<p>ほとんどの場合、[1, nlist] の範囲内の値を設定することを推奨します。</p></td>
+   </tr>
+   <tr>
+     <td><p>SQ</p></td>
+     <td><p><code translate="no">refine_k</code></p></td>
+     <td><p>リファインメント（再ランク付け）段階で、要求された上位 K 件の結果に対して、追加で検討される候補の数を制御する倍率。<code translate="no">refine</code> が<code translate="no">true</code> に設定されてインデックスが構築されている場合にのみ適用されます。</p></td>
+     <td><p><strong>型</strong>: Float
+<strong>範囲</strong>: [1,<em>float_max</em>)</p>
+<p><strong>デフォルト値</strong>：<code translate="no">1</code></p></td>
+     <td><p><code translate="no">refine_k</code> の値を高く設定すると、リコール率と精度が向上する可能性がありますが、検索時間とリソース使用量も増加します。値が1の場合、絞り込み処理では初期のトップKの結果のみが考慮されます。</p></td>
    </tr>
 </table>

@@ -157,7 +157,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
    </tr>
    <tr>
      <td><p><code translate="no">stop_words</code></p></td>
-     <td><p>Daftar kata yang akan dihapus dari tokenisasi. Secara default, filter ini menggunakan kamus <code translate="no">_english_</code> bawaan. Anda dapat mengganti atau memperluasnya dengan tiga cara:</p><ul><li><p><strong>Kamus bawaan</strong> – berikan salah satu alias bahasa berikut untuk menggunakan kamus yang telah ditentukan sebelumnya:</p><p><code translate="no">"_arabic_"</code>, <code translate="no">"_english_"</code>, <code translate="no">"_danish_"</code>, <code translate="no">"_dutch_"</code>, <code translate="no">"_finnish_"</code>, <code translate="no">"_french_"</code>, <code translate="no">"_german_"</code>, <code translate="no">"_hungarian_"</code>, <code translate="no">"_italian_"</code>, <code translate="no">"_norwegian_"</code>, <code translate="no">"_portuguese_"</code>, <code translate="no">"_russian_"</code>, <code translate="no">"_spanish_"</code>, <code translate="no">"_swedish_"</code>, <code translate="no">"_thai_"</code></p></li><li><p><strong>Daftar kustom</strong> – berikan array istilah Anda sendiri, misalnya <code translate="no">["foo", "bar", "baz"]</code>.</p></li><li><p><strong>Daftar campuran</strong> – gabungkan alias dan istilah kustom, misalnya <code translate="no">["of", "to", "_english_"]</code>.</p><p>Untuk detail mengenai isi tepat dari setiap kamus bawaan, lihat <a href="https://github.com/milvus-io/milvus/blob/master/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words.rs">stop_words</a>. Untuk memeriksa kamus Arab atau Thailand, lihat <a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/arabic.txt">daftar kata penghalang Arab</a> atau <a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/thai.txt">daftar kata penghalang Thailand</a>.</p></li></ul></td>
+     <td><p>Daftar kata yang akan dihapus dari tokenisasi. Secara default, filter ini menggunakan kamus <code translate="no">_english_</code> bawaan. Anda dapat mengganti atau memperluasnya dengan tiga cara:</p><ul><li><p><strong>Kamus bawaan</strong> – berikan salah satu alias bahasa berikut untuk menggunakan kamus yang telah ditentukan sebelumnya:</p><p><code translate="no">"_arabic_"</code>, <code translate="no">"_english_"</code>, <code translate="no">"_danish_"</code>, <code translate="no">"_dutch_"</code>, <code translate="no">"_finnish_"</code>, <code translate="no">"_french_"</code>, <code translate="no">"_german_"</code>, <code translate="no">"_hungarian_"</code>, <code translate="no">"_italian_"</code>, <code translate="no">"_norwegian_"</code>, <code translate="no">"_portuguese_"</code>, <code translate="no">"_russian_"</code>, <code translate="no">"_spanish_"</code>, <code translate="no">"_swedish_"</code>, <code translate="no">"_thai_"</code></p></li><li><p><strong>Daftar kustom</strong> – berikan array istilah Anda sendiri, misalnya <code translate="no">["foo", "bar", "baz"]</code>.</p></li><li><p><strong>Daftar campuran</strong> – gabungkan alias dan istilah kustom, misalnya <code translate="no">["of", "to", "_english_"]</code>.</p><p>Untuk detail mengenai isi tepat dari setiap kamus bawaan, lihat <a href="https://github.com/milvus-io/milvus/blob/master/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words.rs">stop_words</a>. Untuk memeriksa kamus Arab atau Thailand, lihat <a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/arabic.txt">daftar kata henti Arab</a> atau <a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/thai.txt">daftar kata henti Thailand</a>.</p></li></ul></td>
    </tr>
 </table>
 <p>Filter ` <code translate="no">stop</code> ` beroperasi pada istilah yang dihasilkan oleh tokenizer, sehingga harus digunakan bersama dengan tokenizer. Untuk daftar tokenizer yang tersedia di Milvus, lihat <a href="/docs/id/standard-tokenizer.md">`Standard Tokenizer</a> ` dan halaman terkait lainnya.</p>
@@ -183,7 +183,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
 of
 for
 <button class="copy-code-btn"></button></code></pre>
-<p>Unggah berkas tersebut ke penyimpanan objek yang dikonfigurasi untuk digunakan oleh kluster Milvus Anda, lalu daftarkan:</p>
+<p>Unggah berkas tersebut ke penyimpanan objek yang dikonfigurasi untuk digunakan oleh kluster Milvus Anda, lalu daftarkan berkas tersebut:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>)
@@ -191,10 +191,11 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
 <span class="hljs-comment"># Register the uploaded file under a name you&#x27;ll reference from analyzer configs.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;en_stop_words&quot;</span>,
-    path=<span class="hljs-string">&quot;file/stop_words.txt&quot;</span>,    <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/stop_words.txt&quot;</span>,    <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>Rujuk sumber daya yang telah didaftarkan dalam filter melalui ` <code translate="no">stop_words_file</code>`:</p>
+<p>Jalur pendaftaran harus berupa kunci objek lengkap di bawah subdirektori default <code translate="no">file_resource</code> dari <code translate="no">rootPath</code> yang telah Anda konfigurasikan, dan ukuran berkas tidak boleh melebihi batas pendaftaran 64 MiB (<code translate="no">common.fileResource.maxFileSize</code>). Untuk aturan awalan lengkap dan bentuk alternatif <code translate="no">&quot;type&quot;: &quot;local&quot;</code>, lihat <a href="/docs/id/manage-file-resources.md">Kelola Sumber Daya Berkas</a>.</p>
+<p>Rujuk sumber daya yang terdaftar dalam filter melalui ` <code translate="no">stop_words_file</code>`:</p>
 <pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
     <span class="hljs-string">&quot;filter&quot;</span>: [{
@@ -223,7 +224,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">file_name</code></p></td>
-     <td><p>Bagian nama berkas dari jalur penyimpanan objek sumber daya yang terdaftar (misalnya, <code translate="no">"stop_words.txt"</code> jika sumber daya tersebut didaftarkan melalui <code translate="no">path="file/stop_words.txt"</code>).</p></td>
+     <td><p>Bagian nama berkas dari jalur penyimpanan objek sumber daya yang terdaftar (misalnya, <code translate="no">"stop_words.txt"</code> jika sumber daya tersebut didaftarkan melalui <code translate="no">path="file/file_resource/stop_words.txt"</code>).</p></td>
    </tr>
 </table>
 <h2 id="Examples" class="common-anchor-header">Contoh<button data-href="#Examples" class="anchor-icon" translate="no">

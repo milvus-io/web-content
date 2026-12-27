@@ -34,7 +34,7 @@ summary: コレクションの名前を変更したり、設定を変更した�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>コレクションの名前は、次のように変更できます。</p>
+    </button></h2><p>コレクションの名前は、以下の手順で変更できます。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -281,7 +281,7 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">collection.ttl.seconds</code></p></td>
-     <td><p>コレクションのデータを特定の期間後に削除する必要がある場合は、その有効期限 (TTL) を秒単位で設定することを検討してください。TTL が期限切れになると、Milvus はそのコレクションからすべてのエンティティを削除します。 </p><p>削除は非同期で行われるため、削除が完了する前でも検索やクエリは引き続き実行可能です。</p><p>詳細については、<a href="/docs/ja/set-collection-ttl.md">「コレクションの TTL の設定</a>」を参照してください。</p></td>
+     <td><p>コレクションのデータを特定の期間後に削除する必要がある場合は、その有効期間 (TTL) を秒単位で設定することを検討してください。TTL が期限切れになると、Milvus はそのコレクションからすべてのエンティティを削除します。 </p><p>削除は非同期で行われるため、削除が完了する前でも検索やクエリは引き続き実行可能です。</p><p>詳細については、<a href="/docs/ja/set-collection-ttl.md">「コレクションの TTL の設定</a>」を参照してください。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">ttl_field</code></p></td>
@@ -293,7 +293,7 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">partitionkey.isolation</code></p></td>
-     <td><p>パーティションキーの分離を有効にすると、Milvus はパーティションキーの値に基づいてエンティティをグループ化し、これらのグループごとに個別のインデックスを作成します。 検索リクエストを受信すると、Milvus はフィルタリング条件で指定されたパーティションキーの値に基づいてインデックスを特定し、そのインデックスに含まれるエンティティの範囲内に検索範囲を限定します。これにより、検索中に無関係なエンティティをスキャンすることを回避し、検索パフォーマンスを大幅に向上させます。</p><p>詳細については、「<a href="/docs/ja/use-partition-key.md#Use-Partition-Key-Isolation">パーティションキーの分離の使用</a>」を参照してください。</p></td>
+     <td><p>パーティションキーの分離を有効にすると、Milvus はパーティションキーの値に基づいてエンティティをグループ化し、これらのグループごとに個別のインデックスを作成します。 検索リクエストを受信すると、Milvus はフィルタリング条件で指定されたパーティションキーの値に基づいてインデックスを特定し、そのインデックスに含まれるエンティティの範囲内に検索範囲を制限します。これにより、検索中に無関係なエンティティをスキャンすることを回避し、検索パフォーマンスを大幅に向上させます。</p><p>詳細については、「<a href="/docs/ja/use-partition-key.md#Use-Partition-Key-Isolation">パーティションキーの分離の使用</a>」を参照してください。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">dynamicfield.enabled</code></p></td>
@@ -305,11 +305,19 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">timezone</code></p></td>
-     <td><p>時刻に依存する操作、特に<code translate="no">TIMESTAMPTZ</code> フィールドを処理する際の、このコレクションのデフォルトのタイムゾーンを指定します。タイムスタンプは内部的にUTCで保存され、Milvusはこの設定に従って表示および比較のために値を変換します。設定された場合、コレクションのタイムゾーンはデータベースのデフォルトのタイムゾーンよりも優先されます。クエリのタイムゾーンパラメータは、両方を一時的に上書きすることができます。 値は有効な<a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">IANAタイムゾーン識別子</a>（例：<strong>Asia/Shanghai</strong>、<strong>America/Chicago</strong>、<strong>またはUTC</strong>）でなければなりません。<code translate="no">TIMESTAMPTZ</code> フィールドの使用方法の詳細については、<a href="/docs/ja/timestamptz-field.md">「TIMESTAMPTZフィールド」</a>を参照してください。</p></td>
+     <td><p>時刻に依存する操作、特に<code translate="no">TIMESTAMPTZ</code> フィールドを扱う際の、このコレクションのデフォルトのタイムゾーンを指定します。タイムスタンプは内部的にUTCで保存され、Milvusはこの設定に従って表示および比較のために値を変換します。設定された場合、コレクションのタイムゾーンはデータベースのデフォルトのタイムゾーンよりも優先されます。クエリのタイムゾーンパラメータは、これら両方を一時的に上書きすることができます。 値は、有効な<a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">IANA タイムゾーン識別子</a>（例：<strong>Asia/Shanghai</strong>、<strong>America/Chicago</strong>、または<strong>UTC</strong>）でなければなりません。<code translate="no">TIMESTAMPTZ</code> フィールドの使用方法の詳細については、「<a href="/docs/ja/timestamptz-field.md">TIMESTAMPTZ フィールド</a>」を参照してください。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">consistency_level</code></p></td>
-     <td><p>コレクションの一貫性レベルを変更します。新しいレベルは、独自の一貫性レベルを指定していない、このコレクションに対するその後の検索およびクエリに適用されます。ただし、リクエストごとの設定が引き続き優先されます。値は、<strong>Strong</strong>、<strong>Session</strong>、<strong>Bounded</strong>（既定値）、<strong>またはEventuallyの</strong>いずれかでなければなりません。このプロパティを変更しても、コレクションを解放する必要はありません。 詳細については、「<a href="/docs/ja/tune_consistency.md">一貫性レベル</a>」を参照してください。</p></td>
+     <td><p>コレクションの一貫性レベルを変更します。新しいレベルは、独自の一貫性レベルを指定していない、このコレクションに対するその後の検索およびクエリに適用されます。ただし、リクエストごとの設定が引き続き優先されます。値は、<strong>Strong</strong>、<strong>Session</strong>、<strong>Bounded</strong>（デフォルト）、<strong>またはEventuallyの</strong>いずれかでなければなりません。このプロパティを変更しても、コレクションを解放する必要はありません。 詳細については、「<a href="/docs/ja/tune_consistency.md">一貫性レベル</a>」を参照してください。</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">collection.replica.number</code></p></td>
+     <td><p>コレクションのレプリカ数。Milvus は、コレクションを読み込む際にこの値をデフォルトのレプリカ数として使用します。読み込まれたコレクションでこの値を変更すると、コレクションを解放して再読み込みすることなく、その場でレプリカのサイズが調整されます。詳細については、「<a href="/docs/ja/resource_group.md">リソースグループの管理</a>」を参照してください。</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">collection.resource_groups</code></p></td>
+     <td><p>コレクションのレプリカをホストするリソースグループを、スペースを含まないカンマ区切りの文字列で指定します（例:<strong>rg1,rg2</strong>）。Milvus はこれらのリソースグループにレプリカを読み込みます。読み込まれたコレクションでこのプロパティを変更すると、指定されたリソースグループ間でレプリカがその場で再配分されます。 詳細については、「<a href="/docs/ja/resource_group.md">リソースグループの管理</a>」を参照してください。</p></td>
    </tr>
 </table>
 <h3 id="Example-1-Set-collection-level-TTL" class="common-anchor-header">例 1: コレクションレベルの TTL を設定する<button data-href="#Example-1-Set-collection-level-TTL" class="anchor-icon" translate="no">
@@ -416,7 +424,7 @@ curl --request POST \
     }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-2-Set-entity-level-TTL" class="common-anchor-header">例 2: エンティティレベルの TTL を設定する<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Example-2-Set-entity-level-TTL" class="anchor-icon" translate="no">
+<h3 id="Example-2-Set-entity-level-TTL" class="common-anchor-header">例 2: エンティティレベルの TTL の設定<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Example-2-Set-entity-level-TTL" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -929,7 +937,7 @@ curl --request POST \
     }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-7-Set-collection-time-zone" class="common-anchor-header">例 7: コレクションのタイムゾーンの設定<button data-href="#Example-7-Set-collection-time-zone" class="anchor-icon" translate="no">
+<h3 id="Example-7-Set-collection-time-zone" class="common-anchor-header">例 7: コレクションのタイムゾーンを設定する<button data-href="#Example-7-Set-collection-time-zone" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1046,7 +1054,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>以下のコードスニペットは、既存のコレクションの一貫性レベルを「<strong>Eventually</strong>」に変更します。新しいレベルは、一貫性レベルを明示的に設定していないこのコレクションに対するその後の検索およびクエリに適用されます。ただし、リクエストごとの設定が優先されます。詳細については、「<a href="/docs/ja/tune_consistency.md">一貫性レベル</a>」を参照してください。</p>
+    </button></h3><p>以下のコードスニペットは、既存のコレクションの一貫性レベルを「<strong>Eventually</strong>」に変更します。新しいレベルは、一貫性レベルを明示的に設定していないこのコレクションに対する以降の検索およびクエリに適用されます。ただし、リクエストごとの設定が優先されます。詳細については、「<a href="/docs/ja/tune_consistency.md">一貫性レベル</a>」を参照してください。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>

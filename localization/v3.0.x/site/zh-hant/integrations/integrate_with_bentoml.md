@@ -1,9 +1,9 @@
 ---
 id: integrate_with_bentoml.md
-summary: 本指南示範如何使用 BentoCloud 上的開放原始碼嵌入模型和大型語言模型，並搭配 Milvus 向量資料庫，建立檢索擴增世代 (RAG) 應用程式。
-title: 使用 Milvus 和 BentoML 的 Retrieval-Augmented Generation (RAG)
+summary: 本指南將示範如何在 BentoCloud 上，結合 Milvus 向量資料庫，運用開源嵌入式模型與大型語言模型，來建置一個檢索增強生成（RAG）應用程式。
+title: 運用 Milvus 與 BentoML 實現檢索增強生成（RAG）
 ---
-<h1 id="Retrieval-Augmented-Generation-RAG-with-Milvus-and-BentoML" class="common-anchor-header">使用 Milvus 和 BentoML 的 Retrieval-Augmented Generation (RAG)<button data-href="#Retrieval-Augmented-Generation-RAG-with-Milvus-and-BentoML" class="anchor-icon" translate="no">
+<h1 id="Retrieval-Augmented-Generation-RAG-with-Milvus-and-BentoML" class="common-anchor-header">運用 Milvus 與 BentoML 實現檢索增強生成（RAG）<button data-href="#Retrieval-Augmented-Generation-RAG-with-Milvus-and-BentoML" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -35,7 +35,8 @@ title: 使用 Milvus 和 BentoML 的 Retrieval-Augmented Generation (RAG)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>本指南說明如何使用 BentoCloud 上的開放原始碼嵌入模型和大型語言模型，以及 Milvus 向量資料庫來建立 RAG (Retrieval Augmented Generation) 應用程式。 BentoCloud 是專為快速行動的人工智能團隊所設計的人工智能推論平台，提供專為模型推論量身打造的完整管理基礎架構。它與 BentoML（一個開放源碼的模型服務架構）結合使用，可簡化高效能模型服務的建立與部署。在這個示範中，我們使用 Milvus Lite 作為向量資料庫，它是 Milvus 的輕量版，可以嵌入到您的 Python 應用程式中。</p>
+    </button></h2><p>本指南將示範如何在 BentoCloud 上，結合 Milvus 向量資料庫，運用開源嵌入式模型與大型語言模型來建置 RAG（檢索增強生成）應用程式。
+BentoCloud 是一套專為快速發展的 AI 團隊設計的 AI 推論平台，提供專為模型推論量身打造的完全託管式基礎架構。 它與開源模型服務框架 BentoML 協同運作，便於輕鬆建立和部署高效能的模型服務。在此示範中，我們使用 Milvus Lite 作為向量資料庫，這是 Milvus 的輕量級版本，可嵌入您的 Python 應用程式中。</p>
 <h2 id="Before-you-begin" class="common-anchor-header">開始之前<button data-href="#Before-you-begin" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -51,14 +52,15 @@ title: 使用 Milvus 和 BentoML 的 Retrieval-Augmented Generation (RAG)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus Lite 可在 PyPI 上找到。您可以透過 Python 3.8+ 的 pip 安裝它：</p>
+    </button></h2><p>Milvus Lite 可在 PyPI 上取得。您可透過 pip 為 Python 3.8 以上版本進行安裝：</p>
 <pre><code translate="no" class="language-python">$ pip install -U pymilvus milvus-lite bentoml
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>如果您使用的是 Google Colab，為了啟用剛安裝的依賴項目，您可能需要<strong>重新啟動運行時</strong>（點擊螢幕上方的「Runtime」功能表，從下拉式功能表中選擇「Restart session」）。</p>
+<p>若您使用 Google Colab，為啟用剛安裝的依賴項，您可能需要<strong>重新啟動執行環境</strong>（點擊螢幕頂部的「Runtime」選單，並從下拉式選單中選擇「Restart session」）。</p>
 </div>
-<p>登入 BentoCloud 後，我們可以在部署中與已部署的 BentoCloud 服務互動，而相對應的 END_POINT 和 API 則位於 Playground -&gt; Python。 您可以<a href="https://github.com/ytang07/bento_octo_milvus_RAG/tree/main/data">在此</a>下載城市資料。</p>
-<h2 id="Serving-Embeddings-with-BentoMLBentoCloud" class="common-anchor-header">使用 BentoML/BentoCloud 提供嵌入式服務<button data-href="#Serving-Embeddings-with-BentoMLBentoCloud" class="anchor-icon" translate="no">
+<p>登入 BentoCloud 後，我們可以在「部署」中與已部署的 BentoCloud 服務進行互動，而對應的 END_POINT 和 API 位於「Playground」→「Python」中。
+您可<a href="https://github.com/ytang07/bento_octo_milvus_RAG/tree/main/data">由此處</a>下載城市資料。</p>
+<h2 id="Serving-Embeddings-with-BentoMLBentoCloud" class="common-anchor-header">使用 BentoML/BentoCloud 提供嵌入向量服務<button data-href="#Serving-Embeddings-with-BentoMLBentoCloud" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -73,7 +75,7 @@ title: 使用 Milvus 和 BentoML 的 Retrieval-Augmented Generation (RAG)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>要使用此端點，請匯入<code translate="no">bentoml</code> ，並透過指定端點和可選的 token（如果您在 BentoCloud 上開啟<code translate="no">Endpoint Authorization</code> ），使用<code translate="no">SyncHTTPClient</code> 設定 HTTP 客戶端。另外，您也可以使用 BentoML 的<a href="https://github.com/bentoml/BentoSentenceTransformers">Sentence Transformers Embeddings</a>套件庫來提供相同的模型。</p>
+    </button></h2><p>若要使用此端點，請匯入 `<code translate="no">bentoml</code> `，並透過 `<code translate="no">SyncHTTPClient</code> ` 設定 HTTP 客戶端，此時需指定端點，並可選擇性地提供憑證（若您已在 BentoCloud 上啟用 `<code translate="no">Endpoint Authorization</code> `）。此外，您亦可透過 BentoML 提供的<a href="https://github.com/bentoml/BentoSentenceTransformers">Sentence Transformers Embeddings</a>儲存庫，使用相同模型來提供嵌入向量服務。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> bentoml
 
 BENTO_EMBEDDING_MODEL_END_POINT = <span class="hljs-string">&quot;BENTO_EMBEDDING_MODEL_END_POINT&quot;</span>
@@ -83,8 +85,8 @@ embedding_client = bentoml.SyncHTTPClient(
     BENTO_EMBEDDING_MODEL_END_POINT, token=BENTO_API_TOKEN
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>一旦連接到 embedding_client，我們就需要處理資料。我們提供了幾個函式來執行資料分割和嵌入。</p>
-<p>讀取檔案並將文字預先處理為字串清單。</p>
+<p>連線至 embedding_client 後，我們需要處理資料。我們提供了數個函式來執行資料分割與嵌入。</p>
+<p>讀取檔案並將文字預處理為字串清單。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># naively chunk on newlines</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">chunk_text</span>(<span class="hljs-params">filename: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">list</span>:
     <span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(filename, <span class="hljs-string">&quot;r&quot;</span>) <span class="hljs-keyword">as</span> f:
@@ -116,7 +118,7 @@ data = response.json()
         file_path = os.path.join(save_dir, item[<span class="hljs-string">&quot;name&quot;</span>])
         urllib.request.urlretrieve(file_url, file_path)
 <button class="copy-code-btn"></button></code></pre>
-<p>接下來，我們處理每個檔案。</p>
+<p>接著，我們會處理手邊的每個檔案。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># please upload your data directory under this file&#x27;s folder</span>
 cities = os.listdir(<span class="hljs-string">&quot;city_data&quot;</span>)
 <span class="hljs-comment"># store chunked text for each of the cities in a list of dicts</span>
@@ -130,7 +132,7 @@ city_chunks = []
     mapped = {<span class="hljs-string">&quot;city_name&quot;</span>: city.split(<span class="hljs-string">&quot;.&quot;</span>)[<span class="hljs-number">0</span>], <span class="hljs-string">&quot;chunks&quot;</span>: cleaned}
     city_chunks.append(mapped)
 <button class="copy-code-btn"></button></code></pre>
-<p>將字串清單分割成嵌入清單，每組 25 個文字串。</p>
+<p>將字串清單拆分為嵌入向量清單，每組包含 25 個文字字串。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">get_embeddings</span>(<span class="hljs-params">texts: <span class="hljs-built_in">list</span></span>) -&gt; <span class="hljs-built_in">list</span>:
     <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(texts) &gt; <span class="hljs-number">25</span>:
         splits = [texts[x : x + <span class="hljs-number">25</span>] <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(texts), <span class="hljs-number">25</span>)]
@@ -143,7 +145,7 @@ city_chunks = []
         sentences=texts,
     )
 <button class="copy-code-btn"></button></code></pre>
-<p>現在，我們需要匹配 embeddings 和文字塊。由於嵌入式清單和句子清單應該依索引匹配，因此我們可以透過<code translate="no">enumerate</code> 任一清單來進行匹配。</p>
+<p>現在，我們需要將嵌入向量與文字片段進行配對。由於嵌入向量清單與句子清單應能透過索引相互對應，我們可以透過 `<code translate="no">enumerate</code> ` 函式遍歷任一清單來進行配對。</p>
 <pre><code translate="no" class="language-python">entries = []
 <span class="hljs-keyword">for</span> city_dict <span class="hljs-keyword">in</span> city_chunks:
     <span class="hljs-comment"># No need for the embeddings list if get_embeddings already returns a list of lists</span>
@@ -160,7 +162,7 @@ city_chunks = []
         entries.append(entry)
     <span class="hljs-built_in">print</span>(entries)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Inserting-Data-into-a-Vector-Database-for-Retrieval" class="common-anchor-header">將資料插入向量資料庫以進行檢索<button data-href="#Inserting-Data-into-a-Vector-Database-for-Retrieval" class="anchor-icon" translate="no">
+<h2 id="Inserting-Data-into-a-Vector-Database-for-Retrieval" class="common-anchor-header">將資料插入向量資料庫以供檢索<button data-href="#Inserting-Data-into-a-Vector-Database-for-Retrieval" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -175,7 +177,8 @@ city_chunks = []
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>準備好嵌入和資料後，我們就可以將向量連同 metadata 插入 Milvus Lite，以便稍後進行向量搜尋。本節的第一步是連線到 Milvus Lite 來啟動一個用戶端。我們只要匯入<code translate="no">MilvusClient</code> 模組，並初始化一個連線到 Milvus Lite 向量資料庫的 Milvus Lite 用戶端。維度大小來自嵌入模型的大小，例如句子轉換模型<code translate="no">all-MiniLM-L6-v2</code> 產生 384 維度的向量。</p>
+    </button></h2><p>在準備好嵌入向量與資料後，我們可以將向量連同元資料一併插入 Milvus Lite，以便日後進行向量搜尋。本節的第一步是透過連線至 Milvus Lite 來啟動一個客戶端。
+我們只需導入 `<code translate="no">MilvusClient</code> ` 模組，並初始化一個能連線至您的 Milvus Lite 向量資料庫的 Milvus Lite 客戶端。維度大小取自嵌入模型的尺寸，例如 Sentence Transformer 模型<code translate="no">all-MiniLM-L6-v2</code> 會產生 384 維的向量。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 COLLECTION_NAME = <span class="hljs-string">&quot;Bento_Milvus_RAG&quot;</span>  <span class="hljs-comment"># random name for your collection</span>
@@ -185,19 +188,14 @@ DIMENSION = <span class="hljs-number">384</span>
 milvus_client = MilvusClient(<span class="hljs-string">&quot;milvus_demo.db&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>至於<code translate="no">MilvusClient</code> 的參數 ：</p>
+<p>關於<code translate="no">MilvusClient</code> 的參數：</p>
 <ul>
-<li>將<code translate="no">uri</code> 設定為本機檔案，例如<code translate="no">./milvus.db</code> ，是最方便的方法，因為它會自動利用<a href="https://milvus.io/docs/milvus_lite.md">Milvus Lite</a>將所有資料儲存在這個檔案中。</li>
-<li>如果您有大規模的資料，您可以在<a href="https://milvus.io/docs/quickstart.md">docker 或 kubernetes</a> 上架設效能更高的 Milvus 伺服器。在此設定中，請使用伺服器的 uri，例如<code translate="no">http://localhost:19530</code> ，作為您的<code translate="no">uri</code> 。</li>
-<li>如果您要使用<a href="https://zilliz.com/cloud">Zilliz Cloud</a>，Milvus 的完全管理<a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">雲端</a>服務，請調整<code translate="no">uri</code> 和<code translate="no">token</code> ，對應 Zilliz Cloud 的<a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">Public Endpoint 和 Api key</a>。</li>
+<li>將<code translate="no">uri</code> 設定為本機檔案（例如<code translate="no">./milvus.db</code> ）是最便捷的方法，因為系統會自動利用<a href="https://milvus.io/docs/milvus_lite.md">Milvus Lite</a>將所有資料儲存至該檔案中。</li>
+<li>若您擁有大量資料，可於<a href="https://milvus.io/docs/quickstart.md">Docker 或 Kubernetes</a> 上架設效能更佳的 Milvus 伺服器。在此設定中，請將伺服器 URI（例如<code translate="no">http://localhost:19530</code> ）設為您的<code translate="no">uri</code> 。</li>
+<li>若您想使用<a href="https://zilliz.com/cloud">Zilliz Cloud</a>（Milvus 的全託管雲端服務），請調整<code translate="no">uri</code> 和<code translate="no">token</code> ，這兩者分別對應 Zilliz Cloud 中的「<a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">公開端點</a>」<a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">和「API 金鑰」</a>。</li>
 </ul>
 </div>
-<p>或使用舊的 connections.connect API (不建議)：</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> connections
-
-connections.connect(uri=<span class="hljs-string">&quot;milvus_demo.db&quot;</span>)
-<button class="copy-code-btn"></button></code></pre>
-<h2 id="Creating-Your-Milvus-Lite-Collection" class="common-anchor-header">建立您的 Milvus Lite 套件<button data-href="#Creating-Your-Milvus-Lite-Collection" class="anchor-icon" translate="no">
+<h2 id="Creating-Your-Milvus-Lite-Collection" class="common-anchor-header">建立您的 Milvus Lite 集合<button data-href="#Creating-Your-Milvus-Lite-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -212,8 +210,8 @@ connections.connect(uri=<span class="hljs-string">&quot;milvus_demo.db&quot;</sp
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>使用 Milvus Lite 建立資料集包含兩個步驟：第一，定義模式；第二，定義索引。在這一節，我們需要一個模組：DataType 告訴我們欄位中的資料類型。create_schema(): 建立一個集合的模式，add_field(): 加入一個欄位到集合的模式。</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType, Collection
+    </button></h2><p>使用 Milvus Lite 建立集合包含兩個步驟：首先，定義資料結構；其次，定義索引。在本節中，我們需要一個模組：DataType 用於指定欄位中將包含何種資料類型。 我們還需要使用兩個函式來建立模式並新增欄位：create_schema() 用於建立集合模式；add_field() 則用於將欄位新增至集合的模式中。</p>
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType
 
 <span class="hljs-comment"># Create schema</span>
 schema = MilvusClient.create_schema(
@@ -225,8 +223,8 @@ schema = MilvusClient.create_schema(
 schema.add_field(field_name=<span class="hljs-string">&quot;id&quot;</span>, datatype=DataType.INT64, is_primary=<span class="hljs-literal">True</span>)
 schema.add_field(field_name=<span class="hljs-string">&quot;embedding&quot;</span>, datatype=DataType.FLOAT_VECTOR, dim=DIMENSION)
 <button class="copy-code-btn"></button></code></pre>
-<p>現在我們已經建立了模式並成功定義了資料欄位，我們需要定義索引。就搜尋而言，「索引」定義了我們如何將資料映射出來以供擷取。在本專案中，我們使用預設選項<a href="https://docs.zilliz.com/docs/autoindex-explained">AUTOINDEX</a>來為資料建立索引。</p>
-<p>接下來，我們使用之前給定的名稱、模式和索引來建立集合。最後，我們插入先前處理過的資料。</p>
+<p>既然我們已經建立好資料結構並成功定義資料欄位，接下來需要定義索引。就搜尋而言，「索引」定義了我們將如何映射資料以便檢索。本專案中，我們使用預設選項<a href="https://docs.zilliz.com/docs/autoindex-explained">AUTOINDEX</a>來為資料建立索引。</p>
+<p>接著，我們使用先前指定的名稱、模式和索引來建立集合。最後，我們插入先前已處理的資料。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># prepare index parameters</span>
 index_params = milvus_client.prepare_index_params()
 
@@ -262,7 +260,7 @@ milvus_client.insert(collection_name=COLLECTION_NAME, data=entries)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>要建立 RAG 應用程式，我們需要在 BentoCloud 上部署 LLM。讓我們使用最新的 Llama3 LLM。一旦部署完成，只需複製此模型服務的端點和標記，並為其設定用戶端即可。</p>
+    </button></h2><p>要建置 RAG 應用程式，我們需要在 BentoCloud 上部署一個 LLM。這裡我們使用最新的 Llama3 LLM。一旦部署完成並開始運作，只需複製此模型服務的端點和憑證，並為其設定一個客戶端即可。</p>
 <pre><code translate="no" class="language-python">BENTO_LLM_END_POINT = <span class="hljs-string">&quot;BENTO_LLM_END_POINT&quot;</span>
 
 llm_client = bentoml.SyncHTTPClient(BENTO_LLM_END_POINT, token=BENTO_API_TOKEN)
@@ -282,7 +280,7 @@ llm_client = bentoml.SyncHTTPClient(BENTO_LLM_END_POINT, token=BENTO_API_TOKEN)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>現在，我們設定 LLM 指令的提示、上下文和問題。以下是執行 LLM 的函式，它會以字串格式回傳用戶端的輸出。</p>
+    </button></h2><p>現在，我們將透過提示、上下文和問題來設定 LLM 指令。以下這個函式會扮演 LLM 的角色，並將客戶端傳回的輸出以字串格式返回。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">dorag</span>(<span class="hljs-params">question: <span class="hljs-built_in">str</span>, context: <span class="hljs-built_in">str</span></span>):
 
     prompt = (
@@ -316,7 +314,7 @@ llm_client = bentoml.SyncHTTPClient(BENTO_LLM_END_POINT, token=BENTO_API_TOKEN)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>現在我們準備提出一個問題。這個函式簡單地接收一個問題，然後進行 RAG，從背景資訊中產生相關的上下文。接著，我們將上下文和問題傳給 dorag() 並得到結果。</p>
+    </button></h2><p>現在我們已準備好提出問題。此函式僅需接收一個問題，接著透過 RAG 從背景資訊中生成相關上下文。隨後，我們將上下文與問題傳遞給 dorag() 函式，並取得結果。</p>
 <pre><code translate="no" class="language-python">question = <span class="hljs-string">&quot;What state is Cambridge in?&quot;</span>
 
 
@@ -342,7 +340,7 @@ llm_client = bentoml.SyncHTTPClient(BENTO_LLM_END_POINT, token=BENTO_API_TOKEN)
 context = ask_a_question(question=question)
 <span class="hljs-built_in">print</span>(context)
 <button class="copy-code-btn"></button></code></pre>
-<p>執行 RAG</p>
+<p>實作 RAG</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">print</span>(dorag(question=question, context=context))
 <button class="copy-code-btn"></button></code></pre>
-<p>對於問劍橋在哪個州的範例問題，我們可以從 BentoML 列印整個回應。但是，如果我們花點時間來解析它，它看起來就會比較美觀，而且它應該會告訴我們劍橋位於麻薩諸塞州。</p>
+<p>以「劍橋位於哪個州」這個示例問題為例，我們可以直接輸出 BentoML 提供的完整回應。不過，若花點時間解析這段回應，不僅呈現效果更佳，也能清楚得知劍橋位於麻薩諸塞州。</p>

@@ -1,6 +1,6 @@
 ---
 id: filtered-search-with-structarray.md
-title: Pencarian Terfilter dengan StructArray
+title: Pencarian Tersaring dengan StructArray
 summary: >-
   Gunakan halaman ini untuk menambahkan penyaringan skalar ke pencarian vektor
   pada bidang StructArray. Penyaringan StructArray memiliki dua tingkatan:
@@ -8,7 +8,7 @@ summary: >-
   elemen membatasi elemen Struct mana saja yang ikut serta dalam pencarian
   vektor tingkat elemen.
 ---
-<h1 id="Filtered-Search-with-StructArray" class="common-anchor-header">Pencarian Terfilter dengan StructArray<button data-href="#Filtered-Search-with-StructArray" class="anchor-icon" translate="no">
+<h1 id="Filtered-Search-with-StructArray" class="common-anchor-header">Pencarian Tersaring dengan StructArray<button data-href="#Filtered-Search-with-StructArray" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -24,7 +24,7 @@ summary: >-
         ></path>
       </svg>
     </button></h1><p>Gunakan halaman ini untuk menambahkan penyaringan skalar ke pencarian vektor pada bidang StructArray. Penyaringan StructArray memiliki dua tingkatan: penyaring tingkat baris memilih entitas induk, sedangkan penyaring tingkat elemen membatasi elemen Struct mana yang ikut serta dalam pencarian vektor tingkat elemen.</p>
-<p>Halaman ini menggunakan koleksi ` <code translate="no">tech_articles</code> ` dari <a href="/docs/id/create-structarray-field.md">"Buat Bidang StructArray"</a>. Koleksi tersebut memiliki bidang StructArray bernama ` <code translate="no">chunks</code>`, dengan subbidang skalar seperti ` <code translate="no">section</code>`, ` <code translate="no">page</code>`, ` <code translate="no">quality_score</code>`, dan ` <code translate="no">has_code</code>`, serta subbidang vektor untuk pencarian.</p>
+<p>Halaman ini menggunakan koleksi " <code translate="no">tech_articles</code> " dari <a href="/docs/id/create-structarray-field.md">"Create a StructArray Field</a>". Koleksi tersebut memiliki bidang StructArray bernama " <code translate="no">chunks</code>", dengan subbidang skalar seperti " <code translate="no">section</code>", " <code translate="no">page</code>", " <code translate="no">quality_score</code>", dan " <code translate="no">has_code</code>", serta subbidang vektor untuk pencarian.</p>
 <p>Sebelum menjalankan contoh-contoh ini, buatlah koleksi, masukkan data contoh, buat indeks vektor yang diperlukan, dan muat koleksi tersebut. Gunakan vektor 4-dimensi untuk bidang-bidang yang ditampilkan di sini. Setiap blok kode mengasumsikan koneksi dan variabel dari contoh-contoh sebelumnya dalam bahasa yang sama, kecuali jika mendefinisikannya kembali.</p>
 <h2 id="Choose-a-filter-type" class="common-anchor-header">Pilih jenis filter<button data-href="#Choose-a-filter-type" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -46,9 +46,9 @@ summary: >-
 <tr><th>Tujuan</th><th>Gunakan</th><th>Perilaku hasil</th></tr>
 </thead>
 <tbody>
-<tr><td>Memfilter berdasarkan bidang skalar tingkat atas, seperti ` <code translate="no">category</code>`.</td><td>Ekspresi filter biasa.</td><td>Memilih entitas induk sebelum atau selama pencarian.</td></tr>
+<tr><td>Saring berdasarkan bidang skalar tingkat atas, seperti ` <code translate="no">category</code>`.</td><td>Ekspresi filter biasa.</td><td>Memilih entitas induk sebelum atau selama pencarian.</td></tr>
 <tr><td>Membatasi pencarian vektor tingkat elemen ke elemen Struct yang sesuai dengan kondisi skalar.</td><td><code translate="no">element_filter</code>.</td><td>Hanya mencari elemen Struct yang cocok dan dapat mengembalikan offset elemen yang cocok.</td></tr>
-<tr><td>Memilih entitas berdasarkan apakah ada, semua, atau sejumlah tertentu elemen Struct yang sesuai dengan predikat.</td><td><code translate="no">MATCH_ANY</code>, <code translate="no">MATCH_ALL</code>, <code translate="no">MATCH_LEAST</code>, <code translate="no">MATCH_MOST</code>, atau <code translate="no">MATCH_EXACT</code>.</td><td>Penyaringan tingkat baris. Operator-operator ini tidak mengembalikan offset secara langsung.</td></tr>
+<tr><td>Memilih entitas berdasarkan apakah ada, semua, atau sejumlah tertentu elemen Struct yang sesuai dengan predikat.</td><td><code translate="no">MATCH_ANY</code>, <code translate="no">MATCH_ALL</code>, <code translate="no">MATCH_LEAST</code>, <code translate="no">MATCH_MOST</code>, atau <code translate="no">MATCH_EXACT</code>.</td><td>Penyaringan tingkat baris. Operator-operator ini tidak mengembalikan offset secara mandiri.</td></tr>
 <tr><td>Uji posisi satu elemen, hitung elemen Struct, atau periksa nilai subbidang di seluruh elemen tanpa ` <code translate="no">$[...]</code>`.</td><td>Jalur StructArray tingkat baris, seperti <code translate="no">chunks[0][section]</code>, <code translate="no">array_length(chunks)</code>, atau <code translate="no">array_contains(chunks[section], ...)</code>.</td><td>Penyaringan tingkat baris. Untuk sintaksis, lihat <a href="/docs/id/struct-array-operators.md">Operator StructArray</a>.</td></tr>
 </tbody>
 </table>
@@ -70,7 +70,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Gunakan ekspresi filter biasa jika kondisi tersebut berlaku untuk entitas induk, bukan untuk elemen Struct individu. Fitur ini berfungsi baik pada pencarian EmbeddingList maupun pencarian tingkat elemen.</p>
+    </button></h2><p>Gunakan ekspresi filter biasa jika kondisi tersebut berlaku untuk entitas induk, bukan untuk elemen Struct individu. Ini berfungsi baik dengan pencarian EmbeddingList maupun pencarian tingkat elemen.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -1089,7 +1089,7 @@ curl --request POST \
 <tr><td>Subbidang vektor</td><td>Tidak didukung sebagai masukan predikat skalar <code translate="no">$[...]</code>. Gunakan subbidang vektor melalui pencarian vektor sebagai gantinya.</td></tr>
 </tbody>
 </table>
-<p>Untuk kasus yang tidak didukung seperti jalur JSON, fungsi pencocokan teks, fungsi Geometri, ekspresi Timestamptz, dan panggilan fungsi generik, serta untuk fungsi wadah array dan predikat null yang didukung oleh <code translate="no">$[...]</code> mulai dari Milvus 3.0.6, lihat <a href="/docs/id/struct-array-operators.md">Operator StructArray</a>.</p>
+<p>Untuk kasus yang tidak didukung seperti jalur JSON, fungsi Geometri, ekspresi Timestamptz, dan panggilan fungsi generik, serta untuk fungsi wadah array dan predikat null yang didukung oleh <code translate="no">$[...]</code> mulai dari Milvus 3.0.6, lihat <a href="/docs/id/struct-array-operators.md">Operator StructArray</a>. Pada Milvus 3.0.8 dan versi selanjutnya, fungsi pencocokan teks didukung pada subbidang skalar <code translate="no">VARCHAR</code> dengan bendera penganalisis yang disetel; lihat <a href="/docs/id/struct-array-operators.md#Text-matching-on-VARCHAR-subfields--Milvus-308">Pencocokan teks pada subbidang VARCHAR</a>.</p>
 <h2 id="Common-mistakes" class="common-anchor-header">Kesalahan umum<button data-href="#Common-mistakes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1107,10 +1107,10 @@ curl --request POST \
       </svg>
     </button></h2><ul>
 <li><p>Menggunakan ` <code translate="no">$[subfield]</code> ` di luar ` <code translate="no">element_filter</code> ` atau ` <code translate="no">MATCH_*</code>`.</p></li>
-<li><p>Menggunakan <code translate="no">chunks.section</code> alih-alih sintaks operator StructArray seperti <code translate="no">element_filter(chunks, $[section] == &quot;index&quot;)</code>.</p></li>
-<li><p>Menggunakan <code translate="no">element_filter</code> saat Anda hanya memerlukan penyaringan tingkat baris. Gunakan <code translate="no">MATCH_ANY</code> sebagai gantinya jika Anda hanya perlu memilih entitas.</p></li>
-<li><p>Mengharapkan ` <code translate="no">MATCH_*</code> ` mengembalikan offset elemen. Operator-operator ini memilih entitas dan tidak mengidentifikasi satu elemen yang cocok secara mandiri.</p></li>
-<li><p>Menulis predikat boolean tanpa operator seperti <code translate="no">$[has_code]</code>. Gunakan perbandingan eksplisit seperti <code translate="no">$[has_code] == true</code>.</p></li>
+<li><p>Menggunakan ` <code translate="no">chunks.section</code> ` alih-alih sintaks operator `StructArray` seperti ` <code translate="no">element_filter(chunks, $[section] == &quot;index&quot;)</code>`.</p></li>
+<li><p>Menggunakan ` <code translate="no">element_filter</code> ` saat Anda hanya memerlukan penyaringan tingkat baris. Gunakan ` <code translate="no">MATCH_ANY</code> ` sebagai gantinya jika Anda hanya perlu memilih entitas.</p></li>
+<li><p>Mengharapkan <code translate="no">MATCH_*</code> mengembalikan offset elemen. Operator-operator ini memilih entitas dan tidak mengidentifikasi satu elemen yang cocok secara mandiri.</p></li>
+<li><p>Menulis predikat boolean tanpa operator, seperti <code translate="no">$[has_code]</code>. Gunakan perbandingan eksplisit seperti <code translate="no">$[has_code] == true</code>.</p></li>
 <li><p>Menempatkan ` <code translate="no">element_filter</code> ` sebelum predikat tingkat atas dalam ekspresi filter yang sama.</p></li>
 </ul>
 <h2 id="Next-steps" class="common-anchor-header">Langkah selanjutnya<button data-href="#Next-steps" class="anchor-icon" translate="no">
@@ -1132,5 +1132,5 @@ curl --request POST \
 <li><p>Untuk meninjau sintaks filter StructArray secara lengkap, baca <a href="/docs/id/struct-array-operators.md">StructArray Operators</a>.</p></li>
 <li><p>Untuk menjalankan pencarian vektor tanpa filter terlebih dahulu, baca <a href="/docs/id/basic-vector-search-with-structarray.md">Pencarian Vektor Dasar dengan StructArray</a>.</p></li>
 <li><p>Untuk membuat indeks skalar untuk filter StructArray yang sering digunakan, baca <a href="/docs/id/index-structarray-fields.md">Indeks Bidang StructArray</a>.</p></li>
-<li><p>Untuk memeriksa batasan filter dan pencarian yang spesifik versi, baca <a href="/docs/id/structarray-limits.md">Batasan StructArray</a>.</p></li>
+<li><p>Untuk memeriksa batasan filter dan pencarian yang spesifik untuk versi tertentu, baca <a href="/docs/id/structarray-limits.md">Batasan StructArray</a>.</p></li>
 </ol>

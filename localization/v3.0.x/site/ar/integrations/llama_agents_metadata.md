@@ -1,12 +1,15 @@
 ---
 id: llama_agents_metadata.md
 summary: >-
-  سنستكشف في هذا الدفتر أفكارًا مختلفة: تخزين البيانات في ميلفوس، واستخدام فهرس
-  لاما مع نماذج ميسترال لاستعلامات البيانات، وإنشاء وكلاء بحث وقراءة البيانات
-  آليًا، وتطوير وكلاء لتصفية البيانات الوصفية بناءً على استعلامات المستخدم.
-title: أنظمة متعددة الوكلاء مع الذكاء الاصطناعي ميسترال وميلفوس و Llama-agents
+  في هذا الدفتر، سنستكشف أفكارًا مختلفة: تخزين البيانات في Milvus، واستخدام
+  llama-index مع نماذج Mistral لاستعلامات البيانات، وإنشاء عوامل آلية للبحث عن
+  البيانات وقراءتها، وتطوير عوامل لتصفية البيانات الوصفية بناءً على استعلامات
+  المستخدمين.
+title: >-
+  أنظمة الوكلاء المتعددين باستخدام الذكاء الاصطناعي «ميسترال» ووكلاء «ميلفوس»
+  و«لاما»
 ---
-<h1 id="Multi-agent-Systems-with-Mistral-AI-Milvus-and-Llama-agents" class="common-anchor-header">أنظمة متعددة الوكلاء مع الذكاء الاصطناعي ميسترال وميلفوس و Llama-agents<button data-href="#Multi-agent-Systems-with-Mistral-AI-Milvus-and-Llama-agents" class="anchor-icon" translate="no">
+<h1 id="Multi-agent-Systems-with-Mistral-AI-Milvus-and-Llama-agents" class="common-anchor-header">أنظمة الوكلاء المتعددين باستخدام الذكاء الاصطناعي «ميسترال» ووكلاء «ميلفوس» و«لاما»<button data-href="#Multi-agent-Systems-with-Mistral-AI-Milvus-and-Llama-agents" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -21,7 +24,7 @@ title: أنظمة متعددة الوكلاء مع الذكاء الاصطناع
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><h2 id="Goal-of-this-Notebook" class="common-anchor-header">الهدف من هذا الدفتر<button data-href="#Goal-of-this-Notebook" class="anchor-icon" translate="no">
+    </button></h1><h2 id="Goal-of-this-Notebook" class="common-anchor-header">هدف هذا الدفتر<button data-href="#Goal-of-this-Notebook" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -36,15 +39,20 @@ title: أنظمة متعددة الوكلاء مع الذكاء الاصطناع
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>سنستكشف في هذا الدفتر أفكارًا مختلفة:</p>
+    </button></h2><p>في هذا الدفتر، سنستكشف أفكارًا مختلفة:</p>
 <ul>
-<li><p>1️⃣ تخزين البيانات في ميلفوس: تعلم كيفية تخزين البيانات في ميلفوس، وهي قاعدة بيانات متجهة فعالة مصممة لعمليات البحث عن التشابه عالية السرعة وتطبيقات الذكاء الاصطناعي.</p></li>
-<li><p>2️⃣ استخدام فهرس اللاما مع نماذج ميسترال للاستعلام عن البيانات: اكتشف كيفية استخدام فهرس اللاما مع نماذج ميسترال للاستعلام عن البيانات المخزنة في ملفوس.</p></li>
-<li><p>3️⃣ إنشاء وكلاء بحث وقراءة مؤتمتة للبيانات: إنشاء وكلاء يمكنهم البحث عن البيانات وقراءتها تلقائيًا بناءً على استعلامات المستخدم. ستعمل هذه الوكلاء المؤتمتة على تحسين تجربة المستخدم من خلال تقديم استجابات سريعة ودقيقة، مما يقلل من جهد البحث اليدوي.</p></li>
-<li><p>4️⃣ تطوير وكلاء لتصفية البيانات الوصفية استنادًا إلى استفسارات المستخدم: تنفيذ وكلاء يمكنهم إنشاء عوامل تصفية البيانات الوصفية تلقائيًا من استفسارات المستخدم، مما يؤدي إلى تنقيح نتائج البحث ووضعها في سياقها، وتجنب الالتباس وتعزيز دقة المعلومات المسترجعة، حتى بالنسبة للاستفسارات المعقدة.</p></li>
-<li><p>🔍 ملخص بنهاية هذا الدفتر، سيكون لديك فهم شامل لاستخدام Milvus، وlama-index مع وكلاء llama، ونماذج Mistral لبناء نظام استرجاع بيانات قوي وفعال.</p></li>
+<li><p>1️⃣ تخزين البيانات في Milvus:
+تعلم كيفية تخزين البيانات في Milvus، وهي قاعدة بيانات متجهة فعالة مصممة لعمليات البحث عن التشابه عالية السرعة وتطبيقات الذكاء الاصطناعي.</p></li>
+<li><p>2️⃣ استخدام llama-index مع نماذج Mistral لاستعلامات البيانات:
+اكتشف كيفية استخدام llama-index بالاقتران مع نماذج Mistral لاستعلام البيانات المخزنة في Milvus.</p></li>
+<li><p>3️⃣ إنشاء وكلاء آليين للبحث عن البيانات وقراءتها:
+إنشاء وكلاء قادرين على البحث عن البيانات وقراءتها تلقائيًا بناءً على استفسارات المستخدمين. ستعمل هذه الوكلاء الآليون على تحسين تجربة المستخدم من خلال تقديم استجابات سريعة ودقيقة، مما يقلل من الجهد المبذول في البحث اليدوي.</p></li>
+<li><p>4️⃣ تطوير وكلاء لتصفية البيانات الوصفية بناءً على استعلامات المستخدمين:
+قم بتنفيذ وكلاء قادرين على إنشاء مرشحات للبيانات الوصفية تلقائيًا من استعلامات المستخدمين، مما يؤدي إلى تحسين نتائج البحث ووضعها في سياقها الصحيح، وتجنب الالتباس، وتعزيز دقة المعلومات المسترجعة، حتى في حالة الاستعلامات المعقدة.</p></li>
+<li><p>🔍 ملخص
+بحلول نهاية هذا الدفتر، ستكون قد اكتسبت فهمًا شاملاً لاستخدام Milvus و llama-index مع llama-agents ونماذج Mistral لبناء نظام استرجاع بيانات قوي وفعال.</p></li>
 </ul>
-<h2 id="Milvus" class="common-anchor-header">ميلفوس<button data-href="#Milvus" class="anchor-icon" translate="no">
+<h2 id="Milvus" class="common-anchor-header">Milvus<button data-href="#Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -59,19 +67,21 @@ title: أنظمة متعددة الوكلاء مع الذكاء الاصطناع
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus عبارة عن قاعدة بيانات متجهة مفتوحة المصدر تعمل على تشغيل تطبيقات الذكاء الاصطناعي مع تضمينات المتجهات والبحث عن التشابه.</p>
-<p>في هذا الدفتر، نستخدم Milvus Lite، وهو نسخة خفيفة الوزن من Milvus.</p>
-<p>باستخدام Milvus Lite، يمكنك البدء في إنشاء تطبيق ذكاء اصطناعي مع البحث عن التشابه المتجه في غضون دقائق! ميلفوس لايت جيد للتشغيل في البيئة التالية:</p>
+    </button></h2><p>Milvus هي قاعدة بيانات متجهة مفتوحة المصدر تدعم تطبيقات الذكاء الاصطناعي من خلال التضمينات المتجهة والبحث عن التشابه.</p>
+<p>في هذا الدفتر، نستخدم Milvus Lite، وهو الإصدار الخفيف من Milvus.</p>
+<p>باستخدام Milvus Lite، يمكنك البدء في بناء تطبيق للذكاء الاصطناعي مع البحث عن التشابه المتجه في غضون دقائق! يُعد Milvus Lite مناسبًا للتشغيل في البيئات التالية:</p>
 <ul>
 <li>Jupyter Notebook / Google Colab</li>
 <li>أجهزة الكمبيوتر المحمولة</li>
 <li>أجهزة الحافة</li>
 </ul>
-<p>
+<p><span class="img-wrapper">
   
-   <span class="img-wrapper"> <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/ad459431-95ac-4cbd-a931-453d08d5fdef.png" alt="image.png" class="doc-image" id="image.png" />
-   </span> <span class="img-wrapper"> <span>image.png</span> </span></p>
-<h2 id="llama-agents" class="common-anchor-header">لاما-وكلاء<button data-href="#llama-agents" class="anchor-icon" translate="no">
+   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/ad459431-95ac-4cbd-a931-453d08d5fdef.png" alt="image.png" class="doc-image" id="image.png" /> 
+   <span>image.png</span>
+  
+ </span></p>
+<h2 id="llama-agents" class="common-anchor-header">llama-agents<button data-href="#llama-agents" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -86,8 +96,8 @@ title: أنظمة متعددة الوكلاء مع الذكاء الاصطناع
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">llama-agents</code> يجعل من الممكن تشغيل الوكلاء كخدمات مصغرة. وهذا يجعل من الممكن توسيع نطاق الخدمات لأعلى ولأسفل.</p>
-<h2 id="llama-index" class="common-anchor-header">لاما إندكس<button data-href="#llama-index" class="anchor-icon" translate="no">
+    </button></h2><p><code translate="no">llama-agents</code> يتيح تشغيل الوكلاء كخدمات مصغرة. وهذا يتيح توسيع نطاق الخدمات وتقليصها.</p>
+<h2 id="llama-index" class="common-anchor-header">llama-index<button data-href="#llama-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -102,18 +112,20 @@ title: أنظمة متعددة الوكلاء مع الذكاء الاصطناع
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>LlamaIndex هو إطار عمل بيانات لتطبيق LLM الخاص بك. يوفر أدوات مثل:</p>
+    </button></h2><p>LlamaIndex هو إطار عمل للبيانات مخصص لتطبيق LLM الخاص بك. ويوفر أدوات مثل:</p>
 <ul>
-<li>موصلات البيانات تستوعب بياناتك الحالية من مصدرها وتنسيقها الأصلي.</li>
-<li>تقوم فهارس البيانات بهيكلة بياناتك في تمثيلات وسيطة يسهل على LLMs استهلاكها وأداءها.</li>
-<li>توفر المحركات وصولاً لغوياً طبيعياً إلى بياناتك.</li>
-<li>الوكلاء هم عاملون معرفيون مدعومون بأدوات مدعومة من LLM، بدءًا من الوظائف المساعدة البسيطة إلى تكامل واجهة برمجة التطبيقات والمزيد.</li>
+<li>موصلات البيانات التي تستقبل بياناتك الحالية من مصدرها الأصلي وبتنسيقها الأصلي.</li>
+<li>تنظم فهارس البيانات بياناتك في تمثيلات وسيطة يسهل على نماذج اللغة الكبيرة (LLM) استهلاكها وتتميز بأداء عالٍ.</li>
+<li>توفر المحركات وصولاً باللغة الطبيعية إلى بياناتك.</li>
+<li>الوكلاء هم موظفو معرفة مدعومون بنماذج اللغة الكبيرة (LLM) ومدعومون بأدوات، بدءًا من وظائف المساعدة البسيطة وصولًا إلى تكاملات واجهة برمجة التطبيقات (API) والمزيد.</li>
 </ul>
-<p>
+<p><span class="img-wrapper">
   
-   <span class="img-wrapper"> <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/7bd73318-7929-4675-8998-c2e9ef091906.png" alt="image.png" class="doc-image" id="image.png" />
-   </span> <span class="img-wrapper"> <span>image.png</span> </span></p>
-<h2 id="Mistral-AI" class="common-anchor-header">ميسترال للذكاء الاصطناعي<button data-href="#Mistral-AI" class="anchor-icon" translate="no">
+   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/7bd73318-7929-4675-8998-c2e9ef091906.png" alt="image.png" class="doc-image" id="image.png" /> 
+   <span>image.png</span>
+  
+ </span></p>
+<h2 id="Mistral-AI" class="common-anchor-header">Mistral AI<button data-href="#Mistral-AI" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -128,7 +140,7 @@ title: أنظمة متعددة الوكلاء مع الذكاء الاصطناع
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Mistral AI هو مختبر أبحاث يقوم ببناء نماذج LLM ونماذج التضمينات، وقد أصدروا مؤخرًا إصدارات جديدة من نماذجهم، Mistral Nemo و Mistral Large التي أظهرت أنها جيدة بشكل خاص في RAG واستدعاء الدوال. ولهذا السبب، سنستخدمهما في هذه المذكرة</p>
+    </button></h2><p>Mistral AI هو مختبر أبحاث يعمل على بناء نماذج اللغة الكبيرة (LLMs) ونماذج التضمين (Embeddings)، وقد أطلق مؤخرًا إصدارات جديدة من نماذجه، وهي Mistral Nemo و Mistral Large، والتي أثبتت كفاءتها بشكل خاص في RAG واستدعاء الوظائف. ولهذا السبب، سنستخدمها في هذا الدفتر</p>
 <h2 id="Install-Dependencies" class="common-anchor-header">تثبيت التبعيات<button data-href="#Install-Dependencies" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -156,7 +168,7 @@ title: أنظمة متعددة الوكلاء مع الذكاء الاصطناع
 
 nest_asyncio.apply()
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Get-your-API-Key-for-Mistral" class="common-anchor-header">احصل على مفتاح واجهة برمجة التطبيقات لـ Mistral<button data-href="#Get-your-API-Key-for-Mistral" class="anchor-icon" translate="no">
+<h2 id="Get-your-API-Key-for-Mistral" class="common-anchor-header">احصل على مفتاح واجهة برمجة التطبيقات (API) الخاص بـ Mistral<button data-href="#Get-your-API-Key-for-Mistral" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -171,7 +183,7 @@ nest_asyncio.apply()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يمكنك الحصول على مفتاح Mistral API من <a href="https://console.mistral.ai/api-keys/">وحدة التحكم السحابية لـ Mistral Cloud Console</a>.</p>
+    </button></h2><p>يمكنك الحصول على مفتاح API الخاص بـ Mistral من <a href="https://console.mistral.ai/api-keys/">Mistral Cloud Console</a>.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-string">&quot;&quot;&quot;
 load_dotenv reads key-value pairs from a .env file and can set them as environment variables.
 This is useful to avoid leaking your API key for example :D
@@ -200,8 +212,8 @@ load_dotenv()
         ></path>
       </svg>
     </button></h2><pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">mkdir</span> -p <span class="hljs-string">&#x27;data/10k/&#x27;</span></span>
-<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/10k/uber_2021.pdf&#x27;</span></span>
-<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/10k/lyft_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/10k/lyft_2021.pdf&#x27;</span></span>
+<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/10k/uber_2021.pdf&#x27;</span></span>
+<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/10k/lyft_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/10k/lyft_2021.pdf&#x27;</span></span>
 <button class="copy-code-btn"></button></code></pre>
 <h1 id="Prepare-Embedding-Model" class="common-anchor-header">إعداد نموذج التضمين<button data-href="#Prepare-Embedding-Model" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -218,7 +230,7 @@ load_dotenv()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>نحدد نموذج التضمين الذي سيتم استخدامه في هذا الدفتر. نحن نستخدم <code translate="no">mistral-embed</code> ، وهو نموذج تضمين تم تطويره من قبل Mistral، وقد تم تدريبه مع وضع عمليات الاسترجاع في الاعتبار، مما يجعله نموذجًا جيدًا جدًا لنظام RAG العميل الخاص بنا. للحصول على التفاصيل، يُرجى الرجوع إلى صفحة <a href="https://docs.mistral.ai/capabilities/embeddings/">التضمين</a> على وثائق ميسترال.</p>
+    </button></h1><p>نحدد نموذج التضمين الذي سيتم استخدامه في هذا الدفتر. نستخدم نموذج التضمين " <code translate="no">mistral-embed</code>"، وهو نموذج تم تطويره بواسطة Mistral، وقد تم تدريبه مع التركيز على عمليات الاسترجاع، مما يجعله نموذجًا ممتازًا لنظام Agentic RAG الخاص بنا. لمزيد من التفاصيل، يرجى الرجوع إلى صفحة <a href="https://docs.mistral.ai/capabilities/embeddings/">التضمين</a> في وثائق Mistral.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_index.core <span class="hljs-keyword">import</span> Settings
 <span class="hljs-keyword">from</span> llama_index.embeddings.mistralai <span class="hljs-keyword">import</span> MistralAIEmbedding
 
@@ -227,7 +239,7 @@ load_dotenv()
 
 Settings.embed_model = MistralAIEmbedding(model_name=<span class="hljs-string">&quot;mistral-embed&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Define-the-LLM-Model" class="common-anchor-header">تعريف نموذج LLM<button data-href="#Define-the-LLM-Model" class="anchor-icon" translate="no">
+<h2 id="Define-the-LLM-Model" class="common-anchor-header">تحديد نموذج LLM<button data-href="#Define-the-LLM-Model" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -242,12 +254,13 @@ Settings.embed_model = MistralAIEmbedding(model_name=<span class="hljs-string">&
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يستخدم فهرس Llama Index نماذج LLM للرد على المطالبات والاستعلامات، وهو مسؤول عن كتابة استجابات اللغة الطبيعية. نعرّف Mistral Nemo على أنه النموذج الافتراضي. يوفر Nemo نافذة سياق كبيرة تصل إلى 128 ألف رمز. ويُعد استدلاله ومعرفته بالعالم ودقة ترميزه من أحدث ما توصلت إليه التكنولوجيا في فئته من حيث الحجم.</p>
+    </button></h2><p>يستخدم Llama Index نماذج LLM للرد على المطالبات والاستفسارات، وهو مسؤول عن كتابة الردود باللغة الطبيعية.
+نحدد Mistral Nemo كنموذج افتراضي. يوفر Nemo نافذة سياق كبيرة تصل إلى 128 ألف رمز. ويُعد استدلاله ومعرفته بالعالم ودقة الترميز التي يتمتع بها من أحدث ما توصلت إليه التكنولوجيا في فئته الحجمية.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_index.llms.ollama <span class="hljs-keyword">import</span> Ollama
 
 Settings.llm = Ollama(<span class="hljs-string">&quot;mistral-nemo&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Instanciate-Milvus-and-Load-Data" class="common-anchor-header">تثبيت ميلفوس وتحميل البيانات<button data-href="#Instanciate-Milvus-and-Load-Data" class="anchor-icon" translate="no">
+<h2 id="Instanciate-Milvus-and-Load-Data" class="common-anchor-header">إنشاء مثيل Milvus وتحميل البيانات<button data-href="#Instanciate-Milvus-and-Load-Data" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -262,11 +275,11 @@ Settings.llm = Ollama(<span class="hljs-string">&quot;mistral-nemo&quot;</span>)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/">Milvus</a> عبارة عن قاعدة بيانات متجهية مفتوحة المصدر شائعة وشائعة الاستخدام، تعمل على تشغيل تطبيقات الذكاء الاصطناعي من خلال بحث تشابه المتجهات عالي الأداء وقابل للتطوير.</p>
+    </button></h2><p><a href="https://milvus.io/">Milvus</a> هي قاعدة بيانات متجهة مفتوحة المصدر شائعة الاستخدام تدعم تطبيقات الذكاء الاصطناعي من خلال البحث عن التشابه المتجه عالي الأداء والقابل للتوسع.</p>
 <ul>
-<li>يعد تعيين uri كملف محلي، على سبيل المثال<code translate="no">./milvus.db</code> ، الطريقة الأكثر ملاءمة، حيث يستخدم تلقائيًا Milvus <a href="https://milvus.io/docs/milvus_lite.md">Lite</a> لتخزين جميع البيانات في هذا الملف.</li>
-<li>إذا كان لديك حجم كبير من البيانات، على سبيل المثال أكثر من مليون متجه، يمكنك إعداد خادم Milvus أكثر أداءً على <a href="https://milvus.io/docs/quickstart.md">Docker أو Kubernetes</a>. في هذا الإعداد، يُرجى استخدام uri الخادم، على سبيل المثال<code translate="no">http://localhost:19530</code> ، كـ uri الخاص بك.</li>
-<li>إذا كنت ترغب في استخدام <a href="https://zilliz.com/cloud">Zilliz Cloud،</a> الخدمة السحابية المدارة بالكامل لـ Milvus، قم بتعديل uri والرمز المميز، اللذين يتوافقان مع <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#cluster-details">نقطة النهاية العامة ومفتاح واجهة برمجة التطبيقات</a> في Zilliz Cloud.</li>
+<li>يُعد تعيين عنوان URI كملف محلي، على سبيل المثال<code translate="no">./milvus.db</code> ، الطريقة الأكثر ملاءمة، حيث يستخدم تلقائيًا <a href="https://milvus.io/docs/milvus_lite.md">Milvus Lite</a> لتخزين جميع البيانات في هذا الملف.</li>
+<li>إذا كانت لديك بيانات ضخمة الحجم، على سبيل المثال أكثر من مليون متجه، فيمكنك إعداد خادم Milvus أكثر أداءً على <a href="https://milvus.io/docs/quickstart.md">Docker أو Kubernetes</a>. في هذا الإعداد، يرجى استخدام عنوان URI الخاص بالخادم، على سبيل المثال<code translate="no">http://localhost:19530</code> ، كعنوان URI الخاص بك.</li>
+<li>إذا كنت ترغب في استخدام <a href="https://zilliz.com/cloud">Zilliz Cloud،</a> وهي الخدمة السحابية المُدارة بالكامل لـ Milvus، فقم بتعديل عنوان URI ورمز التوثيق (token)، اللذين يتوافقان مع <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#cluster-details">نقطة النهاية العامة (Public Endpoint) ومفتاح واجهة برمجة التطبيقات (API key)</a> في Zilliz Cloud.</li>
 </ul>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_index.vector_stores.milvus <span class="hljs-keyword">import</span> MilvusVectorStore
 <span class="hljs-keyword">from</span> llama_index.core <span class="hljs-keyword">import</span> (
@@ -311,9 +324,9 @@ company_engine = index.as_query_engine(similarity_top_k=<span class="hljs-number
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>إحدى الخطوات الرئيسية في بناء وكيل فعّال هي تحديد الأدوات التي يمكنه استخدامها لأداء مهامه. هذه الأدوات هي في الأساس وظائف أو خدمات يمكن للوكيل أن يستدعيها لاسترداد المعلومات أو تنفيذ الإجراءات.</p>
-<p>فيما يلي، سنحدد أدناه أداتين يمكن لوكيلنا استخدامهما للاستعلام عن المعلومات المالية حول ليفت وأوبر من عام 2021. سيتم دمج هذه الأدوات في وكيلنا، مما يسمح له بالرد على استعلامات اللغة الطبيعية بمعلومات دقيقة وذات صلة.</p>
-<p>إذا نظرت إلى الرسم البياني الذي لدينا في الأعلى، فهذا هو "خدمة الوكيل".</p>
+    </button></h2><p>تعد إحدى الخطوات الرئيسية في بناء وكيل فعال هي تحديد الأدوات التي يمكنه استخدامها لأداء مهامه. هذه الأدوات هي في الأساس وظائف أو خدمات يمكن للوكيل الاستعانة بها لاسترداد المعلومات أو تنفيذ الإجراءات.</p>
+<p>فيما يلي، سنحدد أداتين يمكن لوكيلنا استخدامهما للاستعلام عن المعلومات المالية المتعلقة بشركتي Lyft وUber لعام 2021. سيتم دمج هاتين الأداتين في وكيلنا، مما يتيح له الرد على الاستعلامات باللغة الطبيعية بمعلومات دقيقة وذات صلة.</p>
+<p>إذا نظرت إلى الرسم البياني الموجود في الأعلى، فهذا هو ما يُعرف بـ «خدمة الوكيل».</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Define the different tools that can be used by our Agent.</span>
 query_engine_tools = [
     QueryEngineTool(
@@ -376,8 +389,8 @@ Uber's total revenue for the year ended December 31, 2021 was $17,455 million.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يدعم<strong>Milvus</strong> <a href="https://zilliz.com/blog/json-metadata-filtering-in-milvus">تصفية البيانات</a> الوصفية، وهي تقنية تتيح لك تنقيح نتائج البحث وتضييق نطاقها بناءً على سمات أو علامات محددة مرتبطة ببياناتك. هذا مفيد بشكل خاص في السيناريوهات التي يكون لديك فيها الكثير من البيانات وتحتاج إلى استرداد المجموعة الفرعية ذات الصلة فقط من البيانات التي تطابق معايير معينة.</p>
-<h2 id="Use-Cases-for-Metadata-Filtering" class="common-anchor-header">حالات استخدام تصفية البيانات الوصفية للبيانات الوصفية<button data-href="#Use-Cases-for-Metadata-Filtering" class="anchor-icon" translate="no">
+    </button></h2><p>يدعم<strong>Milvus</strong> <a href="https://zilliz.com/blog/json-metadata-filtering-in-milvus">تصفية البيانات الوصفية</a>، وهي تقنية تتيح لك تحسين نتائج البحث وتضييق نطاقها بناءً على سمات أو علامات محددة مرتبطة ببياناتك. وهذا مفيد بشكل خاص في السيناريوهات التي تتوفر فيها كمية كبيرة من البيانات وتحتاج إلى استرجاع المجموعة الفرعية ذات الصلة فقط من البيانات التي تتطابق مع معايير معينة.</p>
+<h2 id="Use-Cases-for-Metadata-Filtering" class="common-anchor-header">حالات استخدام تصفية البيانات الوصفية<button data-href="#Use-Cases-for-Metadata-Filtering" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -393,9 +406,9 @@ Uber's total revenue for the year ended December 31, 2021 was $17,455 million.
         ></path>
       </svg>
     </button></h2><ul>
-<li><p><strong>الدقة في نتائج البحث</strong>: من خلال تطبيق فلاتر البيانات الوصفية يمكنك التأكد من أن نتائج البحث وثيقة الصلة باستعلام المستخدم. على سبيل المثال، إذا كان لديك مجموعة من المستندات المالية، يمكنك تصفيتها بناءً على اسم الشركة أو السنة أو أي بيانات وصفية أخرى ذات صلة.</p></li>
-<li><p><strong>الكفاءة</strong>: تساعد تصفية البيانات الوصفية في تقليل كمية البيانات التي يجب معالجتها، مما يجعل عمليات البحث أكثر كفاءة. وهذا مفيد بشكل خاص عند التعامل مع مجموعات البيانات الكبيرة.</p></li>
-<li><p><strong>التخصيص</strong>: قد يكون للمستخدمين أو التطبيقات المختلفة متطلبات مختلفة. تسمح لك تصفية البيانات الوصفية بتخصيص نتائج البحث لتلبية احتياجات محددة، مثل استرداد المستندات من سنة أو شركة معينة.</p></li>
+<li><p><strong>الدقة في نتائج البحث</strong>: من خلال تطبيق مرشحات البيانات الوصفية، يمكنك ضمان أن تكون نتائج البحث وثيقة الصلة باستعلام المستخدم. على سبيل المثال، إذا كانت لديك مجموعة من المستندات المالية، فيمكنك تصفية هذه المستندات بناءً على اسم الشركة أو السنة أو أي بيانات وصفية أخرى ذات صلة.</p></li>
+<li><p><strong>الكفاءة</strong>: تساعد تصفية البيانات الوصفية في تقليل كمية البيانات التي تحتاج إلى المعالجة، مما يجعل عمليات البحث أكثر كفاءة. وهذا مفيد بشكل خاص عند التعامل مع مجموعات البيانات الكبيرة.</p></li>
+<li><p><strong>التخصيص</strong>: قد يكون للمستخدمين أو التطبيقات المختلفة متطلبات مختلفة. تتيح لك تصفية البيانات الوصفية تخصيص نتائج البحث لتلبية احتياجات محددة، مثل استرجاع المستندات من سنة معينة أو شركة معينة.</p></li>
 </ul>
 <h2 id="Example-usage" class="common-anchor-header">مثال على الاستخدام<button data-href="#Example-usage" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -412,8 +425,9 @@ Uber's total revenue for the year ended December 31, 2021 was $17,455 million.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>في كتلة التعليمات البرمجية أدناه، يتم استخدام تصفية البيانات الوصفية أدناه لإنشاء محرك استعلام تمت تصفيته يسترجع المستندات بناءً على زوج محدد من البيانات الوصفية ذات القيمة الرئيسية: <code translate="no">file_name</code>: <code translate="no">lyft_2021.pdf</code></p>
-<p><code translate="no">QueryEngineTool</code> المحدد أدناه هو أكثر عمومية من المحدد أعلاه، في المحدد أعلاه، كان لدينا أداة لكل شركة (أوبر وليفت)، أما في هذا المحرك فهو أكثر عمومية. نحن نعلم فقط أن لدينا مستندات مالية عن الشركات ولكن هذا كل شيء. بإضافة تصفية البيانات الوصفية (Metadata Filtering)، يمكننا بعد ذلك التصفية للحصول على البيانات من مستند معين فقط.</p>
+    </button></h2><p>في كتلة الكود أدناه، تُستخدم تصفية البيانات الوصفية لإنشاء محرك استعلام مُصفى يسترد المستندات بناءً على زوج معين من القيم والمفاتيح للبيانات الوصفية: <code translate="no">file_name</code>: <code translate="no">lyft_2021.pdf</code></p>
+<p>يعد <code translate="no">QueryEngineTool</code> المُعرَّف أدناه أكثر عمومية من ذلك المُعرَّف أعلاه؛ ففي المثال أعلاه، كان لدينا أداة لكل شركة (Uber و Lyft)، أما في هذا المثال، فهو أكثر عمومية. نحن نعلم فقط أن لدينا مستندات مالية عن الشركات، وهذا كل شيء.
+من خلال إضافة «تصفية البيانات الوصفية»، يمكننا بعد ذلك تصفية البيانات للحصول على بيانات من مستند معين فقط.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_index.core.vector_stores <span class="hljs-keyword">import</span> ExactMatchFilter, MetadataFilters
 
 <span class="hljs-comment"># Example usage with metadata filtering</span>
@@ -457,8 +471,9 @@ query_engine_tools = [
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يدعم ميسترال نيمو وكبير استدعاء الدالة الأصلية. هناك تكامل سلس مع أدوات LlamaIndex، من خلال الدالة <code translate="no">predict_and_call</code> على إل إل إم. يتيح ذلك للمستخدم إرفاق أي أدوات والسماح لـ LLM بتحديد الأدوات التي يجب استدعاؤها (إن وجدت).</p>
-<p>يمكنك معرفة المزيد عن <a href="https://docs.llamaindex.ai/en/latest/module_guides/deploying/agents/">الوكلاء</a> على موقع llama-index الإلكتروني.</p>
+    </button></h2><p>يدعم كل من Mistral Nemo وLarge استدعاء الوظائف الأصلي. هناك تكامل سلس مع أدوات LlamaIndex، من خلال وظيفة <code translate="no">predict_and_call</code> في نموذج اللغة الكبير (LLM).
+وهذا يسمح للمستخدم بإرفاق أي أدوات وترك الأمر لنموذج اللغة الكبير (LLM) ليقرر أي الأدوات يجب استدعاؤها (إن وجدت).</p>
+<p>يمكنك معرفة المزيد عن <a href="https://docs.llamaindex.ai/en/latest/module_guides/deploying/agents/">الوكلاء</a> على موقع llama-index.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Set up the LLM we will use for Function Calling</span>
 
 llm = Ollama(model=<span class="hljs-string">&quot;mistral-nemo&quot;</span>)
@@ -478,10 +493,10 @@ llm = Ollama(model=<span class="hljs-string">&quot;mistral-nemo&quot;</span>)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>الآن يمكننا الآن تصفية البيانات الوصفية أثناء العمل:</p>
+    </button></h2><p>الآن يمكننا رؤية تصفية البيانات الوصفية (Metadata Filtering) أثناء العمل:</p>
 <ol>
-<li>في الأولى، يجب ألا يتمكن الوكيل من العثور على أي شيء لاستعلام المستخدم لأنه يتعلق بأوبر ونقوم بتصفية المستندات المتعلقة بـ Lyft فقط.</li>
-<li>في الثانية، يجب أن يكون الوكيل قادرًا على العثور على معلومات حول Lyft لأننا سنبحث فقط في المستندات التي تتعلق بـ Lyft.</li>
+<li>في المثال الأول، لن يتمكن الوكيل من العثور على أي شيء يستجيب لاستعلام المستخدم لأنه يتعلق بـ Uber، ونحن نقوم بالتصفية على المستندات المتعلقة بـ Lyft فقط.</li>
+<li>في المثال الثاني، يجب أن يتمكن الوكيل من العثور على معلومات حول Lyft، حيث إننا سنبحث فقط في المستندات المتعلقة بـ Lyft.</li>
 </ol>
 <pre><code translate="no" class="language-python">response = llm.predict_and_call(
     query_engine_tools,
@@ -502,7 +517,7 @@ llm = Ollama(model=<span class="hljs-string">&quot;mistral-nemo&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no">Investing in Lyft carries significant risks. These include general economic factors like impacts from pandemics or crises, operational factors such as competition, pricing changes, and driver/ride growth unpredictability, insurance coverage issues, autonomous vehicle technology uncertainties, reputational concerns, potential security breaches, reliance on third-party services, and challenges in expanding platform offerings. Lyft's business operations are subject to numerous other risks not explicitly mentioned here, which could also harm its financial condition and prospects.
 </code></pre>
-<h2 id="Example-of-Confusion-Without-Metadata-Filtering" class="common-anchor-header">مثال على الارتباك بدون تصفية البيانات الوصفية<button data-href="#Example-of-Confusion-Without-Metadata-Filtering" class="anchor-icon" translate="no">
+<h2 id="Example-of-Confusion-Without-Metadata-Filtering" class="common-anchor-header">مثال على الالتباس في حالة عدم استخدام تصفية البيانات الوصفية<button data-href="#Example-of-Confusion-Without-Metadata-Filtering" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -526,7 +541,7 @@ Based on the provided context, which pertains to Lyft&#x27;s Risk Factors sectio
 - Operational factors like competition in ride-hailing services, unpredictability in results of operations, and uncertainty about market growth for ridesharing and related services.
 - Risks related to attracting and retaining qualified drivers and riders.
 <button class="copy-code-btn"></button></code></pre>
-<p>في هذا المثال، يقدم النظام بشكل غير صحيح معلومات عن Lyft بدلاً من Uber، مما يؤدي إلى استجابة مضللة. يبدأ النظام بالقول إنه لا يملك المعلومات ولكن بعد ذلك يستمر في البحث أكثر فأكثر.</p>
+<p>في هذا المثال، يقدم النظام معلومات خاطئة عن Lyft بدلاً من Uber، مما يؤدي إلى استجابة مضللة. يبدأ النظام بالقول إنه لا يمتلك المعلومات المطلوبة، لكنه يستمر في الحديث دون توقف.</p>
 <h2 id="Using-an-Agent-to-Extract-Metadata-Filters" class="common-anchor-header">استخدام وكيل لاستخراج مرشحات البيانات الوصفية<button data-href="#Using-an-Agent-to-Extract-Metadata-Filters" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -542,7 +557,7 @@ Based on the provided context, which pertains to Lyft&#x27;s Risk Factors sectio
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>لمعالجة هذه المشكلة، يمكننا استخدام وكيل لاستخراج مرشحات البيانات الوصفية تلقائيًا من سؤال المستخدم وتطبيقها أثناء عملية الإجابة على السؤال. وهذا يضمن استرجاع النظام للمعلومات الصحيحة وذات الصلة.</p>
+    </button></h2><p>لمعالجة هذه المشكلة، يمكننا استخدام وكيل لاستخراج مرشحات البيانات الوصفية تلقائيًا من سؤال المستخدم وتطبيقها أثناء عملية الإجابة على السؤال. وهذا يضمن أن النظام يسترد المعلومات الصحيحة وذات الصلة.</p>
 <h2 id="Code-Example" class="common-anchor-header">مثال على الكود<button data-href="#Code-Example" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -558,7 +573,7 @@ Based on the provided context, which pertains to Lyft&#x27;s Risk Factors sectio
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>فيما يلي مثال برمجي يوضّح كيفية إنشاء محرك استعلام تمت تصفيته باستخدام وكيل لاستخراج مرشحات البيانات الوصفية من سؤال المستخدم:</p>
+    </button></h2><p>فيما يلي مثال على الكود يوضح كيفية إنشاء محرك استعلام مُصفى باستخدام وكيل لاستخراج عوامل تصفية البيانات الوصفية من سؤال المستخدم:</p>
 <h3 id="Explanation" class="common-anchor-header">الشرح<button data-href="#Explanation" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -575,10 +590,10 @@ Based on the provided context, which pertains to Lyft&#x27;s Risk Factors sectio
         ></path>
       </svg>
     </button></h3><ul>
-<li><p><strong>قالب موجه</strong>: تُستخدم فئة PromptTemplate لتعريف قالب لاستخراج مرشحات البيانات الوصفية من سؤال المستخدم. يوجه القالب نموذج اللغة للنظر في أسماء الشركات والسنوات والسمات الأخرى ذات الصلة.</p></li>
-<li><p><strong>LLM</strong>: يُستخدم نموذج<strong>اللغة</strong> لاستخراج مرشحات البيانات الوصفية بناءً على سؤال المستخدم. تتم مطالبة النموذج بالسؤال والقالب لاستخراج المرشحات ذات الصلة.</p></li>
-<li><p><strong>مرشحات البيانات الوصفية</strong>: يتم تحليل الاستجابة من LLM لإنشاء كائن <code translate="no">MetadataFilters</code>. إذا لم يتم ذكر أي مرشحات محددة، يتم إرجاع كائن فارغ <code translate="no">MetadataFilters</code>.</p></li>
-<li><p><strong>محرك الاستعلام المصفى</strong>: يقوم الأسلوب <code translate="no">index.as_query_engine(filters=metadata_filters)</code> بإنشاء محرك استعلام يطبق مرشحات البيانات الوصفية المستخرجة على الفهرس. وهذا يضمن استرجاع المستندات المطابقة لمعايير التصفية فقط.</p></li>
+<li><p><strong>قالب المطالبة (Prompt Template</strong>): تُستخدم فئة PromptTemplate لتعريف قالب لاستخراج مرشحات البيانات الوصفية من سؤال المستخدم. يوجه القالب نموذج اللغة إلى مراعاة أسماء الشركات والسنوات والسمات الأخرى ذات الصلة.</p></li>
+<li><p><strong>نموذج اللغة الكبير (LLM)</strong>: يُستخدم Mistral Nemo لتوليد عوامل تصفية البيانات الوصفية بناءً على سؤال المستخدم. يتم تزويد النموذج بالسؤال والقالب لاستخراج عوامل التصفية ذات الصلة.</p></li>
+<li><p><strong>مرشحات البيانات الوصفية</strong>: يتم تحليل الاستجابة الواردة من نموذج اللغة الكبير (LLM) لإنشاء كائن « <code translate="no">MetadataFilters</code> ». إذا لم يتم ذكر أي مرشحات محددة، يتم إرجاع كائن « <code translate="no">MetadataFilters</code> » فارغ.</p></li>
+<li><p><strong>محرك الاستعلام المُصفى</strong>: تُنشئ طريقة <code translate="no">index.as_query_engine(filters=metadata_filters)</code> محرك استعلام يطبق مرشحات البيانات الوصفية المستخرجة على الفهرس. وهذا يضمن استرجاع المستندات التي تتطابق مع معايير التصفية فقط.</p></li>
 </ul>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_index.core.prompts.base <span class="hljs-keyword">import</span> PromptTemplate
 
@@ -645,7 +660,7 @@ response = llm.predict_and_call(
 Response with metadata filtering:
 Uber's total revenue for the year ended December 31, 2021, is $17.455 billion.
 </code></pre>
-<h2 id="Orchestrating-the-different-services-with-Mistral-Large" class="common-anchor-header">تنسيق الخدمات المختلفة باستخدام ميسترال لارج<button data-href="#Orchestrating-the-different-services-with-Mistral-Large" class="anchor-icon" translate="no">
+<h2 id="Orchestrating-the-different-services-with-Mistral-Large" class="common-anchor-header">تنسيق الخدمات المختلفة باستخدام Mistral Large<button data-href="#Orchestrating-the-different-services-with-Mistral-Large" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -660,7 +675,7 @@ Uber's total revenue for the year ended December 31, 2021, is $17.455 billion.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Mistral Large هو النموذج الرئيسي لـ Mistral مع قدرات تفكير ومعرفة وترميز جيدة جدًا. إنه مثالي للمهام المعقدة التي تتطلب قدرات استدلالية كبيرة أو عالية التخصص. لديه قدرات استدعاء دالة متقدمة، وهو بالضبط ما نحتاجه لتنسيق وكلائنا المختلفين.</p>
+    </button></h2><p>يُعد Mistral Large النموذج الرائد لـ Mistral، ويتميز بقدرات استدلال ومعرفة وترميز ممتازة. وهو مثالي للمهام المعقدة التي تتطلب قدرات استدلال كبيرة أو التي تتسم بدرجة عالية من التخصص. كما يتمتع بقدرات متقدمة لاستدعاء الوظائف، وهو بالضبط ما نحتاجه لتنسيق وكلائنا المختلفين.</p>
 <h3 id="Why-do-we-need-a-smarter-Model" class="common-anchor-header">لماذا نحتاج إلى نموذج أكثر ذكاءً؟<button data-href="#Why-do-we-need-a-smarter-Model" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -676,7 +691,7 @@ Uber's total revenue for the year ended December 31, 2021, is $17.455 billion.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>السؤال الذي تتم الإجابة عليه أدناه يمثل تحديًا خاصًا لأنه يتطلب تنسيق خدمات ووكلاء متعددين لتوفير استجابة متماسكة ودقيقة. يتضمن ذلك تنسيق أدوات ووكلاء مختلفين لاسترجاع ومعالجة المعلومات من مصادر مختلفة، مثل البيانات المالية من شركات مختلفة.</p>
+    </button></h3><p>السؤال الذي سيتم الإجابة عليه أدناه يمثل تحديًا كبيرًا بشكل خاص لأنه يتطلب تنسيق خدمات وعوامل متعددة لتقديم إجابة متماسكة ودقيقة. وهذا ينطوي على تنسيق أدوات وعوامل متنوعة لاسترداد ومعالجة المعلومات من مصادر مختلفة، مثل البيانات المالية من شركات مختلفة.</p>
 <h3 id="Whats-so-difficult-about-that" class="common-anchor-header">ما الصعوبة في ذلك؟<button data-href="#Whats-so-difficult-about-that" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -693,13 +708,13 @@ Uber's total revenue for the year ended December 31, 2021, is $17.455 billion.
         ></path>
       </svg>
     </button></h3><ul>
-<li>التعقيد: يتضمن السؤال وكلاء وخدمات متعددة، لكل منها وظائفها ومصادر البيانات الخاصة بها. يعد تنسيق هذه الوكلاء للعمل معًا بسلاسة مهمة معقدة.</li>
+<li>التعقيد: يتضمن السؤال عدة وكلاء وخدمات، لكل منها وظائفه ومصادر بياناته الخاصة. ويُعد تنسيق عمل هذه الوكلاء معًا بسلاسة مهمة معقدة.</li>
 </ul>
 <ul>
-<li><p>تكامل البيانات: يتطلب السؤال دمج البيانات من مصادر مختلفة، الأمر الذي قد يكون صعبًا بسبب الاختلافات في تنسيقات البيانات وهياكلها وبياناتها الوصفية.</p></li>
-<li><p>الفهم السياقي: قد يتطلب السؤال فهم السياق والعلاقات بين أجزاء مختلفة من المعلومات، وهي مهمة صعبة من الناحية المعرفية.</p></li>
+<li><p>تكامل البيانات: يتطلب السؤال دمج البيانات من مصادر مختلفة، وهو ما قد يمثل تحديًا بسبب الاختلافات في تنسيقات البيانات وهياكلها وبياناتها الوصفية.</p></li>
+<li><p>فهم السياق: قد يتطلب السؤال فهم السياق والعلاقات بين أجزاء المعلومات المختلفة، وهي مهمة تتطلب جهدًا معرفيًا كبيرًا.</p></li>
 </ul>
-<h3 id="Why-would-Mistral-Large-help-in-this-case" class="common-anchor-header">لماذا قد يساعد ميسترال لارج في هذه الحالة؟<button data-href="#Why-would-Mistral-Large-help-in-this-case" class="anchor-icon" translate="no">
+<h3 id="Why-would-Mistral-Large-help-in-this-case" class="common-anchor-header">لماذا قد يساعد Mistral Large في هذه الحالة؟<button data-href="#Why-would-Mistral-Large-help-in-this-case" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -714,13 +729,13 @@ Uber's total revenue for the year ended December 31, 2021, is $17.455 billion.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>يعتبر Mistral Large مناسبًا تمامًا لهذه المهمة نظرًا لقدراته المتقدمة في الاستدلال واستدعاء الوظائف. إليك كيف يساعدك:</p>
+    </button></h3><p>يعد Mistral Large مناسبًا تمامًا لهذه المهمة بفضل قدراته المتقدمة في الاستدلال واستدعاء الوظائف. وإليك كيف يساعد في ذلك:</p>
 <ul>
-<li><p>الاستدلال المتقدم: يمكن لميسترال لارج التعامل مع مهام الاستدلال المعقدة، مما يجعله مثاليًا لتنسيق العديد من الوكلاء والخدمات. يمكنه فهم العلاقات بين أجزاء المعلومات المختلفة واتخاذ قرارات مستنيرة.</p></li>
-<li><p>قدرات استدعاء الوظائف: تتمتع Mistral Large بقدرات استدعاء الوظائف المتقدمة، والتي تعتبر ضرورية لتنسيق إجراءات الوكلاء المختلفين. وهذا يسمح بالتكامل والتنسيق السلس بين الخدمات المختلفة.</p></li>
-<li><p>المعرفة المتخصصة: تم تصميم Mistral Large للمهام المتخصصة للغاية، مما يجعله مناسبًا تمامًا للتعامل مع الاستعلامات المعقدة التي تتطلب معرفة عميقة بالمجال.</p></li>
+<li><p>الاستدلال المتقدم: يمكن لـ Mistral Large التعامل مع مهام الاستدلال المعقدة، مما يجعلها مثالية لتنسيق العديد من الوكلاء والخدمات. يمكنها فهم العلاقات بين أجزاء المعلومات المختلفة واتخاذ قرارات مستنيرة.</p></li>
+<li><p>قدرات استدعاء الوظائف: يتمتع Mistral Large بقدرات متقدمة لاستدعاء الوظائف، وهي ضرورية لتنسيق إجراءات الوكلاء المختلفين. وهذا يتيح التكامل والتنسيق السلس بين الخدمات المختلفة.</p></li>
+<li><p>المعرفة المتخصصة: تم تصميم Mistral Large للمهام عالية التخصص، مما يجعله مناسبًا تمامًا للتعامل مع الاستفسارات المعقدة التي تتطلب معرفة عميقة بالمجال.</p></li>
 </ul>
-<p>لكل هذه الأسباب، قررت أن استخدام Mistral Large بدلاً من Mistral Nemo هو الأنسب هنا.</p>
+<p>لكل هذه الأسباب، قررت أن استخدام Mistral Large بدلاً من Mistral Nemo هو الأنسب في هذه الحالة.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_agents <span class="hljs-keyword">import</span> (
     AgentService,
     ToolService,
@@ -825,7 +840,7 @@ INFO:llama_agents.message_queues.simple - Successfully published message 'human'
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no">[{&quot;name&quot;: &quot;finalize&quot;, &quot;arguments&quot;: {&quot;input&quot;: &quot;Uber faces several risk factors, including general economic impacts such as pandemics or downturns, operational challenges like competition, market growth uncertainty, attracting and retaining drivers and riders, insurance adequacy, autonomous vehicle technology development, maintaining its reputation and brand, and managing growth. Additionally, reliance on third-party providers for various services can introduce further risks to its operations.&quot;}}]
 </code></pre>
-<h2 id="Conclusion" class="common-anchor-header">الخاتمة<button data-href="#Conclusion" class="anchor-icon" translate="no">
+<h2 id="Conclusion" class="common-anchor-header">الخلاصة<button data-href="#Conclusion" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -840,4 +855,4 @@ INFO:llama_agents.message_queues.simple - Successfully published message 'human'
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>في هذا الدفتر، رأيت كيف يمكنك استخدام عوامل اللاما لتنفيذ إجراءات مختلفة عن طريق استدعاء الأدوات المناسبة. من خلال استخدام ميسترال لارج مع ميسترال نيمو، أوضحنا كيفية تنظيم أنظمة ذكية وفعالة من حيث الموارد بشكل فعال من خلال الاستفادة من نقاط القوة في مختلف أدوات لاما. رأينا أن الوكيل يمكنه اختيار المجموعة التي تحتوي على البيانات التي يطلبها المستخدم.</p>
+    </button></h2><p>في هذا الدفتر، رأيت كيف يمكنك استخدام llama-agents لتنفيذ إجراءات مختلفة عن طريق استدعاء الأدوات المناسبة. باستخدام Mistral Large بالاقتران مع Mistral Nemo، أوضحنا كيفية التنسيق الفعال لأنظمة ذكية وموفرة للموارد من خلال الاستفادة من نقاط القوة في نماذج اللغة الكبيرة (LLMs) المختلفة. وقد رأينا أن الوكيل (Agent) يمكنه اختيار المجموعة التي تحتوي على البيانات التي طلبها المستخدم.</p>

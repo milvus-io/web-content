@@ -1,7 +1,9 @@
 ---
 id: inverted.md
 title: INVERTED
-summary: '스칼라 필드, 배열 및 유형 지정된 JSON 경로에 대한 값 필터링에는 INVERTED 인덱스를 사용하십시오.'
+summary: >-
+  스칼라 필드, 배열 및 유형 지정된 JSON 경로에 대한 스칼라 필터링을 수행하려면 INVERTED를 사용하십시오. 지원되는 필터, 메모리
+  사용량 및 인덱스 생성을 확인하십시오.
 ---
 <h1 id="INVERTED" class="common-anchor-header">INVERTED<button data-href="#INVERTED" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -18,7 +20,8 @@ summary: '스칼라 필드, 배열 및 유형 지정된 JSON 경로에 대한 �
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">INVERTED</code> 스칼라 필터링 속도를 높이기 위해 필드 값을 해당 값을 포함하는 엔티티에 매핑합니다.</p>
+    </button></h1><p><code translate="no">INVERTED</code> 는 각 고유한 필드 값을 해당 값을 포함하는 엔티티에 매핑하는 범용 스칼라 인덱스입니다. 스칼라 필터링 시 모든 엔티티를 스캔하는 대신, 이 값-엔티티 매핑을 통해 일치하는 엔티티 ID를 직접 조회합니다.</p>
+<p><code translate="no">INVERTED</code> 를 사용하면 일반적인 스칼라 필드, 고유 값이 많은 고카디널리티 필드, ` <code translate="no">ARRAY</code> ` 요소, 그리고 유형이 지정된 ` <code translate="no">JSON</code> ` 경로에 대한 필터링 속도를 높일 수 있습니다. 이 페이지에서는 지원되는 대상 및 필터, 메모리 관련 고려 사항, 인덱스 생성 방법에 대해 다룹니다.</p>
 <h2 id="Overview" class="common-anchor-header">개요<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -35,7 +38,7 @@ summary: '스칼라 필드, 배열 및 유형 지정된 JSON 경로에 대한 �
         ></path>
       </svg>
     </button></h2><p><a id="When-to-use-INVERTED-indexes"></a></p>
-<p><code translate="no">INVERTED</code> 를 사용하여 <code translate="no">category == &quot;electronics&quot;</code> 와 같이 호환되는 필드나 JSON 경로에 대한 등가, 소속 및 범위 필터를 적용할 수 있습니다.</p>
+<p><code translate="no">INVERTED</code> 는 <code translate="no">category == &quot;electronics&quot;</code> 와 같은 호환 가능한 필드나 JSON 경로에 대한 등가, 멤버십 및 범위 필터에 사용됩니다.</p>
 <p><a id="Supported-data-types"></a>
 <a id="Queries-accelerated-by-INVERTED"></a>
 <a id="Supported-filters"></a>
@@ -55,14 +58,14 @@ summary: '스칼라 필드, 배열 및 유형 지정된 JSON 경로에 대한 �
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>다음 표는 지원되는 <code translate="no">INVERTED</code> 인덱스 대상과 해당 인덱스가 평가에 도움을 줄 수 있는 필터를 대응시켜 보여줍니다:</p>
+    </button></h3><p>다음 표는 지원되는 <code translate="no">INVERTED</code> 인덱스 대상과 해당 인덱스를 통해 평가할 수 있는 필터를 나열합니다:</p>
 <table>
 <thead>
 <tr><th>인덱스 대상</th><th>인덱스를 사용할 수 있는 필터</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">BOOL</code> 필드</td><td>동등성(<code translate="no">==</code>, <code translate="no">!=</code>) 및 소속(<code translate="no">in</code>, <code translate="no">not in</code>).</td></tr>
-<tr><td>숫자 필드 (<code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code>)</td><td>등식, 집합 원소, 및 구간 (<code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>).</td></tr>
+<tr><td><code translate="no">BOOL</code> 필드</td><td>등가(<code translate="no">==</code>, <code translate="no">!=</code>) 및 소속(<code translate="no">in</code>, <code translate="no">not in</code>).</td></tr>
+<tr><td>숫자 필드 (<code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code>)</td><td>등가, 소속, 및 범위 (<code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>).</td></tr>
 <tr><td><code translate="no">VARCHAR</code> 필드</td><td>동등성, 멤버십, 범위, <code translate="no">name LIKE &quot;abc%&quot;</code> 와 같은 접두사 일치, <code translate="no">name LIKE &quot;a%b_c&quot;</code> 와 같은 일반적인 LIKE.</td></tr>
 <tr><td><code translate="no">BOOL</code>, <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code> 또는 <code translate="no">VARCHAR</code> 요소가 포함된 일반적인 <code translate="no">ARRAY</code> 필드</td><td>요소 포함 관계 및 허용되는 전체 배열 비교. <a href="/docs/ko/array_data_type.md#Array-index-support">'배열 인덱스 지원'을</a> 참조하십시오.</td></tr>
 <tr><td>유형이 지정된 JSON 경로</td><td>인덱싱된 캐스트에 적합한 필터. 경로 및 캐스트 매개변수를 지정하십시오. 캐스트 호환성에 대해서는 <a href="/docs/ko/json-indexing.md#Understand-cast-types">JSON 인덱싱을</a>, 쿼리 동작에 대한 <a href="/docs/ko/json-indexing.md#Supported-filters">자세한</a> 내용은 <a href="/docs/ko/json-indexing.md#Supported-filters">JSON 필터 세부 정보를</a> 참조하십시오.</td></tr>
@@ -96,7 +99,7 @@ summary: '스칼라 필드, 배열 및 유형 지정된 JSON 경로에 대한 �
         ></path>
       </svg>
     </button></h3><p>대략적인 로드된 메모리 양을 추정하려면 <code translate="no">S</code> 바이트를 사용하십시오. 여기서 <code translate="no">S</code> 는 저장 압축 전 구축된 인덱스의 크기입니다. <code translate="no">S</code> 값을 얻으려면 대표적인 데이터에 대해 인덱스를 구축하십시오. 원시 필드 데이터 크기는 이를 대체할 수 없습니다.</p>
-<p>이러한 대략적인 추정치는 메모리 매핑이 비활성화된 상태에서 로드된 인덱스의 메모리 사용량을 다룹니다. 세그먼트별로 계산한 후, 로드된 세그먼트와 복제본 전체에 대해 합산하십시오.</p>
+<p>이러한 대략적인 추정치는 메모리 매핑이 비활성화된 상태에서 로드된 인덱스의 메모리 사용량을 다룹니다. 세그먼트별로 계산한 다음, 로드된 세그먼트와 복제본 전체에 대해 합산하십시오.</p>
 <div class="alert note">
 <blockquote>
 <p>로드된 필드 데이터, 벡터 인덱스, 컬렉션 및 인덱스 오버헤드, 임시 할당을 위해 추가 메모리를 확보하십시오. 대표적인 데이터와 쿼리를 사용하여 검증하십시오. 배열, JSON, 구형 인덱스 형식 및 메모리 매핑의 경우 별도의 측정이 필요합니다.</p>
@@ -119,12 +122,12 @@ summary: '스칼라 필드, 배열 및 유형 지정된 JSON 경로에 대한 �
         ></path>
       </svg>
     </button></h3><p><details>
-<summary><strong>값 조회 예시 보기</strong></summary></p>
+<summary><strong>값 조회 예제 보기</strong></summary></p>
 <p>역색인은 엔티티 ID와 필드 값 간의 매핑을 반대로 바꿉니다. 다이어그램에서 <strong>“electronics”는</strong> ID <strong>1과</strong> <strong>3에</strong> 매핑되고, <strong>“books”는</strong> ID <strong>2와</strong> <strong>5에</strong> 매핑됩니다.</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/how-inverted-index-works.png" alt="How Inverted Index Works" class="doc-image" id="how-inverted-index-works" /> 
-   <span>인버티드 인덱스의 작동 방식</span>
+   <span>인버티드 인덱스 작동 원리</span>
   
  </span></p>
 <p><code translate="no">category == &quot;electronics&quot;</code> 의 경우, Milvus는 모든 엔티티의 카테고리를 일일이 확인하는 대신 인덱스에서 ID <strong>1과</strong> <strong>3을</strong> 검색합니다.</p>
@@ -144,7 +147,7 @@ summary: '스칼라 필드, 배열 및 유형 지정된 JSON 경로에 대한 �
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>비 JSON 필드에 인덱스를 생성하려면 다음 단계를 따르십시오:</p>
+    </button></h2><p>비 JSON 필드에 인덱스를 생성하려면 다음 단계를 따르십시오.</p>
 <ol>
 <li><p>인덱스 매개변수 준비:</p>
 <p><div class="multipleCode">
@@ -215,7 +218,7 @@ client, err := milvusclient.New(ctx, &amp;milvusclient.ClientConfig{
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
 <span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p><code translate="no">INVERTED</code> 인덱스를 추가합니다:</p>
+<li><p><code translate="no">INVERTED</code> 인덱스 추가:</p>
 <p><div class="multipleCode">
 <a href="#python">Python</a>
 <a href="#java">Java</a>

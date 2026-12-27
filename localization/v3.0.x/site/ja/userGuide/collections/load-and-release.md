@@ -55,6 +55,12 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>コレクションを読み込むと、Milvusは検索やクエリへの迅速な応答のために、すべてのフィールドのインデックスファイルと生データをメモリに読み込みます。コレクションの読み込み後に挿入されたエンティティは、自動的にインデックス化され、読み込まれます。</p>
+<div class="alert note">
+<blockquote>
+<p>再起動後、メタデータおよび基となるデータに問題がない場合、Milvus Standalone および Milvus Cluster は以前に読み込まれたコレクションを自動的に再読み込みします。これらのコレクションについては、<code translate="no">load_collection()</code> を再度呼び出す必要はありません。再起動前に解放されたコレクションは、明示的に読み込むまで読み込まれた状態にはなりません。</p>
+<p>コレクションの再読み込み中は、検索やクエリが一時的に利用できなくなる場合があります。検索やクエリを再開する前に、<code translate="no">get_load_state()</code> を使用して、コレクションが「<code translate="no">Loaded</code> 」状態であることを確認してください。</p>
+</blockquote>
+</div>
 <p>以下のコードスニペットは、コレクションの読み込み方法を示しています。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -313,7 +319,7 @@ curl --request POST \
 <span class="hljs-comment">#     }</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Load-Specific-Fields" class="common-anchor-header">特定のフィールドの読み込み<button data-href="#Load-Specific-Fields" class="anchor-icon" translate="no">
+<h2 id="Load-Specific-Fields" class="common-anchor-header">特定のフィールドを読み込む<button data-href="#Load-Specific-Fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -332,7 +338,7 @@ curl --request POST \
 <div class="alert note">
 <p>コレクションの部分読み込みは現在ベータ版であり、本番環境での使用は推奨されません。</p>
 </div>
-<p>以下のコードスニペットでは、<strong>my_collection</strong> という名前のコレクションが作成されており、そのコレクション内に<strong>my_id</strong>および<strong>my_vector</strong>という 2 つのフィールドが存在することを前提としています。</p>
+<p>以下のコードスニペットは、<strong>my_collection</strong> という名前のコレクションが作成されており、そのコレクション内に<strong>my_id</strong>および<strong>my_vector</strong>という 2 つのフィールドが存在することを前提としています。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>

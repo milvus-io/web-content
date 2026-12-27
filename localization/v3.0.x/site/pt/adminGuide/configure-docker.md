@@ -22,7 +22,7 @@ title: Configurar o Milvus com o Docker Compose
       </svg>
     </button></h1><p>Este tópico descreve como configurar os componentes do Milvus e as suas dependências de terceiros com o Docker Compose.</p>
 <div class="alert note">
-Alguns parâmetros podem ser alterados enquanto o Milvus está em execução. Para mais detalhes, consulte <a href="/docs/pt/dynamic_config.md">«Configurar o Milvus em tempo real</a>». Para aplicar alterações a outros parâmetros, reinicie o Milvus.
+Alguns parâmetros podem ser alterados enquanto o Milvus está a ser executado. Para mais detalhes, consulte <a href="/docs/pt/dynamic_config.md">«Configurar o Milvus em tempo real</a>». Para aplicar alterações a outros parâmetros, reinicie o Milvus.
 </div>
 <h2 id="Download-a-configuration-file" class="common-anchor-header">Descarregar um ficheiro de configuração<button data-href="#Download-a-configuration-file" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -39,8 +39,8 @@ Alguns parâmetros podem ser alterados enquanto o Milvus está em execução. Pa
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/configs/milvus.yaml">Descarregue</a> o ficheiro « <code translate="no">milvus.yaml</code> » diretamente ou através do comando seguinte.</p>
-<pre><code translate="no"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/configs/milvus.yaml</span>
+    </button></h2><p><a href="https://raw.githubusercontent.com/milvus-io/milvus/v3.0.8/configs/milvus.yaml">Descarregue</a> o ficheiro « <code translate="no">milvus.yaml</code> » diretamente ou utilizando o comando seguinte.</p>
+<pre><code translate="no"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.8/configs/milvus.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Modify-the-configuration-file" class="common-anchor-header">Modificar o ficheiro de configuração<button data-href="#Modify-the-configuration-file" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -121,7 +121,7 @@ Alguns parâmetros podem ser alterados enquanto o Milvus está em execução. Pa
 </thead>
 <tbody>
   <tr>
-    <td>Otimização de desempenho</td>
+    <td>Otimização do desempenho</td>
     <td>
         <ul>
             <li><a href="/docs/pt/configure_common.md#commongracefulTime"><code translate="no">common.gracefulTime</code></a></li>
@@ -208,10 +208,10 @@ Alguns parâmetros podem ser alterados enquanto o Milvus está em execução. Pa
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Descarregue o ficheiro de instalação do Milvus <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml">autónomo</a> e guarde-o com o nome « <code translate="no">docker-compose.yml</code> ».</p>
+    </button></h2><p>Descarregue o ficheiro de instalação do Milvus <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.8/milvus-standalone-docker-compose.yaml">standalone</a> e guarde-o com o nome « <code translate="no">docker-compose.yml</code> ».</p>
 <p>Também pode simplesmente executar o comando seguinte.</p>
 <pre><code translate="no"><span class="hljs-meta prompt_"># </span><span class="language-bash">For Milvus standalone</span>
-<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yml</span>
+<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.8/milvus-standalone-docker-compose.yaml -O docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Modify-the-installation-file" class="common-anchor-header">Modificar o ficheiro de instalação<button data-href="#Modify-the-installation-file" class="anchor-icon" translate="no">
       <svg translate="no"

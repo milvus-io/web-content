@@ -2,10 +2,8 @@
 id: create-an-external-collection.md
 title: 创建外部CollectionCompatible with Milvus 3.0.x
 summary: >-
-  External Collection is a data collection type in Milvus that accesses data
-  from external storage systems or database tables (such as AWS S3 and Iceberg)
-  directly, without copying it to Milvus. It acts as a query layer over data
-  lakes, while maintaining compatibility with Milvus query interfaces.
+  外部 Collection 是 Milvus 中的 Collection 类型之一，它可直接访问来自外部存储系统或数据库表（如 AWS S3 和
+  Iceberg）的数据，而无需将数据复制到 Milvus 中。它作为数据湖之上的查询层，同时保持与 Milvus 查询接口的兼容性。
 beta: Milvus 3.0.x
 ---
 <h1 id="Create-an-External-Collection" class="common-anchor-header">创建外部Collection<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Create-an-External-Collection" class="anchor-icon" translate="no">
@@ -50,7 +48,7 @@ beta: Milvus 3.0.x
    <span>将数据引入计算工作流</span>
   
  </span></p>
-<p>为解决这些问题，Milvus 提供了外部 Collections 功能，让您无需担心数据同步和 ETL 管道，即可直接从 Milvus 访问外部存储的数据。</p>
+<p>为解决这些问题，Milvus 提供了外部 Collections 功能，让您能够直接从 Milvus 访问外部存储的数据，无需担心数据同步和 ETL 管道的问题。</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="/docs/v3.0.x/assets/external-collection-bring-compute-to-data.png" alt="Bring compute to data workflow" class="doc-image" id="bring-compute-to-data-workflow" /> 
@@ -158,12 +156,12 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">format</code></p></td>
-     <td><p>目标源数据的格式。对于 Parquet 文件，请使用<code translate="no">parquet</code> ；对于 Iceberg 表，请使用<code translate="no">iceberg-table</code> 。对于 Iceberg，<code translate="no">external_source</code> 必须指向该表的元数据 JSON 文件。</p></td>
+     <td><p>目标源数据的格式。对于 Parquet 文件，请使用<code translate="no">parquet</code> ；对于 Lance 数据集目录，请使用<code translate="no">lance-table</code> ；对于 Vortex 文件，请使用<code translate="no">vortex</code> ；对于 Iceberg 表，请使用<code translate="no">iceberg-table</code> 。对于 Iceberg，<code translate="no">external_source</code> 必须指向该表的元数据 JSON 文件。</p></td>
      <td><p><code translate="no">parquet</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">snapshot_id</code></p></td>
-     <td><p>来自 Iceberg 表元数据的有效快照 ID。此参数仅在将<code translate="no">format</code> 设置为<code translate="no">iceberg-table</code> 时适用。</p></td>
+     <td><p>源表元数据中的有效快照 ID。对于 Iceberg（<code translate="no">iceberg-table</code> ），它会锁定要读取的 Iceberg 快照。对于 Lance（<code translate="no">lance-table</code> ），它会锁定特定的 Lance 数据集版本，因此即使数据集被覆盖后，刷新操作仍会继续读取该版本。 省略该参数将始终读取最新版本。此参数仅在将 `<code translate="no">format</code> ` 设置为 `<code translate="no">iceberg-table</code> ` 或 `<code translate="no">lance-table</code>` 时生效。</p></td>
      <td><p><code translate="no">473984310232959286</code></p></td>
    </tr>
    <tr>
@@ -173,8 +171,8 @@ schema := entity.NewSchema().
    </tr>
 </table>
 <p><details summary="Iceberg table example"></p>
-<p>对于位于 AWS S3 上的 Iceberg 表，以下 `<code translate="no">external_spec</code> ` 配置使用 IAM 身份验证。Milvus 部署必须已具备访问元数据 JSON 文件及其引用的清单和数据文件的权限。</p>
-<p>将<code translate="no">external_source</code> 设置为您的元数据文件，例如<code translate="no">s3://s3.us-west-2.amazonaws.com/my-bucket/my-table/metadata/v1.metadata.json</code> 。将<code translate="no">snapshot_id</code> 替换为该文件中的现有快照 ID，并根据您的存储环境调整<code translate="no">extfs</code> 。</p>
+<p>对于位于 AWS S3 上的 Iceberg 表，以下<code translate="no">external_spec</code> 配置使用 IAM 身份验证。Milvus 部署必须已具备访问元数据 JSON 及其引用的清单和数据文件的权限。</p>
+<p>将<code translate="no">external_source</code> 设置为您对应的元数据文件，例如<code translate="no">s3://s3.us-west-2.amazonaws.com/my-bucket/my-table/metadata/v1.metadata.json</code> 。将<code translate="no">snapshot_id</code> 替换为该文件中的现有快照 ID，并根据您的存储环境调整<code translate="no">extfs</code> 。</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;iceberg-table&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;snapshot_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;473984310232959286&quot;</span><span class="hljs-punctuation">,</span>
@@ -187,9 +185,23 @@ schema := entity.NewSchema().
 <button class="copy-code-btn"></button></code></pre>
 <p>有关受支持的存储提供商和 Iceberg 限制，请参阅<a href="/docs/zh/storage-v3.md">Storage V3</a>。</p>
 <p></details></p>
+<p><details summary="Lance dataset example"></p>
+<p>对于位于 AWS S3 上的 Lance 数据集目录，请将<code translate="no">external_source</code> 设置为数据集目录的 URI，并将<code translate="no">format</code> 设置为<code translate="no">lance-table</code> 。若要固定某个数据集版本（而非始终读取最新版本），请在<code translate="no">snapshot_id</code> 中添加目标 Lance 版本号。</p>
+<pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;lance-table&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;snapshot_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;cloud_provider&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;aws&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;region&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;us-west-2&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;use_iam&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;true&quot;</span>
+    <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+<button class="copy-code-btn"></button></code></pre>
+<p><code translate="no">snapshot_id</code> 该参数接受 JSON 数字或数字字符串形式的版本号，例如<code translate="no">&quot;1&quot;</code> 。刷新 Collection 后，请通过比较行数（例如，通过查询获取<code translate="no">count(*)</code> 或查看 Collection 的<code translate="no">row_count</code> 统计信息）与该数据集版本中的行数，来确认是否正在读取已锁定的版本。 无法解析为整数的值（例如<code translate="no">&quot;v2&quot;</code> ）将被拒绝：创建或刷新 Collection 时会因“无效规范”错误而失败，而非静默回退到最新版本。只有省略<code translate="no">snapshot_id</code> 时，刷新时才会选择最新版本。</p>
+<p></details></p>
 <p><details summary="Authentication Options"></p>
-<p>您可通过以下方式设置身份验证选项：</p>
-<h3 id="Use-AWS-AKSK" class="common-anchor-header">使用 AWS 访问密钥/安全密钥<button data-href="#Use-AWS-AKSK" class="anchor-icon" translate="no">
+<p>您可通过以下选项设置身份验证配置：</p>
+<h3 id="Use-AWS-AKSK" class="common-anchor-header">使用 AWS AK/SK<button data-href="#Use-AWS-AKSK" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -204,7 +216,7 @@ schema := entity.NewSchema().
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>此选项适用于自托管的 MinIO，或您已拥有工作所需的 AK/SK 的场景。</p>
+    </button></h3><p>此选项适用于自托管的 MinIO，或您已拥有工作用 AK/SK 的场景。</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -294,7 +306,7 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">extfs.iam_endpoint</code></p></td>
-     <td><p>有效的 AWS STS 端点。 </p><p>有关详细信息，请参阅<a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_region-endpoints.html">本文</a>。</p></td>
+     <td><p>一个有效的 AWS STS 端点。 </p><p>有关详细信息，请参阅<a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_region-endpoints.html">本文</a>。</p></td>
      <td><p><code translate="no">https:&ast;//&ast;sts.&lt;region&gt;.amazonaws.com</code></p></td>
    </tr>
    <tr>
@@ -424,7 +436,7 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">extfs.cloud_provider</code></p></td>
-     <td><p>云提供商 ID</p></td>
+     <td><p>云服务提供商 ID</p></td>
      <td><p><code translate="no">aws</code></p></td>
    </tr>
    <tr>
@@ -454,10 +466,66 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">extfs.load_frequency</code></p></td>
-     <td><p>Milvus 获取临时身份验证凭据的间隔（单位：秒）。</p></td>
+     <td><p>临时凭证的请求有效期（TTL），单位为秒。</p></td>
      <td><p><code translate="no">900</code></p></td>
    </tr>
 </table>
+<h3 id="Use-a-credential-broker" class="common-anchor-header">使用凭证代理<button data-href="#Use-a-credential-broker" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>与其将静态凭据嵌入<code translate="no">external_spec</code> 中，不如让Milvus从凭据代理服务中获取有效期有限的存储凭据。 将<code translate="no">extfs.credential_endpoint</code> 设置为凭证代理的HTTP(S)端点URL；该服务返回的凭证将用于访问外部数据，且该端点本身必须被集群运维人员列入白名单。Milvus会在每次刷新时重新验证外部数据源及其规范，因此如果该端点随后从<code translate="no">common.security.credentialBrokerAllowedEndpoints</code> 中移除，后续的刷新任务将因<code translate="no">external source/spec failed revalidation</code> 错误而失败。</p>
+<pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;cloud_provider&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;aws&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;region&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;us-west-2&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;use_iam&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;true&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;credential_endpoint&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://broker.example.com/token?scope=s3&quot;</span>
+    <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>所需设置因存储提供商而异：</p>
+<table>
+   <tr>
+      <th><p>提供商</p></th>
+      <th><p>需配合设置的项<code translate="no">credential_endpoint</code></p></th>
+      <th><p>被拒绝的设置</p></th>
+   </tr>
+   <tr>
+      <td><p>S3 兼容（<code translate="no">cloud_provider</code> 中的<code translate="no">aws</code> 、<code translate="no">aliyun</code> 或<code translate="no">tencent</code> ）</p></td>
+      <td><p><code translate="no">region</code>，以及<code translate="no">role_arn</code> （或<code translate="no">use_iam: "true"</code> ，以便让代理使用其自身的 IAM 身份，而非承接该角色）</p></td>
+      <td><p><code translate="no">access_key_id</code>，<code translate="no">access_key_value</code> ，<code translate="no">anonymous</code></p></td>
+   </tr>
+   <tr>
+      <td><p>GCP（<code translate="no">cloud_provider</code> 或<code translate="no">gcp</code> ）</p></td>
+      <td><p><code translate="no">use_iam: "true"</code> 以使用代理自身身份，或<code translate="no">gcp_target_service_account</code> 以冒充目标服务账户</p></td>
+      <td><p><code translate="no">role_arn</code>、<code translate="no">access_key_id</code> 、<code translate="no">access_key_value</code> 、<code translate="no">external_id</code> 、<code translate="no">session_name</code> 、<code translate="no">anonymous</code></p></td>
+   </tr>
+   <tr>
+      <td><p>Azure（<code translate="no">cloud_provider</code> 属于<code translate="no">azure</code> ，且源 URI 为<code translate="no">azure://</code> ）</p></td>
+      <td><p><code translate="no">access_key_id</code> 包含存储帐户名称，以及<code translate="no">azure_client_id</code> 、<code translate="no">azure_tenant_id</code> 和<code translate="no">region</code> ；对于<code translate="no">use_iam: "true"</code> ，当源 URI 指定 Azure 存储权威（<code translate="no">azure://&lt;authority&gt;/&lt;container&gt;/&lt;path&gt;</code> ）时，仅需存储帐户名称。对于<code translate="no">azure://&lt;container&gt;/&lt;path&gt;</code> 形式，仍需<code translate="no">region</code> 以便解析权威。</p></td>
+      <td><p><code translate="no">access_key_value</code>，<code translate="no">role_arn</code> ，<code translate="no">gcp_target_service_account</code> ，<code translate="no">anonymous</code> ；凭据代理 IAM 还会拒绝<code translate="no">external_id</code> 和<code translate="no">session_name</code></p></td>
+   </tr>
+</table>
+<div class="alert note">
+<ul>
+<li>凭证代理并非独立的凭证模式：除<code translate="no">credential_endpoint</code> 外，规范中还必须包含其提供商的云身份设置——对于兼容 S3 的提供商为<code translate="no">role_arn</code> 或<code translate="no">use_iam: &quot;true&quot;</code> ，对于 GCP 为<code translate="no">use_iam: &quot;true&quot;</code> 或<code translate="no">gcp_target_service_account</code> ，以及上文提到的 Azure 设置。这些身份设置彼此互斥，也与静态 AK/SK 及<code translate="no">anonymous=true</code> 互斥：一个<code translate="no">external_spec</code> 只能使用其中之一。</li>
+<li>可选的<code translate="no">load_frequency</code> 设置表示临时凭据的请求有效期（TTL），单位为秒。对于 S3 兼容和 GCP 凭据代理以及 Azure 代理 IAM，该值必须是 900 到 3600 之间的整数；Azure 非 IAM 代理模式不强制要求此范围。</li>
+<li>集群操作员必须在 `<code translate="no">common.security.credentialBrokerAllowedEndpoints</code>` 中将凭据代理端点加入白名单。此配置默认是一个空列表，这意味着所有凭据代理请求均会被拒绝。有关详细信息，请参阅 `<a href="/docs/zh/configure_common.md#commonsecuritycredentialBrokerAllowedEndpoints">common.security.credentialBrokerAllowedEndpoints</a>`。</li>
+</ul>
+</div>
 <p></details></p>
 <h2 id="Step-2-Add-fields" class="common-anchor-header">步骤 2：添加字段<button data-href="#Step-2-Add-fields" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -586,7 +654,54 @@ schema.<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-bui
 <div class="alert note">
 <ul>
 <li>除了顶级字段外，外部 Collection 还可以包含 StructArray 字段，其元素从外部数据源中的 Struct 或 Struct 列表列中读取。有关详细信息，请参阅<a href="/docs/zh/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">在外部 Collection 中使用 StructArray 字段</a>。</li>
-<li>动态字段仅适用于采用<code translate="no">milvus-table</code> 格式的外部Collection，其中隐藏的<code translate="no">$meta</code> 列由源快照提供。在采用其他格式的外部Collection中启用Dynamic Field将失败。有关详细信息，请参阅<a href="/docs/zh/enable-dynamic-field.md">《启用Dynamic Field》</a>。</li>
+<li>Dynamic Field仅适用于采用<code translate="no">milvus-table</code> 格式的外部Collection，其中隐藏的<code translate="no">$meta</code> 列由源快照提供。在采用其他格式的外部Collection中启用Dynamic Field将失败。有关详细信息，请参阅<a href="/docs/zh/enable-dynamic-field.md">《启用Dynamic Field》</a>。</li>
+</ul>
+</div>
+<h3 id="Map-precomputed-sparse-vectors" class="common-anchor-header">映射预计算的稀疏向量<button data-href="#Map-precomputed-sparse-vectors" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>外部Collection可以公开一个稀疏向量字段，其值已在源数据中预先计算。将该字段声明为<code translate="no">SPARSE_FLOAT_VECTOR</code> ，并将其映射到源列<code translate="no">external_field</code> ，操作方式与其他字段相同：</p>
+<pre><code translate="no" class="language-python">schema.add_field(
+    field_name=<span class="hljs-string">&quot;sparse_vec&quot;</span>,
+    datatype=DataType.SPARSE_FLOAT_VECTOR,
+    external_field=<span class="hljs-string">&quot;sparse_vec&quot;</span> <span class="hljs-comment"># column name in the external data file</span>
+)
+<button class="copy-code-btn"></button></code></pre>
+<p>只要源文件格式支持，源列可以以以下任何一种表示形式存储稀疏向量：</p>
+<table>
+<thead>
+<tr><th>表示形式</th><th>描述</th></tr>
+</thead>
+<tbody>
+<tr><td>Arrow<code translate="no">map&lt;index, weight&gt;</code></td><td>具有整数索引和浮点权重的 Arrow Map 列。</td></tr>
+<tr><td>Arrow<code translate="no">struct&lt;indices: list&lt;I&gt;, values: list&lt;V&gt;&gt;</code></td><td>一个结构体列，包含并行索引和权重列表。子列表可以是<code translate="no">list</code> 或<code translate="no">large_list</code> 。</td></tr>
+<tr><td>二进制</td><td>编码连续的<code translate="no">(uint32, float32)</code> 索引-权重对的原始字节。无需单独的<code translate="no">dim</code> 。</td></tr>
+</tbody>
+</table>
+<p>索引（<code translate="no">I</code> ）可以是类型为<code translate="no">int32</code> 、<code translate="no">uint32</code> 、<code translate="no">int64</code> 或<code translate="no">uint64</code> 的数据，权重（<code translate="no">V</code> ）可以是类型为<code translate="no">float32</code> 或<code translate="no">float64</code> 的数据。</p>
+<p>读取外部数据时，行数据会按升序索引进行规范化处理，且不会修改源文件。以下源行将被拒绝：</p>
+<ul>
+<li>包含重复索引的行。</li>
+<li>索引超出范围<code translate="no">[0, UINT32_MAX)</code> 的行。</li>
+<li>权重为负值、非有限值，或无法表示为 float32 类型的行。</li>
+<li>不包含完整<code translate="no">(uint32, float32)</code> 对的二进制行。</li>
+</ul>
+<p>对整行的空值处理较为宽松，但在行内部则严格：可为空的字段接受空行，空行仍保持为空的稀疏向量，而两个子列表均为空的非空 Struct 也表示一个空向量。但是，仅有一个空子列表的 Struct，或者列表内部包含空索引或空权重的 Struct，将被拒绝。</p>
+<div class="alert note">
+<ul>
+<li>向已创建的外部Collection添加稀疏向量字段时，需遵循与其他字段相同的模式演进规则：使用<code translate="no">external_field</code> 进行映射，并刷新该Collection。有关演进限制，请参阅<a href="/docs/zh/alter-external-collection-schema.md">“修改外部Collection Schema”</a>。</li>
 </ul>
 </div>
 <h2 id="Step-3-Create-a-collection" class="common-anchor-header">步骤 3：创建 Collection<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">
@@ -1092,6 +1207,6 @@ status = client-&gt;<span class="hljs-built_in">RefreshExternalCollection</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>刷新外部 Collection 后，您可以加载和释放该 Collection，并在外部 Collection 中执行相似度搜索和查询，就像在任何托管 Collection 中一样，但用于按需计算的数据库中的 Collection 必须附加到按需集群才能进行搜索和查询。</p>
+    </button></h2><p>刷新外部集合后，您可以加载和释放该 Collection，并在外部 Collection 中执行相似度搜索和查询，就像在任何托管 Collection 中一样，但用于按需计算的数据库中的 Collection 必须附加到按需集群才能进行搜索和查询。</p>
 <p>在执行 DQL 操作（如搜索、查询、获取和混合搜索）之前，您需要创建一个会话以挂载按需计算集群的计算资源。</p>
 <p>如果外部数据源后续包含另一个您希望在 Milvus 中暴露的字段，请向外部 Collection Schema 添加该字段，并再次刷新外部 Collection。有关详细信息，请参阅《<a href="/docs/zh/alter-external-collection-schema.md">修改外部 Collection Schema</a>》。</p>

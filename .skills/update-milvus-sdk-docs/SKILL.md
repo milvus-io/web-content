@@ -92,6 +92,20 @@ run with a clarification instead of downgrading.
 - Keep deprecated API guidance scoped to the API generation documented by the page.
 - Unless the user says otherwise, always confirm before changing. Keep every edit
   reviewable; produce a per-page change summary.
+- **Zilliz Cloud-only capabilities are never documented in this tree.** The
+  `API_Reference/` tree documents **self-hosted Milvus** only. A capability
+  that exists solely for Zilliz Cloud global-cluster deployments — e.g. the
+  `session()` / `MilvusClientSession` / `MilvusClientV2Session` family (a
+  lightweight cluster-scoped DQL view obtained via `session(clusterId)` /
+  `Session(clusterId)` / `session(cluster_id)`, its `close()` handle, and the
+  `cluster_id` routing it injects) — has **no self-hosted equivalent** and is
+  **not authored here**. Those pages are owned and authored by the Zilliz Cloud
+  docs team (docs.zilliz.com). Do NOT create such pages when diffing or
+  reconciling, and retire any that exist: remove the operation/type pages, their
+  method-list entries on the client page, and every cross-reference — including
+  deprecation notes on other pages that point at a session type as the
+  replacement (rewrite those notes to drop the reference). Pages marked inline
+  "applies to Zilliz Cloud only" are a tell — they belong cloud-side, not here.
 - **Preserve `doc:block` markers** — some pages carry paired
   `<!-- doc:block:start id="…" -->` / `<!-- doc:block:end id="…" -->` region
   anchors consumed by the Zilliz Cloud docs pipeline. Never delete, rename, or
@@ -279,6 +293,17 @@ page next to the operations that return or consume it (e.g.
 `CompactionStateCode` → `Management/`, `LoadState` → `Collections/`,
 `Highlighter` → `Vector/`). If a tree still has a legacy `types/` directory,
 migrate the pages out instead of adding to it.
+
+**external_collection API pages belong under the Collections category.**
+The `refreshExternalCollection()` / `refresh_external_collection()` /
+`RefreshExternalCollection()` family (refresh, list jobs, get progress, and
+their `RefreshExternalCollectionJobInfo` / `RefreshExternalCollectionStateCode`
+result types) is collection lifecycle work — the pages go under
+`Collections/` (java `v2/Collections/`, go `Collection/`, pymilvus
+`MilvusClient/Collections/`), never `Management/`. Some trees historically
+misplaced them under `Management/`; moving them to `Collections/` is a
+correct fix (relative links like `../Client/...` and same-dir links between
+the moved pages stay valid because both categories sit at the same depth).
 
 Operation page format (C++ example):
 
@@ -691,6 +716,11 @@ own new page automatically (no need to ask the user). Exceptions:
   valid for a given call, per-operation defaults) stay in the operation page
   even when a standalone type page exists;
 - **internal-only symbols** → skip (no page);
+- **Zilliz Cloud-only capabilities** (e.g. `session()` / `MilvusClientSession`
+  / `MilvusClientV2Session` and their `close()` handle) → skip (no page) and
+  retire any that exist. This tree documents self-hosted Milvus only; Zilliz
+  Cloud-only pages are owned by the Zilliz Cloud docs team. Remove the pages,
+  their client method-list entries, and all cross-references (see Ground rules).
 - **blacklisted symbols** (per-SDK blacklist in `references/sdk-map.md`, e.g. Go
   `Client.GetService()`) → skip (no page);
 - only ask the user when a new symbol does not fit the one-page-per-API shape.

@@ -82,7 +82,80 @@ analyzerParams=<span class="hljs-string">&#x27;{
   &quot;tokenizer&quot;: &quot;thai&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>لا يحتوي أداة التقطيع <code translate="no">thai</code> على معلمات قابلة للتكوين.</p>
+<p>بدءًا من Milvus 3.0.8، يقبل أداة تحليل الكلمات <code translate="no">thai</code> معلمة <code translate="no">position_mode</code> الاختيارية من خلال النموذج الكائني لـ <code translate="no">tokenizer</code>. القيم الممكنة:</p>
+<ul>
+<li><code translate="no">&quot;char&quot;</code> (الافتراضي): تُحسب مواقع الرموز وفقًا لعدد أحرف Unicode، بما في ذلك المسافات البيضاء وعلامات الترقيم التي يتخطاها مُجزئ الكلمات في مخرجاته. وبالتالي، تعمل مطابقة العبارات والقرب كما لو أن الأحرف المُتخطاة تشغل مواقعها في النص.</li>
+<li><code translate="no">&quot;token&quot;</code>: تُحسب مواقع الرموز بناءً على رموز الكلمات الصادرة فقط. ولا تُنتج المسافات البيضاء وعلامات الترقيم التي تم تخطيها أي رموز ولا تشغل أي مواقع.</li>
+</ul>
+<p>أي قيمة أخرى تؤدي إلى فشل التحقق من صحة المخطط.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+    }
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+analyzerParams.put(<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;String, Object&gt;() {{
+    put(<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;thai&quot;</span>);
+    put(<span class="hljs-string">&quot;position_mode&quot;</span>, <span class="hljs-string">&quot;token&quot;</span>);
+}});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+        <span class="hljs-string">&quot;type&quot;</span>:          <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+    },
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = serde_json::json!({
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>
+    }
+});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {
+    {<span class="hljs-string">&quot;tokenizer&quot;</span>, {
+        {<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;thai&quot;</span>},
+        {<span class="hljs-string">&quot;position_mode&quot;</span>, <span class="hljs-string">&quot;token&quot;</span>},
+    }}
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+    },
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp">Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; analyzerParams = <span class="hljs-keyword">new</span>()
+{
+    [<span class="hljs-string">&quot;tokenizer&quot;</span>] = <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt;
+    {
+        [<span class="hljs-string">&quot;type&quot;</span>] = <span class="hljs-string">&quot;thai&quot;</span>,
+        [<span class="hljs-string">&quot;position_mode&quot;</span>] = <span class="hljs-string">&quot;token&quot;</span>
+    }
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
+analyzerParams=<span class="hljs-string">&#x27;{
+  &quot;tokenizer&quot;: {
+    &quot;type&quot;: &quot;thai&quot;,
+    &quot;position_mode&quot;: &quot;token&quot;
+  }
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
 <p>يمكن لمُجزئ الكلمات العمل مع مرشح واحد أو أكثر. على سبيل المثال، يستخدم التكوين التالي مُجزئ الكلمات <code translate="no">thai</code> مع <a href="/docs/ar/lowercase-filter.md"><code translate="no">lowercase</code></a> و <a href="/docs/ar/decimaldigit-filter.md"><code translate="no">decimaldigit</code></a> :</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -138,16 +211,16 @@ analyzerParams=<span class="hljs-string">&#x27;{
   ]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>لا يعادل مسار المعالجة المخصص هذا محلل « <code translate="no">thai</code> » المدمج لأنه لا يتضمن قاموس الكلمات الممنوعة المدمج « <code translate="no">_thai_</code> ». للحصول على مسار المعالجة الكامل المُعرَّف مسبقًا، استخدم <code translate="no">{&quot;type&quot;: &quot;thai&quot;}</code>.</p>
+<p>لا يعادل مسار المعالجة المخصص هذا محلل <code translate="no">thai</code> المدمج لأنه لا يتضمن قاموس الكلمات الممنوعة <code translate="no">_thai_</code> المدمج. للحصول على مسار المعالجة المحدد مسبقًا بالكامل، استخدم <code translate="no">{&quot;type&quot;: &quot;thai&quot;}</code>.</p>
 <p>يطبق أداة تحليل الرموز السلوكية التالية:</p>
 <ul>
 <li><strong>تجزئة اللغة التايلاندية</strong>: يقسم النص التايلاندي إلى رموز كلمات دون الاعتماد على المسافات البيضاء.</li>
-<li><strong>تصفية المسافات البيضاء وعلامات الترقيم</strong>: تصفية المقاطع التي تحتوي على مسافات بيضاء وعلامات ترقيم فقط. ويختلف هذا عن <a href="/docs/ar/icu-tokenizer.md"><code translate="no">icu</code></a> أداة التقطيع، التي يمكنها الاحتفاظ بعلامات الترقيم والمسافات كرموز.</li>
+<li><strong>تصفية المسافات البيضاء وعلامات الترقيم</strong>: تصفية المقاطع التي تحتوي على مسافات بيضاء وعلامات ترقيم فقط. وهذا يختلف عن <a href="/docs/ar/icu-tokenizer.md"><code translate="no">icu</code></a> أداة التقطيع، التي يمكنها الاحتفاظ بعلامات الترقيم والمسافات كرموز.</li>
 <li><strong>النص ذو النصوص المختلطة</strong>: يُخرج رموز الكلمات اللاتينية في النص المختلط بين التايلاندية والإنجليزية.</li>
 <li><strong>أداة التقطيع فقط</strong>: لا تقوم بتحويل الرموز إلى أحرف صغيرة، ولا تعمل على توحيد الأرقام في يونيكود، ولا تزيل الكلمات الممنوعة. أضف مرشحات أو استخدم <a href="/docs/ar/thai-analyzer.md"><code translate="no">thai</code></a> لتلك الخطوات.</li>
-<li><strong>دلالات الموضع</strong>: تستخدم مواضع الرموز القائمة على الأحرف والتي تشمل المسافات البيضاء وعلامات الترقيم التي تم تخطيها، مما يحافظ على اتساق سلوك مطابقة العبارات والقرب مع أدوات تحليل الرموز الأخرى غير اللاتينية.</li>
+<li><strong>دلالات الموضع</strong>: يستخدم مواضع الرموز القائمة على الأحرف التي تتضمن المسافات البيضاء وعلامات الترقيم التي تم تخطيها افتراضيًا، مما يحافظ على اتساق سلوك مطابقة العبارات والقرب مع أدوات تحليل الرموز الأخرى غير اللاتينية. اضبط <code translate="no">position_mode</code> على <code translate="no">&quot;token&quot;</code> لحساب رموز الكلمات بدلاً من ذلك؛ انظر <a href="#Configuration">التكوين</a>.</li>
 </ul>
-<p>بعد تعريف « <code translate="no">analyzer_params</code> » (أداة تحليل العلامات)، يمكنك تطبيق أداة التحليل على حقل « <code translate="no">VARCHAR</code> » (أداة تحليل العلامات) عند تعريف مخطط المجموعة. للحصول على التفاصيل، راجع <a href="/docs/ar/analyzer-overview.md#Example-use">«مثال على الاستخدام</a>».</p>
+<p>بعد تعريف <code translate="no">analyzer_params</code> ، يمكنك تطبيق المحلل على حقل <code translate="no">VARCHAR</code> عند تعريف مخطط المجموعة. لمزيد من التفاصيل، راجع <a href="/docs/ar/analyzer-overview.md#Example-use">مثال الاستخدام</a>.</p>
 <h2 id="Examples" class="common-anchor-header">أمثلة<button data-href="#Examples" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

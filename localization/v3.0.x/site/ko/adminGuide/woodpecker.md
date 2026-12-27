@@ -40,7 +40,7 @@ summary: >-
     </button></h2><ul>
 <li>Milvus 3.x에서 우드페커는 <strong>기본</strong> WAL/메시지 큐로, 로깅 서비스로서 순차적 쓰기 및 복구 기능을 제공합니다. Pulsar나 Kafka와 같은 외부 메시지 큐 서비스는 필요하지 않습니다.</li>
 <li>우드페커는 Milvus/스트리밍 노드에 <strong>내장된</strong> 형태로(기본값) 실행되거나, 자체 포드를 갖춘 <strong>전용 서비스로</strong> (분산/클러스터 전용) 실행될 수 있습니다.</li>
-<li>다음 세 가지 데이터 저장소( <code translate="no">storage.type</code> ) 모드를 지원합니다: 객체 스토리지(<code translate="no">minio</code>, 기본값), 로컬 파일 시스템(<code translate="no">local</code>), 전용 <code translate="no">service</code>. <a href="#Deployment-modes">‘배포 모드’를</a> 참조하십시오.</li>
+<li>다음 세 가지 데이터 저장소( <code translate="no">storage.type</code> ) 모드를 지원합니다: 오브젝트 스토리지(<code translate="no">minio</code>, 기본값), 로컬 파일 시스템(<code translate="no">local</code>), 전용 <code translate="no">service</code>. <a href="#Deployment-modes">‘배포 모드’를</a> 참조하십시오.</li>
 </ul>
 <h2 id="Quick-start" class="common-anchor-header">빠른 시작<button data-href="#Quick-start" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -189,13 +189,13 @@ summary: >-
 </thead>
 <tbody>
 <tr><td>Azure Blob Storage</td><td>지원됨</td><td>네이티브 Azure SDK를 사용합니다.</td></tr>
-<tr><td>AWS S3</td><td>지원됨</td><td>조건부 쓰기(Conditional Write)를 완벽하게 지원하는 네이티브 S3.</td></tr>
+<tr><td>AWS S3</td><td>지원됨</td><td>조건부 쓰기 기능을 완벽하게 지원하는 네이티브 S3.</td></tr>
 <tr><td>MinIO (<code translate="no">&gt;= 2024-12</code>)</td><td>지원됨</td><td>S3 조건부 쓰기 기능을 완벽하게 지원합니다.</td></tr>
 <tr><td>Aliyun OSS</td><td>지원됨</td><td>S3 호환 인터페이스를 통해 지원됩니다.</td></tr>
 <tr><td>Tencent COS</td><td>지원됨</td><td>S3 호환 인터페이스를 통해 지원됩니다.</td></tr>
 <tr><td>Google Cloud Storage (GCS)</td><td>지원됨</td><td>S3 상호 운용성 모드를 통해 지원됩니다.</td></tr>
 <tr><td>Huawei Cloud OBS</td><td>지원되지 않음</td><td>필요한 조건부 쓰기(Conditional Write) 기능이 없습니다.</td></tr>
-<tr><td>VAST Data</td><td>지원됨</td><td>커뮤니티에서 검증됨; 버전 관리되지 않는 버킷에서만 작동합니다.</td></tr>
+<tr><td>VAST Data</td><td>지원됨</td><td>커뮤니티에서 검증됨; 버전 관리가 적용되지 않은 버킷에서만 작동합니다.</td></tr>
 <tr><td>기타 S3 호환 스토리지</td><td>부분적</td><td>S3 조건부 쓰기(Conditional Write) 세미언틱에 대한 완전한 지원 여부에 따라 다릅니다.</td></tr>
 </tbody>
 </table>
@@ -236,10 +236,10 @@ summary: >-
         ></path>
       </svg>
     </button></h3><p><a href="/docs/ko/install_cluster-milvusoperator.md">Milvus Operator를</a> 설치한 후, 공식 샘플을 사용하여 우드페커가 활성화된 Milvus 클러스터를 시작합니다.</p>
-<pre><code translate="no" class="language-bash">kubectl apply -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker.yaml
+<pre><code translate="no" class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml
 
 <button class="copy-code-btn"></button></code></pre>
-<p>이 샘플은 우드페커를 메시지 큐로 구성하고 스트리밍 노드를 활성화합니다. 특정 Milvus 릴리스(예: <code translate="no">v3.0.7</code>)를 배포하려면, <code translate="no">milvus_cluster_woodpecker.yaml</code> 를 다운로드하고 <code translate="no">kubectl apply</code> 를 실행하기 전에 <code translate="no">spec.components.image</code> 를 <code translate="no">milvusdb/milvus:v3.0.7</code> 로 설정하십시오. 첫 실행 시 이미지 가져오기에 시간이 걸릴 수 있으므로, 모든 파드가 준비될 때까지 기다리십시오:</p>
+<p>이 샘플은 우드페커를 메시지 큐로 구성하고 스트리밍 노드를 활성화합니다. <code translate="no">kubectl create -f</code> 를 사용하면 기존 <code translate="no">my-release</code> 클러스터에서 의도치 않게 롤링 업그레이드가 실행되는 것을 방지할 수 있습니다(대신<code translate="no">AlreadyExists</code> 가 반환됩니다). 특정 Milvus 릴리스(예: <code translate="no">v3.0.8</code>)를 배포하려면, <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> 를 다운로드하고 <code translate="no">kubectl create -f</code> 를 실행하기 전에 <code translate="no">spec.components.image</code> 를 <code translate="no">milvusdb/milvus:v3.0.8</code> 로 설정하십시오. 첫 실행 시 이미지 가져오기에 시간이 걸릴 수 있으므로, 모든 파드가 준비될 때까지 기다리십시오:</p>
 <pre><code translate="no" class="language-bash">kubectl get pods
 kubectl get milvus my-release -o yaml | grep -A2 status
 <button class="copy-code-btn"></button></code></pre>
@@ -281,7 +281,7 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
 <p>그런 다음 다음 예시 중 하나를 사용하여 배포하십시오:</p>
 <p>– 클러스터 배포 (우드페커 및 스트리밍 노드 활성화 권장 설정):</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span> \
@@ -289,7 +289,7 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
 <button class="copy-code-btn"></button></code></pre>
 <p>– 독립형 배포 (우드페커 활성화):</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> cluster.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> standalone.messageQueue=woodpecker \
@@ -341,7 +341,7 @@ bash standalone_embed.sh start
       </svg>
     </button></h3><p><a href="/docs/ko/install_standalone-docker-compose.md">'Docker Compose를 사용하여 Milvus 실행하기'를</a> 따르세요. 예시:</p>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">mkdir</span> milvus-wp-compose &amp;&amp; <span class="hljs-built_in">cd</span> milvus-wp-compose
-wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yml
+wget https://github.com/milvus-io/milvus/releases/download/v3.0.8/milvus-standalone-docker-compose.yaml -O docker-compose.yml
 <span class="hljs-comment"># By default, the Docker Compose standalone uses Woodpecker</span>
 <span class="hljs-built_in">sudo</span> docker compose up -d
 <span class="hljs-comment"># If you need to change Woodpecker parameters further, write an override:</span>
@@ -375,18 +375,18 @@ docker restart milvus-standalone
         ></path>
       </svg>
     </button></h3><div class="alert note">
-<p>우드페커 서비스 모드의 경우, Milvus 3.0.3 이상과 우드페커 v0.1.46 이상을 함께 사용하는 것을 권장합니다.</p>
+<p><code translate="no">woodpecker.image.tag</code> 를 <a href="#Milvus-and-Woodpecker-versions">사용 중인 Milvus 릴리스에 권장되는 우드페커 서버 이미지로</a> 설정하십시오.</p>
 </div>
 <p>우드페커 <strong>서비스 모드는</strong> <strong>Milvus 3.0의</strong> 기능입니다. 분산/클러스터 배포의 경우, ` <code translate="no">streaming.woodpecker.embedded=false</code>`를 설정하여 우드페커를 스트리밍 노드에 내장하는 대신 <strong>전용 서비스</strong> (별도의 파드)로 실행할 수 있습니다:</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">true</span> \
-  --<span class="hljs-built_in">set</span> woodpecker.image.tag=v0.1.49 \
+  --<span class="hljs-built_in">set</span> woodpecker.image.tag=v0.1.50 \
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> streaming.woodpecker.embedded=<span class="hljs-literal">false</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>이렇게 하면 우드페커가 전용 StatefulSet(<code translate="no">my-release-milvus-woodpecker</code>, 기본적으로 4개의 복제본)으로 배포되며, 헤드리스 서비스가 전면에 배치되고, 포트 <code translate="no">18080</code> (서비스), <code translate="no">17946</code> (가십), <code translate="no">9091</code> (메트릭)에서 가십 클러스터링되며, MinIO를 스토리지 백엔드로 사용합니다. 이 서비스는 <strong>3개의</strong> 노드로 구성된 쿼럼이 필요합니다. 기본값인 <strong>4개의</strong> 복제본은 단일 노드 장애를 허용하면서도 쿼럼을 유지하므로, ` <code translate="no">woodpecker.replicaCount</code> `을 3보다 작게 설정하지 마십시오. 그러면 클러스터에는 별도의 ` <code translate="no">woodpecker</code> ` 파드 세트가 포함됩니다:</p>
+<p>이렇게 하면 우드페커가 전용 StatefulSet(<code translate="no">my-release-milvus-woodpecker</code>, 기본적으로 4개의 복제본)으로 배포되며, 헤드리스 서비스가 전면에 배치되고, 포트 <code translate="no">18080</code> (서비스), <code translate="no">17946</code> (가십), <code translate="no">9091</code> (메트릭)에서 가십 클러스터링되며, MinIO를 스토리지 백엔드로 사용합니다. 이 서비스는 <strong>3개의</strong> 노드로 구성된 쿼럼이 필요합니다. 기본값인 <strong>4개의</strong> 복제본은 단일 노드 장애를 허용하면서도 쿼럼을 유지하므로, ` <code translate="no">woodpecker.replicaCount</code> `을 3보다 작게 설정하지 마십시오. 그러면 클러스터에는 별도의 ` <code translate="no">woodpecker</code> ` 포드 세트가 포함됩니다:</p>
 <pre><code translate="no"><span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">0</span>
 <span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">1</span>
 <span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">2</span>
@@ -426,7 +426,7 @@ docker restart milvus-standalone
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><a href="/docs/ko/woodpecker_architecture.md">우드페커의</a> 벤치마크 및 백엔드 제한 사항을 바탕으로 다음 측면에서 엔드투엔드 쓰기 처리량을 최적화하십시오:</p>
+    </button></h3><p><a href="/docs/ko/woodpecker_architecture.md">우드페커의</a> 벤치마크 및 백엔드 제한 사항을 바탕으로, 다음 측면에서 엔드투엔드 쓰기 처리량을 최적화하십시오:</p>
 <ul>
 <li>스토리지 측면
 <ul>
@@ -435,7 +435,7 @@ docker restart milvus-standalone
 </ul></li>
 <li>우드페커 조정 매개변수
 <ul>
-<li><code translate="no">logstore.segmentSyncPolicy.maxFlushSize</code> 및 <code translate="no">maxFlushThreads</code> 값을 높여 더 큰 플러시 크기와 더 높은 병렬 처리를 확보하십시오.</li>
+<li><code translate="no">logstore.segmentSyncPolicy.maxFlushSize</code> 및 <code translate="no">maxFlushThreads</code> 값을 높여 더 큰 플러시 크기와 더 높은 병렬 처리를 구현하십시오.</li>
 <li>매체 특성에 따라 <code translate="no">maxInterval</code> 을 조정하십시오(집계 기간을 늘려 처리량을 확보하는 대신 지연 시간을 감수).</li>
 <li>오브젝트 스토리지의 경우, 세그먼트 전환을 줄이기 위해 <code translate="no">segmentRollingPolicy.maxSize</code> 값을 늘리는 것을 고려하십시오.</li>
 </ul></li>
@@ -534,7 +534,7 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>우드페커는 처리량, 비용 및 지연 시간 간의 절충점을 고려하여 오브젝트 스토리지를 위해 설계된 클라우드 네이티브 WAL입니다. 대부분의 시나리오에서는 개별 쓰기 요청에 대한 낮은 지연 시간을 요구하기보다는 특정 시간 내에 데이터가 쓰여지기만 하면 되므로, 경량 임베디드 모드는 비용 및 처리량 최적화를 우선시합니다. 따라서 우드페커는 일괄 쓰기를 채택하며, 로컬 파일 시스템 스토리지 백엔드의 경우 기본 간격은 10ms이고, MinIO와 유사한 스토리지 백엔드의 경우 200ms입니다. 쓰기 작업 속도가 느릴 때 최대 지연 시간은 간격 시간에 플러시 시간을 더한 값과 같습니다.</p>
+    </button></h3><p>우드페커는 처리량, 비용, 지연 시간 간의 절충점을 고려하여 오브젝트 스토리지를 위해 설계된 클라우드 네이티브 WAL입니다. 경량 임베디드 모드는 비용 및 처리량 최적화를 우선시하는데, 대부분의 시나리오에서는 개별 쓰기 요청에 대한 낮은 지연 시간을 요구하기보다는 특정 시간 내에 데이터가 기록되기만 하면 되기 때문입니다. 따라서 우드페커는 일괄 쓰기를 채택하며, 로컬 파일 시스템 스토리지 백엔드의 경우 기본 간격은 10ms이고, MinIO와 유사한 스토리지 백엔드의 경우 200ms입니다. 쓰기 작업 속도가 느릴 때 최대 지연 시간은 간격 시간에 플러시 시간을 더한 값과 같습니다.</p>
 <p>배치 삽입은 시간 간격뿐만 아니라 배치 크기(기본값 2MB)에 의해서도 트리거된다는 점에 유의하십시오.</p>
 <h3 id="Service-mode-Milvus-30+" class="common-anchor-header">서비스 모드 (Milvus 3.0+)<button data-href="#Service-mode-Milvus-30+" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -554,7 +554,7 @@ batch_count = <span class="hljs-number">2000</span>
     </button></h3><p>서비스 모드는 비용을 낮게 유지하면서도 <strong>밀리초 수준의 쓰기 지연 시간을</strong> 제공하며, 이는 기존의 3개 복제본을 사용하는 로컬 디스크 WAL과 비슷한 수준입니다. 일반적인 3개 복제본, AZ 간 배포 환경에서 쓰기 지연 시간은 밀리초 범위를 유지합니다. 이는 다음을 통해 달성됩니다:</p>
 <ul>
 <li><strong>단일 RTT 쿼럼 쓰기</strong> — 클라이언트 주도형 복제는 단일 왕복(RTT) 내에 쿼럼 쓰기를 완료하며, AZ 간 트래픽은 2개의 레플리카에 해당하는 데이터량으로 고정됩니다(브로커/리더 기반 복제에서 일반적으로 발생하는 추가적인 약 1/3의 AZ 간 트래픽과 대비).</li>
-<li><strong>토폴로지를 고려한 단일 홉 읽기</strong> — 각 읽기 요청은 브로커를 통해 전달되는 대신 가장 가까운 레플리카로 직접 전송되므로, 브로커 기반 시스템에서 발생하는 무작위 AZ 간 읽기(AZ 간 읽기 트래픽의 약 2/3)를 피할 수 있습니다.</li>
+<li><strong>토폴로지를 고려한 단일 홉 읽기</strong> — 각 읽기 요청은 브로커를 통해 전달되는 대신 가장 가까운 복제본으로 직접 전송되므로, 브로커 기반 시스템에서 발생하는 무작위 AZ 간 읽기(AZ 간 읽기 트래픽의 약 2/3)를 피할 수 있습니다.</li>
 <li><strong>세그먼트 롤링 후 즉시 오브젝트 스토리지 업로드</strong> — 각 세그먼트는 전체 수명 주기를 추적하며, 롤링되는 즉시 오브젝트 스토리지에 업로드되므로, 지연 시간을 희생하지 않고도 로컬 디스크 사용량과 스토리지 비용을 낮게 유지합니다.</li>
 <li><strong>지속적인 노드 간 복제 없음</strong> — 로그가 공유 스토리지 역할을 하는 오브젝트 스토리지에 영구 저장되므로, 장애 조치 시 생존한 복제본만 재업로드되며(전체 노드 복사 없음), 확장성이 노드 간 복제 대역폭에 제한받지 않고, 대규모 노드 교체 시에도 복제 폭주가 발생하지 않습니다.</li>
 </ul>
@@ -591,7 +591,7 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Milvus 2.6.x에서는 우드페커가 Milvus에 내장되어 실행되며 <strong>Milvus 이미지에</strong> 포함되어 있습니다. 아래 표에는 각 Milvus 릴리스에서 사용되는 우드페커 라이브러리가 기록되어 있습니다. 별도로 배포하거나 업그레이드해야 할 우드페커 서버 이미지는 없습니다. Milvus를 업그레이드하면 내장된 우드페커 라이브러리도 함께 업데이트됩니다. 각 버전 범위에는 두 엔드포인트가 모두 포함됩니다.</p>
+    </button></h3><p>Milvus 2.6.x에서는 우드페커가 Milvus에 내장되어 실행되며 <strong>Milvus 이미지에</strong> 포함되어 있습니다. 아래 표에는 각 Milvus 릴리스에서 사용하는 우드페커 라이브러리가 기록되어 있습니다. 별도로 배포하거나 업그레이드해야 할 우드페커 서버 이미지는 없습니다. Milvus를 업그레이드하면 내장된 우드페커 라이브러리도 함께 업데이트됩니다. 각 버전 범위에는 두 엔드포인트가 모두 포함됩니다.</p>
 <table>
 <thead>
 <tr><th>Milvus 릴리스</th><th>내장형 우드페커 라이브러리</th><th>의존성 출처</th></tr>
@@ -606,7 +606,8 @@ batch_count = <span class="hljs-number">2000</span>
 <tr><td>v2.6.13–v2.6.15</td><td><code translate="no">v0.1.14-0.20260317120738-e47dc37481fd</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.13/pkg/go.mod">첫 번째 릴리스</a> · <a href="https://github.com/milvus-io/milvus/blob/v2.6.15/pkg/go.mod">마지막 릴리스</a></td></tr>
 <tr><td>v2.6.16–v2.6.17</td><td><code translate="no">v0.1.14-0.20260427080535-9dc9b3189baa</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.16/pkg/go.mod">첫 번째 릴리스</a> · <a href="https://github.com/milvus-io/milvus/blob/v2.6.17/pkg/go.mod">마지막 릴리스</a></td></tr>
 <tr><td>v2.6.18–v2.6.23</td><td><code translate="no">v0.1.14-0.20260519022627-fdf34b23e0d7</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.18/pkg/go.mod">첫 번째 릴리스</a> · <a href="https://github.com/milvus-io/milvus/blob/v2.6.23/pkg/go.mod">마지막 릴리스</a></td></tr>
-<tr><td>v2.6.24–v2.6.25</td><td><code translate="no">v0.1.44</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.24/pkg/go.mod">첫 번째 릴리스</a> · <a href="https://github.com/milvus-io/milvus/blob/v2.6.25/pkg/go.mod">마지막 릴리스</a></td></tr>
+<tr><td>v2.6.24–v2.6.27</td><td><code translate="no">v0.1.44</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.24/pkg/go.mod">첫 번째 릴리스</a> · <a href="https://github.com/milvus-io/milvus/blob/v2.6.27/pkg/go.mod">마지막 릴리스</a></td></tr>
+<tr><td>v2.6.28</td><td><code translate="no">v0.1.49</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.28/pkg/go.mod">go.mod</a></td></tr>
 </tbody>
 </table>
 <p><code translate="no">v0.1.14-0.20260519022627-fdf34b23e0d7</code> 와 같은 버전은 특정 우드페커 커밋을 식별하는 Go 의사 버전입니다. 이러한 버전은 Milvus 패치 릴리스 간의 종속성 업데이트를 구별하기 위해 embedded-mode 테이블에 전체가 그대로 보존됩니다.</p>
@@ -625,8 +626,8 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>우드페커 서비스 모드는 Milvus 3.0부터 지원됩니다. <strong>우드페커 클라이언트 라이브러리는</strong> Milvus 이미지에 포함되어 있는 반면, <strong>우드페커 서버 이미지는</strong> 별도로 릴리스 및 배포됩니다. 서버 이미지 버전은 <code translate="no">woodpecker.image.tag</code> 로 구성하십시오.</p>
-<p>클라이언트는 이전 서버 버전과 하위 호환됩니다. Milvus를 업그레이드할 때는 클라이언트와 서버 모두 해당 버전의 수정 사항을 적용받을 수 있도록 우드페커 서비스 이미지도 아래의 해당 버전으로 함께 업그레이드하는 것이 좋습니다. ‘서버’ 열에는 권장되는 조합이 나열되어 있으며, 최소 호환 서버 버전을 명시하지는 않습니다.</p>
+    </button></h3><p>우드페커 서비스 모드는 Milvus 3.0부터 지원됩니다. <strong>우드페커 클라이언트 라이브러리는</strong> Milvus 이미지에 번들로 포함되는 반면, <strong>우드페커 서버 이미지는</strong> 별도로 릴리스 및 배포됩니다. 서버 이미지 버전은 <code translate="no">woodpecker.image.tag</code> 로 구성하십시오.</p>
+<p>클라이언트는 이전 서버 버전과 하위 호환됩니다. ‘서버’ 열에는 각 Milvus 릴리스에 권장되는 이미지 태그가 표시됩니다. 서버 태그는 번들된 클라이언트 버전과 다를 수 있습니다.</p>
 <table>
 <thead>
 <tr><th>Milvus 릴리스</th><th>번들된 우드페커 클라이언트</th><th>권장 우드페커 서버 이미지 태그</th><th>클라이언트 종속성 출처</th></tr>
@@ -635,10 +636,12 @@ batch_count = <span class="hljs-number">2000</span>
 <tr><td>v3.0.0</td><td><code translate="no">v0.1.33</code></td><td><code translate="no">v0.1.33</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.0/pkg/go.mod">go.mod</a></td></tr>
 <tr><td>v3.0.1</td><td><code translate="no">v0.1.38</code></td><td><code translate="no">v0.1.38</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.1/pkg/go.mod">go.mod</a></td></tr>
 <tr><td>v3.0.2</td><td><code translate="no">v0.1.42</code></td><td><code translate="no">v0.1.42</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.2/pkg/go.mod">go.mod</a></td></tr>
-<tr><td>v3.0.3</td><td><code translate="no">v0.1.46</code></td><td><code translate="no">v0.1.46</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.3/pkg/go.mod">go.mod</a></td></tr>
+<tr><td>v3.0.3–v3.0.6</td><td><code translate="no">v0.1.46</code></td><td><code translate="no">v0.1.46</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.3/pkg/go.mod">첫 번째 릴리스</a> · <a href="https://github.com/milvus-io/milvus/blob/v3.0.6/pkg/go.mod">마지막 릴리스</a></td></tr>
+<tr><td>v3.0.7</td><td><code translate="no">v0.1.49</code></td><td><code translate="no">v0.1.50</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.7/pkg/go.mod">go.mod</a></td></tr>
+<tr><td>v3.0.8</td><td><code translate="no">v0.1.50</code></td><td><code translate="no">v0.1.50</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.8/pkg/go.mod">go.mod</a></td></tr>
 </tbody>
 </table>
-<p>Milvus 3.x는 임베디드 모드도 지원합니다. 이 모드에서는 번들로 제공되는 우드페커 라이브러리가 클라이언트 열에 나열된 버전을 사용하며, 별도의 서버 이미지는 필요하지 않습니다.</p>
+<p>Milvus 3.x는 임베디드 모드도 지원합니다. 이 모드에서는 번들로 제공되는 우드페커 라이브러리가 '클라이언트' 열에 나열된 버전을 사용하며, 별도의 서버 이미지는 필요하지 않습니다.</p>
 <h3 id="Latest-releases-and-upgrade-recommendations" class="common-anchor-header">최신 릴리스 및 업그레이드 권장 사항<button data-href="#Latest-releases-and-upgrade-recommendations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -654,16 +657,9 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><strong>2026년 10월 12일</strong> 기준 <strong>,</strong> 2.6.x 및 3.x 시리즈의 최신 안정 버전은 다음과 같습니다.</p>
-<table>
-<thead>
-<tr><th>Milvus 시리즈</th><th>최신 Milvus 안정화 릴리스</th><th>동봉된 우드페커 라이브러리/클라이언트</th><th>권장 서비스 이미지 태그</th></tr>
-</thead>
-<tbody>
-<tr><td>2.6.x</td><td><a href="https://github.com/milvus-io/milvus/releases/tag/v2.6.25">v2.6.25</a></td><td><code translate="no">v0.1.44</code> (임베디드)</td><td>해당 없음</td></tr>
-<tr><td>3.x</td><td><a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.3">v3.0.3</a></td><td><code translate="no">v0.1.46</code></td><td><code translate="no">v0.1.46</code></td></tr>
-</tbody>
-</table>
-<p>번들된 우드페커 라이브러리 업데이트를 포함한 최신 수정 사항을 적용하려면, <strong>선택한 Milvus 릴리스 시리즈의 최신 안정화 패치 릴리스로</strong> 업그레이드할 것을 권장합니다. 최신 릴리스의 경우 <a href="https://github.com/milvus-io/milvus/releases">Milvus 릴리스</a> 목록과 대상 릴리스의 <code translate="no">pkg/go.mod</code> 페이지를 확인하십시오. 위 표는 명시된 날짜에 이용 가능한 릴리스를 나타냅니다.</p>
-<p><strong>우드페커 서비스 모드의</strong> 경우, <strong>우드페커 v0.1.46 이상이 포함된 Milvus 3.0.3 이상을</strong> 권장합니다. 서비스 모드에서 Milvus를 업그레이드할 때는 별도로 배포된 우드페커 서버 이미지 또한 해당 권장 버전으로 업데이트해야 합니다.</p>
+    </button></h3><ul>
+<li><strong>Milvus 2.6.x, 임베디드 모드.</strong> v2.6.28 이상을 권장합니다. v2.6.28에 번들로 제공되는 우드페커 <code translate="no">v0.1.49</code> 은 오브젝트 스토리지에서 WAL 세그먼트 롤오버 중 발생하는 대기 시간을 줄이고, 압축 과정에서 읽기가 조기에 중단될 수 있는 리플레이 문제를 수정합니다. <a href="https://github.com/milvus-io/milvus/pull/55723">임베디드 WAL 수정 사항</a></li>
+<li><strong>Milvus 3.0.x, 서비스 모드.</strong> 우드페커 서버 이미지 <code translate="no">v0.1.50</code> 가 포함된 v3.0.7 이상을 권장합니다. 별도로 배포된 우드페커 스토리지 노드를 이 이미지로 업그레이드하여, 트렁케이션 후 정리(cleanup) 과정에서 버킷에서 WAL 객체가 삭제되도록 하십시오. <a href="https://github.com/zilliztech/woodpecker/releases/tag/v0.1.50">우드페커 v0.1.50 릴리스 노트</a></li>
+</ul>
+<p>사용 중인 Milvus 시리즈에서 최신 안정화 패치를 선택하십시오. 번들된 우드페커 버전을 확인하려면 <code translate="no">pkg/go.mod</code> 에서 해당 <a href="https://github.com/milvus-io/milvus/releases">Milvus 릴리스 태그를</a> 참조하십시오.</p>
 <p>업그레이드 절차에 대해서는 <a href="/docs/ko/upgrade_milvus_cluster-helm.md">‘Helm을 사용하여 Milvus 클러스터 업그레이드’</a>, <a href="/docs/ko/upgrade_milvus_cluster-operator.md">‘Milvus Operator를 사용하여 Milvus 클러스터 업그레이드’</a> 또는 <a href="/docs/ko/upgrade_milvus_standalone-docker.md">‘Docker Compose를 사용하여 Milvus 독립형 버전 업그레이드’를</a> 참조하십시오.</p>

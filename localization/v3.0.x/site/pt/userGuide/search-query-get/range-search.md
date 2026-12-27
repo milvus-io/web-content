@@ -3,9 +3,9 @@ id: range-search.md
 title: Pesquisa por intervalo
 summary: >-
   Uma pesquisa por intervalo melhora a relevância dos resultados da pesquisa,
-  restringindo a distância ou a pontuação das entidades apresentadas dentro de
-  um intervalo específico. Esta página ajuda-o a compreender o que é uma
-  pesquisa por intervalo e os procedimentos para a realizar.
+  restringindo a distância ou a pontuação das entidades apresentadas a um
+  intervalo específico. Esta página ajuda-o a compreender o que é uma pesquisa
+  por intervalo e os procedimentos para a realizar.
 ---
 <h1 id="Range-Search" class="common-anchor-header">Pesquisa por intervalo<button data-href="#Range-Search" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -38,7 +38,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Ao executar um pedido de Pesquisa por Intervalo, o Milvus utiliza os vetores mais semelhantes ao vetor de consulta, provenientes dos resultados da Pesquisa ANN, como centro, com o <strong>raio</strong> especificado no pedido de pesquisa como raio do círculo exterior e o <strong>range_filter</strong> como raio do círculo interior, para traçar dois círculos concêntricos. Serão devolvidos todos os vetores cujas pontuações de similaridade se enquadrem na região anular formada por estes dois círculos concêntricos. Aqui, o <strong>`range_filter`</strong> pode ser definido como <strong>0</strong>, indicando que serão devolvidas todas as entidades dentro da pontuação de similaridade (raio) especificada.</p>
+    </button></h2><p>Ao executar um pedido de Pesquisa por Intervalo, o Milvus utiliza os vetores mais semelhantes ao vetor de consulta, provenientes dos resultados da Pesquisa ANN, como centro, com o <strong>raio</strong> especificado no pedido de Pesquisa como raio do círculo exterior e o <strong>range_filter</strong> como raio do círculo interior, para traçar dois círculos concêntricos. Serão devolvidos todos os vetores cujas pontuações de similaridade se enquadrem na região anular formada por estes dois círculos concêntricos. Aqui, o <strong>`range_filter`</strong> pode ser definido como <strong>0</strong>, indicando que serão devolvidas todas as entidades dentro da pontuação de similaridade (raio) especificada.</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/range-search.png" alt="Range Search" class="doc-image" id="range-search" /> 
@@ -182,9 +182,9 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/index&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())

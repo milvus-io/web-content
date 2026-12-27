@@ -21,8 +21,8 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Le fonti di dati esterne spesso subiscono modifiche dopo la creazione di una raccolta esterna. Ad esempio, una tabella Lakehouse che memorizza già degli embedding potrebbe in seguito includere un nuovo campo scalare, come un punteggio, una categoria o un timestamp, che si desidera restituire nei risultati delle query o utilizzare nei filtri.</p>
-<p>Anziché ricreare la raccolta esterna o copiare i dati di origine in Milvus, aggiungere un campo Milvus che corrisponda al campo esistente nella fonte di dati esterna. Dopo aver aggiunto il campo, aggiornare la raccolta esterna in modo che il nuovo campo possa essere utilizzato nelle query e nelle ricerche.</p>
+    </button></h1><p>Le fonti di dati esterne spesso subiscono modifiche dopo la creazione di una raccolta esterna. Ad esempio, una tabella Lakehouse che già memorizza gli embedding potrebbe in seguito includere un nuovo campo scalare, come un punteggio, una categoria o un timestamp, che si desidera restituire nei risultati delle query o utilizzare nei filtri.</p>
+<p>Anziché ricreare la raccolta esterna o copiare i dati di origine in Milvus, aggiungere un campo Milvus che si mappi al campo esistente nella fonte di dati esterna. Dopo aver aggiunto il campo, aggiornare la raccolta esterna in modo che il nuovo campo possa essere utilizzato nelle query e nelle ricerche. È inoltre possibile aggiungere un sottocampo a un campo StructArray esistente per esporre una colonna figlia fornita dai dati di origine.</p>
 <h2 id="Limits" class="common-anchor-header">Limiti<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -40,10 +40,10 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><ul>
 <li>Le collezioni esterne attualmente supportano l’aggiunta di campi dopo la creazione. Altre modifiche allo schema, come l’eliminazione di campi, la ridenominazione di campi, la modifica dei tipi di dati dei campi, la modifica delle dimensioni dei vettori o la rimappatura di <code translate="no">external_field</code>, non sono supportate.</li>
-<li>È possibile aggiungere solo un campo già esistente nella fonte di dati esterna. Questa operazione mappa un campo esterno esistente a un campo di Milvus. Non crea un nuovo campo nella fonte di dati esterna né compila retroattivamente i dati della fonte.</li>
-<li>L’aggiunta di campi <code translate="no">SPARSE_FLOAT_VECTOR</code> a una raccolta esterna esistente non è supportata.</li>
-<li>L'aggiunta di campi StructArray a una raccolta esterna esistente è supportata solo nelle raccolte che utilizzano il formato <code translate="no">milvus-table</code>, a partire da Milvus 3.0.7. È possibile aggiungere un intero campo StructArray o aggiungere un sottocampo a un campo StructArray esistente. Il campo deve già esistere nello schema dello snapshot di origine. Le raccolte esterne in altri formati non supportano l’aggiunta di campi StructArray: definirli nello schema della raccolta al momento della creazione della stessa. Per ulteriori dettagli, consultare <a href="#Add-a-StructArray-field">Aggiungere un campo StructArray</a>.</li>
-<li>Per i campi StructArray esistenti, l’aggiunta di un sottocampo segue le stesse regole delle collezioni gestite: utilizzare il percorso <code translate="no">structArray[subfield]</code> come nome del campo, dichiarare il sottocampo come nullable e mapparlo all’elemento figlio di origine con lo stesso nome. La ridenominazione dei sottocampi non è supportata.</li>
+<li>È possibile aggiungere solo un campo supportato da una colonna nella fonte di dati esterna. Questa operazione mappa un campo esterno esistente a un campo Milvus. Non crea un nuovo campo nella fonte di dati esterna né esegue il backfill dei dati di origine. È possibile dichiarare il campo prima che i dati di origine forniscano la colonna: l’aggiornamento pubblica la mappatura solo dopo aver verificato che i file di origine contengano una colonna compatibile; in caso contrario, l’operazione fallisce.</li>
+<li>È possibile aggiungere un campo ` <code translate="no">SPARSE_FLOAT_VECTOR</code> ` come qualsiasi altro campo: dichiararlo `nullable`, mapparlo alla colonna di origine con ` <code translate="no">external_field</code>` e aggiornare la collezione. Non è possibile aggiungere un campo `sparse` che funge da output di una funzione BM25, poiché le collezioni esterne non supportano i campi di output delle funzioni.</li>
+<li>L’aggiunta di un intero campo `StructArray` a una raccolta esterna esistente è supportata solo nelle raccolte che utilizzano il formato ` <code translate="no">milvus-table</code> `, a partire da Milvus 3.0.7. Non è necessario che il campo esista già nello snapshot di origine: è possibile dichiararlo prima dei dati di origine e l’aggiornamento lo assocerà alla colonna di origine e convaliderà i file di origine. Le collezioni esterne in altri formati non supportano l’aggiunta di un intero campo StructArray: definirlo nello schema della collezione al momento della creazione della stessa. Per ulteriori dettagli, consultare <a href="#Add-a-whole-StructArray-field">Aggiungere un intero campo StructArray</a>.</li>
+<li>A partire da Milvus 3.0.8, le collezioni esterne che utilizzano i formati <code translate="no">parquet</code>, <code translate="no">lance-table</code>, <code translate="no">vortex</code> o <code translate="no">iceberg-table</code> supportano anche l’aggiunta di un sottocampo a un campo StructArray esistente (<code translate="no">milvus-table</code> supporta questa funzionalità già da Milvus 3.0.7). L’aggiunta di un sottocampo segue le stesse regole delle collezioni gestite: utilizzare il percorso <code translate="no">structArray[subfield]</code> come nome del campo, dichiarare il sottocampo come nullable e mapparlo all’elemento figlio di origine con lo stesso nome. La ridenominazione dei sottocampi non è supportata. Per ulteriori dettagli, consultare <a href="#Add-a-subfield-to-an-existing-StructArray-field">Aggiungere un sottocampo a un campo StructArray esistente</a>.</li>
 </ul>
 <h2 id="Add-a-field" class="common-anchor-header">Aggiungere un campo<button data-href="#Add-a-field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -60,7 +60,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Prima di aggiungere un campo a una collezione esterna, verificare che il campo esista già nell’origine dati esterna. Quindi chiamare ` <code translate="no">add_collection_field()</code> ` per esporre quel campo in Milvus impostando ` <code translate="no">external_field</code> ` sul nome del campo nell’origine dati esterna. Impostare ` <code translate="no">data_type</code> ` sul tipo di dati Milvus che corrisponde al campo nell’origine dati esterna. Ad esempio, se il campo mappato memorizza valori a doppia precisione, utilizzare ` <code translate="no">DataType.DOUBLE</code>`.</p>
+    </button></h2><p>Prima di aggiungere un campo a una collezione esterna, verificare che il campo esista già nella fonte di dati esterna. Quindi chiamare ` <code translate="no">add_collection_field()</code> ` per esporre quel campo in Milvus impostando ` <code translate="no">external_field</code> ` sul nome del campo nella fonte di dati esterna. Impostare ` <code translate="no">data_type</code> ` sul tipo di dati Milvus che corrisponde al campo nella fonte di dati esterna. Ad esempio, se il campo mappato memorizza valori a doppia precisione, utilizzare ` <code translate="no">DataType.DOUBLE</code>`.</p>
 <p>A differenza delle raccolte gestite, i valori del campo aggiunto vengono letti dalla fonte di dati esterna dopo l’aggiornamento della raccolta esterna.</p>
 <h3 id="Add-a-scalar-field" class="common-anchor-header">Aggiungere un campo scalare<button data-href="#Add-a-scalar-field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -394,13 +394,28 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>In una collezione esterna di tipo « <code translate="no">milvus-table</code> », a partire dalla versione 3.0.7 di Milvus è possibile aggiungere campi StructArray dopo la creazione. Sono disponibili due operazioni:</p>
+    </button></h2><p>È possibile estendere lo schema StructArray di una collezione esterna dopo la creazione in due modi, a seconda del formato di origine:</p>
 <ul>
-<li><strong>Aggiungere un intero campo StructArray</strong> mappandolo a un campo StructArray nello schema dello snapshot di origine tramite <code translate="no">external_field</code>.</li>
-<li><strong>Aggiungere un sottocampo a un campo StructArray esistente</strong> utilizzando il percorso <code translate="no">structArray[subfield]</code> come nome del campo. Il sottocampo viene mappato all’elemento figlio di origine con lo stesso nome e deve essere nullabile.</li>
+<li><strong>Aggiungere un intero campo StructArray</strong> mappandolo a un campo StructArray nello schema dello snapshot di origine tramite <code translate="no">external_field</code>. Questa operazione è supportata solo nelle collezioni esterne <code translate="no">milvus-table</code>, a partire da Milvus 3.0.7.</li>
+<li><strong>Aggiungere un sottocampo a un campo StructArray esistente</strong> utilizzando il percorso <code translate="no">structArray[subfield]</code> come nome del campo. Il sottocampo viene mappato all’elemento figlio di origine con lo stesso nome e deve essere nullabile. A partire da Milvus 3.0.8, questa funzionalità è supportata nelle collezioni esterne che utilizzano i formati <code translate="no">parquet</code>, <code translate="no">lance-table</code>, <code translate="no">vortex</code> o <code translate="no">iceberg-table</code>, oltre a <code translate="no">milvus-table</code>.</li>
 </ul>
-<p>Il campo che si aggiunge deve già esistere nello schema dello snapshot di origine. Dopo aver aggiunto il campo, aggiornare la raccolta esterna, quindi rilasciarla e ricaricarla, come descritto sopra.</p>
-<p>L'esempio seguente aggiunge un intero campo StructArray denominato <code translate="no">extra</code> che si mappa al campo <code translate="no">extra</code> nello snapshot di origine.</p>
+<h3 id="Add-a-whole-StructArray-field" class="common-anchor-header">Aggiungere un intero campo StructArray<button data-href="#Add-a-whole-StructArray-field" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>In una raccolta esterna di tipo « <code translate="no">milvus-table</code> », a partire dalla versione 3.0.7 di Milvus è possibile aggiungere un intero campo StructArray dopo la creazione, mappandolo a un campo StructArray nello schema dello snapshot di origine tramite <code translate="no">external_field</code>. Non è necessario che il campo esista già nello snapshot di origine: è possibile dichiararlo prima dei dati di origine. Al momento dell’aggiornamento, il processo associa il campo alla colonna di origine e convalida i file di origine; se lo snapshot di origine non fornisce ancora la colonna, il processo di aggiornamento fallisce e la revisione precedente rimane attiva. Dopo aver aggiunto il campo, aggiornare la raccolta esterna, rilasciarla e ricaricarla, come descritto sopra.</p>
+<p>L'esempio seguente aggiunge un intero campo StructArray denominato ` <code translate="no">extra</code> ` che viene mappato al campo ` <code translate="no">extra</code> ` nello snapshot di origine.</p>
 <div class="multipleCode">
    <a href="#bash">cURL</a>
 </div>
@@ -422,7 +437,24 @@ curl --request POST \
     }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>L'esempio seguente aggiunge un sottocampo denominato " <code translate="no">tag</code> " al campo StructArray esistente " <code translate="no">metadata</code> ".</p>
+<h3 id="Add-a-subfield-to-an-existing-StructArray-field" class="common-anchor-header">Aggiunta di un sottocampo a un campo StructArray esistente<button data-href="#Add-a-subfield-to-an-existing-StructArray-field" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>A partire da Milvus 3.0.8, le collezioni esterne basate su sorgenti Parquet, Lance, Vortex e Iceberg supportano l'aggiunta di un sottocampo a un campo StructArray già presente nello schema della collezione. Il formato <code translate="no">milvus-table</code> supporta questa funzionalità già da Milvus 3.0.7.</p>
+<p>Come nelle collezioni gestite, chiamare ` <code translate="no">add_collection_field()</code> ` specificando il percorso ` <code translate="no">structArray[subfield]</code> ` come nome del campo e dichiarare il sottocampo come nullabile. Il sottocampo legge il figlio della sorgente con lo stesso nome sotto la colonna della sorgente mappata del campo StructArray padre. Nelle collezioni esterne che utilizzano un formato diverso da ` <code translate="no">milvus-table</code>`, impostare ` <code translate="no">external_field</code> ` sul nuovo sottocampo specificando il nome della colonna figlia o il suo percorso completo ` <code translate="no">parent_external_field[child]</code>`. Anche l’omissione di ` <code translate="no">external_field</code> ` risolve la mappatura al figlio con lo stesso nome della colonna sorgente del campo padre. La ridenominazione dei sottocampi non è supportata. Nell’API RESTful, utilizzare ` <code translate="no">POST /v2/vectordb/collections/fields/add</code> ` con lo stesso percorso tra parentesi del nome del campo (ad es. ` <code translate="no">metadata[tag]</code>`) e impostare ` <code translate="no">externalField</code> ` sulla colonna figlio sorgente. La richiesta RESTful non dispone delle funzionalità di comodità dell’SDK, pertanto è necessario dichiarare esplicitamente il tipo del sottocampo: impostare <code translate="no">dataType</code> su <code translate="no">Array</code> con <code translate="no">elementDataType</code> impostato sul tipo di dati del campo figlio (ad es. <code translate="no">VarChar</code>) e impostare <code translate="no">elementNullable</code> su <code translate="no">true</code> oltre a <code translate="no">nullable</code> — il server rifiuta il sottocampo a meno che non siano impostati entrambi i flag di nullabilità.</p>
+<p>In una raccolta esterna <code translate="no">milvus-table</code>, il sottocampo non deve necessariamente esistere ancora nello snapshot di origine: è possibile dichiararlo prima dei dati di origine e l’aggiornamento lo associa al figlio di origine e convalida i file di origine, generando un errore se l’origine non fornisce la colonna figlio. L’esempio seguente aggiunge un sottocampo <code translate="no">tag</code> al campo StructArray esistente <code translate="no">metadata</code>.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
 </div>
@@ -434,4 +466,27 @@ curl --request POST \
     nullable=<span class="hljs-literal">True</span>,
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>Per i formati " <code translate="no">external_source</code> " diversi da " <code translate="no">milvus-table</code>", l'aggiunta di campi o sottocampi StructArray a una raccolta esterna esistente non è supportata. Definire i campi StructArray nello schema della raccolta al momento della creazione della stessa. Per ulteriori dettagli, vedere <a href="/docs/it/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">Utilizzo di un campo StructArray in una raccolta esterna</a>.</p>
+<p>Dopo aver aggiunto il sottocampo, aggiornare la raccolta esterna, quindi rilasciarla e ricaricarla, come descritto sopra.</p>
+<p>Nelle collezioni esterne che utilizzano altri formati, la colonna figlia può arrivare in un secondo momento con un aggiornamento della sorgente: la modifica dello schema va a buon fine anche se la sorgente non fornisce ancora la colonna. L'esempio seguente aggiunge un sottocampo ` <code translate="no">tag</code> ` di tipo ` <code translate="no">VARCHAR</code> `, che può assumere il valore `null`, al campo ` <code translate="no">metadata</code> ` di tipo `StructArray` esistente di una collezione esterna supportata da una sorgente Parquet.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+</div>
+<pre><code translate="no" class="language-python">client.add_collection_field(
+    collection_name=<span class="hljs-string">&quot;product_embeddings&quot;</span>,
+    field_name=<span class="hljs-string">&quot;metadata[tag]&quot;</span>,
+    data_type=DataType.VARCHAR,
+    max_length=<span class="hljs-number">64</span>,
+    nullable=<span class="hljs-literal">True</span>,
+<span class="highlighted-wrapper-line">    external_field=<span class="hljs-string">&quot;tag&quot;</span>,</span>
+)
+<button class="copy-code-btn"></button></code></pre>
+<p>In questo caso, ` <code translate="no">metadata[tag]</code> ` è il percorso del sottocampo Milvus e ` <code translate="no">external_field=&quot;tag&quot;</code> ` lo mappa alla colonna figlia ` <code translate="no">tag</code> ` sotto la colonna di origine a cui è mappato il campo StructArray ` <code translate="no">metadata</code> `. Se il campo padre è mappato a una colonna di origine rinominata, come <code translate="no">doc_meta</code>, la mappatura si risolve in <code translate="no">doc_meta[tag]</code> e la fonte deve fornire <code translate="no">tag</code> sotto <code translate="no">doc_meta</code>. Finché un aggiornamento riuscito non pubblica la nuova mappatura, le query e le ricerche che fanno riferimento a <code translate="no">metadata[tag]</code> falliscono con un errore che richiede di aggiornare la raccolta esterna e ricaricarla, mentre i sottocampi esistenti di <code translate="no">metadata</code> continuano a funzionare.</p>
+<p>Rendere il nuovo sottocampo interrogabile come segue:</p>
+<ol>
+<li>Aggiornare la raccolta esterna come descritto sopra. Prima di pubblicare una nuova revisione, l’aggiornamento verifica la conformità di ogni file sorgente rispetto allo schema StructArray. Se un file sorgente non contiene la colonna figlia, o se il suo tipo di dati è incompatibile con il sottocampo dichiarato, l’operazione di aggiornamento fallisce e ne segnala il motivo; la revisione precedente rimane attiva: i sottocampi esistenti continuano a funzionare ed è possibile correggere i dati sorgente ed eseguire nuovamente l’aggiornamento. Quando i file sorgente di un segmento conservato contengono già la colonna figlia, l’aggiornamento aggiorna solo i collegamenti dei campi di quel segmento.</li>
+<li>Rilasciare e ricaricare la raccolta, se è caricata, come descritto sopra, in modo che la revisione aggiornata diventi visibile.</li>
+</ol>
+<div class="alert note">
+<p>Se si intende eseguire una ricerca vettoriale su un sottocampo vettoriale, come ad esempio un sottocampo di tipo “ <code translate="no">ArrayOfVector</code> ”, creare un indice per esso dopo che l’aggiornamento è andato a buon fine e prima di ricaricare la raccolta.</p>
+</div>
+<p>Per le raccolte esterne di tipo <code translate="no">parquet</code>, <code translate="no">lance-table</code>, <code translate="no">vortex</code> e <code translate="no">iceberg-table</code>, l’aggiunta di un intero campo StructArray non è ancora supportata: definire il campo StructArray nello schema della raccolta al momento della creazione della stessa. Per ulteriori dettagli, consultare <a href="/docs/it/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">Utilizzo di un campo StructArray in una raccolta esterna</a>.</p>

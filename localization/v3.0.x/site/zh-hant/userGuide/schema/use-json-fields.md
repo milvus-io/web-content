@@ -2,8 +2,8 @@
 id: use-json-fields.md
 title: JSON 欄位
 summary: >-
-  Milvus 允許您使用 JSON 資料型別，在單一欄位內儲存並建立結構化資料的索引。這不僅能支援包含嵌套屬性的彈性資料結構，同時仍可透過 JSON
-  索引進行高效的篩選。
+  Milvus 允許您使用 JSON 資料型別，在單一欄位中儲存並建立結構化資料的索引。這不僅能支援包含嵌套屬性的彈性資料結構，同時仍可透過 JSON
+  索引進行高效篩選。
 ---
 <h1 id="JSON-Field" class="common-anchor-header">JSON 欄位<button data-href="#JSON-Field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -20,8 +20,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus 允許您使用 `<code translate="no">JSON</code> ` 資料型別，在單一欄位中儲存並建立結構化資料的索引。這不僅能支援包含嵌套屬性的彈性資料結構，同時仍可透過 JSON 索引進行高效的篩選。</p>
-<h2 id="What-is-a-JSON-field" class="common-anchor-header">什麼是 JSON 欄位？<button data-href="#What-is-a-JSON-field" class="anchor-icon" translate="no">
+    </button></h1><p>Milvus 允許您使用 `<code translate="no">JSON</code> ` 資料型別，在單一欄位中儲存並建立結構化資料的索引。這不僅能支援包含嵌套屬性的彈性資料結構，同時仍可透過 JSON 索引進行高效篩選。</p>
+<h2 id="What-is-a-JSON-field" class="common-anchor-header">何謂 JSON 欄位？<button data-href="#What-is-a-JSON-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -82,7 +82,7 @@ summary: >-
 <ul>
 <li><p>主鍵（<code translate="no">product_id</code> ）</p></li>
 <li><p>一個 `<code translate="no">vector</code> ` 欄位（每個集合皆為必填）</p></li>
-<li><p>類型為 `<code translate="no">JSON</code>` 的 `<code translate="no">metadata</code> ` 欄位，可用於儲存結構化資料，例如平面值、陣列或嵌套物件</p></li>
+<li><p>一個類型為 `<code translate="no">JSON</code>` 的 `<code translate="no">metadata</code> ` 欄位，可用於儲存結構化資料，例如平面值、陣列或嵌套物件</p></li>
 </ul>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -176,8 +176,8 @@ client.createCollection(requestCreate);
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
     <span class="hljs-string">&quot;context&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -277,7 +277,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>建立集合後，請在「<code translate="no">metadata</code> 」JSON 欄位中插入包含結構化 JSON 物件的實體。</p>
+    </button></h2><p>建立集合後，請將包含結構化 JSON 物件的實體插入至「<code translate="no">metadata</code> 」JSON 欄位中。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -438,7 +438,7 @@ curl --request POST \
 }&quot;</span>
 
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Index-values-inside-the-JSON-field" class="common-anchor-header">索引 JSON 欄位內的值<button data-href="#Index-values-inside-the-JSON-field" class="anchor-icon" translate="no">
+<h2 id="Index-values-inside-the-JSON-field" class="common-anchor-header">對 JSON 欄位內的值進行索引<button data-href="#Index-values-inside-the-JSON-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -474,7 +474,7 @@ curl --request POST \
       </svg>
     </button></h3><p>要建立 JSON 路徑索引，請指定：</p>
 <ul>
-<li><p><strong>JSON 路徑</strong>(<code translate="no">json_path</code>)：您要建立索引的 JSON 物件中，該金鑰或嵌套欄位的路徑。</p>
+<li><p><strong>JSON 路徑</strong>(<code translate="no">json_path</code>)：您要建立索引的 JSON 物件中，該鍵或嵌套欄位的路徑。</p>
 <ul>
 <li><p>範例：</p>
 <ul>
@@ -485,7 +485,7 @@ curl --request POST \
 </ul></li>
 <li><p><strong>JSON 轉換類型</strong>(<code translate="no">json_cast_type</code>)：Milvus 在解析及索引指定路徑下的值時應使用的資料類型。</p>
 <ul>
-<li><p>此類型必須與正在建立索引的欄位之實際資料類型相符。若您希望在建立索引時將資料類型轉換為其他類型，請考慮<a href="/docs/zh-hant/use-json-fields.md#Use-JSON-cast-functions-for-type-conversion--Milvus-2514">使用轉換函式</a>。</p></li>
+<li><p>此類型必須與正在建立索引的欄位之實際資料類型相符。若您希望在建立索引時將資料類型轉換為其他類型，請考慮<a href="/docs/zh-hant/use-json-fields.md#Use-JSON-cast-functions-for-type-conversion--Milvus-2514">使用型別轉換函式</a>。</p></li>
 <li><p>完整清單請參閱<a href="/docs/zh-hant/use-json-fields.md#Supported-JSON-cast-types">下方</a>。</p></li>
 </ul></li>
 </ul>
@@ -530,7 +530,7 @@ curl --request POST \
 <div class="alert note">
 <p>為確保最佳索引效能，陣列應包含同類型元素。如需更多資訊，請參閱「<a href="/docs/zh-hant/array_data_type.md">陣列欄位</a>」。</p>
 </div>
-<h4 id="Example-Create-JSON-path-indexes" class="common-anchor-header">範例：建立 JSON 路徑索引</h4><p>以下範例採用我們在簡介中提到的 `<code translate="no">metadata</code> ` JSON 結構，展示如何針對不同的 JSON 路徑建立索引：</p>
+<h4 id="Example-Create-JSON-path-indexes" class="common-anchor-header">範例：建立 JSON 路徑索引</h4><p>以下範例採用我們在介紹中提到的 `<code translate="no">metadata</code> ` JSON 結構，展示如何針對不同的 JSON 路徑建立索引：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -609,13 +609,14 @@ indexParams.add(IndexParam.builder()
 
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
-jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;category&quot;]`</span>)
-    .WithIndexName(<span class="hljs-string">&quot;category_index&quot;</span>)
-jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;array_varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;tags&quot;]`</span>)
-    .WithIndexName(<span class="hljs-string">&quot;tags_array_index&quot;</span>)
+jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;category&quot;]`</span>).
+    WithIndexName(<span class="hljs-string">&quot;category_index&quot;</span>)
+jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;array_varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;tags&quot;]`</span>).
+    WithIndexName(<span class="hljs-string">&quot;tags_array_index&quot;</span>)
 
 indexOpt1 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;product_catalog&quot;</span>, <span class="hljs-string">&quot;metadata&quot;</span>, jsonIndex1)
 indexOpt2 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;product_catalog&quot;</span>, <span class="hljs-string">&quot;metadata&quot;</span>, jsonIndex2)
@@ -641,7 +642,7 @@ indexOpt2 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;p
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h4 id="Use-JSON-cast-functions-for-type-conversion" class="common-anchor-header">使用 JSON 轉換函式進行類型轉換<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.5.14+</span></h4><p>若您的 JSON 欄位鍵所包含的值格式不正確（例如：以字串形式儲存的數字），您可以使用轉換函式在建立索引時將值轉換為正確格式。</p>
+<h4 id="Use-JSON-cast-functions-for-type-conversion" class="common-anchor-header">使用 JSON 型別轉換函式進行型別轉換<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.5.14+</span></h4><p>若您的 JSON 欄位鍵所包含的值格式不正確（例如：以字串形式儲存的數字），您可以使用轉換函式在建立索引時將值轉換為正確格式。</p>
 <h5 id="Supported-cast-functions" class="common-anchor-header">支援的轉換函式</h5><p>轉換函式不區分大小寫。支援以下類型：</p>
 <table>
    <tr>
@@ -737,7 +738,7 @@ indexOpt3 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;p
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>定義索引參數後，您可以透過 `<code translate="no">create_index()</code>` 將其套用至集合：</p>
+    </button></h3><p>定義索引參數後，您可以使用 `<code translate="no">create_index()</code>` 將其套用至集合：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -846,7 +847,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <li><p>您已針對每個向量欄位建立索引。</p></li>
 <li><p>該集合已載入至記憶體中。</p></li>
 </ul>
-<p>如需支援的運算子與運算式的完整清單，請參閱<a href="/docs/zh-hant/json-operators.md">JSON 運算子</a>。</p>
+<p>有關受支援運算子與運算式的完整清單，請參閱<a href="/docs/zh-hant/json-operators.md">JSON 運算子</a>。</p>
 <h2 id="Pull-it-all-together" class="common-anchor-header">綜合應用<button data-href="#Pull-it-all-together" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -870,7 +871,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <li><p><strong>載入集合</strong></p>
 <p>請參閱《<a href="/docs/zh-hant/load-and-release.md">載入與釋放</a>》</p></li>
 <li><p><strong>使用 JSON 路徑篩選器進行搜尋或查詢</strong></p>
-<p>請參閱「<a href="/docs/zh-hant/filtered-search.md">篩選搜尋</a>與<a href="/docs/zh-hant/json-operators.md">JSON 運算子</a>」</p></li>
+<p>請參閱《<a href="/docs/zh-hant/filtered-search.md">篩選搜尋</a>與<a href="/docs/zh-hant/json-operators.md">JSON 運算子</a>》</p></li>
 </ul>
 <h2 id="FAQ" class="common-anchor-header">常見問題<button data-href="#FAQ" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -887,7 +888,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="What-are-the-differences-between-a-JSON-field-and-the-dynamic-field" class="common-anchor-header">JSON 欄位與動態欄位有何差異？<button data-href="#What-are-the-differences-between-a-JSON-field-and-the-dynamic-field" class="anchor-icon" translate="no">
+    </button></h2><h3 id="What-are-the-differences-between-a-JSON-field-and-the-dynamic-field" class="common-anchor-header">JSON 欄位與動態欄位有何區別？<button data-href="#What-are-the-differences-between-a-JSON-field-and-the-dynamic-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -941,7 +942,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
       </svg>
     </button></h3><p>不，JSON 欄位不支援預設值。不過，您可以在定義欄位時設定 `<code translate="no">nullable=True</code> `，以允許空值。</p>
 <p>詳情請參閱「<a href="/docs/zh-hant/nullable-and-default.md">可為空與預設值</a>」。</p>
-<h3 id="Are-there-any-naming-conventions-for-JSON-field-keys" class="common-anchor-header">JSON 欄位金鑰是否有命名規範？<button data-href="#Are-there-any-naming-conventions-for-JSON-field-keys" class="anchor-icon" translate="no">
+<h3 id="Are-there-any-naming-conventions-for-JSON-field-keys" class="common-anchor-header">JSON 欄位鍵名是否有命名規範？<button data-href="#Are-there-any-naming-conventions-for-JSON-field-keys" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -977,7 +978,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Milvus 會將字串值精確儲存為其出現在 JSON 輸入中的原始樣式——不會進行語義轉換。引號使用不當的字串可能會導致解析時發生錯誤。</p>
+    </button></h3><p>Milvus 會將字串值精確儲存為其出現在 JSON 輸入中的原樣——不會進行語義轉換。引號使用不當的字串可能會導致解析時發生錯誤。</p>
 <p><strong>有效字串的範例</strong>：</p>
 <pre><code translate="no" class="language-plaintext">&quot;a\&quot;b&quot;, &quot;a&#x27;b&quot;, &quot;a\\b&quot;
 <button class="copy-code-btn"></button></code></pre>
@@ -1039,7 +1040,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>不可以，每個 JSON 路徑<strong>僅</strong>支援<strong>一個索引</strong>。您必須選擇一個與您的資料相符的「<code translate="no">json_cast_type</code> 」。系統不支援在同一路徑上建立多個具有不同轉換類型的索引。</p>
+    </button></h3><p>不可以，每個 JSON 路徑<strong>僅</strong>支援<strong>一個索引</strong>。您必須選擇一個與您的資料相符的單一「<code translate="no">json_cast_type</code> 」。系統不支援在同一路徑上建立多個具有不同轉換類型的索引。</p>
 <h3 id="What-if-values-on-a-JSON-path-have-inconsistent-types" class="common-anchor-header">若 JSON 路徑上的值類型不一致，會如何？<button data-href="#What-if-values-on-a-JSON-path-have-inconsistent-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1055,8 +1056,8 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>實體間的類型不一致可能會導致<strong>部分索引</strong>。例如，若<code translate="no">metadata[&quot;price&quot;]</code> 同時以數字（<code translate="no">99.99</code> ）和字串（<code translate="no">&quot;99.99&quot;</code> ）形式儲存，而索引定義為<code translate="no">json_cast_type=&quot;double&quot;</code> ，則僅會對數值進行索引。字串形式的條目將被跳過，且不會出現在篩選結果中。</p>
-<h3 id="Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="common-anchor-header">我能否使用與索引轉換類型不同的類型來設定篩選條件？<button data-href="#Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="anchor-icon" translate="no">
+    </button></h3><p>實體間的類型不一致可能會導致<strong>部分索引</strong>。例如，若<code translate="no">metadata[&quot;price&quot;]</code> 同時以數字（<code translate="no">99.99</code> ）和字串（<code translate="no">&quot;99.99&quot;</code> ）形式儲存，且索引定義為<code translate="no">json_cast_type=&quot;double&quot;</code> ，則僅會對數值進行索引。字串形式的條目將被跳過，且不會出現在篩選結果中。</p>
+<h3 id="Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="common-anchor-header">我可以使用與索引轉換類型不同的類型來建立篩選器嗎？<button data-href="#Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

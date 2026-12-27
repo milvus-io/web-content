@@ -173,7 +173,7 @@ ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>All code samples on this page are in PyMilvus 3.0.4. Upgrade your PyMilvus installation before running them.</p>
+<p>All code samples on this page are in PyMilvus 3.0.5. Upgrade your PyMilvus installation before running them.</p>
 </div>
 <ol>
 <li><p>Create a resource group.</p>
@@ -246,9 +246,7 @@ expected_num_nodes_in_rg = <span class="hljs-number">1</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>Load collections and partitions to a resource group.</p>
 <p>Once there are query nodes in a resource group, you can load collections to this resource group. The following snippet assumes that a collection named <code translate="no">demo</code> already exists.</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Collection
-
-collection_name = <span class="hljs-string">&quot;demo&quot;</span>
+<pre><code translate="no" class="language-python">collection_name = <span class="hljs-string">&quot;demo&quot;</span>
 
 <span class="hljs-comment"># Milvus loads the collection to the default resource group.</span>
 milvus_client.load_collection(collection_name, replica_number=<span class="hljs-number">2</span>)
@@ -256,7 +254,7 @@ milvus_client.load_collection(collection_name, replica_number=<span class="hljs-
 <span class="hljs-comment"># Or, you can ask Milvus load the collection to the desired resource group.</span>
 <span class="hljs-comment"># make sure that query nodes num should be greater or equal to replica_number</span>
 resource_groups = [<span class="hljs-string">&#x27;rg&#x27;</span>]
-milvus_client.load_collection(replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups) 
+milvus_client.load_collection(collection_name, replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups)
 <button class="copy-code-btn"></button></code></pre>
 <p>Also, you can just load a partition into a resource group and have its replicas distributed among several resource groups. The following assumes that a collection named <code translate="no">Books</code> already exists and it has a partition named <code translate="no">Novels</code>.</p>
 <pre><code translate="no" class="language-python">collection = <span class="hljs-string">&quot;Books&quot;</span>
@@ -316,6 +314,9 @@ except Exception:
       </svg>
     </button></h2><p>Currently, Milvus cannot independently scale in and out in cloud-native environments. However, by using the <strong>Declarative Resource Group API</strong> in conjunction with container orchestration, Milvus can easily achieve resource isolation and management for QueryNodes.
 Here is a good practice for managing QueryNodes in a cloud environment:</p>
+<div class="alert note">
+<p>If a loaded collection needs a different replica count or different host resource groups, call <code translate="no">alter_collection_properties()</code> with <code translate="no">collection.replica.number</code> and <code translate="no">collection.resource_groups</code> — Milvus resizes and redistributes the replicas in place while the collection keeps serving queries. Re-calling <code translate="no">load_collection()</code> to apply the new settings re-runs the entire load process, putting the collection back into the <strong>Loading</strong> state and interrupting the queries in progress. For details, refer to <a href="https://milvus.io/api-reference/pymilvus/v3.0.x/MilvusClient/Collections/alter_collection_properties.md">alter_collection_properties()</a>.</p>
+</div>
 <ol>
 <li><p>By default, Milvus creates a <strong>__default_resource_group</strong>. This resource group cannot be deleted and also serves as the default loading resource group for all collections and redundant QueryNodes are always assigned to it. Therefore, we can create a pending resource group to hold unusing QueryNode resources, preventing QueryNode resources from being occupied by the <strong>__default_resource_group</strong>.</p>
 <p>Additionally, if we strictly enforce the constraint <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code>, we can precisely control the assignment of QueryNodes in the cluster. Let’s assume there is currently only one QueryNode in the cluster and initialize the cluster.

@@ -19,7 +19,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>範囲検索は、返されるエンティティの距離やスコアを特定の範囲内に制限することで、検索結果の関連性を高めます。このページでは、範囲検索とは何か、および範囲検索を実行する手順について解説します。</p>
+    </button></h1><p>範囲検索は、検索結果として返されるエンティティの距離やスコアを特定の範囲内に制限することで、検索結果の関連性を高めます。このページでは、範囲検索とは何か、および範囲検索を実行する手順について解説します。</p>
 <h2 id="Overview" class="common-anchor-header">概要<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -35,7 +35,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>範囲検索リクエストを実行する際、MilvusはANN検索の結果からクエリベクトルに最も類似したベクトルを中心とし、検索リクエストで指定された<strong>半径</strong>を外側の円の半径、<strong>range_filterを</strong>内側の円の半径として、2つの同心円を描画します。 これら2つの同心円によって形成される環状領域内に類似度スコアが収まるすべてのベクトルが返されます。ここで、`<strong>range_filter</strong>`<strong>を0に</strong>設定すると、指定された類似度スコア（半径）内のすべてのエンティティが返されることを意味します。</p>
+    </button></h2><p>範囲検索リクエストを実行する際、MilvusはANN検索の結果からクエリベクトルに最も類似したベクトルを中心とし、検索リクエストで指定された<strong>半径</strong>を外側の円の半径として、<strong>range_filterを</strong>内側の円の半径として、2つの同心円を描画します。 これら2つの同心円によって形成される環状領域内に類似度スコアが収まるすべてのベクトルが返されます。ここで、<strong>range_filterを</strong> <strong>0に</strong>設定すると、指定された類似度スコア（半径）内のすべてのエンティティが返されることを意味します。</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/range-search.png" alt="Range Search" class="doc-image" id="range-search" /> 
@@ -46,7 +46,7 @@ summary: >-
 <ul>
 <li><p>指定されたメトリックタイプ（<strong>COSINE</strong>）を使用して、クエリベクトルに最も類似したすべてのベクトル埋め込みを検索します。</p></li>
 <li><p>クエリベクトルまでの<strong>距離</strong>または<strong>スコア</strong>が、<strong>radius</strong>および<strong>range_filter</strong>パラメータで指定された範囲内にあるベクトル埋め込みをフィルタリングします。</p></li>
-<li><p>フィルタリングされたエンティティの中から<strong>上位K</strong>件を返します。</p></li>
+<li><p>フィルタリングされたエンティティの中から、<strong>上位K</strong>件を返します。</p></li>
 </ul>
 <p><strong>radius</strong>および<strong>range_filter</strong>の設定方法は、検索のメトリックタイプによって異なります。以下の表に、各メトリックタイプにおけるこれら2つのパラメータの設定要件を示します。</p>
 <table>
@@ -58,7 +58,7 @@ summary: >-
    <tr>
      <td><p><code translate="no">L2</code></p></td>
      <td><p>L2 距離が小さいほど、類似度が高いことを示します。</p></td>
-     <td><p>最も類似性の高いベクトル埋め込みを無視するには、以下の条件を満たすようにしてください。</p><p><code translate="no">range_filter</code> &lt;= 距離 &lt;<code translate="no">radius</code></p></td>
+     <td><p>最も類似性の高いベクトル埋め込みを無視するには、以下の条件を満たすようにしてください。</p><p><code translate="no">range_filter</code> &lt;= distance &lt;<code translate="no">radius</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">IP</code></p></td>
@@ -72,13 +72,13 @@ summary: >-
    </tr>
    <tr>
      <td><p><code translate="no">JACCARD</code></p></td>
-     <td><p>ジャッカード距離が小さいほど、類似度が高いことを示します。</p></td>
+     <td><p>ジャカード距離が小さいほど、類似度が高いことを示します。</p></td>
      <td><p>最も類似性の高いベクトル埋め込みを無視するには、次の条件を満たすようにしてください。&lt; 距離 &lt;=</p><p><code translate="no">range_filter</code> &lt;= 距離 &lt;<code translate="no">radius</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">HAMMING</code></p></td>
      <td><p>ハミング距離が小さいほど、類似度が高いことを示します。</p></td>
-     <td><p>最も類似性の高いベクトル埋め込みを無視するには、次の条件を満たすようにしてください。&lt;= 距離 &lt;ハミング距離が小さいほど、類似度が高いことを示します。</p><p><code translate="no">range_filter</code> &lt;= 距離 &lt;<code translate="no">radius</code></p></td>
+     <td><p>最も類似性の高いベクトル埋め込みを無視するには、次の条件を満たすようにしてください。&lt;= 距離 &lt;</p><p><code translate="no">range_filter</code> &lt;= 距離 &lt;<code translate="no">radius</code></p></td>
    </tr>
 </table>
 <h2 id="Examples" class="common-anchor-header">例<button data-href="#Examples" class="anchor-icon" translate="no">
@@ -97,7 +97,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>このセクションでは、範囲検索の実行方法について説明します。以下のコードスニペットの検索リクエストにはメトリックタイプが指定されていないため、デフォルトのメトリックタイプ<strong>であるCOSINEが</strong>適用されます。この場合、<strong>半径の</strong>値が<strong>range_filterの</strong>値よりも小さくなるようにしてください。</p>
-<p>以下のコードスニペットでは、<code translate="no">radius</code> を<code translate="no">0.4</code> に、<code translate="no">range_filter</code> を<code translate="no">0.6</code> に設定します。これにより、クエリベクトルに対する距離またはスコア<strong>が0.4</strong>から<strong>0.6の</strong>範囲内にあるすべてのエンティティがMilvusから返されます。</p>
+<p>以下のコードスニペットでは、<code translate="no">radius</code> を<code translate="no">0.4</code> に、<code translate="no">range_filter</code> を<code translate="no">0.6</code> に設定します。これにより、クエリベクトルまでの距離またはスコア<strong>が0.4</strong>から<strong>0.6の</strong>範囲内にあるすべてのエンティティがMilvusから返されます。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -179,9 +179,9 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/index&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -354,5 +354,5 @@ curl --request POST \
 <span class="hljs-comment"># {&quot;code&quot;:0,&quot;cost&quot;:0,&quot;data&quot;:[]}</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>クエリベクトルがターゲットコレクションにすでに存在する場合は、検索前にそれらを取得する代わりに、<code translate="no">ids</code> の使用を検討してください。詳細については、「<a href="/docs/ja/primary-key-search.md">プライマリキー検索</a>」を参照してください。</p>
+<p>クエリベクトルがターゲットコレクションにすでに存在する場合は、検索前にそれらを取得する代わりに、<code translate="no">ids</code> の使用を検討してください。詳細については、「<a href="/docs/ja/primary-key-search.md">主キー検索</a>」を参照してください。</p>
 </div>

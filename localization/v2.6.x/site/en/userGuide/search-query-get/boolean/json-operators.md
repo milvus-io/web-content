@@ -49,6 +49,9 @@ summary: >-
 <li><p><code translate="no">JSON_CONTAINS_ALL(identifier, expr)</code>: Ensures that all elements of the specified JSON expression are present in the field.</p></li>
 <li><p><code translate="no">JSON_CONTAINS_ANY(identifier, expr)</code>: Filters entities where at least one member of the JSON expression exists within the field.</p></li>
 </ul>
+<div class="alert note">
+<p>The general membership operators <code translate="no">in</code> and <code translate="no">not in</code> also work on JSON keys. If a key is missing from an entity’s JSON field, both operators evaluate to UNKNOWN under SQL three-valued logic, and the entity is not returned — <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> does not match entities whose <code translate="no">metadata</code> field lacks the key <code translate="no">k</code>. For details, refer to <a href="/docs/v2.6.x/nullable-and-default.md">Nullable Fields</a>.</p>
+</div>
 <p>Let’s explore these operators with examples to see how they can be applied in real-world scenarios.</p>
 <h2 id="JSONCONTAINS" class="common-anchor-header">JSON_CONTAINS<button data-href="#JSONCONTAINS" class="anchor-icon" translate="no">
       <svg translate="no"

@@ -100,7 +100,7 @@ title: Importación masiva en la replicación CDC
       </svg>
     </button></h2><p>Ejecuta todas las llamadas de importación en el clúster primario. Los datos importados y la decisión de confirmación se replican automáticamente en el clúster de reserva, por lo que no debes enviar ni confirmar la importación en el clúster de reserva por tu cuenta.</p>
 <p>Cada clúster lee los archivos de importación desde su propio almacenamiento de objetos. Asegúrate de que los archivos que se van a importar existan tanto en el almacenamiento de objetos primario como en el de reserva. Puedes subir los archivos a ambos clústeres o utilizar un almacenamiento de objetos al que ambos clústeres puedan acceder. Si faltan archivos en el clúster de reserva, la importación replicada fallará allí con un error de «objeto no encontrado».</p>
-<p>En el siguiente ejemplo se utilizan los ayudantes de importación basados en REST de <code translate="no">pymilvus.bulk_writer</code>. Los valores de <code translate="no">url</code> son las mismas direcciones de Milvus que utilizas para otras llamadas a la API.</p>
+<p>El siguiente ejemplo utiliza los ayudantes de importación basados en REST de <code translate="no">pymilvus.bulk_writer</code>. Los valores de <code translate="no">url</code> son las mismas direcciones de Milvus que utilizas para otras llamadas a la API.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> time
 
 <span class="hljs-keyword">from</span> pymilvus.bulk_writer <span class="hljs-keyword">import</span> bulk_import, commit_import, get_import_progress
@@ -194,7 +194,43 @@ wait_for_state(standby_url, job_id, <span class="hljs-string">&quot;Completed&qu
         ></path>
       </svg>
     </button></h2><p>Una vez que el trabajo alcanza el estado « <code translate="no">Completed</code> », las entidades importadas son visibles en ambos clústeres. Carga y consulta la colección en el clúster primario; a continuación, ejecuta la misma consulta en el clúster de reserva sin cargar manualmente la colección allí y confirma que las entidades importadas están presentes en ambos clústeres.</p>
-<p>El clúster de reserva es de solo lectura mientras permanece en estado de reserva. No envíes importaciones, confirmaciones ni otras operaciones DDL o DCL directamente al clúster de reserva. Realiza estas operaciones en el clúster primario y deja que la replicación CDC las aplique al clúster de reserva.</p>
+<p>El clúster de reserva es de solo lectura mientras permanezca en estado de reserva. No envíe importaciones, confirmaciones ni otras operaciones DDL o DCL directamente al clúster de reserva. Realice estas operaciones en el clúster primario y deje que la replicación CDC las aplique al clúster de reserva.</p>
+<h2 id="Snapshot-sourced-imports-and-the-CDC-time-boundary" class="common-anchor-header">Importaciones procedentes de instantáneas y el límite temporal de CDC<button data-href="#Snapshot-sourced-imports-and-the-CDC-time-boundary" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Cuando se inicializa un clúster con replicación CDC <a href="/docs/es/manage-snapshots.md">importando desde una instantánea</a> en lugar de desde archivos Parquet, surge un problema adicional relacionado con el límite temporal: un paquete de instantáneas se congela justo después de que el clúster de origen vacíe su memoria, pero el paquete puede contener filas escritas <em>después de</em> la posición de vaciado en la que se ancló la replicación CDC. Al importar el paquete completo mientras el CDC se reproduce desde esa posición, se duplica la cola de la instantánea en el clúster de reserva.</p>
+<p>Para las importaciones procedentes de instantáneas, utilice la opción ` <code translate="no">snapshot_pch_end_ts</code> ` para cortar el paquete en el punto de vaciado del clúster de origen. La opción está disponible en Milvus 3.0.8 y en la versión de corrección 3.0.5:</p>
+<pre><code translate="no" class="language-python">resp = bulk_import(
+    url=primary_url,
+    collection_name=collection_name,
+    files=[[<span class="hljs-string">&quot;snapshots/demo_collection/metadata.json&quot;</span>]],  <span class="hljs-comment"># exact snapshot metadata path</span>
+    options={
+        <span class="hljs-string">&quot;backup&quot;</span>: <span class="hljs-string">&quot;true&quot;</span>,
+        <span class="hljs-string">&quot;source_type&quot;</span>: <span class="hljs-string">&quot;snapshot&quot;</span>,
+<span class="highlighted-wrapper-line">        <span class="hljs-string">&quot;snapshot_pch_end_ts&quot;</span>: <span class="hljs-string">&#x27;{&quot;by-dev-rootcoord-dml_0&quot;:&quot;4611686018427387904&quot;}&#x27;</span>,</span>
+    },
+)
+<button class="copy-code-btn"></button></code></pre>
+<p>El valor es un objeto JSON que asigna cada canal de escritura de las colecciones de origen a la marca de tiempo de los datos vaciados de ese canal; por ejemplo, <code translate="no">{&quot;by-dev-rootcoord-dml_0&quot;:&quot;4611686018427387904&quot;}</code>. Comportamiento:</p>
+<ul>
+<li>El límite es <strong>inclusivo</strong>: se importan las filas cuyas marcas de tiempo coinciden con el límite y, dado que cumplen la regla de deduplicación de CDC (<code translate="no">TimeTick &lt;= checkpoint</code>), no se reproducen. Las filas que superan el límite se descartan de la importación y se dejan para la reproducción de CDC.</li>
+<li>Cada archivo de origen se lee hasta el menor de los siguientes valores: el límite de su canal y el rango <code translate="no">end_ts</code> del trabajo. Las eliminaciones que superan el límite también se dejan para la reproducción de CDC en lugar de aplicarse de forma anticipada.</li>
+<li>Todos los canales de escritura que aparecen en los datos de la instantánea deben figurar en el mapa. Un trabajo cuyo mapa omita un canal que utilice la instantánea fallará durante la expansión, lo que impide importar de forma silenciosa un canal sin recortar.</li>
+<li>La opción solo es válida junto con ` <code translate="no">source_type=snapshot</code>`; cualquier otro trabajo de importación que la incluya será rechazado. El valor debe ser un objeto JSON que asigne nombres de canales a marcas de tiempo, con un tamaño máximo de 64 KiB, y cada canal debe aparecer como máximo una vez. Se rechazan los valores mal formados, los mapas vacíos y los nombres de canales que no pertenezcan a los datos de la instantánea.</li>
+</ul>
+<p>Deriva tanto el mapa como el punto de control de replicación CDC a partir de la misma llamada a ` <code translate="no">FlushAll</code> ` en el clúster de origen: una operación `FlushAll` vacía cada canal de escritura en su propia posición e informa de dichas posiciones en su respuesta, por lo que utilizarlas como límites mantiene la importación exactamente alineada con el punto de control. Un límite por debajo del punto de control pierde silenciosamente filas en el intervalo entre ambos; un límite por encima duplica la superposición. Detenga los trabajos de importación en el clúster de origen mientras se toma la instantánea y hasta que se fije su corte, tal y como se describe en el flujo de importación de instantáneas.</p>
 <h2 id="FAQ" class="common-anchor-header">Preguntas frecuentes<button data-href="#FAQ" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -225,7 +261,7 @@ wait_for_state(standby_url, job_id, <span class="hljs-string">&quot;Completed&qu
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Ejecute la importación y la confirmación en el clúster primario. El clúster de reserva recibe tanto los datos importados como la confirmación a través de la replicación CDC.</p>
+    </button></h3><p>Ejecuta la importación y la confirmación en el clúster primario. El clúster de reserva recibe tanto los datos importados como la confirmación a través de la replicación CDC.</p>
 <h3 id="Do-I-need-to-commit-on-the-standby-cluster" class="common-anchor-header">¿Tengo que realizar la confirmación en el clúster de reserva?<button data-href="#Do-I-need-to-commit-on-the-standby-cluster" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -241,7 +277,7 @@ wait_for_state(standby_url, job_id, <span class="hljs-string">&quot;Completed&qu
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>No. Al realizar la confirmación en el clúster primario, esta se replica en el clúster de espera como una única valla ordenada.</p>
+    </button></h3><p>No. Al realizar la confirmación en el clúster primario, esta se replica en el clúster de reserva como una única valla ordenada.</p>
 <h3 id="Why-does-my-import-fail-with-import-in-replicating-cluster-is-not-supported-yet" class="common-anchor-header">¿Por qué falla mi importación con el error « <code translate="no">import in replicating cluster is not supported yet</code> »?<button data-href="#Why-does-my-import-fail-with-import-in-replicating-cluster-is-not-supported-yet" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -257,7 +293,7 @@ wait_for_state(standby_url, job_id, <span class="hljs-string">&quot;Completed&qu
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">dataCoord.import.enableInReplicatingCluster</code> no está habilitado en ese clúster. Configúralo como « <code translate="no">true</code> » tanto en el clúster primario como en el de reserva.</p>
+    </button></h3><p><code translate="no">dataCoord.import.enableInReplicatingCluster</code> No está habilitado en ese clúster. Configúralo como « <code translate="no">true</code> » tanto en el clúster primario como en el de reserva.</p>
 <h3 id="Why-does-my-import-fail-with-autocommittrue-import-in-replicating-cluster-is-not-supported" class="common-anchor-header">¿Por qué falla mi importación con « <code translate="no">auto_commit=true import in replicating cluster is not supported</code> »?<button data-href="#Why-does-my-import-fail-with-autocommittrue-import-in-replicating-cluster-is-not-supported" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -274,3 +310,19 @@ wait_for_state(standby_url, job_id, <span class="hljs-string">&quot;Completed&qu
         ></path>
       </svg>
     </button></h3><p>En un clúster de replicación, solo se aceptan importaciones 2PC con « <code translate="no">auto_commit=false</code> ». Establece « <code translate="no">options={&quot;auto_commit&quot;: &quot;false&quot;}</code> » en la solicitud de importación.</p>
+<h3 id="Where-do-I-get-the-timestamps-for-snapshotpchendts" class="common-anchor-header">¿De dónde obtengo las marcas de tiempo para ` <code translate="no">snapshot_pch_end_ts</code>`?<button data-href="#Where-do-I-get-the-timestamps-for-snapshotpchendts" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>De la misma llamada a ` <code translate="no">FlushAll</code> ` del clúster de origen que sirve de punto de referencia para la replicación CDC. `FlushAll` vacía cada canal de escritura en su propia posición e informa de las posiciones por canal en su respuesta; utiliza esos valores como límites inclusivos y reanuda la replicación desde el punto de control derivado de la misma respuesta. En la respuesta de « <code translate="no">FlushAll</code> », las posiciones por canal son las marcas de tiempo de vaciado de los mensajes de « <code translate="no">flush_all_msgs</code> », un mapa que relaciona los canales físicos con los mensajes vaciados; el campo heredado « <code translate="no">flush_all_ts</code> » indica la posición máxima entre todos los canales.</p>

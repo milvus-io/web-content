@@ -1,13 +1,13 @@
 ---
 id: ivf-rabitq.md
 title: "IVF_RABITQ"
-summary: "The IVF_RABITQ index is a binary quantization-based indexing algorithm that quantizes FP32 vectors into binary representations. It provides a highly configurable compression ratio with optional refinement for improved recall rates, making it suitable for applications requiring significant storage optimization."
+summary: "The IVF_RABITQ index is a quantization-based indexing algorithm that quantizes FP32 vectors into RaBitQ representations with a configurable bit width (1 to 9 bits per dimension). It provides a highly configurable compression ratio with optional refinement for improved recall rates, making it suitable for applications requiring significant storage optimization."
 beta: Milvus 2.6.x
 ---
 
 # IVF_RABITQ
 
-The **IVF_RABITQ** index is a **binary quantization-based** indexing algorithm that quantizes FP32 vectors into binary representations. This index offers exceptional storage efficiency with a 1-to-32 compression ratio while maintaining relatively good recall rates. It supports optional refinement to achieve higher recall at the cost of additional storage, making it a versatile replacement for [IVF_SQ8](ivf-sq8.md) and [IVF_FLAT](ivf-flat.md) in memory-constrained scenarios.
+The **IVF_RABITQ** index is a **quantization-based** indexing algorithm that quantizes FP32 vectors into RaBitQ representations, from 1-bit binary codes up to 9-bit multi-bit codes per dimension. This index offers exceptional storage efficiency with a 1-to-32 compression ratio at the default 1-bit encoding while maintaining relatively good recall rates. It supports optional refinement to achieve higher recall at the cost of additional storage, making it a versatile replacement for [IVF_SQ8](ivf-sq8.md) and [IVF_FLAT](ivf-flat.md) in memory-constrained scenarios.
 
 ## Overview
 
@@ -49,13 +49,19 @@ The **IVF_RABITQ** index combines IVF's efficient clustering with RaBitQ's advan
 
 1. **Coarse Filtering**: IVF partitions the vector space into clusters, significantly reducing the search scope by focusing on the most relevant cluster regions.
 
-2. **Binary Quantization**: Within each cluster, RaBitQ compresses vectors into binary representations while preserving essential distance relationships through theoretical guarantees.
+2. **RaBitQ Quantization**: Within each cluster, RaBitQ compresses vectors into compact per-dimension codes—1-bit binary codes by default, or multi-bit codes when `rbq_bits` is raised—while preserving essential distance relationships through theoretical guarantees.
 
 3. **Optional Refinement**: When enabled, the index stores additional refined data using higher precision formats (SQ6, SQ8, FP16, BF16, or FP32) to improve recall rates at the cost of increased storage.
 
 Milvus implements IVF_RABITQ using the following FAISS factory strings:
 - With refinement: `"RR({dim}),IVF{nlist},RaBitQ,Refine({refine_index})"`
 - Without refinement: `"RR({dim}),IVF{nlist},RaBitQ"`
+
+<div class="alert note">
+
+The dedicated <a href="ivf-rabitq-fastscan.md">IVF_RABITQ_FASTSCAN</a> variant always uses a fixed 1-bit database encoding and does not accept `rbq_bits`. To build indexes with multi-bit database encodings, use a regular `IVF_RABITQ` index as described on this page.
+
+</div>
 
 ## Build index
 
@@ -76,6 +82,7 @@ index_params.add_index(
     # highlight-start
     params={
         "nlist": 1024, # Number of clusters for the index
+        "rbq_bits": 1, # Bits per dimension for database vector encoding
         "refine": True, # Enable refinement for higher recall
         "refine_type": "SQ8" # Refinement data format
     } # Index building params
@@ -90,6 +97,25 @@ In this configuration:
 - `metric_type`: The method used to calculate the distance between vectors. Supported values include `COSINE`, `L2`, and `IP`. For details, refer to [Metric Types](metric.md).
 
 - `params`: Additional configuration options for building the index. For details, refer to [Index building params](ivf-rabitq.md#Index-building-params).
+
+    - `rbq_bits`: Number of bits each dimension of the database vectors is encoded with. The default `1` uses baseline RaBitQ binary codes; values from `2` to `9` use multi-bit codes that preserve more information per dimension.
+
+To trade additional storage for higher recall, raise `rbq_bits`. For example, to build the index with a 4-bit database encoding:
+
+```python
+index_params.add_index(
+    field_name="your_vector_field_name", # Name of the vector field to be indexed
+    index_type="IVF_RABITQ", # Type of the index to create
+    index_name="vector_index", # Name of the index to create
+    metric_type="L2", # Metric type used to measure similarity
+    params={
+        "nlist": 1024, # Number of clusters for the index
+        "rbq_bits": 4, # 4-bit encoding for database vectors
+        "refine": True, # Enable refinement for higher recall
+        "refine_type": "SQ8" # Refinement data format
+    } # Index building params
+)
+```
 
 Once the index parameters are configured, you can create the index by using the `create_index()` method directly or passing the index params in the `create_collection` method. For details, refer to [Create Collection](create-collection.md).
 
@@ -153,6 +179,12 @@ The following table lists the parameters that can be configured in `params` when
    </tr>
    <tr>
      <td rowspan="3"><p>RaBitQ</p></td>
+     <td><p><code>rbq_bits</code></p></td>
+     <td><p>The number of bits per dimension used to encode database vectors. <code>1</code> is the baseline RaBitQ binary encoding; values from <code>2</code> to <code>9</code> use multi-bit codes that preserve more information per dimension. This setting is independent of the query-side precision (<code>rbq_bits_query</code>), which is configured at search time.</p></td>
+     <td><p><strong>Type</strong>: Integer<br><strong>Range</strong>: [1, 9]<br><strong>Default value</strong>: <code>1</code></p></td>
+     <td><p>Higher values improve recall but increase index size roughly linearly. Keep <code>1</code> for maximum compression, and raise it (for example, <code>4</code>) when recall falls short and refinement alone does not close the gap.</p></td>
+   </tr>
+   <tr>
      <td><p><code>refine</code></p></td>
      <td><p>Enables the refine process and stores the refined data.</p></td>
      <td><p><strong>Type</strong>: Boolean<br><strong>Range</strong>: [<code>true</code>, <code>false</code>]<br><strong>Default value</strong>: <code>false</code></p></td>

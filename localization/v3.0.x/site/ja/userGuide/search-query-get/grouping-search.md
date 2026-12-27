@@ -163,8 +163,8 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -334,7 +334,7 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
     }
 }
 <button class="copy-code-btn"></button></code></pre>
-<p>上記のリクエストにおいて、<code translate="no">limit=3</code> は、システムが3つのグループから検索結果を返すことを示しており、各グループにはクエリベクトルに最も類似したエンティティが1つずつ含まれます。</p>
+<p>上記のリクエストにおいて、<code translate="no">limit=3</code> は、システムが3つのグループから検索結果を返すことを示しており、各グループにはクエリベクトルに最も類似したエンティティが1つ含まれます。</p>
 <h2 id="Configure-group-size" class="common-anchor-header">グループサイズの設定<button data-href="#Configure-group-size" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -407,8 +407,8 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -583,7 +583,86 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
 <li><p><code translate="no">group_size</code>: グループごとに返すエンティティの希望数を指定します。たとえば、<code translate="no">group_size=2</code> に設定すると、各グループ（または各<code translate="no">docId</code> ）は、理想的には最も類似度の高い段落（<strong>またはチャンク</strong>）を2つ返すことになります。<code translate="no">group_size</code> が設定されていない場合、システムはデフォルトでグループごとに1つの結果を返します。</p></li>
 <li><p><code translate="no">strict_group_size</code>: このブール型パラメータは、システムが `<code translate="no">group_size</code>` で設定された数を厳密に適用するかどうかを制御します。<code translate="no">strict_group_size=True</code> の場合、そのグループに十分なデータがない場合を除き、システムは各グループに `<code translate="no">group_size</code> ` で指定された正確な数のエンティティ（例：2つの段落）を含めるよう試みます。 デフォルト（<code translate="no">strict_group_size=False</code> ）では、システムは、各グループに<code translate="no">group_size</code> 個のエンティティが含まれることを保証するよりも、<code translate="no">limit</code> パラメータで指定されたグループ数を満たすことを優先します。このアプローチは、データの分布が不均一な場合、一般的により効率的です。</p></li>
 </ul>
-<p>パラメータの詳細については、<a href="https://docs.zilliz.com/reference/python/python/Vector-search">search</a>を参照してください。</p>
+<p>パラメータの詳細については、<a href="https://docs.zilliz.com/reference/python/python/Vector-search">search</a> を参照してください。</p>
+<h2 id="Group-by-multiple-fields-or-JSON-paths" class="common-anchor-header">複数のフィールドまたはJSONパスによるグループ化<button data-href="#Group-by-multiple-fields-or-JSON-paths" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>単一のスカラーフィールドに加え、スカラーフィールドの組み合わせや、JSONフィールドへのパスによって検索結果をグループ化できます。複合キーによるグループ化には<code translate="no">group_by_fields</code> （フィールド名のリスト）を使用し、JSON値によるグループ化には、グループ化フィールドとして角括弧で囲んだパスを使用します。</p>
+<p>複数のスカラーフィールドでグループ化するには、フィールド名をまとめて指定します。次の例では、<code translate="no">category</code> と<code translate="no">brand</code> の値を組み合わせて結果をグループ化しており、各グループが一意のカテゴリとブランドの組み合わせを表しています：</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">res = client.search(
+    collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,
+    data=query_vectors,
+    anns_field=<span class="hljs-string">&quot;embedding&quot;</span>,
+    limit=<span class="hljs-number">10</span>,
+<span class="highlighted-comment-line">    group_by_fields=[<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>],</span>
+    output_fields=[<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>]
+)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/search&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;product_catalog&quot;,
+    &quot;data&quot;: [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    &quot;annsField&quot;: &quot;embedding&quot;,
+    &quot;limit&quot;: 10,
+    &quot;searchParams&quot;: {&quot;group_by_fields&quot;: &quot;category,brand&quot;},
+    &quot;outputFields&quot;: [&quot;category&quot;, &quot;brand&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>JSONフィールド内にネストされた値でグループ化するには、単純なフィールド名ではなくパスを渡します。パスは、<code translate="no">metadata[&quot;category&quot;]</code> （<code translate="no">metadata[&quot;product&quot;][&quot;category&quot;]</code> のような多階層パスを含む）などのJSONフィールド、または<code translate="no">$meta[&quot;label&quot;]</code> のような<a href="/docs/ja/enable-dynamic-field.md">動的フィールドに</a>格納されたキーを参照できます。 Milvus は、まず正確なスキーマフィールド名によってグループ化フィールドを解決します。プレフィックスが JSON フィールドである角括弧で囲まれた参照は JSON パスとして扱われ、それ以外の一致しない名前は動的フィールドに対して解決されます。</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Group by a path inside a JSON field</span>
+res = client.search(
+    collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,
+    data=query_vectors,
+    anns_field=<span class="hljs-string">&quot;embedding&quot;</span>,
+    limit=<span class="hljs-number">10</span>,
+<span class="highlighted-comment-line">    group_by_field=<span class="hljs-string">&#x27;metadata[&quot;category&quot;]&#x27;</span>,</span>
+    output_fields=[<span class="hljs-string">&#x27;metadata[&quot;category&quot;]&#x27;</span>]
+)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/search&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;product_catalog&quot;,
+    &quot;data&quot;: [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    &quot;annsField&quot;: &quot;embedding&quot;,
+    &quot;limit&quot;: 10,
+    &quot;searchParams&quot;: {&quot;group_by_field&quot;: &quot;metadata[\&quot;category\&quot;]&quot;},
+    &quot;outputFields&quot;: [&quot;metadata[\&quot;category\&quot;]&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>以下の制約に注意してください：</p>
+<ul>
+<li><strong>JSONパスは単一フィールドのみです。</strong>JSONパスまたは動的フィールドパスは、同じリクエスト内の他のグループ化フィールドと組み合わせることはできません。グループ化フィールドのうち、JSONフィールド（パスの有無を問わず）にできるのは最大1つまでです。</li>
+<li><strong>パスの解決。</strong>パスのプレフィックスは、スキーマ内のJSONフィールドまたは動的フィールドでなければなりません。どちらにも一致しない名前は、コレクションに動的フィールドが存在しない場合にエラーとなります。</li>
+<li><strong>グループ化可能なデータ型。</strong>ANN検索では、<code translate="no">BOOL</code> 、<code translate="no">INT8</code>–<code translate="no">INT64</code> 、<code translate="no">VARCHAR</code> 、<code translate="no">TIMESTAMPTZ</code> 、および<code translate="no">JSON</code> フィールド（フィールド全体またはパス）によるグループ化が可能です。浮動小数点型、配列型、またはバイナリベクトル型のフィールドによるグループ化はエラーを返します。</li>
+<li><strong>単数形と複数形の表記。</strong> <code translate="no">group_by_field</code> （単数形）と<code translate="no">group_by_fields</code> （複数形）の両方が指定された場合、Milvusは単数形の値を使用し、複数形のリストを無視します。RESTful APIでは、トップレベルの<code translate="no">groupingField</code> と、<code translate="no">searchParams</code> 内の<code translate="no">group_by_field</code>/<code translate="no">group_by_fields</code> を混在させないでください。そのようなリクエストは曖昧であるとして拒否されます。</li>
+<li><strong>スカラークエリの集計は異なります。</strong> <a href="/docs/ja/get-and-scalar-query.md#Aggregate-Query-Results">集計クエリ</a>（<code translate="no">query()</code> に<code translate="no">group_by_fields</code> および集計式を組み合わせたもの）でのグループ化は、複数のフィールドをサポートしますが、<code translate="no">INT8</code>–<code translate="no">INT64</code> 、<code translate="no">VARCHAR</code> 、および<code translate="no">TIMESTAMPTZ</code> のみに対応しており、JSONフィールドやJSONパスは受け付けません。</li>
+</ul>
 <h2 id="Order-groups-by-a-scalar-field" class="common-anchor-header">スカラーフィールドによるグループの並べ替え<button data-href="#Order-groups-by-a-scalar-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -599,7 +678,7 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>「Grouping Search」と「<code translate="no">order_by_fields</code> 」を組み合わせることで、スカラーフィールドに基づいてグループを並べ替えることができます。これは、グループ間で多様な結果を表示しつつ、価格や評価などビジネスに関連する順序でグループを並べたい場合に役立ちます。</p>
+    </button></h2><p>グループ化検索と<code translate="no">order_by_fields</code> を組み合わせることで、スカラーフィールドに基づいてグループを並べ替えることができます。これは、グループ間で多様な結果を表示しつつ、価格や評価などビジネス上関連性のある順序でグループを並べたい場合に役立ちます。</p>
 <p>次の例では、検索結果を<code translate="no">category</code> でグループ化し、グループごとに最大3つのエンティティを返し、返されたグループを<code translate="no">price</code> の値が低い順から高い順に並べ替えています。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -770,7 +849,7 @@ milvus::SearchResponse response;
 }
 <button class="copy-code-btn"></button></code></pre>
 <p>上記のリクエストにおいて、<code translate="no">limit=20</code> は、Milvus が 20 個のエンティティではなく、最大 20 個のグループを選択することを意味します。<code translate="no">group_size=3</code> であるため、フラットな結果リストには合計で最大 60 個のエンティティが含まれる可能性があります。</p>
-<p><code translate="no">order_by_fields</code> を<code translate="no">group_by_field</code> と組み合わせて使用する場合、Milvus は各グループの最上位エンティティの指定されたスカラーフィールド値に基づいてグループを並べ替えます。各グループ内では、エンティティはクエリベクトルに対する類似度スコアの順に並べ替えられたままになります。</p>
+<p><code translate="no">order_by_fields</code> と<code translate="no">group_by_field</code> を併用する場合、Milvus は各グループの最上位エンティティの指定されたスカラーフィールド値に基づいてグループを並べ替えます。各グループ内では、エンティティはクエリベクトルに対する類似度スコアの順に並べ替えられたままになります。</p>
 <h2 id="Considerations" class="common-anchor-header">留意事項<button data-href="#Considerations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -787,9 +866,9 @@ milvus::SearchResponse response;
         ></path>
       </svg>
     </button></h2><ul>
-<li><p><strong>インデックス作成</strong>: このグループ化機能は、<strong>FLAT</strong>、<strong>IVF_FLAT</strong>、<strong>IVF_SQ8</strong>、<strong>HNSW</strong>、<strong>HNSW_PQ</strong>、<strong>HNSW_PRQ</strong>、<strong>HNSW_SQ</strong>、<strong>DISKANN</strong>、<strong>SPARSE_INVERTED_INDEX</strong> の各インデックスタイプでインデックスが作成されたコレクションでのみ機能します。</p></li>
-<li><p><strong>グループ数</strong>：<code translate="no">limit</code> パラメータは、各グループ内の具体的なエンティティ数ではなく、検索結果が返されるグループの数を制御します。適切な<code translate="no">limit</code> を設定することで、検索の多様性とクエリのパフォーマンスを制御できます。データが密集して分布している場合やパフォーマンスが懸念される場合は、<code translate="no">limit</code> を減らすことで計算コストを削減できます。</p></li>
+<li><p><strong>インデックス作成</strong>: このグループ化機能は、以下のインデックスタイプでインデックスが作成されたコレクションでのみ機能します：<strong>FLAT</strong>、<strong>IVF_FLAT</strong>、<strong>IVF_SQ8</strong>、<strong>HNSW</strong>、<strong>HNSW_PQ</strong>、<strong>HNSW_PRQ</strong>、<strong>HNSW_SQ</strong>、<strong>DISKANN</strong>、<strong>SPARSE_INVERTED_INDEX</strong>。</p></li>
+<li><p><strong>グループ数</strong>：<code translate="no">limit</code> パラメータは、各グループ内のエンティティの具体的な数ではなく、検索結果が返されるグループの数を制御します。適切な<code translate="no">limit</code> を設定することで、検索の多様性とクエリのパフォーマンスを制御できます。データが密集して分布している場合やパフォーマンスが懸念される場合は、<code translate="no">limit</code> を減らすことで計算コストを削減できます。</p></li>
 <li><p><strong>グループあたりのエンティティ数</strong>：<code translate="no">group_size</code> パラメータは、グループごとに返されるエンティティの数を制御します。ユースケースに応じて<code translate="no">group_size</code> を調整することで、検索結果の豊富さを高めることができます。ただし、データの分布が不均一な場合、特にデータ量が少ないシナリオでは、一部のグループで<code translate="no">group_size</code> で指定された数よりも少ないエンティティが返される可能性があります。</p></li>
-<li><p><strong>グループサイズの厳密な指定</strong>: `<code translate="no">strict_group_size=True</code>` に設定すると、システムは各グループについて、そのグループに十分なデータがない場合を除き、指定されたエンティティ数（<code translate="no">group_size</code> ）を返すよう試みます。この設定により、グループごとのエンティティ数が一貫して保たれますが、データの分布が不均一な場合やリソースが限られている場合には、パフォーマンスの低下を招く可能性があります。厳密なエンティティ数の指定が必要ない場合は、<code translate="no">strict_group_size=False</code> を設定することでクエリ速度を向上させることができます。</p></li>
-<li><p>クエリベクトルが対象コレクションにすでに存在する場合は、検索前にそれらを取得する代わりに、<code translate="no">ids</code> の使用を検討してください。詳細については、「<a href="/docs/ja/primary-key-search.md">主キー検索</a>」を参照してください。</p></li>
+<li><p><strong>厳密なグループサイズ</strong>: `<code translate="no">strict_group_size=True</code>` に設定すると、システムは各グループについて、指定されたエンティティ数（<code translate="no">group_size</code> ）を返そうとします（ただし、そのグループに十分なデータがない場合は除きます）。この設定により、グループごとのエンティティ数が一貫して保たれますが、データの分布が不均一な場合やリソースが限られている場合には、パフォーマンスの低下を招く可能性があります。厳密なエンティティ数を必要としない場合は、<code translate="no">strict_group_size=False</code> を設定することでクエリ速度を向上させることができます。</p></li>
+<li><p>クエリベクトルがターゲットコレクションにすでに存在する場合は、検索の前にそれらを取得する代わりに、<code translate="no">ids</code> の使用を検討してください。詳細については、「<a href="/docs/ja/primary-key-search.md">主キー検索</a>」を参照してください。</p></li>
 </ul>

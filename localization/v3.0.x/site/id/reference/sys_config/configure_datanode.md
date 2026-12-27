@@ -77,7 +77,7 @@ summary: Pelajari cara mengonfigurasi dataNode untuk Milvus.
     </tr>
   </tbody>
 </table>
-<h2 id="dataNodedataSyncmaxParallelSyncMgrTasks" class="common-anchor-header"><code translate="no">dataNode.dataSync.maxParallelSyncMgrTasks</code><button data-href="#dataNodedataSyncmaxParallelSyncMgrTasks" class="anchor-icon" translate="no">
+<h2 id="dataNodedataSyncmaxParallelSyncMgrTasksPerCPUCore" class="common-anchor-header"><code translate="no">dataNode.dataSync.maxParallelSyncMgrTasksPerCPUCore</code><button data-href="#dataNodedataSyncmaxParallelSyncMgrTasksPerCPUCore" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -92,7 +92,7 @@ summary: Pelajari cara mengonfigurasi dataNode untuk Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><table id="dataNode.dataSync.maxParallelSyncMgrTasks">
+    </button></h2><table id="dataNode.dataSync.maxParallelSyncMgrTasksPerCPUCore">
   <thead>
     <tr>
       <th class="width80">Deskripsi</th>
@@ -101,8 +101,8 @@ summary: Pelajari cara mengonfigurasi dataNode untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Jumlah maksimum tugas sinkronisasi bersamaan dari manajer sinkronisasi datanode secara global      </td>
-      <td>256</td>
+      <td>        Jumlah maksimum tugas sinkronisasi bersamaan dari manajer sinkronisasi datanode per inti CPU      </td>
+      <td>16</td>
     </tr>
   </tbody>
 </table>
@@ -193,6 +193,35 @@ summary: Pelajari cara mengonfigurasi dataNode untuk Milvus.
     </tr>
   </tbody>
 </table>
+<h2 id="dataNodedataSyncioConcurrency" class="common-anchor-header"><code translate="no">dataNode.dataSync.ioConcurrency</code><button data-href="#dataNodedataSyncioConcurrency" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.dataSync.ioConcurrency">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Konkuren si pool I/O penyimpanan objek datanode (unduh/unggah untuk tugas pemadatan dan statistik). 0 atau nilai negatif berarti otomatis (CPU*2).      </td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
 <h2 id="dataNodesegmentinsertBufSize" class="common-anchor-header"><code translate="no">dataNode.segment.insertBufSize</code><button data-href="#dataNodesegmentinsertBufSize" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -218,9 +247,9 @@ summary: Pelajari cara mengonfigurasi dataNode untuk Milvus.
   <tbody>
     <tr>
       <td>
-        <li>Ukuran maksimum setiap berkas binlog dalam segmen yang disimpan dalam memori. Berkas binlog yang ukurannya melebihi nilai ini kemudian akan disimpan ke MinIO atau layanan S3.</li>      
+        <li>Ukuran maksimum setiap berkas binlog dalam segmen yang disimpan dalam memori. Berkas binlog yang ukurannya melebihi nilai ini kemudian akan dikosongkan ke layanan MinIO atau S3.</li>      
         <li>Satuan: Byte</li>      
-        <li>Menetapkan parameter ini terlalu kecil akan menyebabkan sistem menyimpan data dalam jumlah kecil terlalu sering. Menetapkan nilai yang terlalu besar akan meningkatkan kebutuhan memori sistem.</li>      </td>
+        <li>Menetapkan parameter ini terlalu kecil akan menyebabkan sistem menyimpan sejumlah kecil data terlalu sering. Menetapkan nilai yang terlalu besar akan meningkatkan kebutuhan memori sistem.</li>      </td>
       <td>16777216</td>
     </tr>
   </tbody>
@@ -424,9 +453,9 @@ summary: Pelajari cara mengonfigurasi dataNode untuk Milvus.
   <tbody>
     <tr>
       <td>
-        <li>Tentukan ukuran kolam kerja global untuk semua saluran</li>      
+        <li>menentukan ukuran kumpulan kerja global dari semua saluran</li>      
         <li>jika parameter ini &lt;= 0, maka akan ditetapkan sebagai jumlah maksimum CPU yang dapat dieksekusi</li>      
-        <li>disarankan untuk mengaturnya lebih besar pada koleksi dengan jumlah besar untuk menghindari pemblokiran</li>      </td>
+        <li>disarankan untuk mengaturnya lebih besar pada jumlah koleksi yang besar untuk menghindari pemblokiran</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -578,7 +607,7 @@ summary: Pelajari cara mengonfigurasi dataNode untuk Milvus.
     </tr>
   </tbody>
 </table>
-<h2 id="dataNodeimportmaxConcurrentTaskNum" class="common-anchor-header"><code translate="no">dataNode.import.maxConcurrentTaskNum</code><button data-href="#dataNodeimportmaxConcurrentTaskNum" class="anchor-icon" translate="no">
+<h2 id="dataNodeimportconcurrencyPerCPUCore" class="common-anchor-header"><code translate="no">dataNode.import.concurrencyPerCPUCore</code><button data-href="#dataNodeimportconcurrencyPerCPUCore" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -593,7 +622,7 @@ summary: Pelajari cara mengonfigurasi dataNode untuk Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><table id="dataNode.import.maxConcurrentTaskNum">
+    </button></h2><table id="dataNode.import.concurrencyPerCPUCore">
   <thead>
     <tr>
       <th class="width80">Deskripsi</th>
@@ -602,8 +631,8 @@ summary: Pelajari cara mengonfigurasi dataNode untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Jumlah maksimum tugas impor/pra-impor yang diizinkan untuk dijalankan secara bersamaan pada sebuah datanode.      </td>
-      <td>16</td>
+      <td>        Unit konkurensi eksekusi untuk tugas impor/pra-impor per inti CPU.      </td>
+      <td>4</td>
     </tr>
   </tbody>
 </table>
@@ -660,12 +689,12 @@ summary: Pelajari cara mengonfigurasi dataNode untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Ukuran blok data (dalam MB) yang dibaca dari chunk manager oleh datanode selama proses impor.      </td>
+      <td>        Ukuran buffer penyisipan dasar (dalam MB) selama proses impor. Ukuran buffer yang sebenarnya akan dihitung secara dinamis berdasarkan jumlah shard.      </td>
       <td>16</td>
     </tr>
   </tbody>
 </table>
-<h2 id="dataNodeimportmaxTaskSlotNum" class="common-anchor-header"><code translate="no">dataNode.import.maxTaskSlotNum</code><button data-href="#dataNodeimportmaxTaskSlotNum" class="anchor-icon" translate="no">
+<h2 id="dataNodeimportreadDeleteBufferSizeInMB" class="common-anchor-header"><code translate="no">dataNode.import.readDeleteBufferSizeInMB</code><button data-href="#dataNodeimportreadDeleteBufferSizeInMB" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -680,7 +709,7 @@ summary: Pelajari cara mengonfigurasi dataNode untuk Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><table id="dataNode.import.maxTaskSlotNum">
+    </button></h2><table id="dataNode.import.readDeleteBufferSizeInMB">
   <thead>
     <tr>
       <th class="width80">Deskripsi</th>
@@ -689,8 +718,192 @@ summary: Pelajari cara mengonfigurasi dataNode untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Jumlah maksimum slot yang ditempati oleh setiap tugas impor/pra-impor.      </td>
-      <td>16</td>
+      <td>        Anggaran memori penghapusan (dalam MB) yang digunakan untuk estimasi slot impor L0 lama dan peta penghapusan snapshot bertipe. Tugas snapshot Shared-L0 menggunakan batch penghapusan yang dibatasi dan menggabungkan kuota penghapusan per pembaca untuk bitmap di kedua fase; proses penerimaan juga mengalokasikan buffer baris dan memerlukan kuota memori impor yang lebih besar dari dua kali anggaran ini.      </td>
+      <td>128</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodeimportreshardSpillMaxStreams" class="common-anchor-header"><code translate="no">dataNode.import.reshardSpillMaxStreams</code><button data-href="#dataNodeimportreshardSpillMaxStreams" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.import.reshardSpillMaxStreams">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Jumlah maksimum file spill (aliran Arrow IPC) yang tetap terbuka selama satu eksekusi reshard ImportTaskV3. Bucket dipetakan ke aliran menggunakan hash tetap, sehingga setiap rentang dari satu bucket berada tepat di satu file, dan eksekusi dengan jumlah bucket lebih banyak daripada aliran tidak akan pernah membuka lebih banyak file daripada batas ini. Sebuah berkas aliran akan dihapus segera setelah semua rentangnya habis; jumlah aliran yang sebenarnya adalah min(bucket, nilai ini). Harus minimal 1.      </td>
+      <td>128</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodeimportmemoryLimitPercentage" class="common-anchor-header"><code translate="no">dataNode.import.memoryLimitPercentage</code><button data-href="#dataNodeimportmemoryLimitPercentage" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.import.memoryLimitPercentage">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Persentase batas memori untuk tugas impor/pra-impor.      </td>
+      <td>10</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodeimportcopyObjectTimeout" class="common-anchor-header"><code translate="no">dataNode.import.copyObjectTimeout</code><button data-href="#dataNodeimportcopyObjectTimeout" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.import.copyObjectTimeout">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Batas waktu dalam detik untuk menyalin satu objek selama pemulihan snapshot, termasuk upaya ulang.      </td>
+      <td>3600</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodeimportwriteRetryInitialInterval" class="common-anchor-header"><code translate="no">dataNode.import.writeRetryInitialInterval</code><button data-href="#dataNodeimportwriteRetryInitialInterval" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.import.writeRetryInitialInterval">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>Interval backoff awal dalam detik untuk percobaan ulang penulisan impor. Harus berupa bilangan bulat positif;</li>      
+        <li>nilai non-positif atau yang tidak dapat diuraikan akan menggunakan nilai default.</li>      </td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodeimportwriteRetryMaxInterval" class="common-anchor-header"><code translate="no">dataNode.import.writeRetryMaxInterval</code><button data-href="#dataNodeimportwriteRetryMaxInterval" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.import.writeRetryMaxInterval">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>Interval backoff maksimum dalam detik untuk percobaan ulang penulisan impor. Harus berupa bilangan bulat positif;</li>      
+        <li>nilai yang tidak positif atau tidak dapat diurai akan kembali ke nilai default. Tetapkan nilainya setidaknya dua kali lipat</li>      
+        <li>writeRetryInitialInterval, jika tidak, batas efektif akan dinaikkan menjadi dua kali interval awal.</li>      </td>
+      <td>60</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodesnapshotcopyConcurrencyPerCPUCore" class="common-anchor-header"><code translate="no">dataNode.snapshot.copyConcurrencyPerCPUCore</code><button data-href="#dataNodesnapshotcopyConcurrencyPerCPUCore" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.snapshot.copyConcurrencyPerCPUCore">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>Izin penyalinan ekspor/pemulihan snapshot secara bersamaan di seluruh node per inti CPU: setiap DataNode mengizinkan hingga inti CPU × nilai ini penyalinan file secara bersamaan.</li>
+        <li>Kumpulan izin ini digunakan bersama oleh tugas penyalinan ekspor snapshot dan tugas penyalinan pemulihan snapshot pada node.</li>
+        <li>Ukuran kuota ini ditentukan sekali saat DataNode dimulai, sehingga mengubah nilai ini memerlukan restart.</li>
+        <li>Ini menggantikan ` <code translate="no">dataCoord.snapshot.exportCopyConcurrency</code>` yang sudah tidak digunakan lagi, yang tidak lagi memiliki efek apa pun.</li>
+      </td>
+      <td>8</td>
     </tr>
   </tbody>
 </table>
@@ -777,7 +990,7 @@ summary: Pelajari cara mengonfigurasi dataNode untuk Milvus.
   <tbody>
     <tr>
       <td>        Apakah mode mergeSort akan diaktifkan saat melakukan mixCompaction.      </td>
-      <td>false</td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -829,13 +1042,133 @@ summary: Pelajari cara mengonfigurasi dataNode untuk Milvus.
   <thead>
     <tr>
       <th class="width80">Deskripsi</th>
-      <th class="width20">Nilai Default</th>
+      <th class="width20">Nilai Default</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Ambang batas untuk rasio ruang yang tidak terpakai dalam file LOB yang ada untuk bidang TEXT. Selama proses pemadatan, jika rasio ini lebih rendah dari ambang batas, Milvus akan menggunakan kembali file LOB yang ada. Jika rasio ini lebih besar dari atau sama dengan ambang batas, Milvus akan menulis ulang muatan LOB yang tersisa ke dalam file LOB baru untuk mengosongkan ruang.      </td>
+      <td>        Ambang batas rasio lubang untuk pemadatan kolom TEXT. Jika hole_ratio &gt;= ambang batas, tulis ulang berkas LOB; jika tidak, gunakan kembali berkas LOB yang sudah ada.      </td>
       <td>0,3</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodecompactionenableDeferredBloomFilter" class="common-anchor-header"><code translate="no">dataNode.compaction.enableDeferredBloomFilter</code><button data-href="#dataNodecompactionenableDeferredBloomFilter" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.compaction.enableDeferredBloomFilter">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>Apakah akan menunda penentuan ukuran filter Bloom yang diblokir berdasarkan kunci utama dalam kompresi campuran yang diperkirakan akan menghasilkan beberapa segmen keluaran. DataCoord membaca pengaturan ini dan meneruskannya ke DataNode dalam rencana kompresi.</li>
+        <li>Jika diaktifkan, Milvus membangun filter setelah kompresi dan menyesuaikan ukurannya berdasarkan jumlah baris aktual yang ditulis ke setiap segmen keluaran, bukan berdasarkan perkiraan awal; kapasitas yang diperkirakan kemudian hanya berfungsi sebagai petunjuk untuk cache hash awal. Hal ini mencegah alokasi memori berlebihan saat perkiraan terlalu tinggi, dan perkiraan yang tidak akurat hanya memengaruhi penggunaan memori, bukan keakuratan.</li>
+        <li>Kompaksi campuran yang diperkirakan akan menghasilkan satu segmen keluaran selalu menggunakan jalur penentuan ukuran yang ada. Pengaturan ini tidak berpengaruh pada jenis filter Bloom Dasar.</li>
+      </td>
+      <td>false</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodetextinlineThreshold" class="common-anchor-header"><code translate="no">dataNode.text.inlineThreshold</code><button data-href="#dataNodetextinlineThreshold" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.text.inlineThreshold">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Nilai TEXT yang lebih kecil dari ambang batas ini (dalam byte) disimpan secara inline, bukan dalam file LOB.      </td>
+      <td>65536</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodetextmaxLobFileBytes" class="common-anchor-header"><code translate="no">dataNode.text.maxLobFileBytes</code><button data-href="#dataNodetextmaxLobFileBytes" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.text.maxLobFileBytes">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Ukuran maksimum satu file LOB untuk penyimpanan kolom TEXT (dalam byte).      </td>
+      <td>67108864</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodetextflushThresholdBytes" class="common-anchor-header"><code translate="no">dataNode.text.flushThresholdBytes</code><button data-href="#dataNodetextflushThresholdBytes" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.text.flushThresholdBytes">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Ambang batas pembersihan untuk buffer penulis kolom TEXT (dalam byte).      </td>
+      <td>16.777.216</td>
     </tr>
   </tbody>
 </table>
@@ -950,7 +1283,7 @@ summary: Pelajari cara mengonfigurasi dataNode untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Ukuran kumpulan pekerja untuk satu tugas pemadatan kluster.      </td>
+      <td>        Ukuran kumpulan pekerja untuk satu tugas pemadatan berkluster.      </td>
       <td>8</td>
     </tr>
   </tbody>
@@ -979,8 +1312,37 @@ summary: Pelajari cara mengonfigurasi dataNode untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Faktor paralel saat menerapkan kunci utama (pk) ke filter bloom, nilai defaultnya adalah 4*CPU_CORE_NUM      </td>
-      <td>4</td>
+      <td>        faktor paralel saat menerapkan pk ke filter bloom, nilai defaultnya adalah 2*CPU_CORE_NUM      </td>
+      <td>2</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodestorageformat" class="common-anchor-header"><code translate="no">dataNode.storage.format</code><button data-href="#dataNodestorageformat" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.storage.format">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        format penyimpanan untuk data yang disisipkan, opsi: [parquet, vortex]      </td>
+      <td>parquet</td>
     </tr>
   </tbody>
 </table>
@@ -1008,95 +1370,8 @@ summary: Pelajari cara mengonfigurasi dataNode untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Format deltalog, opsi: [json, parquet]      </td>
+      <td>        format deltalog, opsi: [json, parquet]      </td>
       <td>json</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="dataNodetextinlineThreshold" class="common-anchor-header"><code translate="no">dataNode.text.inlineThreshold</code><button data-href="#dataNodetextinlineThreshold" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="dataNode.text.inlineThreshold">
-  <thead>
-    <tr>
-      <th class="width80">Deskripsi</th>
-      <th class="width20">Nilai Default</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        Ambang batas ukuran, dalam byte, yang digunakan untuk menentukan jalur penyimpanan nilai bidang TEXT. Nilai yang lebih kecil dari ambang batas ini disimpan secara langsung dalam data bidang. Nilai yang lebih besar dari atau sama dengan ambang batas ini disimpan secara terpisah sebagai muatan LOB, dan data bidang menyimpan referensi internal.      </td>
-      <td>65536</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="dataNodetextmaxLobFileBytes" class="common-anchor-header"><code translate="no">dataNode.text.maxLobFileBytes</code><button data-href="#dataNodetextmaxLobFileBytes" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="dataNode.text.maxLobFileBytes">
-  <thead>
-    <tr>
-      <th class="width80">Deskripsi</th>
-      <th class="width20">Nilai Default</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        Ukuran maksimum, dalam byte, dari satu file LOB yang menyimpan muatan TEXT. Ketika file LOB mencapai ukuran ini, Milvus menulis muatan TEXT LOB berikutnya ke file LOB lain.      </td>
-      <td>67108864</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="dataNodetextflushThresholdBytes" class="common-anchor-header"><code translate="no">dataNode.text.flushThresholdBytes</code><button data-href="#dataNodetextflushThresholdBytes" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="dataNode.text.flushThresholdBytes">
-  <thead>
-    <tr>
-      <th class="width80">Deskripsi</th>
-      <th class="width20">Nilai Default</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        Ambang batas ukuran buffer, dalam byte, yang memicu Milvus untuk membuang muatan TEXT LOB yang di-buffer dari segmen yang sedang bertambah ke penyimpanan.      </td>
-      <td>16777216</td>
     </tr>
   </tbody>
 </table>

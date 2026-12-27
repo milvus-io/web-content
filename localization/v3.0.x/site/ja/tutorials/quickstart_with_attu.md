@@ -52,11 +52,11 @@ title: Attu（MilvusのWeb UI）のクイックスタート
       </svg>
     </button></h2><p>開始する前に、以下を準備してください：</p>
 <ul>
-<li>Attu および Python 環境からアクセス可能な、稼働中の Milvus サーバー。このチュートリアルでは、ローカルの Milvus Lite<code translate="no">.db</code> ファイルではなく、<code translate="no">http://localhost:19530</code> の Milvus Standalone を使用します。</li>
-<li>お使いのサーバーと互換性のあるAttuリリース。Attu 3.0は、Milvus 3.xを含むMilvus 2.6.0以降をサポートしています。古いサーバーについては、<a href="https://github.com/zilliztech/attu#compatibility">互換性表</a>を参照してください。</li>
-<li>お使いのサーバーと互換性のある PyMilvus バージョンがインストールされた Python 環境。<a href="/docs/ja/install-pymilvus.md">「Milvus Python SDK のインストール</a>」および<a href="/docs/ja/release_notes.md">「リリースノート」</a>を参照してください。このドキュメントブランチで使用されている SDK バージョンの場合は、モデルエクストラとプログレスバーの依存関係をインストールしてください：</li>
+<li>Attu および Python 環境からアクセス可能な、稼働中の Milvus サーバー。このチュートリアルでは、ローカルの Milvus Lite ファイル（<code translate="no">.db</code> ）ではなく、<code translate="no">http://localhost:19530</code> の Milvus Standalone を使用します。</li>
+<li>お使いのサーバーと互換性のある Attu リリース。Attu 3.0 は Milvus 2.6.0 以降（Milvus 3.x を含む）をサポートしています。古いサーバーについては、<a href="https://github.com/zilliztech/attu#compatibility">互換性表</a>を参照してください。</li>
+<li>お使いのサーバーと互換性のある PyMilvus バージョンがインストールされた Python 環境。<a href="/docs/ja/install-pymilvus.md">「Milvus Python SDK のインストール</a>」および<a href="/docs/ja/release_notes.md">「リリースノート」</a>を参照してください。このドキュメントブランチで使用されている SDK バージョンの場合は、モデルエクストラおよびプログレスバーの依存関係をインストールしてください：</li>
 </ul>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.4&quot;</span> tqdm
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.5&quot;</span> tqdm
 <button class="copy-code-btn"></button></code></pre>
 <p>データ準備の手順では、<code translate="no">wget</code> および<code translate="no">unzip</code> も使用されます。embedding関数は初回使用時にモデルをダウンロードするため、モデルホストへのネットワークアクセスを許可するか、事前にモデルキャッシュを準備してください。ワークフローはスクリーンショットで説明されていますが、ラベルやレイアウトはAttuのリリースによって異なる場合があります。</p>
 <h2 id="2-Install-Desktop-Application" class="common-anchor-header">2. デスクトップアプリケーションのインストール<button data-href="#2-Install-Desktop-Application" class="anchor-icon" translate="no">
@@ -259,7 +259,7 @@ client.create_collection(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>テキスト行を順に処理し、埋め込みを作成して、データをMilvusに挿入します：</p>
+    </button></h3><p>テキストの各行を順に処理し、埋め込みを作成して、データをMilvusに挿入します：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> tqdm <span class="hljs-keyword">import</span> tqdm
 
 data = []
@@ -286,8 +286,8 @@ client.insert(collection_name=collection_name, data=data)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Attuでコレクションリストを更新し、<code translate="no">attu_tutorial</code> を開きます。クイックセットアップのスキーマには、<code translate="no">id</code> という主キーと、次元が<code translate="no">embedding_dim</code> で、メトリックが<code translate="no">Inner Product (IP)</code> である<code translate="no">vector</code> フィールドが含まれています。<code translate="no">text</code> の値は動的フィールドに格納されます。 具体的なスキーマオプションについては、<a href="/docs/ja/create-collection.md">「コレクションと</a> <a href="/docs/ja/enable-dynamic-field.md">動的フィールド</a> <a href="/docs/ja/create-collection.md">の作成</a>」を参照してください。エンティティの数は抽出されたサンプルテキストによって異なるため、スクリーンショットに表示されている数値ではなく、実際に挿入した行数に基づいて判断してください。</p>
-<p>さらに、ID、ベクトル埋め込み、およびテキストコンテンツなどのメタデータを格納する動的フィールドを含む、挿入されたデータを表示できます。このインターフェースでは、指定された条件や動的フィールドに基づくフィルタリングやクエリを実行できます。</p>
+    </button></h3><p>Attuでコレクションリストを更新し、<code translate="no">attu_tutorial</code> を開きます。クイックセットアップのスキーマには、<code translate="no">id</code> という主キーと、次元が<code translate="no">embedding_dim</code> で、メトリックが<code translate="no">Inner Product (IP)</code> である<code translate="no">vector</code> フィールドが含まれています。<code translate="no">text</code> の値は動的フィールドに格納されます。 具体的なスキーマオプションについては、「<a href="/docs/ja/create-collection.md">コレクションの作成</a>」および「<a href="/docs/ja/enable-dynamic-field.md">動的フィールド</a>」を参照してください。エンティティの数は抽出されたサンプルテキストによって異なるため、スクリーンショットに表示されている数値ではなく、実際に挿入した行数に基づいて判断してください。</p>
+<p>さらに、ID、ベクトル埋め込み、およびテキストコンテンツなどのメタデータを格納する動的フィールドを含む、挿入されたデータを表示できます。このインターフェースでは、指定された条件や動的フィールドに基づくフィルタリングやクエリがサポートされています。</p>
 <p align="center">
   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/attu_after_data_insertion_1.png" alt="Schema View" width="45%" />
   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/attu_after_data_insertion_2.png" alt="Data View" width="45%" />
@@ -307,7 +307,7 @@ client.insert(collection_name=collection_name, data=data)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Attuは、データの関係を可視化および探索するための強力なインターフェースを提供します。挿入されたデータポイントとその類似性を確認するには、以下の手順に従ってください。</p>
+    </button></h2><p>Attu は、データの関係を可視化および探索するための強力なインターフェースを提供します。挿入されたデータポイントとその類似性を確認するには、以下の手順に従ってください。</p>
 <h3 id="51-Perform-a-Search" class="common-anchor-header">5.1<strong>検索の実行</strong><button data-href="#51-Perform-a-Search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -326,14 +326,14 @@ client.insert(collection_name=collection_name, data=data)
     </button></h3><p>Attuの「<strong>Vector Search</strong>」タブに移動します。</p>
 <ol>
 <li>「<strong>ランダムデータの生成</strong>」ボタンをクリックして、テストクエリを作成します。</li>
-<li>[<strong>検索</strong>] をクリックして、生成されたデータに基づいた検索結果を取得します。</li>
+<li><strong>[検索</strong>] をクリックして、生成されたデータに基づいた結果を取得します。</li>
 </ol>
 <p>結果はテーブル形式で表示され、一致した各エンティティのID、類似度スコア、および動的フィールドが表示されます。ランダムベクトルは検索ワークフローをテストするものであり、意味的な関連性を評価するものではありません。有意義なテキストクエリを行うには、このコレクションで使用されたのと同じ<code translate="no">embedding_model.encode_queries()</code> 関数でエンコードし、そのベクトルを使用して検索してください。Pythonの例については、<a href="/docs/ja/single-vector-search.md">「単一ベクトル検索」</a>を参照してください。</p>
 <p align="center">
   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/attu_searched_table.png" alt="Search Results Table" width="80%">
 </p>
 <hr>
-<h3 id="52-Explore-Data-Relationships" class="common-anchor-header">5.2<strong>データの関係を探索する</strong><button data-href="#52-Explore-Data-Relationships" class="anchor-icon" translate="no">
+<h3 id="52-Explore-Data-Relationships" class="common-anchor-header">5.2<strong>データ間の関係の探索</strong><button data-href="#52-Explore-Data-Relationships" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -394,5 +394,5 @@ client.insert(collection_name=collection_name, data=data)
         ></path>
       </svg>
     </button></h2><p>Attuは、Milvusに保存されたベクトルデータの管理と可視化を簡素化します。データの挿入からクエリの実行、インタラクティブな探索に至るまで、複雑なベクトル検索タスクを処理するための直感的なインターフェースを提供します。動的なスキーマのサポート、グラフィカルな検索可視化、柔軟なクエリフィルターなどの機能により、Attuはユーザーが大規模なデータセットを効果的に分析できるように支援します。</p>
-<p>Attuの視覚的探索ツールを活用することで、ユーザーはデータをより深く理解し、隠れた関係性を特定し、データに基づいた意思決定を行うことができます。今すぐAttuとMilvusを使って、ご自身のデータセットの探索を始めてみましょう！</p>
+<p>Attuの視覚的な探索ツールを活用することで、ユーザーはデータをより深く理解し、隠れた関係性を特定し、データに基づいた意思決定を行うことができます。今すぐAttuとMilvusを使って、ご自身のデータセットの探索を始めてみましょう！</p>
 <hr>

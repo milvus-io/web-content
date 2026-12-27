@@ -2,7 +2,7 @@
 id: configure_localstorage.md
 related_key: configure
 group: system_configuration.md
-summary: Aprenda a configurar localStorage para Milvus.
+summary: Descubre cómo configurar localStorage para Milvus.
 ---
 <h1 id="localStorage-related-Configurations" class="common-anchor-header">Configuraciones relacionadas con localStorage<button data-href="#localStorage-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -44,8 +44,10 @@ summary: Aprenda a configurar localStorage para Milvus.
   <tbody>
     <tr>
       <td>
-        <li>Ruta local donde se almacenan los datos vectoriales durante una búsqueda o una consulta para evitar el acceso repetitivo al servicio MinIO o S3.</li>      
-        <li>Precaución: Cambiar este parámetro después de usar Milvus durante un periodo de tiempo afectará a su acceso a datos antiguos.</li>      
+        <li>Ruta local donde se almacenan los datos vectoriales durante una búsqueda o consulta para evitar accesos repetitivos al servicio MinIO o S3.</li>      
+        <li>Debe ser una ruta absoluta del sistema de archivos. Milvus no se iniciará si este valor es relativo o está vacío.</li>      
+        <li>No se admite la migración de datos escritos utilizando una ruta relativa en versiones anteriores.</li>      
+        <li>Precaución: Cambiar este parámetro después de haber utilizado Milvus durante un tiempo afectará a tu acceso a los datos antiguos.</li>      
         <li>Se recomienda cambiar este parámetro antes de iniciar Milvus por primera vez.</li>      </td>
       <td>/var/lib/milvus/data/</td>
     </tr>

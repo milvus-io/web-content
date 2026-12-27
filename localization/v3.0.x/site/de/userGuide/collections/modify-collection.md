@@ -283,11 +283,11 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">collection.ttl.seconds</code></p></td>
-     <td><p>Wenn die Daten einer Sammlung nach einer bestimmten Zeitspanne gelöscht werden sollen, sollten Sie deren Time-To-Live (TTL) in Sekunden festlegen. Sobald die TTL abgelaufen ist, löscht Milvus alle Entitäten aus der Sammlung. </p><p>Die Löschung erfolgt asynchron, was bedeutet, dass Suchvorgänge und Abfragen auch vor Abschluss der Löschung weiterhin möglich sind.</p><p>Weitere Informationen finden Sie unter <a href="/docs/de/set-collection-ttl.md">„TTL der Sammlung festlegen</a>“.</p></td>
+     <td><p>Wenn die Daten einer Sammlung nach einem bestimmten Zeitraum gelöscht werden sollen, sollten Sie deren Time-To-Live (TTL) in Sekunden festlegen. Sobald die TTL abgelaufen ist, löscht Milvus alle Entitäten aus der Sammlung. </p><p>Die Löschung erfolgt asynchron, was bedeutet, dass Suchvorgänge und Abfragen auch vor Abschluss der Löschung weiterhin möglich sind.</p><p>Weitere Informationen finden Sie unter <a href="/docs/de/set-collection-ttl.md">„TTL der Sammlung festlegen</a>“.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">ttl_field</code></p></td>
-     <td><p>Name des Felds „ <code translate="no">TIMESTAMPTZ</code> “, in dem der absolute Ablaufzeitstempel jeder Entität (TTL auf Entitätsebene) gespeichert wird. Jede Entität läuft ab, sobald die Echtzeit den in diesem Feld gespeicherten Wert erreicht; ein Wert von „ <code translate="no">NULL</code> “ in diesem Feld bedeutet, dass die Entität niemals abläuft. Schließt „ <code translate="no">collection.ttl.seconds</code> “ aus.</p><p>Weitere Informationen finden Sie unter <a href="/docs/de/set-collection-ttl.md">„TTL auf Entitätsebene festlegen</a>“.</p></td>
+     <td><p>Name des Feldes „ <code translate="no">TIMESTAMPTZ</code> “, in dem der absolute Ablaufzeitstempel jeder Entität (TTL auf Entitätsebene) gespeichert wird. Jede Entität läuft ab, sobald die Echtzeit den in diesem Feld gespeicherten Wert erreicht; der Wert „ <code translate="no">NULL</code> “ in diesem Feld bedeutet, dass die Entität niemals abläuft. Schließt „ <code translate="no">collection.ttl.seconds</code> “ aus.</p><p>Weitere Informationen finden Sie unter <a href="/docs/de/set-collection-ttl.md">„TTL auf Entitätsebene festlegen</a>“.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mmap.enabled</code></p></td>
@@ -295,7 +295,7 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">partitionkey.isolation</code></p></td>
-     <td><p>Wenn die Partitionsschlüssel-Isolation aktiviert ist, gruppiert Milvus Entitäten anhand des Partitionsschlüsselwerts und erstellt für jede dieser Gruppen einen separaten Index. Beim Empfang einer Suchanfrage ermittelt Milvus den Index anhand des in der Filterbedingung angegebenen Partitionsschlüsselwerts und beschränkt den Suchbereich auf die in diesem Index enthaltenen Entitäten. Dadurch wird vermieden, dass während der Suche irrelevante Entitäten durchsucht werden, was die Suchleistung erheblich verbessert.</p><p>Weitere Informationen finden Sie unter <a href="/docs/de/use-partition-key.md#Use-Partition-Key-Isolation">„Partitionsschlüssel-Isolation verwenden</a>“.</p></td>
+     <td><p>Bei aktivierter Partitionsschlüssel-Isolation gruppiert Milvus Entitäten anhand des Partitionsschlüsselwerts und erstellt für jede dieser Gruppen einen separaten Index. Beim Empfang einer Suchanfrage ermittelt Milvus den Index anhand des in der Filterbedingung angegebenen Partitionsschlüsselwerts und beschränkt den Suchbereich auf die in diesem Index enthaltenen Entitäten. Dadurch wird vermieden, dass während der Suche irrelevante Entitäten durchsucht werden, was die Suchleistung erheblich verbessert.</p><p>Weitere Informationen finden Sie unter <a href="/docs/de/use-partition-key.md#Use-Partition-Key-Isolation">„Partitionsschlüssel-Isolation verwenden</a>“.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">dynamicfield.enabled</code></p></td>
@@ -303,18 +303,26 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">allow_insert_auto_id</code></p></td>
-     <td><p>Legt fest, ob eine Sammlung vom Benutzer bereitgestellte Primärschlüsselwerte akzeptieren darf, wenn „AutoID“ für die Sammlung aktiviert wurde.</p><ul><li><p>Bei der Einstellung <strong> „true</strong>“: Bei Einfügungen, Upserts und Massenimporten wird der vom Benutzer bereitgestellte Primärschlüssel verwendet, sofern vorhanden; andernfalls werden Primärschlüsselwerte automatisch generiert.</p></li><li><p>Bei der Einstellung <strong> „false</strong>“: Vom Benutzer bereitgestellte Primärschlüsselwerte werden abgelehnt oder ignoriert, und Primärschlüsselwerte werden immer automatisch generiert. Die Standardeinstellung ist <strong> „false</strong>“.</p></li></ul></td>
+     <td><p>Legt fest, ob eine Sammlung vom Benutzer bereitgestellte Primärschlüsselwerte akzeptieren darf, wenn „AutoID“ für die Sammlung aktiviert wurde.</p><ul><li><p>Bei der Einstellung <strong> „true</strong>“: Bei Einfügungen, Upserts und Massenimporten wird der vom Benutzer angegebene Primärschlüssel verwendet, sofern vorhanden; andernfalls werden Primärschlüsselwerte automatisch generiert.</p></li><li><p>Bei der Einstellung <strong> „false</strong>“: Vom Benutzer bereitgestellte Primärschlüsselwerte werden abgelehnt oder ignoriert, und Primärschlüsselwerte werden immer automatisch generiert. Die Standardeinstellung ist <strong> „false</strong>“.</p></li></ul></td>
    </tr>
    <tr>
      <td><p><code translate="no">timezone</code></p></td>
-     <td><p>Legt die Standardzeitzone für diese Sammlung bei der Verarbeitung zeitkritischer Vorgänge fest, insbesondere bei Feldern vom Typ „ <code translate="no">TIMESTAMPTZ</code> “. Zeitstempel werden intern in UTC gespeichert, und Milvus konvertiert die Werte für die Anzeige und den Vergleich entsprechend dieser Einstellung. Wenn diese Option festgelegt ist, hat die Zeitzone der Sammlung Vorrang vor der Standardzeitzone der Datenbank; der Zeitzonenparameter einer Abfrage kann beide vorübergehend außer Kraft setzen. Der Wert muss eine gültige <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">IANA-Zeitzonenkennung</a> sein (z. B. <strong>Asia/Shanghai</strong>, <strong>America/Chicago</strong> oder <strong>UTC</strong>). Einzelheiten zur Verwendung eines „ <code translate="no">TIMESTAMPTZ</code> “-Feldes finden Sie unter <a href="/docs/de/timestamptz-field.md">„TIMESTAMPTZ-Feld</a>“.</p></td>
+     <td><p>Legt die Standardzeitzone für diese Sammlung bei der Verarbeitung zeitkritischer Vorgänge fest, insbesondere bei „ <code translate="no">TIMESTAMPTZ</code> “-Feldern. Zeitstempel werden intern in UTC gespeichert, und Milvus konvertiert die Werte für die Anzeige und den Vergleich entsprechend dieser Einstellung. Wenn festgelegt, überschreibt die Zeitzone der Sammlung die Standardzeitzone der Datenbank; der Zeitzonenparameter einer Abfrage kann beide vorübergehend überschreiben. Der Wert muss eine gültige <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">IANA-Zeitzonenkennung</a> sein (z. B. <strong>„Asia/Shanghai“</strong>, <strong>„America/Chicago“</strong> oder <strong>„UTC“</strong>). Einzelheiten zur Verwendung eines „ <code translate="no">TIMESTAMPTZ</code> “-Feldes finden Sie unter <a href="/docs/de/timestamptz-field.md">„TIMESTAMPTZ-Feld</a>“.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">consistency_level</code></p></td>
-     <td><p>Ändert die Konsistenzstufe der Sammlung. Die neue Stufe gilt für nachfolgende Suchvorgänge und Abfragen zu dieser Sammlung, für die keine eigene Konsistenzstufe angegeben wird; Einstellungen pro Anfrage haben weiterhin Vorrang. Der Wert muss einer der folgenden sein: <strong>„Strong“</strong>, <strong>„Session“</strong>, <strong>„Bounded“</strong> (Standard) oder <strong>„Eventually</strong>“. Zum Ändern dieser Eigenschaft muss die Sammlung nicht freigegeben werden. Weitere Informationen finden Sie unter <a href="/docs/de/tune_consistency.md">„Konsistenzstufe</a>“.</p></td>
+     <td><p>Ändert die Konsistenzstufe der Sammlung. Die neue Stufe gilt für nachfolgende Suchvorgänge und Abfragen in dieser Sammlung, für die keine eigene Konsistenzstufe angegeben wird; Einstellungen pro Anfrage haben weiterhin Vorrang. Der Wert muss einer der folgenden sein: <strong>„Strong“</strong>, <strong>„Session“</strong>, <strong>„Bounded“</strong> (Standard) oder <strong>„Eventually</strong>“. Zum Ändern dieser Eigenschaft muss die Sammlung nicht freigegeben werden. Weitere Informationen finden Sie unter <a href="/docs/de/tune_consistency.md">„Konsistenzstufe</a>“.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">collection.replica.number</code></p></td>
+     <td><p>Die Anzahl der Replikate der Sammlung. Milvus verwendet diesen Wert als Standardanzahl der Replikate beim Laden der Sammlung; eine Änderung bei einer bereits geladenen Sammlung passt die Größe der Replikate direkt an, ohne dass die Sammlung freigegeben und neu geladen werden muss. Weitere Informationen finden Sie unter <a href="/docs/de/resource_group.md">„Ressourcengruppen verwalten</a>“.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">collection.resource_groups</code></p></td>
+     <td><p>Die Ressourcengruppen, die die Replikate der Sammlung hosten, formatiert als durch Kommas getrennte Zeichenfolge ohne Leerzeichen (z. B. <strong>rg1,rg2</strong>). Milvus lädt die Replikate in diese Ressourcengruppen, und eine Änderung dieser Eigenschaft bei einer geladenen Sammlung verteilt die Replikate direkt auf die angegebenen Ressourcengruppen um. Weitere Informationen finden Sie unter <a href="/docs/de/resource_group.md">„Ressourcengruppen verwalten</a>“.</p></td>
    </tr>
 </table>
-<h3 id="Example-1-Set-collection-level-TTL" class="common-anchor-header">Beispiel 1: TTL auf Sammlungsebene festlegen<button data-href="#Example-1-Set-collection-level-TTL" class="anchor-icon" translate="no">
+<h3 id="Example-1-Set-collection-level-TTL" class="common-anchor-header">Beispiel 1: Festlegen der TTL auf Sammlungsebene<button data-href="#Example-1-Set-collection-level-TTL" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -329,7 +337,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Der folgende Codeausschnitt veranschaulicht, wie die TTL der Sammlung festgelegt wird.</p>
+    </button></h3><p>Der folgende Codeausschnitt veranschaulicht, wie die TTL auf Sammlungsebene festgelegt wird.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -418,7 +426,7 @@ curl --request POST \
     }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-2-Set-entity-level-TTL" class="common-anchor-header">Beispiel 2: TTL auf Entitätsebene festlegen<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Example-2-Set-entity-level-TTL" class="anchor-icon" translate="no">
+<h3 id="Example-2-Set-entity-level-TTL" class="common-anchor-header">Beispiel 2: Festlegen der TTL auf Entitätsebene<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Example-2-Set-entity-level-TTL" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -433,7 +441,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Der folgende Codeausschnitt legt ein vorhandenes Feld „ <code translate="no">TIMESTAMPTZ</code> “ (<code translate="no">expire_at</code>) als TTL-Feld für die TTL auf Entitätsebene fest. Die Sammlung muss bereits ein Feld „ <code translate="no">TIMESTAMPTZ</code> “ mit diesem Namen enthalten, und „ <code translate="no">collection.ttl.seconds</code> “ darf nicht gesetzt sein – die beiden TTL-Modi schließen sich gegenseitig aus.</p>
+    </button></h3><p>Der folgende Codeausschnitt legt ein vorhandenes Feld „ <code translate="no">TIMESTAMPTZ</code> “ (<code translate="no">expire_at</code>) als TTL-Feld für die TTL auf Entitätsebene fest. Die Sammlung muss bereits ein Feld „ <code translate="no">TIMESTAMPTZ</code> “ mit diesem Namen enthalten, und „ <code translate="no">collection.ttl.seconds</code> “ darf nicht festgelegt sein – die beiden TTL-Modi schließen sich gegenseitig aus.</p>
 <p>Den vollständigen Workflow für die TTL auf Entitätsebene (Schema-Einrichtung, Einfügen, Abfrage, Aktualisierung, Löschen) finden Sie unter <a href="/docs/de/set-collection-ttl.md">„TTL auf Entitätsebene festlegen</a>“.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -521,7 +529,7 @@ curl --request POST \
     }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-3-Enable-mmap" class="common-anchor-header">Beispiel 3: mmap aktivieren<button data-href="#Example-3-Enable-mmap" class="anchor-icon" translate="no">
+<h3 id="Example-3-Enable-mmap" class="common-anchor-header">Beispiel 3: „mmap“ aktivieren<button data-href="#Example-3-Enable-mmap" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -536,7 +544,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Der folgende Codeausschnitt zeigt, wie man mmap aktiviert.</p>
+    </button></h3><p>Der folgende Codeausschnitt zeigt, wie mmap aktiviert wird.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -844,8 +852,8 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Die Eigenschaft „ <code translate="no">allow_insert_auto_id</code> “ ermöglicht es einer Sammlung mit aktivierter AutoID, vom Benutzer bereitgestellte Primärschlüsselwerte bei Einfügen, Upsert und Massenimport zu akzeptieren. Bei der Einstellung <strong>„true“</strong> verwendet Milvus den vom Benutzer bereitgestellten Primärschlüsselwert, sofern vorhanden; andernfalls wird dieser automatisch generiert. Der Standardwert ist <strong>„false“.</strong></p>
-<p>Das folgende Beispiel zeigt, wie „ <code translate="no">allow_insert_auto_id</code> “ aktiviert wird:</p>
+    </button></h3><p>Die Eigenschaft „ <code translate="no">allow_insert_auto_id</code> “ ermöglicht es einer Sammlung mit aktivierter AutoID, vom Benutzer bereitgestellte Primärschlüsselwerte beim Einfügen, Upsert und beim Massenimport zu akzeptieren. Bei der Einstellung <strong>„true“</strong> verwendet Milvus den vom Benutzer bereitgestellten Primärschlüsselwert, sofern vorhanden; andernfalls wird dieser automatisch generiert. Der Standardwert ist <strong>„false“.</strong></p>
+<p>Das folgende Beispiel zeigt, wie man „ <code translate="no">allow_insert_auto_id</code> “ aktiviert:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -1033,7 +1041,7 @@ curl --request POST \
     }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-8-Alter-the-consistency-level" class="common-anchor-header">Beispiel 8: Konsistenzstufe ändern<button data-href="#Example-8-Alter-the-consistency-level" class="anchor-icon" translate="no">
+<h3 id="Example-8-Alter-the-consistency-level" class="common-anchor-header">Beispiel 8: Ändern der Konsistenzstufe<button data-href="#Example-8-Alter-the-consistency-level" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

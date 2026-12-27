@@ -25,7 +25,7 @@ beta: Milvus 2.6.4+
 <p>當您需要將向量相似性與空間限制結合時，請使用 GEOMETRY 欄位，例如：</p>
 <ul>
 <li><p>基於位置的服務（LBS）：「<strong>在</strong>這個<strong>街區內</strong>尋找相似的興趣點（POI）」</p></li>
-<li><p>多模態搜尋：「檢索此點<strong>1 公里範圍內的</strong>相似照片」</p></li>
+<li><p>多模態搜尋：「檢索此點<strong>方圓 1 公里內的</strong>相似照片」</p></li>
 <li><p>地圖與物流：「<strong>區域內的</strong>資產」或「<strong>與</strong>某條<strong>路徑相交的</strong>路線」</p></li>
 </ul>
 <div class="alert note">
@@ -46,7 +46,7 @@ beta: Milvus 2.6.4+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>GEOMETRY 欄位是 Milvus 中一種由模式定義的資料類型（<code translate="no">DataType.GEOMETRY</code> ），用於儲存幾何資料。在處理幾何欄位時，您將透過「<a href="https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry">已知文字」（Well-Known Text, WKT）</a>格式與資料互動，這是一種可供人類閱讀的表示形式，同時適用於資料插入與查詢。 在內部，Milvus 會將 WKT 轉換為<a href="https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry#Well-known_binary">Well-Known Binary (WKB)</a>以實現高效的儲存與處理，但您無需直接處理 WKB。</p>
+    </button></h2><p>GEOMETRY 欄位是 Milvus 中一種由模式定義的資料類型（<code translate="no">DataType.GEOMETRY</code> ），用於儲存幾何資料。在處理幾何欄位時，您將透過「<a href="https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry">已知文字」（Well-Known Text, WKT）</a>格式與資料互動，這是一種可供人類閱讀的表示形式，同時適用於資料插入與查詢。 在內部，Milvus 會將 WKT 轉換為<a href="https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry#Well-known_binary">Well-Known Binary (WKB)</a>，以實現高效的儲存與處理，但您無需直接處理 WKB。</p>
 <p><code translate="no">GEOMETRY</code> 資料型別支援以下幾何物件：</p>
 <ul>
 <li><p><strong>POINT</strong>：<code translate="no">POINT (x y)</code> ；例如，<code translate="no">POINT (13.403683 52.520711)</code> ，其中<code translate="no">x</code> = 經度，<code translate="no">y</code> = 緯度</p></li>
@@ -1332,7 +1332,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="If-Ive-enabled-the-dynamic-field-feature-for-my-collection-can-I-insert-geometric-data-into-a-dynamic-field-key" class="common-anchor-header">如果我已為我的集合啟用動態欄位功能，能否將幾何資料插入動態欄位金鑰中？<button data-href="#If-Ive-enabled-the-dynamic-field-feature-for-my-collection-can-I-insert-geometric-data-into-a-dynamic-field-key" class="anchor-icon" translate="no">
+    </button></h2><h3 id="If-Ive-enabled-the-dynamic-field-feature-for-my-collection-can-I-insert-geometric-data-into-a-dynamic-field-key" class="common-anchor-header">如果我已為我的集合啟用動態欄位功能，能否將幾何資料插入動態欄位鍵中？<button data-href="#If-Ive-enabled-the-dynamic-field-feature-for-my-collection-can-I-insert-geometric-data-into-a-dynamic-field-key" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1363,7 +1363,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>是的，<code translate="no">GEOMETRY</code> 欄位支援 mmap。如需更多資訊，請參閱「<a href="https://zilliverse.feishu.cn/wiki/P3wrwSMNNihy8Vkf9p6cTsWYnTb">使用 mmap</a>」。</p>
+    </button></h3><p>是的，<code translate="no">GEOMETRY</code> 欄位支援 mmap。如需更多資訊，請參閱「<a href="/docs/zh-hant/mmap.md">使用 mmap</a>」。</p>
 <h3 id="Can-I-define-the-GEOMETRY-field-as-nullable-or-set-a-default-value" class="common-anchor-header">我可以將 GEOMETRY 欄位定義為可為空，或設定預設值嗎？<button data-href="#Can-I-define-the-GEOMETRY-field-as-nullable-or-set-a-default-value" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

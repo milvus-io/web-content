@@ -70,6 +70,126 @@ analyzerParams='{
 }'
 ```
 
+Starting with Milvus 3.0.8, the `icu` tokenizer accepts optional parameters through the object form of `tokenizer`. To use them, set `tokenizer` to an object with `type` set to `icu` and add the parameters listed below.
+
+<table>
+   <tr>
+     <th><p>Parameter</p></th>
+     <th><p>Description</p></th>
+     <th><p>Default Value</p></th>
+   </tr>
+   <tr>
+     <td><p><code>position_mode</code></p></td>
+     <td><p>How token positions are counted, which affects phrase and proximity matching. Possible values:</p><ul><li><p><code>"char"</code>: Positions count Unicode characters. Each token spans as many positions as it has characters, and separator tokens occupy the positions they cover in the text.</p></li><li><p><code>"token"</code>: Positions count emitted tokens. Each token, including separator tokens such as punctuation and spaces, occupies exactly one position.</p></li></ul><p>Any other value fails schema validation.</p></td>
+     <td><p><code>"char"</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>skip_none</code></p></td>
+     <td><p>A boolean flag. When <code>true</code>, segments that are neither letters, numbers, nor emoji — whitespace and standalone punctuation — are dropped before filters run and do not occupy any position in the output. This is an alternative to the <a href="removepunct-filter.md">removepunct</a> filter.</p></td>
+     <td><p><code>false</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code>keep_types</code></p></td>
+     <td><p>A non-empty list of token types to keep; segments of all other types are dropped. Possible values: <code>"letter"</code>, <code>"number"</code>, <code>"emoji"</code>, <code>"none"</code>. Unlike <code>skip_none</code>, tokens removed by <code>keep_types</code> still occupy their positions, so the surviving tokens keep the same positions they would have without the filter. An empty list or a value that is not a list of strings fails schema validation.</p></td>
+     <td><p>Unset (all types kept)</p></td>
+   </tr>
+</table>
+
+With `position_mode` set to `"char"` (the default), token positions are character offsets in the input. For `"Привет! Как дела?"`, the emitted tokens occupy positions `0`, `6`, `7`, `8`, `11`, `12`, and `16` — the starting character offset of each token. With `position_mode` set to `"token"`, the same tokens occupy sequential positions `0` through `6`. Both modes emit the same tokens; only the positions differ.
+
+The following example combines the parameters. It drops separators and keeps letters only, counting positions in tokens:
+
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
+</div>
+
+```python
+analyzer_params = {
+    "tokenizer": {
+        "type": "icu",
+        "position_mode": "token",
+        "skip_none": True,
+        "keep_types": ["letter"],
+    }
+}
+```
+
+```java
+Map<String, Object> analyzerParams = new HashMap<>();
+analyzerParams.put("tokenizer", new HashMap<String, Object>() {{
+  put("type", "icu");
+  put("position_mode", "token");
+  put("skip_none", true);
+  put("keep_types", Collections.singletonList("letter"));
+}});
+```
+
+```go
+analyzerParams := map[string]any{
+  "tokenizer": map[string]any{
+    "type":          "icu",
+    "position_mode": "token",
+    "skip_none":     true,
+    "keep_types":    []any{"letter"},
+  },
+}
+```
+
+```rust
+let analyzer_params = serde_json::json!({
+    "tokenizer": {
+        "type": "icu",
+        "position_mode": "token",
+        "skip_none": true,
+        "keep_types": ["letter"]
+    }
+});
+```
+
+```cpp
+nlohmann::json analyzer_params = {
+    {"tokenizer", {
+        {"type", "icu"},
+        {"position_mode", "token"},
+        {"skip_none", true},
+        {"keep_types", {"letter"}}
+    }}
+};
+```
+
+```javascript
+const analyzer_params = {
+    tokenizer: {
+        type: "icu",
+        position_mode: "token",
+        skip_none: true,
+        keep_types: ["letter"],
+    },
+};
+```
+
+```bash
+# restful
+analyzerParams='{
+  "tokenizer": {
+    "type": "icu",
+    "position_mode": "token",
+    "skip_none": true,
+    "keep_types": ["letter"]
+  }
+}'
+```
+
+For the input `"hello, 123 world!"`, this configuration emits `hello` at position `0` and `world` at position `2`: `skip_none` removes the comma and the spaces without occupying positions, while `123` is excluded by `keep_types` but still occupies position `1`.
+
+The `icu` tokenizer classifies segments whose first character carries the Unicode `Emoji` or `Extended_Pictographic` property as `emoji` tokens, including flag sequences, keycaps, and multi-codepoint sequences joined with variation selectors and zero-width joiners. Ambiguous bases — the digits `0`-`9`, `#`, `*`, and the characters `©`, `®`, `™`, `〰`, `〽` — count as `emoji` only when followed by a variation selector (`U+FE0F`) or keycap (`U+20E3`); otherwise they are classified by their regular word type, such as `number` for digits. Use `keep_types` to keep or drop `emoji` independently of letters and numbers.
+
 The `icu` tokenizer can work in conjunction with one or more filters. For example, the following code defines an analyzer that uses the `icu` tokenizer and [remove punct filter](removepunct-filter.md):
 
 <div class="multipleCode">

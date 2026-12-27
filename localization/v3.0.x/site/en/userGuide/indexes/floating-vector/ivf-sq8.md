@@ -83,6 +83,7 @@ summary: >-
         ></path>
       </svg>
     </button></h3><p>Scalar Quantization (SQ) is a technique used to reduce the size of high-dimensional vectors by replacing their values with smaller, more compact representations. The <strong>SQ8</strong> variant uses 8-bit integers instead of the typical 32-bit floating point numbers to store each dimension value of a vector. This greatly reduces the amount of memory required to store the data.</p>
+<p>Milvus applies the 8-bit variant by default. If memory is extremely tight, the <code translate="no">sq_type</code> index-building parameter also allows you to switch to the lighter <code translate="no">SQ6</code> or <code translate="no">SQ4</code> variants at some cost in accuracy. For details, refer to <a href="/docs/ivf-sq8.md#Index-building-params">Index building params</a>.</p>
 <p>Here’s how SQ8 works:</p>
 <ol>
 <li><p><strong>Range Identification:</strong> First, identify the minimum and maximum values within the vector. This range defines the bounds for quantization.</p></li>
@@ -249,7 +250,35 @@ res = MilvusClient.search(
      <td><p>Larger <code translate="no">nlist</code> values improve recall by creating more refined clusters but increase index building time. Optimize based on dataset size and available resources.
  In most cases, we recommend you set a value within this range: [32, 4096].</p></td>
    </tr>
+   <tr>
+     <td rowspan="3"><p>SQ</p></td>
+     <td><p><code translate="no">sq_type</code></p></td>
+     <td><p>The variant of scalar quantization used to compress vectors. <code translate="no">SQ8</code> stores each dimension value as an 8-bit integer; <code translate="no">SQ6</code> and <code translate="no">SQ4</code> store 6- and 4-bit codes for a smaller memory footprint at the cost of accuracy.</p></td>
+     <td><p><strong>Type</strong>: String
+ <strong>Range</strong>: [<code translate="no">SQ4</code>, <code translate="no">SQ6</code>, <code translate="no">SQ8</code>]</p>
+<p><strong>Default value</strong>: <code translate="no">SQ8</code></p></td>
+     <td><p>The default <code translate="no">SQ8</code> offers a balance between memory usage and accuracy.
+ Choose <code translate="no">SQ6</code> or <code translate="no">SQ4</code> only when memory pressure is severe and a small accuracy loss is acceptable.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">refine</code></p></td>
+     <td><p>A boolean flag that controls whether a refinement step is applied during search. Refinement involves reranking the initial results by computing exact distances between the query vector and candidates.</p></td>
+     <td><p><strong>Type</strong>: Boolean
+ <strong>Range</strong>: [<code translate="no">true</code>, <code translate="no">false</code>]</p>
+<p><strong>Default value</strong>: <code translate="no">false</code></p></td>
+     <td><p>Set to <code translate="no">true</code> if high accuracy is essential and you can tolerate slightly slower search times. Use <code translate="no">false</code> if speed is a priority and a minor compromise in accuracy is acceptable.</p>
+<p>When <code translate="no">refine</code> is set to <code translate="no">true</code>, <code translate="no">refine_type</code> must also be set; otherwise no refinement is performed.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">refine_type</code></p></td>
+     <td><p>Determines the precision of the data used during the refinement process. This precision must be higher than that of the compressed vectors (as set by the <code translate="no">sq_type</code> parameter). Required when <code translate="no">refine</code> is set to <code translate="no">true</code>.</p></td>
+     <td><p><strong>Type</strong>: String
+ <strong>Range</strong>: [<code translate="no">SQ6</code>, <code translate="no">SQ8</code>, <code translate="no">BF16</code>, <code translate="no">FP16</code>, <code translate="no">FP32</code>, <code translate="no">FLAT</code>]</p>
+<p><strong>Default value</strong>: None</p></td>
+     <td><p>Use <code translate="no">FP32</code> or <code translate="no">FLAT</code> for maximum precision at a higher memory cost, or <code translate="no">SQ6</code>/<code translate="no">SQ8</code> for better compression. <code translate="no">BF16</code> and <code translate="no">FP16</code> offer a balanced alternative.</p></td>
+   </tr>
 </table>
+<p>By default, IVF_SQ8 trains the k-means clustering that creates the <code translate="no">nlist</code> partitions using <strong>SuperKMeans</strong>, an optimized k-means implementation (<code translate="no">use_super_kmeans</code> defaults to <code translate="no">true</code>). When the vector dimension is below 32, index building automatically falls back to standard k-means clustering. To disable SuperKMeans, set <code translate="no">use_super_kmeans</code> to <code translate="no">false</code> in the index-building <code translate="no">params</code>.</p>
 <h3 id="Index-specific-search-params" class="common-anchor-header">Index-specific search params<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -284,5 +313,14 @@ res = MilvusClient.search(
      <td><p>Higher values allow more clusters to be searched, improving recall by expanding the search scope but at the cost of increased query latency.
  Set <code translate="no">nprobe</code> proportionally to <code translate="no">nlist</code> to balance speed and accuracy.</p>
 <p>In most cases, we recommend you set a value within this range: [1, nlist].</p></td>
+   </tr>
+   <tr>
+     <td><p>SQ</p></td>
+     <td><p><code translate="no">refine_k</code></p></td>
+     <td><p>The magnification factor that controls how many extra candidates are examined during the refinement (reranking) stage, relative to the requested top K results. Applies only when the index is built with <code translate="no">refine</code> set to <code translate="no">true</code>.</p></td>
+     <td><p><strong>Type</strong>: Float
+ <strong>Range</strong>: [1, <em>float_max</em>)</p>
+<p><strong>Default value</strong>: <code translate="no">1</code></p></td>
+     <td><p>Higher values of <code translate="no">refine_k</code> can improve recall and accuracy but will also increase search time and resource usage. A value of 1 means the refinement process considers only the initial top K results.</p></td>
    </tr>
 </table>

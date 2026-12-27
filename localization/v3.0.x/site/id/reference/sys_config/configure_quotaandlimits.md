@@ -2,9 +2,9 @@
 id: configure_quotaandlimits.md
 related_key: configure
 group: system_configuration.md
-summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
+summary: Pelajari cara mengonfigurasi quotaAndLimits untuk Milvus.
 ---
-<h1 id="quotaAndLimits-related-Configurations" class="common-anchor-header">Konfigurasi terkait kuota dan batas<button data-href="#quotaAndLimits-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="quotaAndLimits-related-Configurations" class="common-anchor-header">Konfigurasi yang Berkaitan dengan Kuota dan Batasan<button data-href="#quotaAndLimits-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -28,12 +28,12 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
 </ol>
 <p>Anda dapat mengaktifkan:</p>
 <ol>
-<li><p>Batasan throughput DML;</p></li>
-<li><p>Batasan DDL, DQL qps/rps;</p></li>
-<li><p>Perlindungan panjang antrean/latensi DQL;</p></li>
-<li><p>Perlindungan tingkat hasil DQL;</p></li>
+<li><p>Pembatasan throughput DML;</p></li>
+<li><p>Pembatasan qps/rps DDL dan DQL;</p></li>
+<li><p>Perlindungan panjang antrian/latensi DQL;</p></li>
+<li><p>Perlindungan laju hasil DQL;</p></li>
 </ol>
-<p>Jika perlu, Anda juga dapat secara manual menolak permintaan RW.</p>
+<p>Jika diperlukan, Anda juga dapat secara manual memaksa penolakan permintaan baca/tulis (RW).</p>
 <h2 id="quotaAndLimitsenabled" class="common-anchor-header"><code translate="no">quotaAndLimits.enabled</code><button data-href="#quotaAndLimitsenabled" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -58,8 +58,8 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        `true` untuk mengaktifkan kuota dan batas, `false` untuk menonaktifkan.      </td>
-      <td>false</td>
+      <td>        `true` untuk mengaktifkan kuota dan batasan, `false` untuk menonaktifkannya.      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -89,9 +89,70 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
     <tr>
       <td>
         <li>quotaCenterCollectInterval adalah interval waktu yang digunakan quotaCenter</li>      
-        <li>mengumpulkan metrik dari Proksi, klaster Kueri, dan klaster Data.</li>      
+        <li>mengumpulkan metrik dari Proksi, klaster Query, dan klaster Data.</li>      
         <li>detik, (0 ~ 65536)</li>      </td>
       <td>3</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="quotaAndLimitsfactorChangeThreshold" class="common-anchor-header"><code translate="no">quotaAndLimits.factorChangeThreshold</code><button data-href="#quotaAndLimitsfactorChangeThreshold" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="quotaAndLimits.factorChangeThreshold">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>FactorChangeThreshold menentukan perubahan relatif minimum pada faktor untuk memicu pembaruan.</li>      
+        <li>Jika perubahan faktor kurang dari ambang batas ini (misalnya, 5%), pembaruan dilewati</li>      
+        <li>untuk mengurangi pembaruan proxy yang tidak perlu. Rentang: (0, 1]</li>      </td>
+      <td>0,05</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="quotaAndLimitsforceDenyAllDDL" class="common-anchor-header"><code translate="no">quotaAndLimits.forceDenyAllDDL</code><button data-href="#quotaAndLimitsforceDenyAllDDL" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="quotaAndLimits.forceDenyAllDDL">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        true untuk memaksa penolakan semua permintaan DDL, false untuk mengizinkannya.      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -119,7 +180,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        waktu coba ulang ketika menghapus data alokasi maju dari batas tarif gagal     </td>
+      <td>        jumlah percobaan ulang saat penghapusan data yang dialokasikan dari batas laju gagal      </td>
       <td>15</td>
     </tr>
   </tbody>
@@ -148,7 +209,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        durasi tunggu ulang ketika menghapus data alokasi maju dari batas laju gagal, dalam milidetik      </td>
+      <td>        Durasi tunggu percobaan ulang saat penghapusan data alokasi maju gagal, dalam milidetik      </td>
       <td>1000</td>
     </tr>
   </tbody>
@@ -177,7 +238,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        apakah kompleks menghapus data periksa ke depan dengan pembatas      </td>
+      <td>        apakah penghapusan kompleks memeriksa data forward berdasarkan pembatas      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -235,7 +296,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        ukuran maksimum dari satu permintaan penyisipan, dalam byte, -1 berarti tidak ada batas     </td>
+      <td>        Ukuran maksimum satu permintaan penyisipan, dalam byte; -1 berarti tidak ada batasan      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -264,7 +325,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        jumlah maksimum kelompok sumber daya dari node kueri     </td>
+      <td>        jumlah maksimum grup sumber daya dari node kueri      </td>
       <td>1024</td>
     </tr>
   </tbody>
@@ -293,7 +354,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        ukuran maksimum untuk satu grup tunggal saat melakukan grup pencarian dengan      </td>
+      <td>        ukuran maksimum untuk satu grup saat melakukan pencarian berdasarkan grup      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -322,7 +383,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Apakah pelambatan permintaan DDL diaktifkan.      </td>
+      <td>        Apakah pembatasan permintaan DDL diaktifkan.      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -353,8 +414,8 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
     <tr>
       <td>
         <li>Jumlah maksimum permintaan DDL terkait koleksi per detik.</li>      
-        <li>Mengatur item ini ke 10 menunjukkan bahwa Milvus memproses tidak lebih dari 10 permintaan DDL terkait koleksi per detik, termasuk permintaan pembuatan koleksi, permintaan penghapusan koleksi, permintaan pemuatan koleksi, dan permintaan pelepasan koleksi.</li>      
-        <li>Untuk menggunakan pengaturan ini, setel quotaAndLimits.ddl.enabled ke true pada waktu yang sama.</li>      </td>
+        <li>Menetapkan nilai 10 pada item ini berarti Milvus memproses tidak lebih dari 10 permintaan DDL terkait koleksi per detik, termasuk permintaan pembuatan koleksi, permintaan penghapusan koleksi, permintaan pemuatan koleksi, dan permintaan pelepasan koleksi.</li>      
+        <li>Untuk menggunakan pengaturan ini, atur quotaAndLimits.ddl.enabled menjadi true pada saat yang sama.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -385,8 +446,8 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
     <tr>
       <td>
         <li>Jumlah maksimum permintaan DDL terkait partisi per detik.</li>      
-        <li>Mengatur item ini ke 10 mengindikasikan bahwa Milvus memproses tidak lebih dari 10 permintaan terkait partisi per detik, termasuk permintaan pembuatan partisi, permintaan penghapusan partisi, permintaan pemuatan partisi, dan permintaan pelepasan partisi.</li>      
-        <li>Untuk menggunakan pengaturan ini, set quotaAndLimits.ddl.enabled ke true pada saat yang bersamaan.</li>      </td>
+        <li>Menetapkan nilai ini ke 10 berarti Milvus memproses tidak lebih dari 10 permintaan terkait partisi per detik, termasuk permintaan pembuatan partisi, permintaan penghapusan partisi, permintaan pemuatan partisi, dan permintaan pelepasan partisi.</li>      
+        <li>Untuk menggunakan pengaturan ini, atur quotaAndLimits.ddl.enabled menjadi true pada saat yang sama.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -415,7 +476,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        qps dari level db, default tanpa batas, nilai untuk CreateCollection, DropCollection, LoadCollection, ReleaseCollection      </td>
+      <td>        qps tingkat db, default tanpa batas, laju untuk CreateCollection, DropCollection, LoadCollection, ReleaseCollection      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -444,7 +505,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        qps dari level db, default tanpa batas, kecepatan untuk CreatePartition, DropPartition, LoadPartition, ReleasePartition      </td>
+      <td>        qps tingkat db, default tanpa batas, laju untuk CreatePartition, DropPartition, LoadPartition, ReleasePartition      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -473,7 +534,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Apakah pelambatan permintaan terkait indeks diaktifkan.      </td>
+      <td>        Apakah pembatasan permintaan terkait indeks diaktifkan.      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -504,8 +565,8 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
     <tr>
       <td>
         <li>Jumlah maksimum permintaan terkait indeks per detik.</li>      
-        <li>Mengatur item ini ke 10 menunjukkan bahwa Milvus memproses tidak lebih dari 10 permintaan terkait partisi per detik, termasuk permintaan pembuatan indeks dan permintaan penghapusan indeks.</li>      
-        <li>Untuk menggunakan pengaturan ini, set quotaAndLimits.indexRate.enabled ke true pada saat yang sama.</li>      </td>
+        <li>Menetapkan nilai item ini ke 10 berarti Milvus memproses tidak lebih dari 10 permintaan terkait partisi per detik, termasuk permintaan pembuatan indeks dan permintaan penghapusan indeks.</li>      
+        <li>Untuk menggunakan pengaturan ini, atur quotaAndLimits.indexRate.enabled menjadi true pada saat yang sama.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -534,7 +595,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        qps dari level db, default tanpa batas, laju untuk CreateIndex, DropIndex      </td>
+      <td>        qps tingkat db, default tanpa batas, laju untuk CreateIndex, DropIndex      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -563,7 +624,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Apakah pelambatan permintaan flush diaktifkan.      </td>
+      <td>        Apakah pembatasan permintaan flush diaktifkan.      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -594,8 +655,8 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
     <tr>
       <td>
         <li>Jumlah maksimum permintaan flush per detik.</li>      
-        <li>Menetapkan item ini ke 10 menunjukkan bahwa Milvus memproses tidak lebih dari 10 permintaan flush per detik.</li>      
-        <li>Untuk menggunakan pengaturan ini, setel quotaAndLimits.flushRate.enabled ke true pada waktu yang sama.</li>      </td>
+        <li>Menetapkan item ini ke 10 berarti Milvus memproses tidak lebih dari 10 permintaan flush per detik.</li>      
+        <li>Untuk menggunakan pengaturan ini, atur quotaAndLimits.flushRate.enabled menjadi true pada saat yang sama.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -624,8 +685,8 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        qps, default tanpa batas, laju untuk flush pada tingkat koleksi.      </td>
-      <td>0.1</td>
+      <td>        qps, default tanpa batas, laju pembersihan pada tingkat koleksi.      </td>
+      <td>0,1</td>
     </tr>
   </tbody>
 </table>
@@ -653,7 +714,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        qps dari level db, default tanpa batas, kecepatan untuk flush     </td>
+      <td>        qps tingkat db, default tanpa batas, laju pembersihan      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -682,7 +743,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Apakah pelambatan permintaan pemadatan manual diaktifkan.      </td>
+      <td>        Apakah pembatasan permintaan pemadatan manual diaktifkan.      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -712,9 +773,9 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   <tbody>
     <tr>
       <td>
-        <li>Jumlah maksimum permintaan pemadatan manual per detik.</li>      
-        <li>Mengatur item ini ke 10 menunjukkan bahwa Milvus memproses tidak lebih dari 10 permintaan pemadatan manual per detik.</li>      
-        <li>Untuk menggunakan pengaturan ini, setel quotaAndLimits.compaction.enabled ke true pada saat yang bersamaan.</li>      </td>
+        <li>Jumlah maksimum permintaan kompresi manual per detik.</li>      
+        <li>Menetapkan item ini ke 10 berarti Milvus memproses tidak lebih dari 10 permintaan pemadatan manual per detik.</li>      
+        <li>Untuk menggunakan pengaturan ini, atur quotaAndLimits.compaction.enabled menjadi true pada saat yang sama.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -743,7 +804,69 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        qps dari level db, default tanpa batas, laju untuk manualCompaction      </td>
+      <td>        qps tingkat db, default tanpa batas, laju untuk manualCompaction      </td>
+      <td>-1</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="quotaAndLimitsdbRateenabled" class="common-anchor-header"><code translate="no">quotaAndLimits.dbRate.enabled</code><button data-href="#quotaAndLimitsdbRateenabled" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="quotaAndLimits.dbRate.enabled">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Apakah pembatasan permintaan DB diaktifkan      </td>
+      <td>false</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="quotaAndLimitsdbRatemax" class="common-anchor-header"><code translate="no">quotaAndLimits.dbRate.max</code><button data-href="#quotaAndLimitsdbRatemax" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="quotaAndLimits.dbRate.max">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>Jumlah maksimum permintaan terkait database per detik.</li>      
+        <li>Menetapkan nilai item ini ke 10 berarti Milvus memproses tidak lebih dari 10 permintaan terkait database per detik, termasuk permintaan pembuatan/penghapusan/perubahan database.</li>      
+        <li>Untuk menggunakan pengaturan ini, atur quotaAndLimits.dbRate.enabled menjadi true pada saat yang sama.</li>      
+        <li>        </li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -772,7 +895,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Apakah pelambatan permintaan DML diaktifkan.      </td>
+      <td>        Apakah pembatasan permintaan DML diaktifkan.      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -803,8 +926,8 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
     <tr>
       <td>
         <li>Laju penyisipan data tertinggi per detik.</li>      
-        <li>Mengatur item ini ke 5 menunjukkan bahwa Milvus hanya mengizinkan penyisipan data dengan kecepatan 5 MB/detik.</li>      
-        <li>Untuk menggunakan pengaturan ini, setel quotaAndLimits.dml.enabled ke true pada saat yang bersamaan.</li>      </td>
+        <li>Menetapkan item ini ke 5 berarti Milvus hanya mengizinkan penyisipan data dengan kecepatan 5 MB/s.</li>      
+        <li>Untuk menggunakan pengaturan ini, atur quotaAndLimits.dml.enabled menjadi true pada saat yang sama.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -833,7 +956,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        MB/s, default tanpa batas     </td>
+      <td>        MB/s, default tanpa batas      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -856,16 +979,16 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
     </button></h2><table id="quotaAndLimits.dml.insertRate.collection.max">
   <thead>
     <tr>
-      <th class="width80">Keterangan</th>
+      <th class="width80">Deskripsi</th>
       <th class="width20">Nilai Default</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
-        <li>Laju penyisipan data tertinggi per koleksi per detik.</li>      
-        <li>Mengatur item ini ke 5 menunjukkan bahwa Milvus hanya mengizinkan penyisipan data ke koleksi apa pun dengan kecepatan 5 MB/detik.</li>      
-        <li>Untuk menggunakan pengaturan ini, setel quotaAndLimits.dml.enabled ke true pada saat yang sama.</li>      </td>
+        <li>Kecepatan penyisipan data tertinggi per koleksi per detik.</li>      
+        <li>Menetapkan nilai item ini ke 5 berarti Milvus hanya mengizinkan penyisipan data ke koleksi mana pun dengan kecepatan 5 MB/s.</li>      
+        <li>Untuk menggunakan pengaturan ini, atur quotaAndLimits.dml.enabled menjadi true pada saat yang sama.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -894,123 +1017,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        MB/s, default tanpa batas     </td>
-      <td>-1</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="quotaAndLimitsdmlupsertRatemax" class="common-anchor-header"><code translate="no">quotaAndLimits.dml.upsertRate.max</code><button data-href="#quotaAndLimitsdmlupsertRatemax" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="quotaAndLimits.dml.upsertRate.max">
-  <thead>
-    <tr>
-      <th class="width80">Keterangan</th>
-      <th class="width20">Nilai Default</th> 
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        MB/detik, default tanpa batas     </td>
-      <td>-1</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="quotaAndLimitsdmlupsertRatedbmax" class="common-anchor-header"><code translate="no">quotaAndLimits.dml.upsertRate.db.max</code><button data-href="#quotaAndLimitsdmlupsertRatedbmax" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="quotaAndLimits.dml.upsertRate.db.max">
-  <thead>
-    <tr>
-      <th class="width80">Keterangan</th>
-      <th class="width20">Nilai Default</th> 
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        MB/detik, default tanpa batas     </td>
-      <td>-1</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="quotaAndLimitsdmlupsertRatecollectionmax" class="common-anchor-header"><code translate="no">quotaAndLimits.dml.upsertRate.collection.max</code><button data-href="#quotaAndLimitsdmlupsertRatecollectionmax" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="quotaAndLimits.dml.upsertRate.collection.max">
-  <thead>
-    <tr>
-      <th class="width80">Keterangan</th>
-      <th class="width20">Nilai Default</th> 
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        MB/detik, default tanpa batas     </td>
-      <td>-1</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="quotaAndLimitsdmlupsertRatepartitionmax" class="common-anchor-header"><code translate="no">quotaAndLimits.dml.upsertRate.partition.max</code><button data-href="#quotaAndLimitsdmlupsertRatepartitionmax" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="quotaAndLimits.dml.upsertRate.partition.max">
-  <thead>
-    <tr>
-      <th class="width80">Keterangan</th>
-      <th class="width20">Nilai Default</th> 
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        MB/detik, default tanpa batas     </td>
+      <td>        MB/s, default tanpa batas      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1033,16 +1040,16 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
     </button></h2><table id="quotaAndLimits.dml.deleteRate.max">
   <thead>
     <tr>
-      <th class="width80">Keterangan</th>
+      <th class="width80">Deskripsi</th>
       <th class="width20">Nilai Default</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
-        <li>Laju penghapusan data tertinggi per detik.</li>      
-        <li>Mengatur item ini ke 0,1 menunjukkan bahwa Milvus hanya mengizinkan penghapusan data dengan kecepatan 0,1 MB/detik.</li>      
-        <li>Untuk menggunakan pengaturan ini, setel quotaAndLimits.dml.enabled ke true pada waktu yang sama.</li>      </td>
+        <li>Kecepatan penghapusan data tertinggi per detik.</li>      
+        <li>Menetapkan nilai ini ke 0,1 berarti Milvus hanya mengizinkan penghapusan data dengan laju 0,1 MB/s.</li>      
+        <li>Untuk menggunakan pengaturan ini, atur quotaAndLimits.dml.enabled menjadi true pada saat yang sama.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1071,7 +1078,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        MB/s, default tanpa batas     </td>
+      <td>        MB/s, default tanpa batas      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1094,7 +1101,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
     </button></h2><table id="quotaAndLimits.dml.deleteRate.collection.max">
   <thead>
     <tr>
-      <th class="width80">Keterangan</th>
+      <th class="width80">Deskripsi</th>
       <th class="width20">Nilai Default</th> 
     </tr>
   </thead>
@@ -1102,8 +1109,8 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
     <tr>
       <td>
         <li>Laju penghapusan data tertinggi per detik.</li>      
-        <li>Mengatur item ini ke 0,1 menunjukkan bahwa Milvus hanya mengizinkan penghapusan data dari koleksi apa pun dengan kecepatan 0,1 MB/detik.</li>      
-        <li>Untuk menggunakan pengaturan ini, setel quotaAndLimits.dml.enabled ke true pada saat yang sama.</li>      </td>
+        <li>Menetapkan nilai ini ke 0,1 berarti Milvus hanya mengizinkan penghapusan data dari koleksi mana pun dengan kecepatan 0,1 MB/s.</li>      
+        <li>Untuk menggunakan pengaturan ini, atur quotaAndLimits.dml.enabled menjadi true pada saat yang sama.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1132,7 +1139,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        MB/s, default tanpa batas     </td>
+      <td>        MB/s, default tanpa batas      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1155,13 +1162,13 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
     </button></h2><table id="quotaAndLimits.dml.bulkLoadRate.max">
   <thead>
     <tr>
-      <th class="width80">Keterangan</th>
+      <th class="width80">Deskripsi</th>
       <th class="width20">Nilai Default</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        MB/s, default tanpa batas, belum mendukung. TODO: batasi laju bulkLoad      </td>
+      <td>        MB/s, secara default tidak ada batasan, belum didukung. TODO: batasi laju bulkLoad      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1190,7 +1197,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        MB/s, default tanpa batas, belum mendukung. TODO: batasi db bulkLoad rate    </td>
+      <td>        MB/s, secara default tidak ada batasan, belum didukung. TODO: batasi laju bulkLoad database      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1219,7 +1226,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        MB/s, default tanpa batas, belum mendukung. TODO: batasi pengumpulan bulkLoad rate    </td>
+      <td>        MB/s, default tanpa batas, belum didukung. TODO: batasi laju bulkLoad koleksi      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1248,7 +1255,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        MB/s, default tanpa batas, belum mendukung. TODO: batasi partisi bulkLoad rate    </td>
+      <td>        MB/s, default tanpa batas, belum didukung. TODO: batasi laju bulkLoad partisi      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1277,7 +1284,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Apakah pelambatan permintaan DQL diaktifkan.      </td>
+      <td>        Apakah pembatasan permintaan DQL diaktifkan.      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -1308,8 +1315,8 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
     <tr>
       <td>
         <li>Jumlah maksimum vektor yang akan dicari per detik.</li>      
-        <li>Mengatur item ini ke 100 mengindikasikan bahwa Milvus hanya mengizinkan pencarian 100 vektor per detik, tidak peduli apakah 100 vektor tersebut berada dalam satu pencarian atau tersebar di beberapa pencarian.</li>      
-        <li>Untuk menggunakan pengaturan ini, setel quotaAndLimits.dql.enabled ke true pada saat yang bersamaan.</li>      </td>
+        <li>Menetapkan item ini ke 100 berarti Milvus hanya mengizinkan pencarian 100 vektor per detik, terlepas dari apakah 100 vektor tersebut berada dalam satu pencarian atau tersebar di beberapa pencarian.</li>      
+        <li>Untuk menggunakan pengaturan ini, atur quotaAndLimits.dql.enabled menjadi true pada saat yang sama.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1338,7 +1345,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        vps (vektor per detik), default tanpa batas     </td>
+      <td>        vps (vektor per detik), default tanpa batas      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1369,8 +1376,8 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
     <tr>
       <td>
         <li>Jumlah maksimum vektor yang akan dicari per koleksi per detik.</li>      
-        <li>Mengatur item ini ke 100 menunjukkan bahwa Milvus hanya mengizinkan pencarian 100 vektor per detik per koleksi, tidak peduli apakah 100 vektor ini ada dalam satu pencarian atau tersebar di beberapa pencarian.</li>      
-        <li>Untuk menggunakan pengaturan ini, setel quotaAndLimits.dql.enabled ke true pada saat yang bersamaan.</li>      </td>
+        <li>Menetapkan nilai ini menjadi 100 berarti Milvus hanya mengizinkan pencarian 100 vektor per detik per koleksi, terlepas dari apakah 100 vektor tersebut berada dalam satu pencarian atau tersebar di beberapa pencarian.</li>      
+        <li>Untuk menggunakan pengaturan ini, atur quotaAndLimits.dql.enabled menjadi true pada saat yang sama.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1399,7 +1406,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        vps (vektor per detik), default tanpa batas     </td>
+      <td>        vps (vektor per detik), default tanpa batas      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1430,8 +1437,8 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
     <tr>
       <td>
         <li>Jumlah maksimum kueri per detik.</li>      
-        <li>Mengatur item ini ke 100 mengindikasikan bahwa Milvus hanya mengizinkan 100 kueri per detik.</li>      
-        <li>Untuk menggunakan pengaturan ini, setel quotaAndLimits.dql.enabled ke true pada saat yang sama.</li>      </td>
+        <li>Menetapkan nilai item ini ke 100 berarti Milvus hanya mengizinkan 100 kueri per detik.</li>      
+        <li>Untuk menggunakan pengaturan ini, atur quotaAndLimits.dql.enabled menjadi true pada saat yang sama.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1460,7 +1467,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        qps, default tanpa batas     </td>
+      <td>        qps, default tanpa batas      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1491,8 +1498,8 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
     <tr>
       <td>
         <li>Jumlah maksimum kueri per koleksi per detik.</li>      
-        <li>Mengatur item ini ke 100 mengindikasikan bahwa Milvus hanya mengizinkan 100 kueri per koleksi per detik.</li>      
-        <li>Untuk menggunakan pengaturan ini, setel quotaAndLimits.dql.enabled ke true pada saat yang sama.</li>      </td>
+        <li>Menetapkan nilai item ini menjadi 100 berarti Milvus hanya mengizinkan 100 kueri per koleksi per detik.</li>      
+        <li>Untuk menggunakan pengaturan ini, atur quotaAndLimits.dql.enabled menjadi true pada saat yang sama.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1521,7 +1528,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        qps, default tanpa batas     </td>
+      <td>        qps, default tanpa batas      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1551,8 +1558,8 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   <tbody>
     <tr>
       <td>
-        <li>forceDeny false berarti permintaan dml diperbolehkan (kecuali untuk beberapa</li>      
-        <li>kondisi tertentu, seperti memori node ke penanda air), true berarti selalu menolak semua permintaan dml.</li>      </td>
+        <li>forceDeny false berarti permintaan DML diizinkan (kecuali untuk beberapa</li>      
+        <li>kondisi tertentu, seperti memori node yang mencapai batas), true berarti selalu menolak semua permintaan DML.</li>      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -1583,10 +1590,10 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
     <tr>
       <td>
         <li>maxTimeTickDelay menunjukkan tekanan balik untuk Operasi DML.</li>      
-        <li>Kecepatan DML akan berkurang sesuai dengan rasio waktu tunda detak waktu terhadap maxTimeTickDelay,</li>      
-        <li>jika time tick delay lebih besar dari maxTimeTickDelay, semua permintaan DML akan ditolak.</li>      
+        <li>Laju DML akan berkurang sesuai dengan rasio penundaan tick waktu terhadap maxTimeTickDelay,</li>      
+        <li>jika penundaan tick waktu lebih besar dari maxTimeTickDelay, semua permintaan DML akan ditolak.</li>      
         <li>detik</li>      </td>
-      <td>300</td>
+      <td>1200</td>
     </tr>
   </tbody>
 </table>
@@ -1616,7 +1623,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
     <tr>
       <td>
         <li>Ketika penggunaan memori &gt; memoryHighWaterLevel, semua permintaan DML akan ditolak;</li>      
-        <li>Ketika memoryLowWaterLevel &lt; penggunaan memori &lt; memoryHighWaterLevel, kurangi kecepatan dml;</li>      
+        <li>Ketika memoryLowWaterLevel &lt; penggunaan memori &lt; memoryHighWaterLevel, kurangi laju DML;</li>      
         <li>Ketika penggunaan memori &lt; memoryLowWaterLevel, tidak ada tindakan.</li>      </td>
       <td>true</td>
     </tr>
@@ -1646,8 +1653,8 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        (0, 1], memoryLowWaterLevel dalam DataNode      </td>
-      <td>0.85</td>
+      <td>        (0, 1], batas bawah memori di DataNodes      </td>
+      <td>0,85</td>
     </tr>
   </tbody>
 </table>
@@ -1675,8 +1682,8 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        (0, 1], memoryHighWaterLevel dalam DataNodes      </td>
-      <td>0.95</td>
+      <td>        (0, 1], tingkat air memori tertinggi di DataNodes      </td>
+      <td>0,95</td>
     </tr>
   </tbody>
 </table>
@@ -1704,8 +1711,8 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        (0, 1], memoryLowWaterLevel dalam QueryNodes      </td>
-      <td>0.85</td>
+      <td>        (0, 1], memoryLowWaterLevel di QueryNodes      </td>
+      <td>0,85</td>
     </tr>
   </tbody>
 </table>
@@ -1733,8 +1740,75 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        (0, 1], memoryHighWaterLevel dalam QueryNodes      </td>
-      <td>0.95</td>
+      <td>        (0, 1], memoryHighWaterLevel di QueryNodes      </td>
+      <td>0,95</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="quotaAndLimitslimitWritingmemProtectionqueryNodeMemoryAvgLowWaterLevel" class="common-anchor-header"><code translate="no">quotaAndLimits.limitWriting.memProtection.queryNodeMemoryAvgLowWaterLevel</code><button data-href="#quotaAndLimitslimitWritingmemProtectionqueryNodeMemoryAvgLowWaterLevel" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="quotaAndLimits.limitWriting.memProtection.queryNodeMemoryAvgLowWaterLevel">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>(0, 1], tingkat penggunaan memori rata-rata terendah di antara QueryNodes yang melayani suatu koleksi, yang ditimbang berdasarkan kapasitas memori node (total memori yang digunakan dibagi dengan total kapasitas memori node-node tersebut).</li>
+        <li>Di atas tingkat ini, laju DML koleksi tersebut dikurangi secara proporsional; pada atau di bawahnya, tidak ada tindakan yang diambil untuk pemeriksaan rata-rata.</li>
+        <li>Ambang batas per-node <code translate="no">queryNodeMemoryLowWaterLevel</code>/<code translate="no">queryNodeMemoryHighWaterLevel</code> tetap berlaku untuk setiap QueryNode secara paralel; untuk setiap koleksi, faktor yang lebih ketat (lebih kecil) yang berlaku.</li>
+        <li>Membutuhkan <code translate="no">memProtection.enabled</code>.</li>
+      </td>
+      <td>0,85</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="quotaAndLimitslimitWritingmemProtectionqueryNodeMemoryAvgHighWaterLevel" class="common-anchor-header"><code translate="no">quotaAndLimits.limitWriting.memProtection.queryNodeMemoryAvgHighWaterLevel</code><button data-href="#quotaAndLimitslimitWritingmemProtectionqueryNodeMemoryAvgHighWaterLevel" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="quotaAndLimits.limitWriting.memProtection.queryNodeMemoryAvgHighWaterLevel">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>(0, 1], tingkat tertinggi dari penggunaan memori rata-rata di seluruh QueryNode yang melayani suatu koleksi.</li>
+        <li>Ketika rata-rata tertimbang kapasitas mencapai tingkat ini, semua permintaan DML ke koleksi tersebut akan ditolak, meskipun tidak ada satu pun QueryNode yang telah mencapai batas atasnya sendiri.</li>
+        <li>Memerluk <code translate="no">memProtection.enabled</code>.</li>
+      </td>
+      <td>0,95</td>
     </tr>
   </tbody>
 </table>
@@ -1763,9 +1837,9 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   <tbody>
     <tr>
       <td>
-        <li>Tidak ada tindakan yang akan dilakukan jika ukuran segmen yang tumbuh kurang dari watermark rendah.</li>      
-        <li>Ketika ukuran segmen yang tumbuh melebihi watermark rendah, laju dml akan dikurangi,</li>      
-        <li>tetapi laju tidak akan lebih rendah dari minRateRatio * dmlRate.</li>      </td>
+        <li>Tidak ada tindakan yang akan diambil jika ukuran segmen yang berkembang lebih kecil dari batas bawah.</li>      
+        <li>Ketika ukuran segmen yang berkembang melebihi batas bawah, laju DML akan dikurangi,</li>      
+        <li>tetapi laju tersebut tidak akan lebih rendah dari minRateRatio * dmlRate.</li>      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -1794,7 +1868,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Ketika total ukuran file penyimpanan objek lebih besar dari `diskQuota`, semua permintaan dml akan ditolak;      </td>
+      <td>        Ketika ukuran file total dari penyimpanan objek lebih besar dari `diskQuota`, semua permintaan dml akan ditolak;      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -1823,7 +1897,36 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        MB, (0, +inf), default tanpa batas     </td>
+      <td>        MB, (0, +inf), default tanpa batas      </td>
+      <td>-1</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="quotaAndLimitslimitWritingdiskProtectionloadedDiskQuota" class="common-anchor-header"><code translate="no">quotaAndLimits.limitWriting.diskProtection.loadedDiskQuota</code><button data-href="#quotaAndLimitslimitWritingdiskProtectionloadedDiskQuota" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="quotaAndLimits.limitWriting.diskProtection.loadedDiskQuota">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        MB, (0, +inf), tidak ada batasan secara default      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1852,7 +1955,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        MB, (0, +inf), default tanpa batas     </td>
+      <td>        MB, (0, +inf), tidak ada batasan secara default      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1881,7 +1984,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        MB, (0, +inf), default tanpa batas     </td>
+      <td>        MB, (0, +inf), tidak ada batasan secara default      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1910,7 +2013,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        MB, (0, +inf), default tanpa batas     </td>
+      <td>        MB, (0, +inf), tidak ada batasan secara default      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1939,8 +2042,8 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        sakelar untuk mengaktifkan kuota jumlah baris segmen l0  </td>
-      <td>salah</td>
+      <td>        beralih untuk mengaktifkan kuota jumlah baris segmen l0      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -1968,7 +2071,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        kuota jumlah baris segmen l0, ketinggian air rendah      </td>
+      <td>        Kuota jumlah baris segmen l0, batas bawah      </td>
       <td>30000000</td>
     </tr>
   </tbody>
@@ -1997,8 +2100,8 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        kuota jumlah baris segmen l0, ketinggian air tinggi      </td>
-      <td>50000000</td>
+      <td>        Kuota jumlah baris segmen l0, tingkat air tinggi      </td>
+      <td>50.000.000</td>
     </tr>
   </tbody>
 </table>
@@ -2026,8 +2129,8 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        sakelar untuk mengaktifkan kuota jumlah baris penyangga yang dihapus      </td>
-      <td>salah</td>
+      <td>        sakelar untuk mengaktifkan kuota jumlah baris buffer hapus      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -2055,7 +2158,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        hapus kuota jumlah baris penyangga, ketinggian air rendah      </td>
+      <td>        Kuota jumlah baris buffer penghapusan, batas bawah      </td>
       <td>32768</td>
     </tr>
   </tbody>
@@ -2084,7 +2187,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        hapus kuota jumlah baris penyangga, ketinggian air tinggi      </td>
+      <td>        kuota jumlah baris buffer hapus, batas atas      </td>
       <td>65536</td>
     </tr>
   </tbody>
@@ -2113,8 +2216,8 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        beralih untuk mengaktifkan hapus kuota ukuran penyangga      </td>
-      <td>salah</td>
+      <td>        beralih untuk mengaktifkan kuota ukuran buffer penghapusan      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -2142,7 +2245,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        hapus kuota ukuran buffer, ketinggian air rendah      </td>
+      <td>        Kuota ukuran buffer penghapusan, batas bawah      </td>
       <td>134217728</td>
     </tr>
   </tbody>
@@ -2171,7 +2274,7 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        hapus kuota ukuran penyangga, ketinggian air tinggi      </td>
+      <td>        kuota ukuran buffer hapus, batas atas      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -2201,8 +2304,8 @@ summary: Pelajari cara mengonfigurasi kuotaAndLimits untuk Milvus.
   <tbody>
     <tr>
       <td>
-        <li>forceDeny false berarti permintaan dql diperbolehkan (kecuali untuk beberapa</li>      
-        <li>kondisi tertentu, seperti koleksi telah dibatalkan), true berarti selalu menolak semua permintaan dql.</li>      </td>
+        <li>forceDeny false berarti permintaan dql diizinkan (kecuali untuk beberapa</li>      
+        <li>kondisi tertentu, seperti koleksi telah dihapus), true berarti selalu menolak semua permintaan dql.</li>      </td>
       <td>false</td>
     </tr>
   </tbody>

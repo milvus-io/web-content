@@ -2,16 +2,16 @@
 id: hnsw-prq.md
 title: HNSW_PRQ
 summary: >-
-  HNSW_PRQ sfrutta i grafi Hierarchical Navigable Small World (HNSW) insieme
+  HNSW_PRQ sfrutta i grafi HNSW (Hierarchical Navigable Small World) insieme
   alla quantizzazione residuale dei prodotti (PRQ), offrendo un metodo avanzato
-  di indicizzazione vettoriale che consente di ottimizzare il compromesso tra
-  dimensione dell’indice e precisione. La PRQ va oltre la tradizionale
-  quantizzazione dei prodotti (PQ) introducendo una fase di quantizzazione
-  residuale (RQ) per acquisire ulteriori informazioni, con il risultato di
-  ottenere una maggiore precisione o indici più compatti rispetto ai metodi
-  basati esclusivamente sulla PQ. Tuttavia, le fasi aggiuntive possono
-  comportare un maggiore carico computazionale durante la creazione dell’indice
-  e la ricerca.
+  di indicizzazione vettoriale che consente di regolare con precisione il
+  compromesso tra dimensione dell’indice e accuratezza. La PRQ va oltre la
+  tradizionale quantizzazione dei prodotti (PQ) introducendo una fase di
+  quantizzazione residuale (RQ) per acquisire ulteriori informazioni, garantendo
+  una maggiore precisione o indici più compatti rispetto ai metodi basati
+  esclusivamente sulla PQ. Tuttavia, le fasi aggiuntive possono comportare un
+  maggiore carico computazionale durante la creazione degli indici e le
+  operazioni di ricerca.
 ---
 <h1 id="HNSWPRQ" class="common-anchor-header">HNSW_PRQ<button data-href="#HNSWPRQ" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -90,9 +90,9 @@ summary: >-
 <p>In questa fase, il vettore originale viene suddiviso in sottovettori più piccoli e ciascun sottovettore viene mappato sul suo centroide più vicino in un codebook appreso. Questa mappatura riduce significativamente le dimensioni dei dati, ma introduce un certo errore di arrotondamento poiché ogni sottovettore viene approssimato da un singolo centroide. Per ulteriori dettagli, consultare <a href="/docs/it/ivf-pq.md#PQ">IVF_PQ</a>.</p></li>
 <li><p><strong>Quantizzazione residua (RQ)</strong></p>
 <p>Dopo la fase di PQ, la RQ quantizza il residuo — ovvero la differenza tra il vettore originale e la sua approssimazione basata sulla PQ — utilizzando codebook aggiuntivi. Poiché questo residuo è in genere molto più piccolo, può essere codificato in modo più preciso senza un aumento significativo dello spazio di archiviazione.</p>
-<p>Il parametro <code translate="no">nrq</code> determina quante volte questo residuo viene quantizzato in modo iterativo, consentendo di ottimizzare l’equilibrio tra efficienza di compressione e precisione.</p></li>
+<p>Il parametro ` <code translate="no">nrq</code> ` determina quante volte questo residuo viene quantizzato in modo iterativo, consentendo di ottimizzare l’equilibrio tra efficienza di compressione e precisione.</p></li>
 <li><p><strong>Rappresentazione finale della compressione</strong></p>
-<p>Una volta che RQ ha terminato la quantizzazione del residuo, i codici interi provenienti sia da PQ che da RQ vengono combinati in un unico indice compresso. Catturando dettagli raffinati che il solo PQ potrebbe tralasciare, RQ migliora la precisione senza causare un aumento significativo dello spazio di archiviazione. Questa sinergia tra PQ e RQ è ciò che definisce il PRQ.</p></li>
+<p>Una volta che RQ ha terminato la quantizzazione del residuo, i codici interi provenienti sia da PQ che da RQ vengono combinati in un unico indice compresso. Catturando dettagli più raffinati che il solo PQ potrebbe tralasciare, RQ migliora la precisione senza causare un aumento significativo dello spazio di archiviazione. È proprio questa sinergia tra PQ e RQ a definire il PRQ.</p></li>
 </ol>
 <h3 id="HNSW-+-PRQ" class="common-anchor-header">HNSW + PRQ<button data-href="#HNSW-+-PRQ" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -117,7 +117,7 @@ summary: >-
 <li><p><strong>(Opzionale) Affinamento dei risultati:</strong> I risultati iniziali dei candidati possono essere affinati per una maggiore precisione, in base ai seguenti parametri:</p>
 <ul>
 <li><p><code translate="no">refine</code>: Controlla se questa fase di affinamento è attivata. Se impostato su <code translate="no">true</code>, il sistema ricalcola le distanze utilizzando rappresentazioni a maggiore precisione o non compresse.</p></li>
-<li><p><code translate="no">refine_type</code>: Specifica il livello di precisione dei dati utilizzati durante il perfezionamento (ad es. SQ6, SQ8, BF16). Una scelta di precisione più elevata, come <code translate="no">FP32</code>, può fornire risultati più accurati ma richiede maggiore memoria. Questa deve superare la precisione del set di dati compresso originale di <code translate="no">sq_type</code>.</p></li>
+<li><p><code translate="no">refine_type</code>: Specifica il livello di precisione dei dati utilizzati durante il perfezionamento (ad es. SQ6, SQ8, BF16). Una scelta con maggiore precisione, come « <code translate="no">FP32</code> », può fornire risultati più accurati ma richiede più memoria. Questa deve superare la precisione del set di dati compresso originale di « <code translate="no">sq_type</code> ».</p></li>
 <li><p><code translate="no">refine_k</code>: Funge da fattore di ingrandimento. Ad esempio, se il valore di top <em>k</em> è 100 e quello di <code translate="no">refine_k</code> è 2, il sistema riclassifica i primi 200 candidati e restituisce i 100 migliori, migliorando l’accuratezza complessiva.</p></li>
 </ul></li>
 </ol>
@@ -161,11 +161,11 @@ index_params.add_index(
 <button class="copy-code-btn"></button></code></pre>
 <p>In questa configurazione:</p>
 <ul>
-<li><p><code translate="no">index_type</code>: Il tipo di indice da creare. In questo esempio, impostare il valore su ` <code translate="no">HNSW_PQ</code>`.</p></li>
+<li><p><code translate="no">index_type</code>: Il tipo di indice da creare. In questo esempio, impostare il valore su ` <code translate="no">HNSW_PRQ</code>`.</p></li>
 <li><p><code translate="no">metric_type</code>: Il metodo utilizzato per calcolare la distanza tra i vettori. I valori supportati includono <code translate="no">COSINE</code>, <code translate="no">L2</code> e <code translate="no">IP</code>. Per ulteriori dettagli, consultare <a href="/docs/it/metric.md">Tipi di metrica</a>.</p></li>
 <li><p><code translate="no">params</code>: Opzioni di configurazione aggiuntive per la creazione dell’indice. Per ulteriori dettagli, consultare <a href="/docs/it/hnsw-prq.md#Index-building-params">Parametri di creazione dell’indice</a>.</p></li>
 </ul>
-<p>Una volta configurati i parametri dell’indice, è possibile creare l’indice utilizzando direttamente il metodo ` <code translate="no">create_index()</code> ` oppure passando i parametri dell’indice nel metodo ` <code translate="no">create_collection</code> `. Per ulteriori dettagli, consultare la sezione <a href="/docs/it/create-collection.md">Creazione di una raccolta</a>.</p>
+<p>Una volta configurati i parametri dell’indice, è possibile creare l’indice utilizzando direttamente il metodo ` <code translate="no">create_index()</code> ` oppure passando i parametri dell’indice nel metodo ` <code translate="no">create_collection</code> `. Per ulteriori dettagli, consultare la sezione <a href="/docs/it/create-collection.md">"Creazione di una raccolta"</a>.</p>
 <h2 id="Search-on-index" class="common-anchor-header">Ricerca sull’indice<button data-href="#Search-on-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -249,8 +249,8 @@ res = MilvusClient.search(
      <td><p><strong>Tipo</strong>: Intero
  <strong>Intervallo</strong>: [2, 2048]</p>
 <p><strong>Valore predefinito</strong>: <code translate="no">30</code> (fino a 30 spigoli in uscita e 30 in entrata per nodo)</p></td>
-     <td><p>Un valore di <code translate="no">M</code> più elevato comporta generalmente <strong>una maggiore precisione</strong>, ma <strong>aumenta il carico di memoria</strong> e <strong>rallenta sia la creazione dell’indice che la ricerca</strong>.
- Si consiglia di aumentare <code translate="no">M</code> per set di dati ad alta dimensionalità o quando è fondamentale un elevato recall.</p>
+     <td><p>Un valore di <code translate="no">M</code> più elevato comporta generalmente <strong>una maggiore precisione</strong>, ma <strong>aumenta il consumo di memoria</strong> e <strong>rallenta sia la creazione dell’indice che la ricerca</strong>.
+ Si consiglia di aumentare <code translate="no">M</code> per set di dati ad alta dimensionalità o quando è fondamentale ottenere un recall elevato.</p>
 <p>Si consiglia di ridurre il valore di ` <code translate="no">M</code> ` quando l’utilizzo della memoria e la velocità di ricerca sono le priorità principali.</p>
 <p>Nella maggior parte dei casi, si consiglia di impostare un valore compreso in questo intervallo: [5, 100].</p></td>
    </tr>
@@ -262,9 +262,9 @@ res = MilvusClient.search(
      <td><p><strong>Tipo</strong>: Intero
  <strong>Intervallo</strong>: [1, <em>int_max</em>]</p>
 <p><strong>Valore predefinito</strong>: <code translate="no">360</code></p></td>
-     <td><p>Un valore più alto di ` <code translate="no">efConstruction</code> ` comporta in genere un <strong>indice più accurato</strong>, poiché vengono esplorate più connessioni potenziali. Tuttavia, ciò comporta anche <strong>tempi di indicizzazione più lunghi e un maggiore utilizzo di memoria</strong> durante la costruzione.
+     <td><p>Un valore più alto di ` <code translate="no">efConstruction</code> ` comporta in genere un <strong>indice più accurato</strong>, poiché vengono esplorate più connessioni potenziali. Tuttavia, ciò comporta anche <strong>tempi di indicizzazione più lunghi e un maggiore utilizzo di memoria</strong> durante la creazione.
  Si consiglia di aumentare ` <code translate="no">efConstruction</code> ` per una maggiore accuratezza, specialmente in scenari in cui il tempo di indicizzazione è meno critico.</p>
-<p>Valutare la possibilità di ridurre il valore di ` <code translate="no">efConstruction</code> ` per accelerare la creazione dell’indice quando le risorse disponibili sono limitate.</p>
+<p>Si consiglia di ridurre il valore di ` <code translate="no">efConstruction</code> ` per accelerare la creazione dell’indice quando le risorse disponibili sono limitate.</p>
 <p>Nella maggior parte dei casi, si consiglia di impostare un valore compreso in questo intervallo: [50, 500].</p></td>
    </tr>
    <tr>
@@ -282,11 +282,11 @@ res = MilvusClient.search(
      <td></td>
      <td><p><code translate="no">nbits</code></p></td>
      <td><p>Il numero di bit utilizzati per rappresentare l’indice del centroide di ciascun sottovettore nella forma compressa. Determina direttamente la dimensione di ciascun codebook.
- Ogni codebook conterrà<sup>2nbit</sup> di centroidi. Ad esempio, se <code translate="no">nbits</code> è impostato su 8, ogni sottovettore sarà rappresentato da un indice di centroide a 8 bit. Ciò consente di avere<sup>2⁸</sup> (256) possibili centroidi nel codebook per quel sottovettore.</p></td>
+ Ogni codebook conterrà<sup>2nbit</sup> di indici dei centri di massa. Ad esempio, se <code translate="no">nbits</code> è impostato su 8, ogni sottovettore sarà rappresentato da un indice di centro di massa a 8 bit. Ciò consente di avere<sup>2⁸</sup> (256) possibili centri di massa nel codebook per quel sottovettore.</p></td>
      <td><p><strong>Tipo</strong>: Intero
  <strong>Intervallo</strong>: [1, 24]</p>
 <p><strong>Valore predefinito</strong>: <code translate="no">8</code></p></td>
-     <td><p>Un valore più alto di <code translate="no">nbits</code> consente di avere codebook più grandi, il che può portare a rappresentazioni più accurate dei vettori originali. Tuttavia, ciò comporta anche l’utilizzo di un maggior numero di bit per memorizzare ciascun indice, con conseguente riduzione della compressione.
+     <td><p>Un valore più alto di ` <code translate="no">nbits</code> ` consente di avere codebook più grandi, il che può portare a rappresentazioni più accurate dei vettori originali. Tuttavia, ciò comporta anche l’utilizzo di un maggior numero di bit per memorizzare ciascun indice, con conseguente riduzione della compressione.
  Nella maggior parte dei casi, si consiglia di impostare un valore compreso in questo intervallo: [1, 16].</p></td>
    </tr>
    <tr>
@@ -296,7 +296,7 @@ res = MilvusClient.search(
      <td><p><strong>Tipo</strong>: Intero
  <strong>Intervallo</strong>: [1, 16]</p>
 <p><strong>Valore predefinito</strong>: <code translate="no">2</code></p></td>
-     <td><p>Un valore più alto di " <code translate="no">nrq</code> " consente ulteriori passaggi di subquantizzazione residua, portando potenzialmente a una ricostruzione più precisa dei vettori originali. Tuttavia, ciò comporta anche la memorizzazione e il calcolo di un maggior numero di subquantizzatori, con conseguente aumento delle dimensioni dell’indice e maggiore sovraccarico computazionale.</p></td>
+     <td><p>Un valore più alto di " <code translate="no">nrq</code> " consente ulteriori passaggi di subquantizzazione residua, portando potenzialmente a una ricostruzione più precisa dei vettori originali. Tuttavia, ciò comporta anche la memorizzazione e il calcolo di un maggior numero di subquantizzatori, con conseguente aumento delle dimensioni dell’indice e maggiore overhead computazionale.</p></td>
    </tr>
    <tr>
      <td></td>
@@ -310,7 +310,7 @@ res = MilvusClient.search(
    <tr>
      <td></td>
      <td><p><code translate="no">refine_type</code></p></td>
-     <td><p>Determina la precisione dei dati utilizzati durante il processo di raffinamento.
+     <td><p>Determina la precisione dei dati utilizzati durante il processo di affinamento.
  Questa precisione deve essere superiore a quella dei vettori compressi (come impostata dai parametri <code translate="no">m</code> e <code translate="no">nbits</code> ).</p></td>
      <td><p><strong>Tipo</strong>: Stringa
  <strong>Intervallo</strong>: [ <code translate="no">SQ6</code>, <code translate="no">SQ8</code>, <code translate="no">BF16</code>, <code translate="no">FP16</code>, <code translate="no">FP32</code> ]</p>
@@ -346,7 +346,7 @@ res = MilvusClient.search(
      <td><p>HNSW</p></td>
      <td><p><code translate="no">ef</code></p></td>
      <td><p>Controlla l'ampiezza della ricerca durante il recupero del vicino più prossimo. Determina quanti nodi vengono visitati e valutati come potenziali vicini più prossimi. 
- Questo parametro influisce solo sul processo di ricerca e si applica esclusivamente allo strato inferiore del grafo.</p></td>
+ Questo parametro influisce solo sul processo di ricerca e si applica esclusivamente al livello inferiore del grafico.</p></td>
      <td><p><strong>Tipo</strong>: Intero
  <strong>Intervallo</strong>: [1, <em>int_max</em>]</p>
 <p><strong>Valore predefinito</strong>: <em>limit</em> (numero massimo di vicini più prossimi da restituire)</p></td>
@@ -358,10 +358,10 @@ res = MilvusClient.search(
    <tr>
      <td><p>PRQ</p></td>
      <td><p><code translate="no">refine_k</code></p></td>
-     <td><p>Il fattore di ampliamento che controlla il numero di candidati aggiuntivi esaminati durante la fase di affinamento (riclassificazione), rispetto ai primi K risultati richiesti.</p></td>
+     <td><p>Il fattore di ingrandimento che controlla il numero di candidati aggiuntivi esaminati durante la fase di affinamento (riclassificazione), rispetto ai primi K risultati richiesti.</p></td>
      <td><p><strong>Tipo</strong>: Float
  <strong>Intervallo</strong>: [1, <em>float_max</em>)</p>
 <p><strong>Valore predefinito</strong>: 1</p></td>
-     <td><p>Valori più elevati di ` <code translate="no">refine_k</code> ` possono migliorare il recall e l’accuratezza, ma aumentano anche il tempo di ricerca e l’utilizzo delle risorse. Un valore pari a 1 indica che il processo di affinamento considera solo i primi K risultati iniziali.</p></td>
+     <td><p>Valori più elevati di <code translate="no">refine_k</code> possono migliorare il recall e l’accuratezza, ma aumentano anche il tempo di ricerca e l’utilizzo delle risorse. Un valore pari a 1 indica che il processo di affinamento considera solo i primi K risultati iniziali.</p></td>
    </tr>
 </table>

@@ -1,9 +1,9 @@
 ---
 id: quickstart.md
 summary: Начните работу с Milvus.
-title: Быстрый старт
+title: Краткое руководство
 ---
-<h1 id="Quickstart" class="common-anchor-header">Быстрый старт<button data-href="#Quickstart" class="anchor-icon" translate="no">
+<h1 id="Quickstart" class="common-anchor-header">Краткое руководство<button data-href="#Quickstart" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,7 +20,7 @@ title: Быстрый старт
       </svg>
     </button></h1><p><a href="https://colab.research.google.com/github/milvus-io/bootcamp/blob/master/tutorials/quickstart/quickstart.ipynb" target="_parent"><img translate="no" src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
 <a href="https://github.com/milvus-io/bootcamp/blob/master/tutorials/quickstart/quickstart.ipynb" target="_blank"><img translate="no" src="https://img.shields.io/badge/View%20on%20GitHub-555555?style=flat&logo=github&logoColor=white" alt="GitHub Repository"/></a></p>
-<p>Векторы, формат выходных данных моделей нейронных сетей, позволяют эффективно кодировать информацию и играют ключевую роль в приложениях искусственного интеллекта, таких как базы знаний, семантический поиск, Retrieval Augmented Generation (RAG) и других.</p>
+<p>Векторы, являющиеся форматом выходных данных моделей нейронных сетей, позволяют эффективно кодировать информацию и играют ключевую роль в приложениях искусственного интеллекта, таких как базы знаний, семантический поиск, Retrieval Augmented Generation (RAG) и других.</p>
 <p>Milvus — это векторная база данных с открытым исходным кодом, подходящая для приложений искусственного интеллекта любого масштаба: от запуска демонстрационного чат-бота в Jupyter Notebook до создания поисковой системы веб-масштаба, обслуживающей миллиарды пользователей. В этом руководстве мы расскажем, как за считанные минуты настроить Milvus локально и использовать клиентскую библиотеку Python для генерации, хранения и поиска векторов.</p>
 <h2 id="Install-Milvus" class="common-anchor-header">Установка Milvus<button data-href="#Install-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -54,10 +54,10 @@ title: Быстрый старт
         ></path>
       </svg>
     </button></h3><p>В этом руководстве используется Milvus Lite — дополнительная зависимость SDK PyMilvus для Python, которая работает локально. Для развертывания на сервере см. <a href="/docs/ru/install_standalone-docker.md">Docker</a> или <a href="/docs/ru/install_cluster-milvusoperator.md">Kubernetes</a>.</p>
-<p>Используйте Python 3.10 или более позднюю версию на macOS, Linux или Windows, с бинарными пакетами (wheels), доступными для зависимостей Milvus Lite, таких как <code translate="no">faiss-cpu</code> и <code translate="no">pyarrow</code>. В примерах используется PyMilvus 3.0.4 и Milvus Lite 3.2.2. Установите оба пакета явно:</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.4&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
+<p>Используйте Python 3.10 или более позднюю версию на macOS, Linux или Windows, с бинарными пакетами (wheels), доступными для зависимостей Milvus Lite, таких как <code translate="no">faiss-cpu</code> и <code translate="no">pyarrow</code>. В примерах используются PyMilvus 3.0.5 и Milvus Lite 3.2.2. Установите оба пакета явно:</p>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.5&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>В Windows pip пропускает дополнительный файл <code translate="no">milvus-lite</code> из PyMilvus 3.0.4; в приведённой выше команде явно указан файл <code translate="no">milvus-lite</code>, поэтому локальный путь также будет работать. Требования к установке только SDK см. в разделе <a href="/docs/ru/install-pymilvus.md">«Установка Python SDK Milvus</a>».</p>
+<p>В Windows pip пропускает дополнительный файл <code translate="no">milvus-lite</code> из PyMilvus 3.0.5; в приведённой выше команде явно указан файл <code translate="no">milvus-lite</code>, поэтому локальный путь также будет работать. Требования к установке только SDK см. в разделе <a href="/docs/ru/install-pymilvus.md">«Установка Python SDK Milvus</a>».</p>
 <div class="alert note">
 <blockquote>
 <p>Если вы используете Google Colab, для активации только что установленных зависимостей может потребоваться <strong>перезапуск среды выполнения</strong>. (Щелкните меню «Runtime» в верхней части экрана и выберите «Restart session» в раскрывающемся меню).</p>
@@ -78,8 +78,8 @@ title: Быстрый старт
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Если вы уже установили Milvus с помощью Docker или Kubernetes либо имеете конечную точку Zilliz Cloud, установите только SDK. Для PyMilvus 3.0.4 требуется Python 3.9 или более поздней версии; при таком подходе вам не нужна локальная зависимость Lite:</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus==3.0.4&quot;</span>
+    </button></h3><p>Если вы уже установили Milvus с помощью Docker или Kubernetes либо имеете конечную точку Zilliz Cloud, установите только SDK. Для PyMilvus 3.0.5 требуется Python 3.9 или более поздней версии; при таком подходе вам не нужна локальная зависимость Lite:</p>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus==3.0.5&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Используйте блок подключения к серверу, описанный в следующем разделе, вместо открытия пути <code translate="no">.db</code>. Убедитесь, что версия SDK совместима с вашим сервером; см. <a href="/docs/ru/release_notes.md">«Примечания к выпуску</a>».</p>
 <h2 id="Set-Up-Vector-Database" class="common-anchor-header">Настройка векторной базы данных<button data-href="#Set-Up-Vector-Database" class="anchor-icon" translate="no">
@@ -185,7 +185,7 @@ client.create_collection(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>В данном руководстве мы используем векторы для выполнения семантического поиска по тексту. Нам необходимо сгенерировать векторы для текста, загрузив модели встраивания. Это легко сделать с помощью служебных функций из библиотеки <code translate="no">pymilvus[model]</code>.</p>
+    </button></h2><p>В данном руководстве мы используем векторы для выполнения семантического поиска по тексту. Нам необходимо сгенерировать векторы для текста, загрузив модели встраивания. Это легко сделать с помощью вспомогательных функций из библиотеки <code translate="no">pymilvus[model]</code>.</p>
 <h2 id="Represent-text-with-vectors" class="common-anchor-header">Представление текста с помощью векторов<button data-href="#Represent-text-with-vectors" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -202,9 +202,9 @@ client.create_collection(
         ></path>
       </svg>
     </button></h2><p>Сначала установите библиотеку моделей. Этот пакет включает в себя основные инструменты машинного обучения, такие как PyTorch. Загрузка пакета может занять некоторое время, если в вашей локальной среде ранее не был установлен PyTorch.</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.4&quot;</span>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.5&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Сгенерируйте векторные вложения с помощью модели по умолчанию. Milvus ожидает, что данные будут введены в виде списка словарей, где каждый словарь представляет запись данных, называемую сущностью.</p>
+<p>Сгенерируйте векторные вложения с помощью модели по умолчанию. Milvus ожидает, что данные будут вставлены в виде списка словарей, где каждый словарь представляет запись данных, называемую сущностью.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> model
 
 <span class="hljs-comment"># If connection to https://huggingface.co/ failed, uncomment the following path</span>
@@ -359,7 +359,7 @@ res = client.search(
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no"><span class="hljs-keyword">data</span>: [<span class="hljs-string">&quot;[{&#x27;id&#x27;: 2, &#x27;distance&#x27;: 0.5859944820404053, &#x27;entity&#x27;: {&#x27;text&#x27;: &#x27;Born in Maida Vale, London, Turing was raised in southern England.&#x27;, &#x27;subject&#x27;: &#x27;history&#x27;}}, {&#x27;id&#x27;: 1, &#x27;distance&#x27;: 0.5118255615234375, &#x27;entity&#x27;: {&#x27;text&#x27;: &#x27;Alan Turing was the first person to conduct substantial research in AI.&#x27;, &#x27;subject&#x27;: &#x27;history&#x27;}}]&quot;</span>] , extra_info: {<span class="hljs-string">&#x27;cost&#x27;</span>: <span class="hljs-number">0</span>}
 <button class="copy-code-btn"></button></code></pre>
-<p>В качестве результата выдается список результатов, каждый из которых соотносится с одним векторным поисковым запросом. Каждый запрос содержит список результатов, причём каждый результат включает первичный ключ сущности, расстояние до вектора запроса и сведения о сущности с указанным атрибутом « <code translate="no">output_fields</code> ».</p>
+<p>В результате выдается список результатов, каждый из которых соотносится с одним векторным поисковым запросом. Каждый запрос содержит список результатов, причём каждый результат включает первичный ключ сущности, расстояние до вектора запроса и сведения о сущности с указанным атрибутом « <code translate="no">output_fields</code> ».</p>
 <h2 id="Vector-Search-with-Metadata-Filtering" class="common-anchor-header">Векторный поиск с фильтрацией по метаданным<button data-href="#Vector-Search-with-Metadata-Filtering" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -375,7 +375,7 @@ res = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Вы также можете выполнять векторный поиск с учётом значений метаданных (называемых в Milvus «скалярными» полями, поскольку термин «скалярный» относится к невекторным данным). Это осуществляется с помощью выражения фильтра, задающего определённые критерии. Рассмотрим, как выполнять поиск и фильтрацию по полю <code translate="no">subject</code> в следующем примере.</p>
+    </button></h2><p>Вы также можете выполнять векторный поиск с учётом значений метаданных (называемых в Milvus «скалярными» полями, поскольку термин «скалярный» относится к не векторным данным). Это осуществляется с помощью выражения фильтра, задающего определённые критерии. Давайте посмотрим, как выполнять поиск и фильтрацию с использованием поля <code translate="no">subject</code> в следующем примере.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Insert more docs in another subject.</span>
 docs = [
     <span class="hljs-string">&quot;Machine learning has been used for drug design.&quot;</span>,
@@ -420,7 +420,7 @@ res = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Запрос () — это операция, которая извлекает все сущности, соответствующие критериям, таким как <a href="https://milvus.io/docs/boolean.md">выражение фильтра</a> или совпадение определённых идентификаторов.</p>
+    </button></h3><p>Запрос () — это операция, которая извлекает все сущности, соответствующие критериям, таким как <a href="https://milvus.io/docs/boolean.md">выражение фильтра</a> или совпадение с некоторыми идентификаторами.</p>
 <p>Например, извлечение всех сущностей, скалярное поле которых имеет определённое значение:</p>
 <pre><code translate="no" class="language-python">res = client.query(
     collection_name=<span class="hljs-string">&quot;demo_collection&quot;</span>,
@@ -508,7 +508,7 @@ client = MilvusClient(<span class="hljs-string">&quot;milvus_demo.db&quot;</span
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Drop collection</span>
 client.drop_collection(collection_name=<span class="hljs-string">&quot;demo_collection&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Learn-More" class="common-anchor-header">Подробнее<button data-href="#Learn-More" class="anchor-icon" translate="no">
+<h2 id="Learn-More" class="common-anchor-header">Узнать больше<button data-href="#Learn-More" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -529,10 +529,10 @@ client.drop_collection(collection_name=<span class="hljs-string">&quot;demo_coll
 <li>Разработайте поля и фильтры для ваших данных с помощью инструмента <a href="/docs/ru/schema-hands-on.md">«Data Model Design for Search</a>».</li>
 <li>Сравните требования к локальной среде и серверу с помощью <a href="/docs/ru/install-overview.md">«Вариантов развертывания Milvus</a>».</li>
 </ul>
-<p>Milvus Lite отлично подходит для начала работы с локальной программой на Python. Если у вас есть большие объемы данных или вы хотите использовать Milvus в производственной среде, вы можете узнать о развертывании Milvus в <a href="https://milvus.io/docs/install_standalone-docker.md">Docker</a> и <a href="https://milvus.io/docs/install_cluster-milvusoperator.md">Kubernetes</a>. Все режимы развертывания Milvus используют один и тот же API, поэтому при переходе на другой режим развертывания ваш клиентский код практически не потребует изменений. Просто укажите <a href="https://milvus.io/api-reference/pymilvus/v3.0.x/MilvusClient/Client/MilvusClient.md">URI и токен</a> сервера Milvus, развернутого в любом месте:</p>
+<p>Milvus Lite отлично подходит для начала работы с локальной программой на Python. Если у вас есть большие объемы данных или вы хотите использовать Milvus в производственной среде, вы можете узнать о развертывании Milvus на <a href="https://milvus.io/docs/install_standalone-docker.md">Docker</a> и <a href="https://milvus.io/docs/install_cluster-milvusoperator.md">Kubernetes</a>. Все режимы развертывания Milvus используют один и тот же API, поэтому при переходе на другой режим развертывания ваш клиентский код практически не потребует изменений. Просто укажите <a href="https://milvus.io/api-reference/pymilvus/v3.0.x/MilvusClient/Client/MilvusClient.md">URI и токен</a> сервера Milvus, развернутого в любом месте:</p>
 <pre><code translate="no" class="language-python">client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>, token=<span class="hljs-string">&quot;root:Milvus&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
-<p>Для переноса данных из Milvus Lite в Milvus, развернутый на Docker или Kubernetes, ознакомьтесь с руководством <a href="/docs/ru/milvus_lite.md#Migrating-data-from-Milvus-Lite">«Перенос данных из Milvus Lite</a>».</p>
+<p>Чтобы перенести данные из Milvus Lite в Milvus, развернутый на Docker или Kubernetes, ознакомьтесь с руководством <a href="/docs/ru/milvus_lite.md#Migrating-data-from-Milvus-Lite">«Перенос данных из Milvus Lite</a>».</p>
 <p>Milvus предоставляет REST- и gRPC-API, а также клиентские библиотеки на таких языках, как <a href="https://milvus.io/docs/install-pymilvus.md">Python</a>, <a href="https://milvus.io/docs/install-java.md">Java</a>, <a href="https://milvus.io/docs/install-go.md">Go</a>, C# и <a href="https://milvus.io/docs/install-node.md">Node.js</a>.</p>
 <p>Что касается проектирования схем, Milvus поддерживает гибкий подход, при котором вы можете определять поля и их типы данных, включая векторные поля. Вы также можете задавать тип индекса и параметры для каждого поля. Дополнительную информацию см. в разделе <a href="https://milvus.io/docs/schema-hands-on.md">«Проектирование модели данных для поиска</a>».</p>
 <h2 id="Milvus-for-AI-Agents" class="common-anchor-header">Milvus для ИИ-агентов<button data-href="#Milvus-for-AI-Agents" class="anchor-icon" translate="no">
@@ -550,5 +550,5 @@ client.drop_collection(collection_name=<span class="hljs-string">&quot;demo_coll
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Если вы используете помощников по программированию на базе ИИ, такие как Claude Code или Cursor, вы можете установить <a href="https://github.com/zilliztech/milvus-skill">Milvus Skill</a>, чтобы помочь вашим инструментам ИИ писать корректный код Milvus.</p>
-<p>Дополнительные инструменты для агентов, включая серверы MCP и отобранные подсказки, см. в разделе <a href="/docs/ru/milvus_for_agents.md">«Milvus для ИИ-агентов</a>».</p>
+    </button></h2><p>Если вы используете помощников по программированию на базе ИИ, такие как Claude Code или Cursor, вы можете установить <a href="https://github.com/zilliztech/milvus-skill">Milvus Skill</a>, чтобы помочь вашим ИИ-инструментам писать корректный код Milvus.</p>
+<p>Дополнительные инструменты для агентов, включая серверы MCP и подборку подсказок, см. в разделе <a href="/docs/ru/milvus_for_agents.md">«Milvus для ИИ-агентов</a>».</p>

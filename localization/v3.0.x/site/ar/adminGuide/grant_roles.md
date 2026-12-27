@@ -2,10 +2,10 @@
 id: grant_roles.md
 title: منح الأدوار للمستخدمين
 summary: >-
-  بعد إنشاء دور ومنح امتيازات للدور، يمكنك منح الدور للمستخدمين حتى يتمكن
-  المستخدمون من الوصول إلى الموارد وتنفيذ الإجراءات التي تم تحديدها من قبل
-  الدور. يمكنك منح أدوار متعددة لمستخدم أو منح دور لعدة مستخدمين. يقدم هذا
-  الدليل كيفية منح الأدوار للمستخدمين.
+  بعد إنشاء دور ومنح الصلاحيات لهذا الدور، يمكنك منح هذا الدور للمستخدمين حتى
+  يتمكنوا من الوصول إلى الموارد وتنفيذ الإجراءات المحددة في هذا الدور. يمكنك منح
+  أدوار متعددة لمستخدم واحد أو منح دور واحد لعدة مستخدمين. يشرح هذا الدليل كيفية
+  منح الأدوار للمستخدمين.
 ---
 <h1 id="Grant-Roles-to-Users" class="common-anchor-header">منح الأدوار للمستخدمين<button data-href="#Grant-Roles-to-Users" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -22,8 +22,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>بعد إنشاء دور ومنح امتيازات للدور، يمكنك منح الدور للمستخدمين حتى يتمكن المستخدمون من الوصول إلى الموارد وتنفيذ الإجراءات التي تم تحديدها من قبل الدور. يمكنك منح أدوار متعددة لمستخدم أو منح دور لعدة مستخدمين. يقدم هذا الدليل كيفية منح الأدوار للمستخدمين.</p>
-<p>تم بالفعل منح المستخدم المدمج <code translate="no">root</code> في ميلفوس الدور <code translate="no">admin</code> الذي يتمتع بجميع الامتيازات. لا تحتاج إلى تعيين أي أدوار أخرى له.</p>
+    </button></h1><p>بعد إنشاء دور ومنح امتيازات لهذا الدور، يمكنك منح الدور للمستخدمين حتى يتمكنوا من الوصول إلى الموارد وتنفيذ الإجراءات المحددة لهذا الدور. يمكنك منح أدوار متعددة لمستخدم واحد أو منح دور واحد لعدة مستخدمين. يشرح هذا الدليل كيفية منح الأدوار للمستخدمين.</p>
+<p>تم بالفعل منح المستخدم المدمج <code translate="no">root</code> في Milvus دور « <code translate="no">admin</code> »، الذي يتمتع بجميع الامتيازات. ولا تحتاج إلى تعيين أي أدوار أخرى له.</p>
 <h2 id="Grant-a-role-to-a-user" class="common-anchor-header">منح دور لمستخدم<button data-href="#Grant-a-role-to-a-user" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -41,7 +41,12 @@ summary: >-
       </svg>
     </button></h2><p>يوضح المثال التالي كيفية منح الدور <code translate="no">role_a</code> للمستخدم <code translate="no">user_1</code>.</p>
 <div class="multipleCode">
-   <a href="#python">بايثون</a> <a href="#java">جافا جافا</a> <a href="#go">جو</a> <a href="#javascript">نودجيس</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(
@@ -75,7 +80,7 @@ client.grantRole(grantRoleReq);
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -136,10 +141,15 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>بمجرد منح دور لمستخدم، يمكنك التحقق مما إذا كانت عملية المنح ناجحة عبر طريقة <code translate="no">describe_user()</code>.</p>
-<p>يوضح المثال التالي كيفية التحقق من دور (أدوار) المستخدم <code translate="no">user_1</code>.</p>
+    </button></h2><p>بمجرد منح دور لمستخدم، يمكنك التحقق من نجاح عملية المنح عبر طريقة <code translate="no">describe_user()</code>.</p>
+<p>يوضح المثال التالي كيفية التحقق من الدور (الأدوار) للمستخدم <code translate="no">user_1</code>.</p>
 <div class="multipleCode">
-   <a href="#python">بايثون</a> <a href="#java">جافا جافا</a> <a href="#go">جو</a> <a href="#javascript">نودجيس</a> <a href="#bash">CURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client.describe_user(user_name=<span class="hljs-string">&quot;user_1&quot;</span>)
@@ -169,10 +179,10 @@ client.describe_user(user_name=<span class="hljs-string">&quot;user_1&quot;</spa
     &quot;userName&quot;: &quot;user_1&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>فيما يلي مثال على الإخراج.</p>
+<p>فيما يلي مثال على الناتج.</p>
 <pre><code translate="no" class="language-bash">{<span class="hljs-string">&#x27;user_name&#x27;</span>: <span class="hljs-string">&#x27;user_1&#x27;</span>, <span class="hljs-string">&#x27;roles&#x27;</span>: <span class="hljs-string">&#x27;role_a&#x27;</span>}
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Revoke-a-role" class="common-anchor-header">إبطال دور<button data-href="#Revoke-a-role" class="anchor-icon" translate="no">
+<h2 id="Revoke-a-role" class="common-anchor-header">إلغاء دور<button data-href="#Revoke-a-role" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -187,10 +197,15 @@ client.describe_user(user_name=<span class="hljs-string">&quot;user_1&quot;</spa
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يمكنك أيضًا إبطال دور تم تعيينه لمستخدم.</p>
-<p>يوضح المثال التالي كيفية إبطال الدور <code translate="no">role_a</code> المخصص للمستخدم <code translate="no">user_1</code>.</p>
+    </button></h2><p>يمكنك أيضًا إلغاء دور تم تعيينه لمستخدم ما.</p>
+<p>يوضح المثال التالي كيفية إلغاء الدور <code translate="no">role_a</code> المخصص للمستخدم <code translate="no">user_1</code>.</p>
 <div class="multipleCode">
-   <a href="#python">بايثون</a> <a href="#java">جافا جافا</a> <a href="#go">جو</a> <a href="#javascript">NodeJS</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client.revoke_role(

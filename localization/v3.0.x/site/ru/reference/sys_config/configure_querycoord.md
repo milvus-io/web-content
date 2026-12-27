@@ -4,7 +4,7 @@ related_key: configure
 group: system_configuration.md
 summary: 'Узнайте, как настроить queryCoord для Milvus.'
 ---
-<h1 id="queryCoord-related-Configurations" class="common-anchor-header">Конфигурации, связанные с queryCoord<button data-href="#queryCoord-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="queryCoord-related-Configurations" class="common-anchor-header">Настройки, связанные с queryCoord<button data-href="#queryCoord-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,7 +19,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Связанная конфигурация queryCoord, используемая для управления топологией и балансировкой нагрузки для узлов запроса, а также для передачи данных от растущих сегментов к закрытым сегментам.</p>
+    </button></h1><p>Связанные настройки queryCoord, используемые для управления топологией и распределением нагрузки между узлами запросов, а также для перехода от растущих сегментов к запечатанным сегментам.</p>
 <h2 id="queryCoordautoHandoff" class="common-anchor-header"><code translate="no">queryCoord.autoHandoff</code><button data-href="#queryCoordautoHandoff" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -45,8 +45,8 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   <tbody>
     <tr>
       <td>
-        <li>Переключающее значение для управления автоматической заменой растущего сегмента на соответствующий индексированный герметичный сегмент, когда растущий сегмент достигает порога герметизации.</li>      
-        <li>Если этот параметр имеет значение false, Milvus просто перебирает растущие сегменты с помощью грубой силы.</li>      </td>
+        <li>Значение переключателя, определяющее, следует ли автоматически заменять растущий сегмент соответствующим индексированным запечатанным сегментом, когда растущий сегмент достигает порога запечатывания.</li>      
+        <li>Если для этого параметра установлено значение false, Milvus просто выполняет поиск по растущим сегментам методом перебора.</li>      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -75,7 +75,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        Переключающее значение для управления автоматической балансировкой использования памяти между узлами запроса путем равномерного распределения операций загрузки и освобождения сегментов.      </td>
+      <td>        Значение переключателя, определяющее, следует ли автоматически балансировать использование памяти между узлами запроса путем равномерного распределения операций загрузки и освобождения сегментов.      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -104,7 +104,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        Включить канал автоматической балансировки      </td>
+      <td>        Включить автоматическую балансировку канала      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -133,8 +133,8 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        автоматический балансировщик, используемый для сегментов на узлах запроса      </td>
-      <td>ScoreBasedBalancer</td>
+      <td>        автоматический балансировщик, используемый для сегментов на узлах запросов (queryNodes)      </td>
+      <td>Балансировщик по баллу на уровне канала</td>
     </tr>
   </tbody>
 </table>
@@ -162,8 +162,8 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        вес, используемый при балансировке сегментов между узлами запроса      </td>
-      <td>0.1</td>
+      <td>        вес, используемый при распределении сегментов между queryNodes      </td>
+      <td>0,1</td>
     </tr>
   </tbody>
 </table>
@@ -191,8 +191,8 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        наименьшее значение для несбалансированной протяженности между узлами "от" и "до" при выполнении балансировки      </td>
-      <td>0.05</td>
+      <td>        минимальное значение несбалансированного диапазона между узлами «from» и «to» при выполнении балансировки      </td>
+      <td>0,05</td>
     </tr>
   </tbody>
 </table>
@@ -220,8 +220,8 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        наибольшее значение для дисбаланса между узлами "от" и "до" после выполнения баланса      </td>
-      <td>1.3</td>
+      <td>        максимальное значение дисбаланса между узлами «from» и «to» после выполнения балансировки      </td>
+      <td>1,3</td>
     </tr>
   </tbody>
 </table>
@@ -249,7 +249,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        Пороговое значение использования памяти (в процентах) в узле запроса для запуска балансировки уплотненного сегмента.      </td>
+      <td>        Пороговое значение использования памяти (в процентах) в узле запроса, при достижении которого запускается балансировка запечатанных сегментов.      </td>
       <td>90</td>
     </tr>
   </tbody>
@@ -278,7 +278,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        Интервал, через который коорд запроса балансирует использование памяти между узлами запроса.      </td>
+      <td>        Интервал, с которым координатор запросов выравнивает использование памяти между узлами запросов.      </td>
       <td>60</td>
     </tr>
   </tbody>
@@ -307,7 +307,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        Пороговое значение разницы в использовании памяти (в процентах) между двумя узлами запроса для запуска балансировки сегмента уплотнения.      </td>
+      <td>        Пороговое значение разницы в использовании памяти (в процентах) между любыми двумя узлами запроса, при достижении которого запускается балансировка запечатанных сегментов.      </td>
       <td>30</td>
     </tr>
   </tbody>
@@ -336,8 +336,8 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        вес количества строк, используемый при балансировке сегментов между узлами запроса      </td>
-      <td>0.4</td>
+      <td>        Весовой коэффициент количества строк, используемый при балансировке сегментов между узлами запросов.      </td>
+      <td>0,4</td>
     </tr>
   </tbody>
 </table>
@@ -365,8 +365,8 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        вес количества сегментов, используемый при балансировке сегментов между узлами запроса      </td>
-      <td>0.4</td>
+      <td>        вес, определяющий количество сегментов, используемый при распределении сегментов между queryNodes      </td>
+      <td>0,4</td>
     </tr>
   </tbody>
 </table>
@@ -394,8 +394,8 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        вес количества сегментов, используемый при балансировке сегментов между узлами запроса      </td>
-      <td>0.1</td>
+      <td>        вес количества сегментов, используемый при распределении сегментов между queryNodes      </td>
+      <td>0,1</td>
     </tr>
   </tbody>
 </table>
@@ -424,8 +424,8 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   <tbody>
     <tr>
       <td>
-        <li>вес количества каналов, используемый при балансировке каналов между узлами запроса, </li>      
-        <li>        Большее значение уменьшает вероятность назначения каналов из одной коллекции одному узлу запроса. Установите значение 1, чтобы отключить эту функцию.</li>      </td>
+        <li>весовой коэффициент количества каналов, используемый при распределении каналов между queryNodes,</li>      
+        <li>        Более высокое значение снижает вероятность назначения каналов из одной и той же коллекции одному и тому же узлу запроса. Установите значение 1, чтобы отключить эту функцию.</li>      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -454,7 +454,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        генератор планов на основе подсчета сегментов максимальное количество шагов      </td>
+      <td>        максимальное количество шагов генератора плана на основе количества сегментов      </td>
       <td>50</td>
     </tr>
   </tbody>
@@ -483,7 +483,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        генератор плана на основе счета сегментов максимальное количество шагов      </td>
+      <td>        максимальное количество шагов генератора плана на основе количества сегментов      </td>
       <td>50</td>
     </tr>
   </tbody>
@@ -512,7 +512,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        генератор плана на основе счета сегментов максимальное количество шагов      </td>
+      <td>        Максимальное количество шагов генератора плана на основе количества сегментов      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -541,7 +541,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        вес памяти для роста числа строк сегментов      </td>
+      <td>        вес в памяти растущего числа строк сегмента      </td>
       <td>4</td>
     </tr>
   </tbody>
@@ -571,7 +571,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   <tbody>
     <tr>
       <td>        коэффициент перегрузки памяти делегатора      </td>
-      <td>0.1</td>
+      <td>0,1</td>
     </tr>
   </tbody>
 </table>
@@ -599,8 +599,37 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        порог стоимости баланса, если разница стоимости кластера после выполнения плана баланса меньше этого значения, план не будет выполнен      </td>
-      <td>0.001</td>
+      <td>        пороговое значение стоимости балансировки; если разница в стоимости кластера после выполнения плана балансировки меньше этого значения, план не будет выполнен      </td>
+      <td>0,001</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoBalanceInterval" class="common-anchor-header"><code translate="no">queryCoord.autoBalanceInterval</code><button data-href="#queryCoordautoBalanceInterval" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoBalanceInterval">
+  <thead>
+    <tr>
+      <th class="width80">Описание</th>
+      <th class="width20">Значение по умолчанию</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Интервал для автоматической балансировки по триггеру      </td>
+      <td>3000</td>
     </tr>
   </tbody>
 </table>
@@ -628,8 +657,8 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        1 минута      </td>
-      <td>60000</td>
+      <td>        2 минуты      </td>
+      <td>120000</td>
     </tr>
   </tbody>
 </table>
@@ -657,8 +686,8 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        2 минута      </td>
-      <td>120000</td>
+      <td>        5 минут      </td>
+      <td>300 000</td>
     </tr>
   </tbody>
 </table>
@@ -686,8 +715,8 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        10 с, Доступны только узлы QueryNodes, которые извлекли пульс в течение этого времени      </td>
-      <td>10000</td>
+      <td>        10 с; доступны только те QueryNodes, которые получили сигналы пульса в течение этого периода времени      </td>
+      <td>10 000</td>
     </tr>
   </tbody>
 </table>
@@ -715,7 +744,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        таймаут запроса для querycoord, получающего распределение данных от querynodes, в миллисекундах      </td>
+      <td>        Таймаут запроса для querycoord при получении информации о распределении данных от querynodes, в миллисекундах.      </td>
       <td>5000</td>
     </tr>
   </tbody>
@@ -744,8 +773,37 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        значение задержки для предупреждения отчета querycoord, когда последнее тепловое биение слишком старое, в миллисекундах      </td>
+      <td>        значение задержки, при котором querycoord выдает предупреждение, если последний сигнал проверки работоспособности (heartbeat) был отправлен слишком давно, в миллисекундах      </td>
       <td>5000</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordenableDataDistributionDelta" class="common-anchor-header"><code translate="no">queryCoord.enableDataDistributionDelta</code><button data-href="#queryCoordenableDataDistributionDelta" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.enableDataDistributionDelta">
+  <thead>
+    <tr>
+      <th class="width80">Описание</th>
+      <th class="width20">Значение по умолчанию</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        запрашивает ли querycoord отчеты о распределении дельта-данных у querynodes. Да/Н      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -773,7 +831,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        3 с, интервал, когда коорд запроса пытается проверить состояние узла запроса      </td>
+      <td>        3 с — интервал, с которым координатор запросов пытается проверить работоспособность узла запросов      </td>
       <td>3000</td>
     </tr>
   </tbody>
@@ -802,7 +860,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        100 мс, таймаут проверки здоровья rpc к узлу запроса      </td>
+      <td>        100 мс — таймаут RPC-запроса на проверку работоспособности узла запроса      </td>
       <td>2000</td>
     </tr>
   </tbody>
@@ -831,7 +889,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        5000 мс, таймаут rpc брокера querycoord      </td>
+      <td>        5000 мс — таймаут RPC-запроса к брокеру querycoord      </td>
       <td>5000</td>
     </tr>
   </tbody>
@@ -860,7 +918,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        если время восстановления коллекции достигает предела в состоянии загрузки, освободите ее    </td>
+      <td>        если время восстановления коллекции достигает предела в состоянии загрузки, освободить её      </td>
       <td>3</td>
     </tr>
   </tbody>
@@ -889,7 +947,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        номер задачи диспетчера параллельного наблюдателя      </td>
+      <td>        номер задачи диспетчера параллельных наблюдателей      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -918,7 +976,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        интервал проверки конфигурации автоматического баланса      </td>
+      <td>        интервал проверки конфигурации автоматической балансировки      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -947,7 +1005,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        интервал (в секундах) проверки кластерного сеанса querynode      </td>
+      <td>        интервал (в секундах) проверки сеанса кластера querynode      </td>
       <td>60</td>
     </tr>
   </tbody>
@@ -976,7 +1034,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        секунд. принудительная остановка узла без изящной остановки      </td>
+      <td>        секунд. Принудительная остановка узла без плавного завершения работы      </td>
       <td>5</td>
     </tr>
   </tbody>
@@ -1005,8 +1063,37 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        разрешать ли остановку баланса      </td>
+      <td>        включить ли остановку баланса      </td>
       <td>true</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordstoppingBalanceAssignPolicy" class="common-anchor-header"><code translate="no">queryCoord.stoppingBalanceAssignPolicy</code><button data-href="#queryCoordstoppingBalanceAssignPolicy" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.stoppingBalanceAssignPolicy">
+  <thead>
+    <tr>
+      <th class="width80">Описание</th>
+      <th class="width20">Значение по умолчанию</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        назначить политику для остановки баланса, варианты: RoundRobin, RowCount, ScoreBased      </td>
+      <td>ScoreBased</td>
     </tr>
   </tbody>
 </table>
@@ -1034,8 +1121,8 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        наименьший номер узла для включения эксклюзивного режима канала      </td>
-      <td>4</td>
+      <td>        Минимальное количество узлов запросов RW на канал, необходимое для включения режима эксклюзивности канала      </td>
+      <td>3</td>
     </tr>
   </tbody>
 </table>
@@ -1063,37 +1150,8 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        интервал наблюдателя сбора      </td>
+      <td>        интервал работы наблюдателя сбора данных      </td>
       <td>200</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="queryCoordcheckExecutedFlagInterval" class="common-anchor-header"><code translate="no">queryCoord.checkExecutedFlagInterval</code><button data-href="#queryCoordcheckExecutedFlagInterval" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="queryCoord.checkExecutedFlagInterval">
-  <thead>
-    <tr>
-      <th class="width80">Описание</th>
-      <th class="width20">Значение по умолчанию</th> 
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        интервал проверки выполненного флага для принудительного вытягивания dist    </td>
-      <td>100</td>
     </tr>
   </tbody>
 </table>
@@ -1121,8 +1179,214 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        5m, максимальный интервал обновления состояния загрузки коллекции для проверки работоспособности      </td>
+      <td>        5 м, максимальный интервал обновления статуса загрузки коллекции для проверки работоспособности      </td>
       <td>5</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordchannelTaskCapFraction" class="common-anchor-header"><code translate="no">queryCoord.channelTaskCapFraction</code><button data-href="#queryCoordchannelTaskCapFraction" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.channelTaskCapFraction">
+  <thead>
+    <tr>
+      <th class="width80">Описание</th>
+      <th class="width20">Значение по умолчанию</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        доля от общей мощности выполнения задач, зарезервированная для задач канала на каждый узел (0,0–1,0)      </td>
+      <td>0,3</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordresourceExhaustionPenaltyDuration" class="common-anchor-header"><code translate="no">queryCoord.resourceExhaustionPenaltyDuration</code><button data-href="#queryCoordresourceExhaustionPenaltyDuration" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.resourceExhaustionPenaltyDuration">
+  <thead>
+    <tr>
+      <th class="width80">Описание</th>
+      <th class="width20">Значение по умолчанию</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>Продолжительность (в секундах), в течение которой узел запросов остается помеченным как исчерпавший ресурсы после достижения пределов ресурсов.</li>      
+        <li>В течение этого периода узел не будет получать новые задачи для загрузки ресурса.</li>      
+        <li>Установите значение 0, чтобы отключить период штрафных санкций.</li>      </td>
+      <td>30</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordresourceExhaustionCleanupInterval" class="common-anchor-header"><code translate="no">queryCoord.resourceExhaustionCleanupInterval</code><button data-href="#queryCoordresourceExhaustionCleanupInterval" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.resourceExhaustionCleanupInterval">
+  <thead>
+    <tr>
+      <th class="width80">Описание</th>
+      <th class="width20">Значение по умолчанию</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Интервал (в секундах) очистки отметок об исчерпании ресурсов с истекшим сроком на узлах запросов.      </td>
+      <td>10</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoscaleprecheckEnabled" class="common-anchor-header"><code translate="no">queryCoord.autoscale.precheckEnabled</code><button data-href="#queryCoordautoscaleprecheckEnabled" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoscale.precheckEnabled">
+  <thead>
+    <tr>
+      <th class="width80">Описание</th>
+      <th class="width20">Значение по умолчанию</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Определяет, выполняет ли QueryCoord предварительную проверку ресурсов загрузки перед фиксацией изменений конфигурации загрузки и публикует ли счетчики спроса после успешных широковещательных рассылок. При включенном многоуровневом удалении выполняется только оценка спроса; проверки емкости пропускаются.      </td>
+      <td>false</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoscaleenabled" class="common-anchor-header"><code translate="no">queryCoord.autoscale.enabled</code><button data-href="#queryCoordautoscaleenabled" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoscale.enabled">
+  <thead>
+    <tr>
+      <th class="width80">Описание</th>
+      <th class="width20">Значение по умолчанию</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Указывает, может ли предварительная проверка ресурсов нагрузки QueryCoord использовать верхние границы автомасштабирования для принятия запроса на нагрузку, когда текущая емкость QueryNode недостаточна. Это действует только в том случае, если для параметра precheckEnabled установлено значение true, а многоуровневое удаление отключено.      </td>
+      <td>false</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoscalemaxMemoryLimit" class="common-anchor-header"><code translate="no">queryCoord.autoscale.maxMemoryLimit</code><button data-href="#queryCoordautoscalemaxMemoryLimit" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoscale.maxMemoryLimit">
+  <thead>
+    <tr>
+      <th class="width80">Описание</th>
+      <th class="width20">Значение по умолчанию</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Максимальный общий объем памяти QueryNode после автомасштабирования, единица измерения: GiB (1 GiB = 1024³ байт). Значение 0 означает, что автомасштабирование не может увеличить объем памяти.      </td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoscalemaxDiskLimit" class="common-anchor-header"><code translate="no">queryCoord.autoscale.maxDiskLimit</code><button data-href="#queryCoordautoscalemaxDiskLimit" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoscale.maxDiskLimit">
+  <thead>
+    <tr>
+      <th class="width80">Описание</th>
+      <th class="width20">Значение по умолчанию</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Максимальная сумма значений параметра LOCAL_STORAGE_SIZE для рабочих узлов QueryNode после автомасштабирования, единица измерения: GiB (1 GiB = 1024³ байт). Значение 0 означает, что при автомасштабировании объем дискового пространства не увеличивается.      </td>
+      <td>0</td>
     </tr>
   </tbody>
 </table>
@@ -1150,7 +1414,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        продолжительность времени очистки сегмента исключения конвейера, который используется для фильтрации недопустимых данных, в секундах      </td>
+      <td>        продолжительность очистки сегмента конвейера, используемого для фильтрации недействительных данных, в секундах      </td>
       <td>60</td>
     </tr>
   </tbody>
@@ -1179,7 +1443,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        TCP/IP-адрес запроса (queryCoord). Если не указан, используется первый одноадресный адрес      </td>
+      <td>        TCP/IP-адрес queryCoord. Если не указан, используется первый адрес, поддерживающий одноадресную передачу данных      </td>
       <td></td>
     </tr>
   </tbody>
@@ -1208,7 +1472,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        TCP-порт запросаКоорд      </td>
+      <td>        TCP-порт queryCoord      </td>
       <td>19531</td>
     </tr>
   </tbody>
@@ -1266,7 +1530,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        Максимальный размер каждого RPC-запроса, который может получить queryCoord, единица измерения: байт      </td>
+      <td>        Максимальный размер каждого RPC-запроса, который может принять queryCoord, единица измерения: байт      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -1324,7 +1588,7 @@ summary: 'Узнайте, как настроить queryCoord для Milvus.'
   </thead>
   <tbody>
     <tr>
-      <td>        Максимальный размер каждого RPC-запроса, который могут получить клиенты на queryCoord, единица измерения: байт      </td>
+      <td>        Максимальный размер каждого RPC-запроса, который могут принимать клиенты на queryCoord, единица измерения: байт      </td>
       <td>536870912</td>
     </tr>
   </tbody>

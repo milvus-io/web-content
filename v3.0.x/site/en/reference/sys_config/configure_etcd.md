@@ -248,6 +248,60 @@ Related configuration of etcd, used to store Milvus metadata & service discovery
 </table>
 
 
+## `etcd.dialTimeout`
+
+<table id="etcd.dialTimeout">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Timeout in milliseconds for establishing the initial connection to etcd endpoints. Increase it for environments where transient network delays are expected during node scale-out.      </td>
+      <td>5000</td>
+    </tr>
+  </tbody>
+</table>
+
+
+## `etcd.dialKeepAliveTime`
+
+<table id="etcd.dialKeepAliveTime">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Interval in milliseconds for gRPC dial keepalive pings sent to etcd endpoints.      </td>
+      <td>3000</td>
+    </tr>
+  </tbody>
+</table>
+
+
+## `etcd.dialKeepAliveTimeout`
+
+<table id="etcd.dialKeepAliveTimeout">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Timeout in milliseconds waiting for keepalive responses before marking the connection as unhealthy.      </td>
+      <td>2000</td>
+    </tr>
+  </tbody>
+</table>
+
+
 ## `etcd.use.embed`
 
 <table id="etcd.use.embed">
@@ -296,7 +350,7 @@ Related configuration of etcd, used to store Milvus metadata & service discovery
   <tbody>
     <tr>
       <td>        Whether to enable authentication      </td>
-      <td>false</td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -314,7 +368,7 @@ Related configuration of etcd, used to store Milvus metadata & service discovery
   <tbody>
     <tr>
       <td>        username for etcd authentication      </td>
-      <td></td>
+      <td>etcdadmin</td>
     </tr>
   </tbody>
 </table>
@@ -332,7 +386,7 @@ Related configuration of etcd, used to store Milvus metadata & service discovery
   <tbody>
     <tr>
       <td>        password for etcd authentication      </td>
-      <td></td>
+      <td>etcdadmin</td>
     </tr>
   </tbody>
 </table>

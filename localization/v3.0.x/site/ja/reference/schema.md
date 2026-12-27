@@ -2,7 +2,7 @@
 id: schema.md
 title: スキーマの解説
 summary: >-
-  スキーマは、コレクションのデータ構造を定義するものです。コレクションを作成する前に、そのスキーマの設計を策定する必要があります。このページでは、コレクションのスキーマについて理解を深め、自分でサンプルスキーマを設計するための手助けをします。
+  スキーマは、コレクションのデータ構造を定義するものです。コレクションを作成する前に、そのスキーマの設計を策定する必要があります。このページでは、コレクションのスキーマについて理解を深め、自分でサンプルスキーマを設計できるよう支援します。
 ---
 <h1 id="Schema-Explained" class="common-anchor-header">スキーマの解説<button data-href="#Schema-Explained" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -44,7 +44,7 @@ summary: >-
    <span>スキーマ設計の構造</span>
   
  </span></p>
-<p>検索システムのデータモデル設計には、ビジネス要件の分析と、情報をスキーマで表現されたデータモデルへと抽象化することが含まれます。例えば、テキストの検索を行うには、リテラル文字列を「埋め込み」処理によってベクトルに変換し、ベクトル検索を可能にすることで「インデックス化」する必要があります。 この必須要件に加え、公開日時や著者などの他のプロパティを保存する必要がある場合もあります。このメタデータにより、フィルタリングを通じてセマンティック検索を絞り込み、特定の日付以降に公開されたテキストや特定の著者によるテキストのみを返すことが可能になります。 また、アプリケーションで検索結果を表示するために、これらのスカラー値を本文とともに取得することもできます。これらのテキストを整理するために、それぞれに一意の識別子（整数または文字列で表現される）を割り当てる必要があります。これらの要素は、高度な検索ロジックを実現するために不可欠です。</p>
+<p>検索システムのデータモデル設計には、ビジネス要件の分析と、情報をスキーマで表現されたデータモデルへと抽象化することが含まれます。例えば、テキストの検索を行うには、リテラル文字列を「埋め込み」処理によってベクトルに変換し、ベクトル検索を可能にすることで「インデックス化」する必要があります。 この必須要件に加え、公開日時や著者などの他のプロパティを保存する必要がある場合もあります。このメタデータにより、フィルタリングを通じてセマンティック検索を絞り込み、特定の日付以降に公開されたテキストや特定の著者によるテキストのみを返すことが可能になります。 また、アプリケーションで検索結果を表示するために、これらのスカラー値を本文とともに取得することもできます。これらのテキストを整理するために、それぞれに整数または文字列で表される一意の識別子を割り当てる必要があります。これらの要素は、高度な検索ロジックを実現するために不可欠です。</p>
 <p>適切に設計されたスキーマの作成方法については、『<a href="/docs/ja/schema-hands-on.md">スキーマ設計の実践</a>』を参照してください。</p>
 <h2 id="Create-Schema" class="common-anchor-header">スキーマの作成<button data-href="#Create-Schema" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -81,7 +81,7 @@ CreateCollectionReq.<span class="hljs-type">CollectionSchema</span> <span class=
 
 <span class="hljs-keyword">const</span> schema = []
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
+<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
 
 schema := entity.NewSchema()
 <button class="copy-code-btn"></button></code></pre>
@@ -104,7 +104,7 @@ schema := entity.NewSchema()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>コレクション内の主キーフィールドは、エンティティを一意に識別します。<strong>Int64</strong>または<strong>VARCHAR</strong>の値のみを受け付けます。以下のコードスニペットは、主キーフィールドを追加する方法を示しています。</p>
+    </button></h2><p>コレクション内の主キーフィールドは、エンティティを一意に識別します。このフィールドには、<strong>Int64</strong>または<strong>VARCHAR</strong>の値のみ指定できます。以下のコードスニペットは、主キーフィールドを追加する方法を示しています。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -155,8 +155,8 @@ schema.addField(AddFieldReq.builder()
     ]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>フィールドを追加する際、<code translate="no">is_primary</code> プロパティを<code translate="no">True</code> に設定することで、そのフィールドをプライマリフィールドとして明示的に指定できます。プライマリフィールドはデフォルト<strong>でInt64値</strong>を受け付けます。この場合、プライマリフィールドの値は<code translate="no">12345</code> のような整数である必要があります。プライマリフィールドで<strong>VARCHAR値</strong>を使用する場合は、<code translate="no">my_entity_1234</code> のような文字列である必要があります。</p>
-<p>また、<code translate="no">autoId</code> プロパティを<code translate="no">True</code> に設定することで、データの挿入時にMilvusが自動的に主フィールドの値を割り当てるようにすることもできます。</p>
+<p>フィールドを追加する際、<code translate="no">is_primary</code> プロパティを<code translate="no">True</code> に設定することで、そのフィールドをプライマリフィールドとして明示的に指定できます。プライマリフィールドはデフォルト<strong>でInt64値</strong>を受け付けます。この場合、プライマリフィールドの値は<code translate="no">12345</code> のような整数である必要があります。プライマリフィールドで<strong>VARCHAR値</strong>を使用する場合は、値は<code translate="no">my_entity_1234</code> のような文字列である必要があります。</p>
+<p>また、<code translate="no">autoId</code> プロパティを<code translate="no">True</code> に設定することで、データ挿入時にMilvusが自動的に主フィールドの値を割り当てるようにすることもできます。</p>
 <div class="alert note">
 <p>手動で主キーを設定するメリットがない限り、すべての場合において<code translate="no">autoId</code> を利用することをお勧めします。</p>
 </div>
@@ -223,7 +223,7 @@ schema.addField(AddFieldReq.builder()
     ]
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>上記のコードスニペットにおける `<code translate="no">dim</code> ` パラメータは、ベクトルフィールドに格納されるベクトル埋め込みの次元数を示しています。`<code translate="no">FLOAT_VECTOR</code> ` という値は、ベクトルフィールドが 32 ビット浮動小数点数のリストを保持することを示しており、これらは通常、対数関数の逆関数を表すために使用されます。これに加えて、Milvus は以下の種類のベクトル埋め込みもサポートしています：</p>
+<p>上記のコードスニペットにおける `<code translate="no">dim</code> ` パラメータは、ベクトルフィールドに格納されるベクトル埋め込みの次元数を示しています。`<code translate="no">FLOAT_VECTOR</code> ` という値は、ベクトルフィールドが 32 ビットの浮動小数点数のリストを保持することを示しており、これらは通常、対数関数の逆関数を表すために使用されます。さらに、Milvus は以下の種類のベクトル埋め込みもサポートしています：</p>
 <ul>
 <li><p><code translate="no">FLOAT16_VECTOR</code></p>
 <p>このタイプのベクトルフィールドは、16ビットの半精度浮動小数点数のリストを保持し、通常、メモリや帯域幅に制約のあるディープラーニングやGPUベースの計算シナリオに適用されます。</p></li>

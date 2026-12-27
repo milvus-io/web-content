@@ -51,7 +51,7 @@ summary: Learn how to configure minio for Milvus.
         <li>minio.address and minio.port together generate the valid access to MinIO or S3 service.</li>      
         <li>MinIO preferentially acquires the valid IP address from the environment variable MINIO_ADDRESS when Milvus is started.</li>      
         <li>Default value applies when MinIO or S3 is running on the same network with Milvus.</li>      </td>
-      <td>localhost</td>
+      <td>localhost:9000</td>
     </tr>
   </tbody>
 </table>
@@ -206,7 +206,69 @@ summary: Learn how to configure minio for Milvus.
   <tbody>
     <tr>
       <td>        path to your CACert file      </td>
-      <td>/path/to/public.crt</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="miniossltlsMinVersion" class="common-anchor-header"><code translate="no">minio.ssl.tlsMinVersion</code><button data-href="#miniossltlsMinVersion" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="minio.ssl.tlsMinVersion">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>TLS minimum version for MinIO/S3 SSL connections.</li>      
+        <li>Optional values: "default", "1.0", "1.1", "1.2", "1.3".</li>      
+        <li>When set to "default", the SDK/runtime default is used (typically TLS 1.2).</li>      
+        <li>We recommend using version 1.2 and above.</li>      </td>
+      <td>default</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="miniossluseCRC32C" class="common-anchor-header"><code translate="no">minio.ssl.useCRC32C</code><button data-href="#miniossluseCRC32C" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="minio.ssl.useCRC32C">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Whether to use CRC32C checksum for data integrity validation on MinIO/S3 PutObject requests.      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -407,7 +469,7 @@ summary: Learn how to configure minio for Milvus.
   <tbody>
     <tr>
       <td>
-        <li>Custom endpoint for fetch IAM role credentials. when useIAM is true & cloudProvider is "aws".</li>      
+        <li>Custom endpoint for fetch IAM role credentials. when useIAM is true &amp; cloudProvider is "aws".</li>      
         <li>Leave it empty if you want to use AWS default endpoint</li>      </td>
       <td></td>
     </tr>
@@ -495,7 +557,7 @@ summary: Learn how to configure minio for Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Whether use virtual host mode for bucket      </td>
+      <td>        Whether use virtual host mode for bucket. WARNING: For Aliyun OSS and Tencent COS, this parameter is useless and is set to true by default      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -529,6 +591,73 @@ summary: Learn how to configure minio for Milvus.
     </tr>
   </tbody>
 </table>
+<h2 id="miniomaxConnections" class="common-anchor-header"><code translate="no">minio.maxConnections</code><button data-href="#miniomaxConnections" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="minio.maxConnections">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>Maximum concurrent HTTP connections to object storage.</li>
+        <li>The limit applies to the storage connections used by Segcore reads (loaded data accessed through the storage-v2 client), compaction jobs, and other jobs that carry a storage configuration — not to every HTTP request issued by Milvus.</li>
+        <li>Raise it when query latency is dominated by connection queuing against busy object storage; lower it to bound the request rate a node sends to the storage service.</li>
+        <li>Requires restart.</li>
+      </td>
+      <td>250</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="miniocrtqueuesizes" class="common-anchor-header"><code translate="no">minio.crt_queue_sizes</code><button data-href="#miniocrtqueuesizes" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="minio.crt_queue_sizes">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>S3 CRT queue sizes for the C++ (Segcore-side) storage client, converted to the SDK throughput target as value × 0.4 Gbps — 250 corresponds to a 100 Gbps target.</li>
+        <li>This bounds the throughput target of the CRT-based client, not its connection count (see <code translate="no">minio.maxConnections</code>).</li>
+        <li>Requires restart.</li>
+      </td>
+      <td>250</td>
+    </tr>
+  </tbody>
+</table>
 <h2 id="miniolistObjectsMaxKeys" class="common-anchor-header"><code translate="no">minio.listObjectsMaxKeys</code><button data-href="#miniolistObjectsMaxKeys" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -555,8 +684,71 @@ summary: Learn how to configure minio for Milvus.
     <tr>
       <td>
         <li>The maximum number of objects requested per batch in minio ListObjects rpc, </li>      
-        <li>0 means using oss client by default, decrease these configration if ListObjects timeout</li>      </td>
+        <li>0 means using oss client by default, decrease these configuration if ListObjects timeout</li>      </td>
       <td>0</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="minioazureforceFlatNamespace" class="common-anchor-header"><code translate="no">minio.azure.forceFlatNamespace</code><button data-href="#minioazureforceFlatNamespace" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="minio.azure.forceFlatNamespace">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>Azure only. Treats storage accounts as flat-namespace accounts (hierarchical namespace disabled) without checking, so Milvus uses only the Blob endpoint and never calls the DFS endpoint (&lt;account&gt;.dfs.core.windows.net).</li>      
+        <li>Enable this when the DFS endpoint is not reachable, for example when a private endpoint exists only for Blob.</li>      
+        <li>Do not enable it for storage accounts with hierarchical namespace enabled.</li>      
+        <li>Applies to every Azure account that Milvus accesses, including accounts used by external tables.</li>      
+        <li>Requires a Milvus restart to take effect.</li>      </td>
+      <td>false</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="miniomultipartCopyThreshold" class="common-anchor-header"><code translate="no">minio.multipartCopyThreshold</code><button data-href="#miniomultipartCopyThreshold" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="minio.multipartCopyThreshold">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Object size threshold in bytes for switching from a single CopyObject request to multipart copy. Objects at or above the threshold use multipart copy (minimum 10 MiB). Default is 1 GiB (1073741824 bytes). Must be a positive integer; invalid values fall back to the default. Single CopyObject requests remain capped at 5 GiB regardless of this threshold. Changes apply to subsequent copies, not copies already in progress. Does not apply to GCP or Azure.      </td>
+      <td>1073741824</td>
     </tr>
   </tbody>
 </table>

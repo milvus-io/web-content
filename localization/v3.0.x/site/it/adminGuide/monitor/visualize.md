@@ -21,8 +21,8 @@ summary: Scopri come visualizzare le metriche di Milvus in Grafana.
       </svg>
     </button></h1><p>Questo argomento descrive come visualizzare le metriche di Milvus utilizzando Grafana.</p>
 <p>Come descritto nella <a href="/docs/it/monitor.md">guida al monitoraggio</a>, le metriche contengono informazioni utili, ad esempio la quantità di memoria utilizzata da uno specifico componente di Milvus. Il monitoraggio delle metriche consente di comprendere meglio le prestazioni di Milvus e il suo stato di funzionamento, in modo da poter regolare tempestivamente l’allocazione delle risorse.</p>
-<p>La visualizzazione consiste in un grafico che mostra l’andamento dell’utilizzo delle risorse nel tempo, il che rende più facile individuare rapidamente le variazioni nell’utilizzo delle risorse, specialmente quando si verifica un evento.</p>
-<p>Questo tutorial utilizza Grafana, una piattaforma open source per l’analisi delle serie temporali, per visualizzare varie metriche di prestazione di un cluster Milvus distribuito su Kubernetes (K8s).</p>
+<p>La visualizzazione consiste in un grafico che mostra l’andamento dell’utilizzo delle risorse nel tempo, il che rende più facile individuare rapidamente i cambiamenti nell’utilizzo delle risorse, specialmente quando si verifica un evento.</p>
+<p>Questo tutorial utilizza Grafana, una piattaforma open source per l’analisi delle serie temporali, per visualizzare varie metriche delle prestazioni di un cluster Milvus distribuito su Kubernetes (K8s).</p>
 <h2 id="Prerequisites" class="common-anchor-header">Prerequisiti<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -73,7 +73,7 @@ summary: Scopri come visualizzare le metriche di Milvus in Grafana.
         ></path>
       </svg>
     </button></h3><p>Scaricare e importare la dashboard di Milvus dal file JSON.</p>
-<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/deployments/monitor/grafana/milvus-dashboard.json
+<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.8/deployments/monitor/grafana/milvus-dashboard.json
 <button class="copy-code-btn"></button></code></pre>
 <p><span class="img-wrapper">
   

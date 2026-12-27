@@ -2,9 +2,9 @@
 id: configure_minio.md
 related_key: configure
 group: system_configuration.md
-summary: 'Erfahren Sie, wie Sie minio für Milvus konfigurieren.'
+summary: 'Erfahren Sie, wie Sie Minio für Milvus konfigurieren.'
 ---
-<h1 id="minio-related-Configurations" class="common-anchor-header">minio-bezogene Konfigurationen<button data-href="#minio-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="minio-related-Configurations" class="common-anchor-header">MinIO-bezogene Konfigurationen<button data-href="#minio-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,7 +19,7 @@ summary: 'Erfahren Sie, wie Sie minio für Milvus konfigurieren.'
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Die zugehörige Konfiguration von MinIO/S3/GCS oder einem anderen Dienst unterstützt die S3-API, die für die Datenpersistenz von Milvus verantwortlich ist.</p>
+    </button></h1><p>Die zugehörige Konfiguration von MinIO/S3/GCS oder einem anderen Dienst, der die S3-API unterstützt, ist für die Datenspeicherung bei Milvus zuständig.</p>
 <p>Der Einfachheit halber bezeichnen wir den Speicherdienst in der folgenden Beschreibung als MinIO/S3.</p>
 <h2 id="minioaddress" class="common-anchor-header"><code translate="no">minio.address</code><button data-href="#minioaddress" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -48,10 +48,10 @@ summary: 'Erfahren Sie, wie Sie minio für Milvus konfigurieren.'
       <td>
         <li>IP-Adresse des MinIO- oder S3-Dienstes.</li>      
         <li>Umgebungsvariable: MINIO_ADDRESS</li>      
-        <li>minio.address und minio.port erzeugen zusammen den gültigen Zugang zum MinIO- oder S3-Dienst.</li>      
-        <li>MinIO bezieht die gültige IP-Adresse bevorzugt aus der Umgebungsvariablen MINIO_ADDRESS, wenn Milvus gestartet wird.</li>      
-        <li>Der Standardwert gilt, wenn MinIO oder S3 im selben Netzwerk wie Milvus läuft.</li>      </td>
-      <td>localhost</td>
+        <li>„minio.address“ und „minio.port“ bilden zusammen die gültigen Zugangsdaten für den MinIO- oder S3-Dienst.</li>      
+        <li>MinIO bezieht die gültige IP-Adresse beim Start von Milvus vorzugsweise aus der Umgebungsvariablen MINIO_ADDRESS.</li>      
+        <li>Der Standardwert gilt, wenn MinIO oder S3 im selben Netzwerk wie Milvus ausgeführt wird.</li>      </td>
+      <td>localhost:9000</td>
     </tr>
   </tbody>
 </table>
@@ -111,9 +111,9 @@ summary: 'Erfahren Sie, wie Sie minio für Milvus konfigurieren.'
       <td>
         <li>Zugriffsschlüssel-ID, die MinIO oder S3 dem Benutzer für den autorisierten Zugriff ausstellt.</li>      
         <li>Umgebungsvariable: MINIO_ACCESS_KEY_ID oder minio.accessKeyID</li>      
-        <li>minio.accessKeyID und minio.secretAccessKey werden zusammen für die Identitätsauthentifizierung beim Zugriff auf den MinIO- oder S3-Dienst verwendet.</li>      
-        <li>Diese Konfiguration muss identisch mit der Umgebungsvariablen MINIO_ACCESS_KEY_ID gesetzt werden, die zum Starten von MinIO oder S3 erforderlich ist.</li>      
-        <li>Der Standardwert gilt für den MinIO- oder S3-Dienst, der mit der Standarddatei docker-compose.yml gestartet wurde.</li>      </td>
+        <li>„minio.accessKeyID“ und „minio.secretAccessKey“ werden gemeinsam zur Identitätsauthentifizierung für den Zugriff auf den MinIO- oder S3-Dienst verwendet.</li>      
+        <li>Diese Konfiguration muss identisch mit der Umgebungsvariablen MINIO_ACCESS_KEY_ID sein, die für den Start von MinIO oder S3 erforderlich ist.</li>      
+        <li>Der Standardwert gilt für den MinIO- oder S3-Dienst, der mit der Standarddatei „docker-compose.yml“ gestartet wurde.</li>      </td>
       <td>minioadmin</td>
     </tr>
   </tbody>
@@ -143,11 +143,11 @@ summary: 'Erfahren Sie, wie Sie minio für Milvus konfigurieren.'
   <tbody>
     <tr>
       <td>
-        <li>Geheimer Schlüssel, der zum Verschlüsseln der Signaturzeichenfolge und zum Überprüfen der Signaturzeichenfolge auf dem Server verwendet wird. Er muss streng vertraulich behandelt werden und ist nur für den MinIO- oder S3-Server und die Benutzer zugänglich.</li>      
+        <li>Geheimer Schlüssel, der zur Verschlüsselung der Signaturzeichenfolge und zur Überprüfung der Signaturzeichenfolge auf dem Server verwendet wird. Er muss streng vertraulich behandelt werden und darf nur dem MinIO- oder S3-Server sowie den Benutzern zugänglich sein.</li>      
         <li>Umgebungsvariable: MINIO_SECRET_ACCESS_KEY oder minio.secretAccessKey</li>      
-        <li>minio.accessKeyID und minio.secretAccessKey werden zusammen für die Identitätsauthentifizierung beim Zugriff auf den MinIO- oder S3-Dienst verwendet.</li>      
-        <li>Diese Konfiguration muss identisch mit der Umgebungsvariablen MINIO_SECRET_ACCESS_KEY gesetzt werden, die zum Starten von MinIO oder S3 erforderlich ist.</li>      
-        <li>Der Standardwert gilt für den MinIO- oder S3-Dienst, der mit der Standarddatei docker-compose.yml gestartet wurde.</li>      </td>
+        <li>„minio.accessKeyID“ und „minio.secretAccessKey“ werden gemeinsam zur Identitätsauthentifizierung für den Zugriff auf den MinIO- oder S3-Dienst verwendet.</li>      
+        <li>Diese Konfiguration muss identisch mit der Umgebungsvariablen MINIO_SECRET_ACCESS_KEY sein, die für den Start von MinIO oder S3 erforderlich ist.</li>      
+        <li>Der Standardwert gilt für den MinIO- oder S3-Dienst, der mit der Standarddatei „docker-compose.yml“ gestartet wurde.</li>      </td>
       <td>minioadmin</td>
     </tr>
   </tbody>
@@ -176,7 +176,7 @@ summary: 'Erfahren Sie, wie Sie minio für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Schalterwert, mit dem gesteuert wird, ob der Zugriff auf den MinIO- oder S3-Dienst über SSL erfolgen soll.      </td>
+      <td>        Schalterwert zur Steuerung, ob der Zugriff auf den MinIO- oder S3-Dienst über SSL erfolgen soll.      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -206,7 +206,69 @@ summary: 'Erfahren Sie, wie Sie minio für Milvus konfigurieren.'
   <tbody>
     <tr>
       <td>        Pfad zu Ihrer CACert-Datei      </td>
-      <td>/pfad/zu/oeffentlich.crt</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="miniossltlsMinVersion" class="common-anchor-header"><code translate="no">minio.ssl.tlsMinVersion</code><button data-href="#miniossltlsMinVersion" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="minio.ssl.tlsMinVersion">
+  <thead>
+    <tr>
+      <th class="width80">Beschreibung</th>
+      <th class="width20">Standardwert</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>Mindestversion von TLS für MinIO/S3-SSL-Verbindungen.</li>      
+        <li>Mögliche Werte: „default“, „1.0“, „1.1“, „1.2“, „1.3“.</li>      
+        <li>Bei der Einstellung „default“ wird die Standardversion des SDK/der Laufzeitumgebung verwendet (in der Regel TLS 1.2).</li>      
+        <li>Wir empfehlen die Verwendung von Version 1.2 oder höher.</li>      </td>
+      <td>default</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="miniossluseCRC32C" class="common-anchor-header"><code translate="no">minio.ssl.useCRC32C</code><button data-href="#miniossluseCRC32C" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="minio.ssl.useCRC32C">
+  <thead>
+    <tr>
+      <th class="width80">Beschreibung</th>
+      <th class="width20">Standardwert</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Gibt an, ob die CRC32C-Prüfsumme zur Überprüfung der Datenintegrität bei MinIO/S3-PutObject-Anfragen verwendet werden soll.      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -236,11 +298,11 @@ summary: 'Erfahren Sie, wie Sie minio für Milvus konfigurieren.'
     <tr>
       <td>
         <li>Name des Buckets, in dem Milvus Daten in MinIO oder S3 speichert.</li>      
-        <li>Milvus 2.0.0 unterstützt nicht die Speicherung von Daten in mehreren Buckets.</li>      
-        <li>Der Bucket mit diesem Namen wird erstellt, wenn er nicht existiert. Wenn der Bucket bereits existiert und zugänglich ist, wird er direkt verwendet. Andernfalls wird ein Fehler ausgegeben.</li>      
-        <li>Wenn Sie eine MinIO-Instanz für mehrere Milvus-Instanzen freigeben möchten, sollten Sie diesen Wert für jede Milvus-Instanz auf einen anderen Wert ändern, bevor Sie sie starten. Einzelheiten finden Sie in den FAQs zum Betrieb.</li>      
+        <li>Milvus 2.0.0 unterstützt das Speichern von Daten in mehreren Buckets nicht.</li>      
+        <li>Ein Bucket mit diesem Namen wird erstellt, falls er noch nicht existiert. Wenn der Bucket bereits existiert und zugänglich ist, wird er direkt verwendet. Andernfalls tritt ein Fehler auf.</li>      
+        <li>Um eine MinIO-Instanz für mehrere Milvus-Instanzen gemeinsam zu nutzen, sollten Sie diesen Wert für jede Milvus-Instanz vor deren Start auf einen anderen Wert setzen. Weitere Informationen finden Sie in den FAQs zur Bedienung.</li>      
         <li>Die Daten werden im lokalen Docker gespeichert, wenn Docker verwendet wird, um den MinIO-Dienst lokal zu starten. Stellen Sie sicher, dass ausreichend Speicherplatz vorhanden ist.</li>      
-        <li>Ein Bucket-Name ist in einer MinIO- oder S3-Instanz global eindeutig.</li>      </td>
+        <li>Ein Bucket-Name ist innerhalb einer MinIO- oder S3-Instanz global eindeutig.</li>      </td>
       <td>a-bucket</td>
     </tr>
   </tbody>
@@ -270,11 +332,11 @@ summary: 'Erfahren Sie, wie Sie minio für Milvus konfigurieren.'
   <tbody>
     <tr>
       <td>
-        <li>Wurzelpräfix des Schlüssels, in dem Milvus Daten in MinIO oder S3 speichert.</li>      
-        <li>Es wird empfohlen, diesen Parameter zu ändern, bevor Sie Milvus zum ersten Mal starten.</li>      
-        <li>Wenn Sie eine MinIO-Instanz für mehrere Milvus-Instanzen freigeben möchten, sollten Sie diesen Wert für jede Milvus-Instanz ändern, bevor Sie sie starten. Einzelheiten finden Sie in den FAQs zum Betrieb.</li>      
-        <li>Legen Sie ein einfach zu identifizierendes Root-Key-Präfix für Milvus fest, wenn der etcd-Dienst bereits existiert.</li>      
-        <li>Das Ändern dieses Wertes für eine bereits laufende Milvus-Instanz kann zu Fehlern beim Lesen von Legacy-Daten führen.</li>      </td>
+        <li>Stammpräfix des Schlüssels, unter dem Milvus Daten in MinIO oder S3 speichert.</li>      
+        <li>Es wird empfohlen, diesen Parameter vor dem ersten Start von Milvus zu ändern.</li>      
+        <li>Um eine MinIO-Instanz für mehrere Milvus-Instanzen gemeinsam zu nutzen, sollten Sie diesen Wert für jede Milvus-Instanz vor deren Start auf einen anderen Wert setzen. Weitere Informationen finden Sie in den FAQs zum Betrieb.</li>      
+        <li>Legen Sie ein leicht zu identifizierendes Stamm-Schlüsselpräfix für Milvus fest, falls der etcd-Dienst bereits vorhanden ist.</li>      
+        <li>Eine Änderung dieses Werts bei einer bereits laufenden Milvus-Instanz kann dazu führen, dass ältere Daten nicht mehr gelesen werden können.</li>      </td>
       <td>Dateien</td>
     </tr>
   </tbody>
@@ -304,13 +366,13 @@ summary: 'Erfahren Sie, wie Sie minio für Milvus konfigurieren.'
   <tbody>
     <tr>
       <td>
-        <li>Ob dieIAM-Rolle für den Zugriff auf S3/GCS anstelle von Zugriffs-/Geheimschlüsseln verwendet werden soll</li>      
+        <li>Gibt an, ob für den Zugriff auf S3/GCS eine IAM-Rolle anstelle von Zugriffs- und geheimen Schlüsseln verwendet werden soll</li>      
         <li>Weitere Informationen finden Sie unter</li>      
-        <li>aws: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html</li>      
+        <li>AWS: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html</li>      
         <li>gcp: https://cloud.google.com/storage/docs/access-control/iam</li>      
-        <li>aliyun (ack): https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/use-rrsa-to-enforce-access-control</li>      
-        <li>aliyun (ecs): https://www.alibabacloud.com/help/en/elastic-compute-service/latest/attach-an-instance-ram-role</li>      </td>
-      <td>falsch</td>
+        <li>Aliyun (ACK): https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/use-rrsa-to-enforce-access-control</li>      
+        <li>Aliyun (ECS): https://www.alibabacloud.com/help/en/elastic-compute-service/latest/attach-an-instance-ram-role</li>      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -339,14 +401,14 @@ summary: 'Erfahren Sie, wie Sie minio für Milvus konfigurieren.'
   <tbody>
     <tr>
       <td>
-        <li>Cloud-Anbieter von S3. Unterstützt: "aws", "gcp", "aliyun".</li>      
-        <li>Cloud-Anbieter von Google Cloud Storage. Unterstützt: "gcpnative".</li>      
-        <li>Sie können "aws" für andere Cloud-Anbieter verwenden, die S3 API mit Signatur v4 unterstützen, z.B.: minio</li>      
-        <li>Sie können "gcp" für andere Cloud-Anbieter verwenden, die S3-API mit Signatur v2 unterstützen.</li>      
-        <li>Sie können "aliyun" verwenden, wenn ein anderer Cloud-Anbieter einen Bucket im Stil eines virtuellen Hosts verwendet.</li>      
-        <li>Sie können "gcpnative" für den Google Cloud Platform-Anbieter verwenden. Verwendet Dienstkonto-Anmeldeinformationen</li>      
-        <li>für die Authentifizierung.</li>      
-        <li>Wenn useIAM aktiviert ist, werden derzeit nur "aws", "gcp" und "aliyun" unterstützt</li>      </td>
+        <li>Cloud-Anbieter von S3. Unterstützt: „aws“, „gcp“, „aliyun“.</li>      
+        <li>Cloud-Anbieter für Google Cloud Storage. Unterstützt: „gcpnative“.</li>      
+        <li>Sie können „aws“ für andere Cloud-Anbieter verwenden, die die S3-API mit Signatur v4 unterstützen, z. B.: Minio</li>      
+        <li>Sie können „gcp“ für andere Cloud-Anbieter verwenden, die die S3-API mit der Signatur v2 unterstützen</li>      
+        <li>Sie können „aliyun“ für andere Cloud-Anbieter verwenden, die Buckets im Virtual-Host-Stil nutzen</li>      
+        <li>Sie können „gcpnative“ für den Google Cloud Platform-Anbieter verwenden. Verwendet Anmeldedaten eines Dienstkontos</li>      
+        <li>zur Authentifizierung.</li>      
+        <li>Wenn „useIAM“ aktiviert ist, werden derzeit nur „aws“, „gcp“ und „aliyun“ unterstützt</li>      </td>
       <td>aws</td>
     </tr>
   </tbody>
@@ -376,8 +438,8 @@ summary: 'Erfahren Sie, wie Sie minio für Milvus konfigurieren.'
   <tbody>
     <tr>
       <td>
-        <li>Der JSON-Inhalt enthält die Anmeldedaten für das gcs-Dienstkonto.</li>      
-        <li>Wird nur für den Cloud-Anbieter "gcpnative" verwendet.</li>      </td>
+        <li>Der JSON-Inhalt enthält die Anmeldedaten des GCS-Dienstkontos.</li>      
+        <li>Wird nur für den Cloud-Anbieter „gcpnative“ verwendet.</li>      </td>
       <td></td>
     </tr>
   </tbody>
@@ -407,8 +469,8 @@ summary: 'Erfahren Sie, wie Sie minio für Milvus konfigurieren.'
   <tbody>
     <tr>
       <td>
-        <li>Benutzerdefinierter Endpunkt zum Abrufen von IAM-Rollenanmeldeinformationen, wenn useIAM wahr und cloudProvider "aws" ist.</li>      
-        <li>Lassen Sie es leer, wenn Sie den AWS-Standardendpunkt verwenden möchten.</li>      </td>
+        <li>Benutzerdefinierter Endpunkt zum Abrufen der Anmeldedaten der IAM-Rolle, wenn „useIAM“ auf „true“ gesetzt ist und „cloudProvider“ den Wert „aws“ hat.</li>      
+        <li>Lassen Sie das Feld leer, wenn Sie den AWS-Standard-Endpunkt verwenden möchten.</li>      </td>
       <td></td>
     </tr>
   </tbody>
@@ -437,7 +499,7 @@ summary: 'Erfahren Sie, wie Sie minio für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Log-Level für aws sdk log. Unterstützte Level: off, fatal, error, warn, info, debug, trace     </td>
+      <td>        Protokollierungsstufe für das AWS-SDK-Protokoll. Unterstützte Stufen: „off“, „fatal“, „error“, „warn“, „info“, „debug“, „trace“      </td>
       <td>fatal</td>
     </tr>
   </tbody>
@@ -466,7 +528,7 @@ summary: 'Erfahren Sie, wie Sie minio für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Spezifizieren Sie die Region des Minio-Speichersystems      </td>
+      <td>        Geben Sie die Region des Minio-Speichersystems an      </td>
       <td></td>
     </tr>
   </tbody>
@@ -495,8 +557,8 @@ summary: 'Erfahren Sie, wie Sie minio für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Ob virtueller Hostmodus für Bucket verwenden      </td>
-      <td>falsch</td>
+      <td>        Gibt an, ob der Virtual-Host-Modus für den Bucket verwendet werden soll. WARNUNG: Bei Aliyun OSS und Tencent COS ist dieser Parameter irrelevant und standardmäßig auf „true“ gesetzt      </td>
+      <td>„false“</td>
     </tr>
   </tbody>
 </table>
@@ -524,8 +586,75 @@ summary: 'Erfahren Sie, wie Sie minio für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        minio timeout für die Anfragezeit in Millisekunden      </td>
+      <td>        Minio-Timeout für die Anforderungsdauer in Millisekunden      </td>
       <td>10000</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="miniomaxConnections" class="common-anchor-header"><code translate="no">minio.maxConnections</code><button data-href="#miniomaxConnections" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="minio.maxConnections">
+  <thead>
+    <tr>
+      <th class="width80">Beschreibung</th>
+      <th class="width20">Standardwert</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>Maximale Anzahl gleichzeitiger HTTP-Verbindungen zum Objektspeicher.</li>
+        <li>Die Begrenzung gilt für die Speicherverbindungen, die von Segcore-Lesevorgängen (über den storage-v2-Client abgerufene geladene Daten), Komprimierungsaufträgen und anderen Aufträgen mit einer Speicherkonfiguration genutzt werden – nicht für jede von Milvus gesendete HTTP-Anfrage.</li>
+        <li>Erhöhen Sie diesen Wert, wenn die Abfragelatenz hauptsächlich durch Warteschlangen bei Verbindungen zu einem ausgelasteten Objektspeicher verursacht wird; senken Sie ihn, um die Anforderungsrate zu begrenzen, die ein Knoten an den Speicherdienst sendet.</li>
+        <li>Erfordert einen Neustart.</li>
+      </td>
+      <td>250</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="miniocrtqueuesizes" class="common-anchor-header"><code translate="no">minio.crt_queue_sizes</code><button data-href="#miniocrtqueuesizes" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="minio.crt_queue_sizes">
+  <thead>
+    <tr>
+      <th class="width80">Beschreibung</th>
+      <th class="width20">Standardwert</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>S3-CRT-Warteschlangengrößen für den C++-Speicherclient (Segcore-seitig), umgerechnet auf das SDK-Durchsatzziel als Wert × 0,4 Gbit/s – 250 entspricht einem Ziel von 100 Gbit/s.</li>
+        <li>Dies begrenzt das Durchsatzziel des CRT-basierten Clients, nicht dessen Verbindungsanzahl (siehe <code translate="no">minio.maxConnections</code>).</li>
+        <li>Erfordert einen Neustart.</li>
+      </td>
+      <td>250</td>
     </tr>
   </tbody>
 </table>
@@ -554,9 +683,72 @@ summary: 'Erfahren Sie, wie Sie minio für Milvus konfigurieren.'
   <tbody>
     <tr>
       <td>
-        <li>Die maximale Anzahl von Objekten, die pro Batch in minio ListObjects rpc angefordert werden, </li>      
-        <li>0 bedeutet, dass standardmäßig der OSS-Client verwendet wird, verringern Sie diese Konfigration, wenn ListObjects timeout</li>      </td>
+        <li>Die maximale Anzahl der pro Batch angeforderten Objekte im Minio-ListObjects-RPC; </li>      
+        <li>0 bedeutet, dass standardmäßig der OSS-Client verwendet wird; verringern Sie diesen Wert, wenn bei „ListObjects“ ein Timeout auftritt</li>      </td>
       <td>0</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="minioazureforceFlatNamespace" class="common-anchor-header"><code translate="no">minio.azure.forceFlatNamespace</code><button data-href="#minioazureforceFlatNamespace" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="minio.azure.forceFlatNamespace">
+  <thead>
+    <tr>
+      <th class="width80">Beschreibung</th>
+      <th class="width20">Standardwert</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>Nur Azure. Behandelt Speicherkonten als Konten mit flachem Namespace (hierarchischer Namespace deaktiviert), ohne dies zu überprüfen, sodass Milvus ausschließlich den Blob-Endpunkt verwendet und niemals den DFS-Endpunkt (&lt;Konto&gt;.dfs.core.windows.net) aufruft.</li>      
+        <li>Aktivieren Sie diese Option, wenn der DFS-Endpunkt nicht erreichbar ist, beispielsweise wenn ein privater Endpunkt nur für Blobs vorhanden ist.</li>      
+        <li>Aktivieren Sie diese Option nicht für Speicherkonten, bei denen der hierarchische Namespace aktiviert ist.</li>      
+        <li>Gilt für jedes Azure-Konto, auf das Milvus zugreift, einschließlich der von externen Tabellen verwendeten Konten.</li>      
+        <li>Erfordert einen Neustart von Milvus, damit die Änderung wirksam wird.</li>      </td>
+      <td>false</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="miniomultipartCopyThreshold" class="common-anchor-header"><code translate="no">minio.multipartCopyThreshold</code><button data-href="#miniomultipartCopyThreshold" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="minio.multipartCopyThreshold">
+  <thead>
+    <tr>
+      <th class="width80">Beschreibung</th>
+      <th class="width20">Standardwert</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Schwellenwert für die Objektgröße in Byte für den Wechsel von einer einzelnen „CopyObject“-Anfrage zu einer mehrteiligen Kopie. Objekte, die den Schwellenwert erreichen oder überschreiten, verwenden die mehrteilige Kopie (mindestens 10 MiB). Der Standardwert beträgt 1 GiB (1073741824 Byte). Muss eine positive Ganzzahl sein; bei ungültigen Werten wird der Standardwert verwendet. Einzelne „CopyObject“-Anfragen sind unabhängig von diesem Schwellenwert weiterhin auf 5 GiB begrenzt. Änderungen gelten für nachfolgende Kopiervorgänge, nicht für bereits laufende. Gilt nicht für GCP oder Azure.      </td>
+      <td>1073741824</td>
     </tr>
   </tbody>
 </table>

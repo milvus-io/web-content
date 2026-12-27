@@ -2,9 +2,9 @@
 id: configure_localstorage.md
 related_key: configure
 group: system_configuration.md
-summary: 學習如何為 Milvus 設定 localStorage。
+summary: 瞭解如何為 Milvus 設定 localStorage。
 ---
-<h1 id="localStorage-related-Configurations" class="common-anchor-header">localStorage 相關設定<button data-href="#localStorage-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="localStorage-related-Configurations" class="common-anchor-header">與 localStorage 相關的設定<button data-href="#localStorage-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -44,9 +44,11 @@ summary: 學習如何為 Milvus 設定 localStorage。
   <tbody>
     <tr>
       <td>
-        <li>搜尋或查詢時儲存向量資料的本機路徑，以避免重複存取 MinIO 或 S3 服務。</li>      
-        <li>注意：在使用 Milvus 一段時間後更改此參數會影響您對舊資料的存取。</li>      
-        <li>建議在第一次啟動 Milvus 之前更改此參數。</li>      </td>
+        <li>在執行搜尋或查詢時，向量資料儲存的本地路徑，以避免反覆存取 MinIO 或 S3 服務。</li>      
+        <li>必須為絕對檔案系統路徑。若此值為相對路徑或為空，Milvus 將拒絕啟動。</li>      
+        <li>不支援將舊版本中使用相對路徑寫入的資料進行遷移。</li>      
+        <li>注意：在使用 Milvus 一段時間後變更此參數，將影響您對舊資料的存取。</li>      
+        <li>建議在首次啟動 Milvus 之前變更此參數。</li>      </td>
       <td>/var/lib/milvus/data/</td>
     </tr>
   </tbody>

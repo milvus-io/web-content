@@ -46,3 +46,14 @@ let request = AlterCollectionPropertiesRequest::builder()
     .build()?;
 client.alter_collection_properties(request).await?;
 ```
+
+Scale a loaded collection to two replicas across the resource groups **rg1** and **rg2** without releasing and reloading it:
+
+```rust
+let request = AlterCollectionPropertiesRequest::builder()
+    .collection_name("books")
+    .property("collection.replica.number", "2")
+    .property("collection.resource_groups", "rg1,rg2")
+    .build()?;
+client.alter_collection_properties(request).await?;
+```

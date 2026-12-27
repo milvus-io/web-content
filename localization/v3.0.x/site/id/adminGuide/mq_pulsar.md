@@ -42,7 +42,7 @@ title: Pulsar
 <tr><td>2.4.x dan versi sebelumnya</td><td>Pulsar v2</td><td>Pulsar v2</td></tr>
 </tbody>
 </table>
-<p>Sejak Milvus 2.5, chart Helm Milvus dan Milvus Operator secara default menginstal <strong>Pulsar v3</strong>; Pulsar v2 tetap kompatibel. Lihat <a href="/docs/id/upgrade-pulsar-v3.md">Memperbarui Pulsar dari v2 ke v3</a> dan <a href="/docs/id/use-pulsar-v2.md">Tetap Menggunakan Pulsar v2</a>.</p>
+<p>Sejak Milvus 2.5, bagan Helm Milvus dan Milvus Operator menerapkan <strong>Pulsar v3</strong> secara default; Pulsar v2 tetap kompatibel. Lihat <a href="/docs/id/upgrade-pulsar-v3.md">Memutakhirkan Pulsar dari v2 ke v3</a> dan <a href="/docs/id/use-pulsar-v2.md">Tetap Menggunakan Pulsar v2</a>.</p>
 <h2 id="Deploy-a-Milvus-cluster-with-Pulsar-using-Helm" class="common-anchor-header">Deploy kluster Milvus dengan Pulsar menggunakan Helm<button data-href="#Deploy-a-Milvus-cluster-with-Pulsar-using-Helm" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -75,7 +75,7 @@ title: Pulsar
       </svg>
     </button></h3><p>Untuk menyebarkan kluster Milvus yang menggunakan Pulsar yang disertakan (bukan Woodpecker), pasang chart Helm dengan Streaming Node diaktifkan:</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span> \
@@ -263,7 +263,7 @@ kubectl delete pvc &lt;pulsar-pvc-name&gt; ...
         ></path>
       </svg>
     </button></h2><ul>
-<li><strong>Peningkatan versi dari 2.5.x ke 2.6.x:</strong> <strong>Batasan antrian pesan</strong>: Saat melakukan peningkatan ke Milvus v3.0.7, Anda harus mempertahankan pilihan antrian pesan saat ini. Pergantian antara sistem antrian pesan yang berbeda selama proses peningkatan tidak didukung. Dukungan untuk mengganti sistem antrian pesan akan tersedia pada versi mendatang.
+<li><strong>Meningkatkan versi dari 2.5.x ke 2.6.x:</strong> <strong>Batasan Antrian Pesan</strong>: Saat meningkatkan versi ke Milvus v3.0.8, Anda harus mempertahankan pilihan antrian pesan Anda saat ini. Beralih di antara sistem antrian pesan yang berbeda selama proses peningkatan versi tidak didukung. Dukungan untuk mengubah sistem antrian pesan akan tersedia di versi mendatang.
 Jika Anda menjalankan Pulsar dan ingin tetap menggunakannya, jangan ubah antrian pesan selama proses peningkatan versi.</li>
 <li><strong>Pulsar v2 → v3:</strong> lihat <a href="/docs/id/upgrade-pulsar-v3.md">Memutakhirkan Pulsar dari v2 ke v3</a>; untuk tetap menggunakan v2, lihat <a href="/docs/id/use-pulsar-v2.md">Terus Menggunakan Pulsar v2</a>.</li>
 </ul>

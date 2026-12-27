@@ -43,7 +43,7 @@ title: Exécuter Milvus Lite en local
 <li>Ordinateurs portables</li>
 <li>Appareils en périphérie disposant des dépendances Python compatibles</li>
 </ul>
-<p>Milvus Lite utilise l’API <code translate="no">MilvusClient</code> pour les opérations prises en charge, notamment la persistance des données vectorielles, l’insertion et la suppression, la recherche vectorielle et le filtrage des métadonnées. Pour migrer un workflow d’application pris en charge vers un déploiement distant, modifiez l’URI de connexion et les identifiants, puis vérifiez les différences au niveau des fonctionnalités prises en charge. Pour les charges de travail de production à grande échelle, utilisez <a href="/docs/fr/install-overview.md">Milvus Standalone ou Distributed</a>, ou Milvus entièrement géré sur <a href="https://zilliz.com/cloud">Zilliz Cloud</a>.</p>
+<p>Milvus Lite utilise l’API <code translate="no">MilvusClient</code> pour les opérations prises en charge, notamment la persistance des données vectorielles, l’insertion et la suppression, la recherche vectorielle et le filtrage des métadonnées. Pour migrer un workflow d’application pris en charge vers un déploiement distant, modifiez l’URI de connexion et les identifiants, puis examinez les différences au niveau des fonctionnalités prises en charge. Pour les charges de travail de production à grande échelle, utilisez <a href="/docs/fr/install-overview.md">Milvus Standalone ou Distributed</a>, ou Milvus entièrement géré sur <a href="https://zilliz.com/cloud">Zilliz Cloud</a>.</p>
 <h2 id="Prerequisites" class="common-anchor-header">Prérequis<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -59,13 +59,13 @@ title: Exécuter Milvus Lite en local
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Ce guide utilise PyMilvus <strong>3.0.4</strong> et Milvus Lite <strong>3.2.2</strong>. Préparez l’environnement suivant :</p>
+    </button></h2><p>Ce guide utilise PyMilvus <strong>3.0.5</strong> et Milvus Lite <strong>3.2.2</strong>. Préparez l’environnement suivant :</p>
 <ul>
 <li>Python 3.10 ou version plus récente. Le backend Lite local requiert une version minimale de Python supérieure à celle du client PyMilvus distant.</li>
 <li>macOS, Linux ou Windows, avec des paquets « wheels » compatibles pour les dépendances telles que <code translate="no">faiss-cpu</code> et <code translate="no">pyarrow</code>. Milvus Lite 3.2.2 est un paquet entièrement en Python ; le système d’exploitation et l’architecture doivent donc satisfaire ces dépendances plutôt que le paquet Lite lui-même.</li>
 <li>Un répertoire local accessible en écriture pour le stockage de la base de données.</li>
 </ul>
-<p>Sous Windows, pip ignore le module supplémentaire « <code translate="no">milvus-lite</code> » de PyMilvus 3.0.4 en raison de son marqueur de plateforme ; il faut donc spécifier explicitement « <code translate="no">milvus-lite</code> ». La commande d’installation ci-dessous le fait déjà. Pour d’autres combinaisons de paquets et de plateformes, consultez les <a href="https://github.com/milvus-io/milvus-lite/blob/v3.2.2/README.md#requirements">exigences de version de Milvus Lite</a>.</p>
+<p>Sous Windows, pip ignore le module supplémentaire « <code translate="no">milvus-lite</code> » de PyMilvus 3.0.5 en raison de son marqueur de plateforme ; il faut donc spécifier explicitement « <code translate="no">milvus-lite</code> ». La commande d’installation ci-dessous le fait déjà. Pour d’autres combinaisons de paquets et de plateformes, consultez les <a href="https://github.com/milvus-io/milvus-lite/blob/v3.2.2/README.md#requirements">exigences de version de Milvus Lite</a>.</p>
 <h2 id="Set-up-Milvus-Lite" class="common-anchor-header">Configurer Milvus Lite<button data-href="#Set-up-Milvus-Lite" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -84,12 +84,12 @@ title: Exécuter Milvus Lite en local
     </button></h2><p>Créez un environnement Python isolé et installez les deux paquets :</p>
 <pre><code translate="no" class="language-bash">python3 -m venv .venv
 <span class="hljs-built_in">source</span> .venv/bin/activate
-python -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.4&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
+python -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.5&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Mettez l’expression « extras » entre guillemets afin que les shells tels que zsh n’interprètent pas les crochets. Sous Windows PowerShell, activez l’environnement avec ` <code translate="no">.venv\Scripts\Activate.ps1</code> ` au lieu de ` <code translate="no">source .venv/bin/activate</code>`. Les versions explicites permettent de maintenir la cohérence entre le SDK et le backend local, conformément à ce guide.</p>
 <div class="alert note">
 <blockquote>
-<p>Milvus Lite 3.x utilise un moteur de stockage différent de celui du paquet 2.x d’origine. Il ne peut pas ouvrir en place un fichier « <code translate="no">.db</code> » existant de la version 2.x. Conservez la base de données d’origine et un environnement capable de l’ouvrir, exportez-y vos données, puis importez-les dans une nouvelle base de données. L’installation d’un nouveau paquet ne migre pas l’ancien format de stockage. Voir <a href="#Migrating-data-from-Milvus-Lite">Migration des données depuis Milvus Lite</a>.</p>
+<p>Milvus Lite 3.x utilise un moteur de stockage différent de celui du paquet 2.x d’origine. Il ne peut pas ouvrir en place un fichier <code translate="no">.db</code> existant de la version 2.x. Conservez la base de données d’origine et un environnement capable de l’ouvrir, exportez-y vos données, puis importez-les dans une nouvelle base de données. L’installation d’un nouveau paquet ne migre pas l’ancien format de stockage. Voir <a href="#Migrating-data-from-Milvus-Lite">Migration des données depuis Milvus Lite</a>.</p>
 </blockquote>
 </div>
 <h2 id="Connect-to-Milvus-Lite" class="common-anchor-header">Connexion à Milvus Lite<button data-href="#Connect-to-Milvus-Lite" class="anchor-icon" translate="no">
@@ -131,7 +131,7 @@ client = MilvusClient(<span class="hljs-string">&quot;./milvus_demo.db&quot;</sp
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>L’exemple suivant illustre le flux de travail de l’API avec des vecteurs générés. Ces vecteurs ne codent pas la signification du texte ; utilisez un modèle d’embedding lors de la création d’une recherche sémantique. Exécutez l’exemple avec un nouveau chemin d’accès à la base de données, ou supprimez le fichier « <code translate="no">demo_collection</code> » existant avant de le relancer.</p>
+    </button></h2><p>L’exemple suivant illustre le flux de travail de l’API avec des vecteurs générés. Ces vecteurs n’encodent pas la signification du texte ; utilisez un modèle d’embedding lors de la création d’une recherche sémantique. Exécutez l’exemple avec un nouveau chemin d’accès à la base de données, ou supprimez le fichier « <code translate="no">demo_collection</code> » existant avant de le relancer.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -180,7 +180,7 @@ res = client.delete(collection_name=<span class="hljs-string">&quot;demo_collect
 <span class="hljs-built_in">print</span>(res)
 client.close()
 <button class="copy-code-btn"></button></code></pre>
-<p>Pour une application générant des plongées à partir de texte, passez à <a href="/docs/fr/quickstart.md">la section « Démarrage rapide</a> ». Vous pouvez également explorer les <a href="https://github.com/milvus-io/bootcamp">exemples du Bootcamp Milvus</a> consacrés au RAG, à la recherche d’images et aux intégrations de frameworks.</p>
+<p>Pour une application générant des représentations à partir de texte, passez à <a href="/docs/fr/quickstart.md">la section « Démarrage rapide</a> ». Vous pouvez également explorer les <a href="https://github.com/milvus-io/bootcamp">exemples du Bootcamp Milvus</a> consacrés au RAG, à la recherche d’images et aux intégrations de frameworks.</p>
 <h2 id="Supported-features-and-limits" class="common-anchor-header">Fonctionnalités prises en charge et limites<button data-href="#Supported-features-and-limits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -217,7 +217,7 @@ client.close()
 <li>Sérialisez les écritures sur une même collection. Les écritures simultanées ne sont pas prises en charge en toute sécurité.</li>
 <li>L’adaptateur local n’implémente pas tous les appels RPC de Milvus. Les opérations non prises en charge renvoient « <code translate="no">UNIMPLEMENTED</code> » ; la modification du schéma ainsi que le chargement ou la libération au niveau des partitions ne sont pas disponibles.</li>
 <li>L’authentification, les utilisateurs, les rôles, le RBAC et le protocole TLS ne sont pas pris en charge. N’exposez pas le serveur local à un réseau non fiable.</li>
-<li>Les champs vectoriels binaires, float16, bfloat16 et int8, ainsi que les index de quantification de produit, ne sont pas pris en charge.</li>
+<li>Les champs vectoriels de type binaire, float16, bfloat16 et int8, ainsi que les index de quantification de produit, ne sont pas pris en charge.</li>
 <li>La version Lite est conçue pour les charges de travail locales. La compatibilité avec l’API locale n’offre pas la scalabilité distribuée ni l’isolation et la disponibilité en production d’un déploiement à distance.</li>
 </ul>
 <p>Consultez la liste <a href="https://github.com/milvus-io/milvus-lite/blob/v3.2.2/README.md#known-limitations">des limitations connues par version</a> avant de vous fier à une fonctionnalité du serveur qui n’est pas mise en œuvre dans l’exemple local.</p>
@@ -236,9 +236,9 @@ client.close()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Utilisez <code translate="no">milvus-lite dump</code> pour exporter une collection sous forme de fichiers JSON Milvus BulkWriter. Ces fichiers peuvent être importés dans un déploiement Milvus auto-hébergé ou sur Zilliz Cloud.</p>
-<p>Installez les dépendances du BulkWriter du SDK dans l’environnement qui ouvre la base de données source :</p>
-<pre><code translate="no" class="language-bash">python -m pip install <span class="hljs-string">&quot;pymilvus[bulk_writer]==3.0.4&quot;</span>
+    </button></h2><p>Utilisez <code translate="no">milvus-lite dump</code> pour exporter une collection sous forme de fichiers JSON Milvus BulkWriter. Ces fichiers peuvent être importés dans un déploiement Milvus auto-hébergé ou dans Zilliz Cloud.</p>
+<p>Installez les dépendances du Bulk Writer du SDK dans l’environnement qui ouvre la base de données source :</p>
+<pre><code translate="no" class="language-bash">python -m pip install <span class="hljs-string">&quot;pymilvus[bulk_writer]==3.0.5&quot;</span>
 milvus-lite dump -h
 <button class="copy-code-btn"></button></code></pre>
 <p>Fermez l’application Python qui gère la base de données locale avant d’exécuter la commande dans un autre processus. Exportez la collection de l’exemple précédent :</p>
@@ -250,7 +250,7 @@ milvus-lite dump -h
 <p>Pour exporter un fichier de base de données 2.x d’origine, exécutez l’outil de sauvegarde dans un environnement équipé de la version Lite d’origine capable d’ouvrir ce fichier. L’outil de sauvegarde 3.x ne convertit pas l’ancien format de stockage en l’ouvrant directement. Conservez la base de données source jusqu’à ce que vous ayez vérifié le nombre de lignes importées et les résultats de recherche.</p>
 </blockquote>
 </div>
-<p>Pour connaître les options de sauvegarde prises en charge et les restrictions relatives au format de stockage, consultez la <a href="https://github.com/milvus-io/milvus-lite/blob/v3.2.2/README.md#dump-data">référence d’exportation de Milvus Lite</a>.</p>
+<p>Pour connaître les options de sauvegarde prises en charge et les restrictions relatives au format de stockage, consultez la documentation <a href="https://github.com/milvus-io/milvus-lite/blob/v3.2.2/README.md#dump-data">de référence sur l’exportation de Milvus Lite</a>.</p>
 <h2 id="Whats-next" class="common-anchor-header">Étapes suivantes<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -268,7 +268,7 @@ milvus-lite dump -h
       </svg>
     </button></h2><p>Poursuivez avec les tâches suivantes :</p>
 <ul>
-<li><a href="/docs/fr/quickstart.md">Démarrage rapide</a>: générez des représentations et exécutez un workflow de recherche.</li>
+<li><a href="/docs/fr/quickstart.md">Guide de démarrage rapide</a>: générez des représentations et exécutez un workflow de recherche.</li>
 <li><a href="/docs/fr/single-vector-search.md">Recherche à vecteur unique</a> et <a href="/docs/fr/multi-vector-search.md">recherche hybride</a>: concevez des requêtes pour votre application.</li>
 <li><a href="/docs/fr/install-overview.md">Choisissez un déploiement</a>: allez au-delà du développement local.</li>
 <li><a href="https://github.com/zilliztech/attu">Attu</a>: découvrez l'interface graphique de Milvus pour un déploiement à distance.</li>

@@ -11,9 +11,15 @@ This page demonstrates the procedure to import the prepared data.
 
 ## Before you start
 
-- You have already prepared your data and placed it into the Milvus bucket. 
+- You have already prepared your data and made it available to Milvus in one of the following ways: 
 
-    If not, you should use **RemoteBulkWriter** to prepare your data first, and ensure that the prepared data has already been transferred to the Milvus bucket on the MinIO instance started along with your Milvus instance. For details, refer to [Prepare Source Data](prepare-source-data.md).
+    - Place it into the Milvus bucket.
+
+        If not, you should use **RemoteBulkWriter** to prepare your data first, and ensure that the prepared data has already been transferred to the Milvus bucket on the MinIO instance started along with your Milvus instance. For details, refer to [Prepare Source Data](prepare-source-data.md).
+
+    - Keep it in an external S3-compatible bucket and let the import job read it directly.
+
+        An ordinary bulk import can read JSON, JSONL, CSV, Parquet, and NumPy files straight from an external S3-compatible bucket using per-request `storage.*` import options, without copying the files into the Milvus bucket first. For details, refer to [Import from an external S3-compatible bucket](#Import-from-an-external-S3-compatible-bucket).
 
 - You have already created a collection with the schema you use to prepare your data. If not, refer to [Manage Collections](manage-collections.md). 
 
@@ -114,7 +120,7 @@ The request body contains two fields:
 
 - `files`
 
-    A list of lists of file paths relative to the root path of the Milvus bucket on the MioIO instance started along with your Milvus instance. Possible sub-lists are as follows:
+    A list of lists of file paths relative to the root path of the Milvus bucket on the MinIO instance started along with your Milvus instance. Possible sub-lists are as follows:
 
     - **JSON files**
 
@@ -123,7 +129,7 @@ The request body contains two fields:
         ```
         [
             "/d1782fa1-6b65-4ff3-b05a-43a436342445/1.json"
-        ],
+        ]
         ```
 
     - **Parquet files**
@@ -134,6 +140,7 @@ The request body contains two fields:
         [
             "/a6fb2d1c-7b1b-427c-a8a3-178944e3b66d/1.parquet"
         ]
+        ```
 
 The possible return is as follows:
 
@@ -146,6 +153,53 @@ The possible return is as follows:
 }
 ```
 
+### Import from an external S3-compatible bucket
+
+Instead of copying files into the Milvus bucket, you can point an import job directly at an external S3-compatible bucket by passing `storage.*` options in the request body's `options` map. The import job then owns a dedicated source connection: all data files are read from the source bucket you specify, while segments, indexes, intermediate files, and import results are still written to the cluster's own configured storage.
+
+```json
+{
+    "collectionName": "target",
+    "files": [
+        ["exports/part-000.parquet"],
+        ["exports/part-001.parquet"]
+    ],
+    "options": {
+        "storage.endpoint": "s3.us-east-1.amazonaws.com",
+        "storage.bucket": "source-bucket",
+        "storage.accessKeyID": "<source-access-key>",
+        "storage.secretAccessKey": "<source-secret-key>",
+        "storage.region": "us-east-1"
+    }
+}
+```
+
+| Option | Requirement / default |
+| --- | --- |
+| `storage.type` | Optional. Only `remote` is supported and it is the default. |
+| `storage.endpoint` | Required. A host or `host:port`, without a scheme, credentials, path, query, or fragment, for example `s3.us-east-1.amazonaws.com`. |
+| `storage.bucket` | Required. A valid S3 bucket name. |
+| `storage.accessKeyID` | Required. Static access key of the source bucket. |
+| `storage.secretAccessKey` | Required. Static secret key matching the access key. |
+| `storage.useSSL` | Optional boolean, `true` by default. |
+| `storage.region` | Optional. When omitted, region discovery through the storage SDK applies. |
+| `storage.useVirtualHost` | Optional boolean, `false` by default. |
+
+<div class="alert note">
+
+- Option names are case-sensitive. Supplying any `storage.*` option requires a complete, self-contained source configuration: the source never inherits the cluster's credentials, IAM settings, bucket, or root path. Missing, duplicate, unknown, or malformed options fail the request before the job is scheduled.
+- `files` are complete object keys **relative to the source bucket**, such as `exports/part-000.parquet`. Leading `/` and URI schemes (`s3://`, `https://`) are rejected, and keys are passed to the source bucket as-is: no root path is prepended, and dot components or repeated separators are not normalized. Keys containing colons remain valid.
+- Object read permissions (GET/HEAD) are sufficient when `storage.region` is supplied; an omitted region may require bucket-location discovery. The import only reads from the source bucket — a source failure never falls back to reading the Milvus bucket.
+- `storage.*` values, including credentials, are redacted in logs and are removed from the import job once it reaches a terminal state.
+
+</div>
+
+**Limitations of external-bucket imports**
+
+- `storage.*` options are only supported for ordinary file imports (JSON, JSONL, CSV, Parquet, NumPy). They cannot be combined with backup restores, snapshot-based imports, or imports of delete-only segments.
+- External-bucket imports are rejected on a cluster with a replication (CDC) topology, even when ordinary imports on replicating clusters are enabled with manual commit.
+- All proxies, coordinators, and import workers in the cluster must be upgraded to a version that supports these options before you use them. Older workers silently ignore unknown options and read from cluster storage instead.
+
 ## `bulk_import` parameters
 
 `bulk_import()` is a thin wrapper around `POST /v2/vectordb/jobs/import/create`. Beyond the
@@ -156,7 +210,7 @@ example above, it exposes the following parameters (PyMilvus 2.6 and later).
 | `url` | `str` | Server address, for example `http://127.0.0.1:19530` or `https://api.cloud.zilliz.com`. |
 | `collection_name` | `str` | Target collection. |
 | `db_name` | `str` | Target database. Sent as the `DB-Name` header for RBAC. |
-| `files` | `list[list[str]]` | Files already available to the Milvus instance, for example on MinIO. These are **server-side paths, not object URLs**. Each sub-list is one JSON or Parquet file, or one set of NumPy files. |
+| `files` | `list[list[str]]` | Files already available to the Milvus instance, for example on MinIO. These are **server-side paths, not object URLs**. Each sub-list is one JSON or Parquet file, or one set of NumPy files. When `options` carries `storage.*` source settings, each entry is instead an object key relative to the external source bucket; see [Import from an external S3-compatible bucket](#Import-from-an-external-S3-compatible-bucket). |
 | `partition_name` | `str` | Target partition. Passed through extra keyword arguments rather than a declared parameter, so it is easy to miss in the signature. Leave it empty for collections that use a partition key. |
 | `object_url` | `str` | Single object URL on cloud object storage. Superseded by `object_urls`. |
 | `object_urls` | `list[list[str]]` | Object URLs on cloud object storage, for example `s3://bucket/prefix/1.parquet`. Each sub-list is one object or one prefix that ends with `/`. Use this **instead of** `files`; the two are different transports, not synonyms. |
@@ -171,10 +225,14 @@ example above, it exposes the following parameters (PyMilvus 2.6 and later).
 | `verify` | `bool` or `str` | Verify the server TLS certificate; `True` by default. A string is treated as a CA bundle path. |
 | `cert` | `str` or `tuple` | Client certificate for mutual TLS: a file path, or a `('cert', 'key')` pair. |
 | `headers` | `dict[str, str]` | Extra HTTP headers merged into the request; caller values win. Use it to send an idempotency key, for example `{IDEMPOTENCY_KEY_HEADER: "nightly-2026-09-07-batch-3"}`; see [Idempotent Bulk Import](idempotent-import.md). |
-| `options` | `dict` | Additional import options forwarded to the server in the request body. |
+| `options` | `dict` | Additional import options forwarded to the server in the request body, such as `auto_commit`, or the `storage.*` keys that read source files from an external S3-compatible bucket; see [Import from an external S3-compatible bucket](#Import-from-an-external-S3-compatible-bucket). |
 
 Any remaining keyword arguments are forwarded to `requests.post`, so `timeout` and `proxies`
 work as they do there. The wrapper sends a 20-second timeout by default.
+
+## Snapshot imports in CDC replication
+
+Snapshot-based imports support one more option that trims the snapshot tail at the per-channel flush point of the source cluster so that CDC replay does not duplicate it. Snapshot-based imports into an existing collection are part of the backup and restore tooling rather than the regular import flow; for details, see the [Milvus CDC documentation](bulk_import_in_cdc_replication.md#Snapshot-sourced-imports-and-the-CDC-time-boundary).
 
 ## Check import progress
 
@@ -365,6 +423,8 @@ The possible values are as follows:
 
 
 - Only one partition name can be specified in an import request. If no partition name is specified, the data will be inserted into the default partition. Additionally, you cannot set a partition name in the import request if you have set the Partition Key in the target collection.
+
+- The `storage.*` options that read source files from an external bucket apply to ordinary file imports only. They cannot be combined with backup restores, snapshot-based imports, imports of delete-only segments, or replication (CDC) topologies. For details, refer to [Import from an external S3-compatible bucket](#Import-from-an-external-S3-compatible-bucket).
 
 ## Constraints
 

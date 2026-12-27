@@ -22,7 +22,7 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h1><p>غالبًا ما تتطور مصادر البيانات الخارجية بعد إنشاء مجموعة خارجية. على سبيل المثال، قد تتضمن جدول Lakehouse الذي يخزن بالفعل التضمينات في وقت لاحق حقلًا عدديًا جديدًا، مثل النتيجة أو الفئة أو الطابع الزمني، الذي تريد إرجاعه في نتائج الاستعلام أو استخدامه في عوامل التصفية.</p>
-<p>بدلاً من إعادة إنشاء المجموعة الخارجية أو نسخ البيانات المصدر إلى Milvus، أضف حقل Milvus يرتبط بالحقل الموجود في مصدر البيانات الخارجي. بعد إضافة الحقل، قم بتحديث المجموعة الخارجية حتى يمكن استخدام الحقل الجديد في الاستعلامات وعمليات البحث.</p>
+<p>بدلاً من إعادة إنشاء المجموعة الخارجية أو نسخ البيانات المصدر إلى Milvus، أضف حقل Milvus يرتبط بالحقل الموجود في مصدر البيانات الخارجي. بعد إضافة الحقل، قم بتحديث المجموعة الخارجية حتى يمكن استخدام الحقل الجديد في الاستعلامات وعمليات البحث. يمكنك أيضًا إضافة حقل فرعي إلى حقل StructArray موجود لإظهار عمود فرعي توفره البيانات المصدر.</p>
 <h2 id="Limits" class="common-anchor-header">القيود<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -40,10 +40,10 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><ul>
 <li>تدعم المجموعات الخارجية حاليًا إضافة الحقول بعد إنشائها. ولا يتم دعم التغييرات الأخرى في المخطط، مثل حذف الحقول أو إعادة تسميتها أو تغيير أنواع بيانات الحقول أو تغيير أبعاد المتجهات أو إعادة تعيين <code translate="no">external_field</code>.</li>
-<li>يمكنك فقط إضافة حقل موجود بالفعل في مصدر البيانات الخارجي. تعمل هذه العملية على ربط حقل خارجي موجود بحقل في Milvus. ولا تؤدي إلى إنشاء حقل جديد في مصدر البيانات الخارجي أو ملء البيانات المصدر بأثر رجعي.</li>
-<li>لا يتم دعم إضافة حقول <code translate="no">SPARSE_FLOAT_VECTOR</code> إلى مجموعة خارجية موجودة.</li>
-<li>يتم دعم إضافة حقول StructArray إلى مجموعة خارجية موجودة فقط في المجموعات التي تستخدم تنسيق <code translate="no">milvus-table</code> ، بدءًا من Milvus 3.0.7. يمكنك إضافة حقل StructArray كامل أو إضافة حقل فرعي إلى حقل StructArray موجود. يجب أن يكون الحقل موجودًا بالفعل في مخطط اللقطة المصدرية. لا تدعم المجموعات الخارجية ذات التنسيقات الأخرى إضافة حقول StructArray: قم بتعريفها في مخطط المجموعة عند إنشاء المجموعة. لمزيد من التفاصيل، راجع <a href="#Add-a-StructArray-field">إضافة حقل StructArray</a>.</li>
-<li>بالنسبة لحقول StructArray الموجودة، تتبع إضافة حقل فرعي نفس القواعد المطبقة في المجموعات المُدارة: استخدم المسار <code translate="no">structArray[subfield]</code> كاسم للحقل، وأعلن أن الحقل الفرعي قابل للتعريف بقيمة null، وقم بتعيينه إلى العنصر التابع في المصدر الذي يحمل نفس الاسم. لا يتم دعم إعادة تسمية الحقول الفرعية.</li>
+<li>يمكنك فقط إضافة حقل مدعوم بعمود في مصدر البيانات الخارجي. تعمل هذه العملية على تعيين حقل خارجي موجود إلى حقل Milvus. ولا تؤدي إلى إنشاء حقل جديد في مصدر البيانات الخارجي أو ملء البيانات المصدر بأثر رجعي. يمكنك تعريف الحقل قبل أن توفر بيانات المصدر العمود: حيث لا تنشر عملية التحديث التعيين إلا بعد التحقق من أن ملفات المصدر تحتوي على عمود متوافق، وتفشل في حالة عدم وجوده.</li>
+<li>يمكنك إضافة حقل من نوع « <code translate="no">SPARSE_FLOAT_VECTOR</code> » مثل أي حقل آخر: قم بتعريفه على أنه قابل للقيمة الفارغة (nullable)، وقم بتعيينه إلى العمود المصدر باستخدام « <code translate="no">external_field</code> »، ثم قم بتحديث المجموعة. لا يمكن إضافة حقل متفرق (sparse) يعمل كمخرجات دالة BM25، لأن المجموعات الخارجية لا تدعم حقول مخرجات الدوال.</li>
+<li>يتم دعم إضافة حقل StructArray كامل إلى مجموعة خارجية موجودة فقط في المجموعات التي تستخدم تنسيق <code translate="no">milvus-table</code> ، بدءًا من Milvus 3.0.7. لا يلزم أن يكون الحقل موجودًا في اللقطة المصدرية بعد: يمكنك تعريفه قبل البيانات المصدرية، ويقوم التحديث بربطه بالعمود المصدر والتحقق من صحة الملفات المصدرية. لا تدعم المجموعات الخارجية ذات التنسيقات الأخرى إضافة حقل StructArray كامل: قم بتعريفه في مخطط المجموعة عند إنشاء المجموعة. لمزيد من التفاصيل، راجع <a href="#Add-a-whole-StructArray-field">إضافة حقل StructArray كامل</a>.</li>
+<li>بدءًا من Milvus 3.0.8، تدعم المجموعات الخارجية التي تستخدم تنسيقات <code translate="no">parquet</code> أو <code translate="no">lance-table</code> أو <code translate="no">vortex</code> أو <code translate="no">iceberg-table</code> أيضًا إضافة حقل فرعي إلى حقل StructArray موجود (يدعم<code translate="no">milvus-table</code> هذه الميزة منذ Milvus 3.0.7). تتبع عملية إضافة حقل فرعي نفس القواعد المتبعة في المجموعات المُدارة: استخدم المسار <code translate="no">structArray[subfield]</code> كاسم للحقل، وأعلن أن الحقل الفرعي قابل للتعريف بقيمة null، وقم بتعيينه إلى العنصر الفرعي المصدر الذي يحمل نفس الاسم. لا يتم دعم إعادة تسمية الحقول الفرعية. لمزيد من التفاصيل، راجع <a href="#Add-a-subfield-to-an-existing-StructArray-field">إضافة حقل فرعي إلى حقل StructArray موجود</a>.</li>
 </ul>
 <h2 id="Add-a-field" class="common-anchor-header">إضافة حقل<button data-href="#Add-a-field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -184,7 +184,7 @@ client.<span class="hljs-title function_ invoke__">add_collection_field</span>(
         ></path>
       </svg>
     </button></h3><p>يمكنك أيضًا إضافة حقل متجه إذا كان مصدر البيانات الخارجي يحتوي بالفعل على قيم متجهة. اضبط المتجه <code translate="no">data_type</code> و <code translate="no">dim</code> بحيث يتطابقان مع الحقل المتجه في مصدر البيانات الخارجي.</p>
-<p>يضيف المثال التالي حقل متجه كثيف يُسمى <code translate="no">image_embedding_v2</code>.</p>
+<p>يضيف المثال التالي حقل متجه كثيفًا باسم <code translate="no">image_embedding_v2</code>.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -394,12 +394,27 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>في المجموعة الخارجية من نوع « <code translate="no">milvus-table</code> »، يمكنك إضافة حقول StructArray بعد الإنشاء، بدءًا من الإصدار Milvus 3.0.7. تتوفر عمليتان:</p>
+    </button></h2><p>يمكنك توسيع مخطط StructArray لمجموعة خارجية بعد إنشائها بطريقتين، اعتمادًا على تنسيق المصدر:</p>
 <ul>
-<li><strong>إضافة حقل StructArray كامل</strong> عن طريق ربطه بحقل StructArray في مخطط اللقطة المصدرية عبر <code translate="no">external_field</code>.</li>
-<li><strong>إضافة حقل فرعي إلى حقل StructArray موجود</strong> باستخدام مسار <code translate="no">structArray[subfield]</code> كاسم للحقل. يتم ربط الحقل الفرعي بالعنصر التابع في المصدر الذي يحمل نفس الاسم، ويجب أن يكون قابلاً للقيمة الفارغة.</li>
+<li><strong>أضف حقل StructArray كاملًا</strong> عن طريق ربطه بحقل StructArray في مخطط اللقطة المصدرية من خلال <code translate="no">external_field</code>. لا يُدعم هذا إلا في المجموعات الخارجية التي تستخدم ميزة "التحويل التلقائي" ( <code translate="no">milvus-table</code> )، بدءًا من الإصدار Milvus 3.0.7.</li>
+<li><strong>إضافة حقل فرعي إلى حقل StructArray موجود</strong> باستخدام المسار <code translate="no">structArray[subfield]</code> كاسم للحقل. يتم ربط الحقل الفرعي بالعنصر التابع في المصدر الذي يحمل نفس الاسم ويجب أن يكون قابلاً للقيمة الفارغة. بدءًا من الإصدار Milvus 3.0.8، يتم دعم هذه الميزة في المجموعات الخارجية التي تستخدم تنسيقات <code translate="no">parquet</code> أو <code translate="no">lance-table</code> أو <code translate="no">vortex</code> أو <code translate="no">iceberg-table</code> ، بالإضافة إلى <code translate="no">milvus-table</code>.</li>
 </ul>
-<p>يجب أن يكون الحقل الذي تضيفه موجودًا بالفعل في مخطط اللقطة المصدر. بعد إضافة الحقل، قم بتحديث المجموعة الخارجية ثم حظرها وإعادة تحميلها، كما هو موضح أعلاه.</p>
+<h3 id="Add-a-whole-StructArray-field" class="common-anchor-header">إضافة حقل StructArray كامل<button data-href="#Add-a-whole-StructArray-field" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>في مجموعة خارجية من نوع « <code translate="no">milvus-table</code> »، يمكنك إضافة حقل StructArray كامل بعد الإنشاء، بدءًا من الإصدار Milvus 3.0.7، عن طريق ربطه بحقل StructArray في مخطط اللقطة المصدرية من خلال <code translate="no">external_field</code>. ولا يلزم أن يكون الحقل موجودًا في اللقطة المصدرية بعد: يمكنك إعلانه قبل البيانات المصدرية. عند التحديث، يقوم عملية التحديث بربط الحقل بالعمود المصدر والتحقق من صحة الملفات المصدر؛ وإذا كانت اللقطة المصدرية لا تزال لا توفر العمود، تفشل مهمة التحديث وتبقى النسخة السابقة سارية. بعد إضافة الحقل، قم بتحديث المجموعة الخارجية ثم قم بإطلاقها وإعادة تحميلها، كما هو موضح أعلاه.</p>
 <p>يضيف المثال التالي حقل StructArray كاملًا باسم <code translate="no">extra</code> يتم تعيينه إلى الحقل <code translate="no">extra</code> في اللقطة المصدرية.</p>
 <div class="multipleCode">
    <a href="#bash">cURL</a>
@@ -422,9 +437,26 @@ curl --request POST \
     }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>يضيف المثال التالي حقلًا فرعيًّا باسم « <code translate="no">tag</code> » إلى حقل « <code translate="no">metadata</code> » الموجود ضمن StructArray.</p>
+<h3 id="Add-a-subfield-to-an-existing-StructArray-field" class="common-anchor-header">إضافة حقل فرعي إلى حقل StructArray موجود<button data-href="#Add-a-subfield-to-an-existing-StructArray-field" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>بدءًا من الإصدار Milvus 3.0.8، تدعم المجموعات الخارجية المدعومة بمصادر Parquet وLance وVortex وIceberg إضافة حقل فرعي إلى حقل StructArray موجود بالفعل في مخطط المجموعة. وقد دعم تنسيق <code translate="no">milvus-table</code> هذه الميزة منذ الإصدار Milvus 3.0.7.</p>
+<p>كما هو الحال في المجموعات المُدارة، استدعِ <code translate="no">add_collection_field()</code> مع مسار <code translate="no">structArray[subfield]</code> كاسم للحقل وأعلن أن الحقل الفرعي قابل للتعريف بقيمة null. يقرأ الحقل الفرعي العنصر التابع في المصدر الذي يحمل نفس الاسم تحت عمود المصدر المُعَدَّل لحقل StructArray الأصلي. في المجموعات الخارجية التي تستخدم تنسيقًا بخلاف <code translate="no">milvus-table</code> ، قم بتعيين <code translate="no">external_field</code> في الحقل الفرعي الجديد إما على اسم العمود التابع أو مساره الكامل <code translate="no">parent_external_field[child]</code>. كما أن حذف <code translate="no">external_field</code> يؤدي أيضًا إلى حل التعيين إلى العمود الفرعي الذي يحمل نفس الاسم في العمود المصدر للعمود الأصلي. لا يتم دعم إعادة تسمية الحقول الفرعية. في واجهة برمجة التطبيقات RESTful، استخدم <code translate="no">POST /v2/vectordb/collections/fields/add</code> مع نفس مسار الأقواس مثل اسم الحقل (على سبيل المثال <code translate="no">metadata[tag]</code>) وقم بتعيين <code translate="no">externalField</code> إلى العمود الفرعي المصدر. لا يتضمن الطلب RESTful أي ميزات SDK، لذا يجب تحديد نوع الحقل الفرعي صراحةً: اضبط <code translate="no">dataType</code> على <code translate="no">Array</code> مع ضبط <code translate="no">elementDataType</code> على نوع بيانات الحقل الفرعي (على سبيل المثال <code translate="no">VarChar</code>)، واضبط <code translate="no">elementNullable</code> على <code translate="no">true</code> بالإضافة إلى <code translate="no">nullable</code> — حيث يرفض الخادم الحقل الفرعي ما لم يتم ضبط علامتي القابلية للقيمة الفارغة.</p>
+<p>في مجموعة خارجية من نوع « <code translate="no">milvus-table</code> »، لا يلزم أن يكون الحقل الفرعي موجودًا في اللقطة المصدرية بعد: يمكنك إعلانه قبل البيانات المصدرية، ويقوم التحديث بربطه بالعنصر الفرعي المصدر والتحقق من صحة الملفات المصدرية، ويفشل إذا لم يوفر المصدر العمود الفرعي. يضيف المثال التالي حقلًا فرعيًّا <code translate="no">tag</code> إلى حقل StructArray الموجود <code translate="no">metadata</code>.</p>
 <div class="multipleCode">
-   <a href="#python">بايثون</a>
+   <a href="#python">Python</a>
 </div>
 <pre><code translate="no" class="language-python">client.add_collection_field(
     collection_name=<span class="hljs-string">&quot;snapshot_external_collection&quot;</span>,
@@ -434,4 +466,27 @@ curl --request POST \
     nullable=<span class="hljs-literal">True</span>,
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>بالنسبة لتنسيقات « <code translate="no">external_source</code> » بخلاف « <code translate="no">milvus-table</code> »، لا يُدعم إضافة حقول أو حقول فرعية من نوع «StructArray» إلى مجموعة خارجية موجودة. قم بتعريف حقول «StructArray» في مخطط المجموعة عند إنشاء المجموعة. لمزيد من التفاصيل، راجع <a href="/docs/ar/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">استخدام حقل «StructArray» في مجموعة خارجية</a>.</p>
+<p>بعد إضافة الحقل الفرعي، قم بتحديث المجموعة الخارجية، ثم حظرها وإعادة تحميلها، كما هو موضح أعلاه.</p>
+<p>في المجموعات الخارجية التي تستخدم تنسيقات أخرى، قد يصل العمود الفرعي لاحقًا مع تحديث المصدر: ينجح تغيير المخطط حتى إذا لم يوفر المصدر العمود بعد. يضيف المثال التالي حقلًا فرعيًّا قابلًا للقيمة الفارغة <code translate="no">tag</code> من النوع <code translate="no">VARCHAR</code> إلى الحقل <code translate="no">metadata</code> StructArray الموجود في مجموعة خارجية مدعومة بمصدر Parquet.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+</div>
+<pre><code translate="no" class="language-python">client.add_collection_field(
+    collection_name=<span class="hljs-string">&quot;product_embeddings&quot;</span>,
+    field_name=<span class="hljs-string">&quot;metadata[tag]&quot;</span>,
+    data_type=DataType.VARCHAR,
+    max_length=<span class="hljs-number">64</span>,
+    nullable=<span class="hljs-literal">True</span>,
+<span class="highlighted-wrapper-line">    external_field=<span class="hljs-string">&quot;tag&quot;</span>,</span>
+)
+<button class="copy-code-btn"></button></code></pre>
+<p>هنا، يمثل « <code translate="no">metadata[tag]</code> » مسار الحقل الفرعي في Milvus، ويقوم « <code translate="no">external_field=&quot;tag&quot;</code> » بتعيينه إلى العمود الفرعي « <code translate="no">tag</code> » التابع للعمود المصدر الذي يتم تعيين حقل « <code translate="no">metadata</code> » من نوع StructArray إليه. إذا تم تعيين الحقل الأصلي إلى عمود مصدر أعيدت تسميته، مثل <code translate="no">doc_meta</code> ، فإن التعيين يُحل إلى <code translate="no">doc_meta[tag]</code> ، ويجب أن يوفر المصدر <code translate="no">tag</code> ضمن <code translate="no">doc_meta</code>. إلى أن يتم نشر التعيين الجديد بنجاح بعد التحديث، ستفشل الاستعلامات وعمليات البحث التي تشير إلى <code translate="no">metadata[tag]</code> مع ظهور خطأ يطلب منك تحديث المجموعة الخارجية وإعادة تحميلها، بينما تستمر الحقول الفرعية الحالية لـ <code translate="no">metadata</code> في العمل.</p>
+<p>اجعل الحقل الفرعي الجديد قابلاً للاستعلام كما يلي:</p>
+<ol>
+<li>قم بتحديث المجموعة الخارجية كما هو موضح أعلاه. قبل نشر مراجعة جديدة، يقوم التحديث بالتحقق من صحة كل ملف مصدر مقابل مخطط StructArray. إذا كان ملف المصدر لا يحتوي على العمود الفرعي، أو كان نوع بياناته غير متوافق مع الحقل الفرعي المعلن، تفشل مهمة التحديث وتبلغ عن السبب، وتبقى المراجعة السابقة سارية: تستمر الحقول الفرعية الموجودة في العمل، ويمكنك إصلاح البيانات المصدرية وإجراء التحديث مرة أخرى. عندما تحتوي الملفات المصدرية لجزء محفوظ بالفعل على العمود الفرعي، فإن عملية التحديث تقوم فقط بتحديث ارتباطات الحقول لذلك الجزء.</li>
+<li>قم بإطلاق المجموعة وإعادة تحميلها إذا كانت محملة، كما هو موضح أعلاه، حتى تصبح النسخة المحدثة مرئية.</li>
+</ol>
+<div class="alert note">
+<p>إذا كنت تخطط لتشغيل البحث المتجه على حقل فرعي متجه، مثل الحقل الفرعي « <code translate="no">ArrayOfVector</code> »، فأنشئ فهرسًا له بعد نجاح عملية التحديث وقبل إعادة تحميل المجموعة.</p>
+</div>
+<p>بالنسبة للمجموعات الخارجية من نوع <code translate="no">parquet</code> و <code translate="no">lance-table</code> و <code translate="no">vortex</code> و <code translate="no">iceberg-table</code> ، لا يزال إضافة حقل StructArray كامل غير مدعوم: قم بتعريف حقل StructArray في مخطط المجموعة عند إنشاء المجموعة. لمزيد من التفاصيل، راجع <a href="/docs/ar/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">استخدام حقل StructArray في مجموعة خارجية</a>.</p>

@@ -225,6 +225,7 @@ summary: >-
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;color in [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;]&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>This is useful when you want to check for membership in a list of values.</p>
+<p>If the left-hand side is a JSON key that is missing from an entity, both <code translate="no">in</code> and <code translate="no">not in</code> evaluate to UNKNOWN under SQL three-valued logic, and the entity is not returned — <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> does not match entities whose <code translate="no">metadata</code> field lacks the key <code translate="no">k</code>. For details, refer to <a href="/docs/v2.6.x/nullable-and-default.md">Nullable Fields</a>.</p>
 <h3 id="Example-2-Using-LIKE-for-Pattern-Matching" class="common-anchor-header">Example 2: Using <code translate="no">LIKE</code> for Pattern Matching<button data-href="#Example-2-Using-LIKE-for-Pattern-Matching" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

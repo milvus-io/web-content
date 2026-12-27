@@ -79,6 +79,105 @@ analyzerParams=<span class="hljs-string">&#x27;{
   &quot;tokenizer&quot;: &quot;icu&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
+<p>Starting with Milvus 3.0.8, the <code translate="no">icu</code> tokenizer accepts optional parameters through the object form of <code translate="no">tokenizer</code>. To use them, set <code translate="no">tokenizer</code> to an object with <code translate="no">type</code> set to <code translate="no">icu</code> and add the parameters listed below.</p>
+<table>
+   <tr>
+     <th><p>Parameter</p></th>
+     <th><p>Description</p></th>
+     <th><p>Default Value</p></th>
+   </tr>
+   <tr>
+     <td><p><code translate="no">position_mode</code></p></td>
+     <td><p>How token positions are counted, which affects phrase and proximity matching. Possible values:</p><ul><li><p><code translate="no">"char"</code>: Positions count Unicode characters. Each token spans as many positions as it has characters, and separator tokens occupy the positions they cover in the text.</p></li><li><p><code translate="no">"token"</code>: Positions count emitted tokens. Each token, including separator tokens such as punctuation and spaces, occupies exactly one position.</p></li></ul><p>Any other value fails schema validation.</p></td>
+     <td><p><code translate="no">"char"</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">skip_none</code></p></td>
+     <td><p>A boolean flag. When <code translate="no">true</code>, segments that are neither letters, numbers, nor emoji — whitespace and standalone punctuation — are dropped before filters run and do not occupy any position in the output. This is an alternative to the <a href="/docs/removepunct-filter.md">removepunct</a> filter.</p></td>
+     <td><p><code translate="no">false</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">keep_types</code></p></td>
+     <td><p>A non-empty list of token types to keep; segments of all other types are dropped. Possible values: <code translate="no">"letter"</code>, <code translate="no">"number"</code>, <code translate="no">"emoji"</code>, <code translate="no">"none"</code>. Unlike <code translate="no">skip_none</code>, tokens removed by <code translate="no">keep_types</code> still occupy their positions, so the surviving tokens keep the same positions they would have without the filter. An empty list or a value that is not a list of strings fails schema validation.</p></td>
+     <td><p>Unset (all types kept)</p></td>
+   </tr>
+</table>
+<p>With <code translate="no">position_mode</code> set to <code translate="no">&quot;char&quot;</code> (the default), token positions are character offsets in the input. For <code translate="no">&quot;Привет! Как дела?&quot;</code>, the emitted tokens occupy positions <code translate="no">0</code>, <code translate="no">6</code>, <code translate="no">7</code>, <code translate="no">8</code>, <code translate="no">11</code>, <code translate="no">12</code>, and <code translate="no">16</code> — the starting character offset of each token. With <code translate="no">position_mode</code> set to <code translate="no">&quot;token&quot;</code>, the same tokens occupy sequential positions <code translate="no">0</code> through <code translate="no">6</code>. Both modes emit the same tokens; only the positions differ.</p>
+<p>The following example combines the parameters. It drops separators and keeps letters only, counting positions in tokens:</p>
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
+</div>
+<pre><code translate="no" class="language-python">analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;icu&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+        <span class="hljs-string">&quot;skip_none&quot;</span>: <span class="hljs-literal">True</span>,
+        <span class="hljs-string">&quot;keep_types&quot;</span>: [<span class="hljs-string">&quot;letter&quot;</span>],
+    }
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+analyzerParams.put(<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;String, Object&gt;() {{
+  put(<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;icu&quot;</span>);
+  put(<span class="hljs-string">&quot;position_mode&quot;</span>, <span class="hljs-string">&quot;token&quot;</span>);
+  put(<span class="hljs-string">&quot;skip_none&quot;</span>, <span class="hljs-literal">true</span>);
+  put(<span class="hljs-string">&quot;keep_types&quot;</span>, Collections.singletonList(<span class="hljs-string">&quot;letter&quot;</span>));
+}});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+  <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+    <span class="hljs-string">&quot;type&quot;</span>:          <span class="hljs-string">&quot;icu&quot;</span>,
+    <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+    <span class="hljs-string">&quot;skip_none&quot;</span>:     <span class="hljs-literal">true</span>,
+    <span class="hljs-string">&quot;keep_types&quot;</span>:    []any{<span class="hljs-string">&quot;letter&quot;</span>},
+  },
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = serde_json::json!({
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;icu&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+        <span class="hljs-string">&quot;skip_none&quot;</span>: <span class="hljs-literal">true</span>,
+        <span class="hljs-string">&quot;keep_types&quot;</span>: [<span class="hljs-string">&quot;letter&quot;</span>]
+    }
+});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {
+    {<span class="hljs-string">&quot;tokenizer&quot;</span>, {
+        {<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;icu&quot;</span>},
+        {<span class="hljs-string">&quot;position_mode&quot;</span>, <span class="hljs-string">&quot;token&quot;</span>},
+        {<span class="hljs-string">&quot;skip_none&quot;</span>, <span class="hljs-literal">true</span>},
+        {<span class="hljs-string">&quot;keep_types&quot;</span>, {<span class="hljs-string">&quot;letter&quot;</span>}}
+    }}
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = {
+    <span class="hljs-attr">tokenizer</span>: {
+        <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;icu&quot;</span>,
+        <span class="hljs-attr">position_mode</span>: <span class="hljs-string">&quot;token&quot;</span>,
+        <span class="hljs-attr">skip_none</span>: <span class="hljs-literal">true</span>,
+        <span class="hljs-attr">keep_types</span>: [<span class="hljs-string">&quot;letter&quot;</span>],
+    },
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
+analyzerParams=<span class="hljs-string">&#x27;{
+  &quot;tokenizer&quot;: {
+    &quot;type&quot;: &quot;icu&quot;,
+    &quot;position_mode&quot;: &quot;token&quot;,
+    &quot;skip_none&quot;: true,
+    &quot;keep_types&quot;: [&quot;letter&quot;]
+  }
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>For the input <code translate="no">&quot;hello, 123 world!&quot;</code>, this configuration emits <code translate="no">hello</code> at position <code translate="no">0</code> and <code translate="no">world</code> at position <code translate="no">2</code>: <code translate="no">skip_none</code> removes the comma and the spaces without occupying positions, while <code translate="no">123</code> is excluded by <code translate="no">keep_types</code> but still occupies position <code translate="no">1</code>.</p>
+<p>The <code translate="no">icu</code> tokenizer classifies segments whose first character carries the Unicode <code translate="no">Emoji</code> or <code translate="no">Extended_Pictographic</code> property as <code translate="no">emoji</code> tokens, including flag sequences, keycaps, and multi-codepoint sequences joined with variation selectors and zero-width joiners. Ambiguous bases — the digits <code translate="no">0</code>-<code translate="no">9</code>, <code translate="no">#</code>, <code translate="no">*</code>, and the characters <code translate="no">©</code>, <code translate="no">®</code>, <code translate="no">™</code>, <code translate="no">〰</code>, <code translate="no">〽</code> — count as <code translate="no">emoji</code> only when followed by a variation selector (<code translate="no">U+FE0F</code>) or keycap (<code translate="no">U+20E3</code>); otherwise they are classified by their regular word type, such as <code translate="no">number</code> for digits. Use <code translate="no">keep_types</code> to keep or drop <code translate="no">emoji</code> independently of letters and numbers.</p>
 <p>The <code translate="no">icu</code> tokenizer can work in conjunction with one or more filters. For example, the following code defines an analyzer that uses the <code translate="no">icu</code> tokenizer and <a href="/docs/removepunct-filter.md">remove punct filter</a>:</p>
 <div class="multipleCode">
     <a href="#python">Python</a>

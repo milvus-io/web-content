@@ -104,6 +104,24 @@ summary: Learn how to configure trace for Milvus.
 </table>
 
 
+## `trace.otlp.headers`
+
+<table id="trace.otlp.headers">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        otlp header that encoded in base64      </td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+
+
 ## `trace.initTimeoutSeconds`
 
 <table id="trace.initTimeoutSeconds">

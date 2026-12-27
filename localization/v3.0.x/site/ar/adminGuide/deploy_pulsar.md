@@ -22,7 +22,7 @@ summary: تعرف على كيفية تكوين تخزين الرسائل باس�
     </button></h1><p>يستخدم Milvus قائمة انتظار الرسائل لإدارة سجلات التغييرات الأخيرة، وإخراج سجلات التدفق، وتوفير اشتراكات السجلات. بدءًا من الإصدار Milvus 3.0.x، أصبح Woodpecker هو قائمة انتظار الرسائل الافتراضية الموصى بها؛ ويقدم هذا الموضوع كيفية تكوين Pulsar أو Kafka باستخدام Docker Compose أو Helm.</p>
 <p>يمكنك تكوين Pulsar باستخدام <a href="https://docs.docker.com/get-started/overview/">Docker Compose</a> أو على K8s، وتكوين Kafka على K8s.</p>
 <div class="alert note">
-<p><strong>قيود قائمة انتظار الرسائل</strong>: عند الترقية إلى Milvus v3.0.7، يجب الحفاظ على اختيارك الحالي لقائمة انتظار الرسائل. لا يُدعم التبديل بين أنظمة قوائم انتظار الرسائل المختلفة أثناء الترقية. سيتوفر دعم تغيير أنظمة قوائم انتظار الرسائل في الإصدارات المستقبلية.</p>
+<p><strong>قيود قائمة انتظار الرسائل</strong>: عند الترقية إلى Milvus v3.0.8، يجب الحفاظ على اختيارك الحالي لقائمة انتظار الرسائل. لا يُدعم التبديل بين أنظمة قوائم انتظار الرسائل المختلفة أثناء الترقية. سيتوفر دعم تغيير أنظمة قوائم انتظار الرسائل في الإصدارات المستقبلية.</p>
 </div>
 <h2 id="Configure-Pulsar-with-Docker-Compose" class="common-anchor-header">تكوين Pulsar باستخدام Docker Compose<button data-href="#Configure-Pulsar-with-Docker-Compose" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -72,8 +72,8 @@ summary: تعرف على كيفية تكوين تخزين الرسائل باس�
       <span class="hljs-bullet">-</span> <span class="hljs-string">${DOCKER_VOLUME_DIRECTORY:-.}/volumes/milvus:/var/lib/milvus</span>
       <span class="hljs-bullet">-</span> <span class="hljs-string">/local/path/to/your/user.yaml:/milvus/configs/user.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>يقرأ Milvus <code translate="no">/milvus/configs/user.yaml</code> بعد <code translate="no">milvus.yaml</code> ، لذا فإن القيم الموجودة في <code translate="no">user.yaml</code> تتجاوز القيم الافتراضية. يحدد متغير البيئة <code translate="no">MQ_TYPE</code> <code translate="no">mq.type</code> ، الذي يختار قائمة انتظار الرسائل، وله الأسبقية على ملفات التكوين.</p>
-<p>قم بتعيين قائمة انتظار الرسائل قبل بدء عملية نشر جديدة لأول مرة. يقوم Milvus بتسجيل <code translate="no">mq.type</code> في etcd عند بدء التشغيل لأول مرة ولا يقوم بالكتابة فوق القيمة المسجلة لاحقًا.</p>
+<p>يقرأ Milvus ملف <code translate="no">/milvus/configs/user.yaml</code> بعد ملف <code translate="no">milvus.yaml</code> ، لذا فإن القيم الموجودة في <code translate="no">user.yaml</code> تتجاوز القيم الافتراضية. يحدد متغير البيئة <code translate="no">MQ_TYPE</code> ملف <code translate="no">mq.type</code> ، الذي يختار قائمة انتظار الرسائل، وله الأسبقية على ملفات التكوين.</p>
+<p>قم بتعيين قائمة انتظار الرسائل قبل بدء عملية نشر جديدة لأول مرة. يسجل Milvus <code translate="no">mq.type</code> في etcd عند بدء التشغيل لأول مرة ولا يقوم بالكتابة فوق القيمة المسجلة لاحقًا.</p>
 <p>انظر <a href="/docs/ar/configure_pulsar.md">التكوينات المتعلقة بـ Pulsar</a> لمزيد من المعلومات.</p>
 <h3 id="2-Run-Milvus" class="common-anchor-header">2. تشغيل Milvus<button data-href="#2-Run-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -90,7 +90,7 @@ summary: تعرف على كيفية تكوين تخزين الرسائل باس�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>قم بتشغيل الأمر التالي لبدء تشغيل Milvus الذي يستخدم تكوينات Pulsar.</p>
+    </button></h3><p>قم بتشغيل الأمر التالي لبدء تشغيل Milvus باستخدام تكوينات Pulsar.</p>
 <pre><code translate="no"><span class="hljs-attribute">docker</span> compose up
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">لا تصبح التكوينات سارية المفعول إلا بعد بدء تشغيل Milvus. راجع <a href="/docs/ar/install_standalone-docker-compose.md#Install-Milvus">تثبيت Milvus</a> لمزيد من المعلومات.</div>
@@ -109,13 +109,13 @@ summary: تعرف على كيفية تكوين تخزين الرسائل باس�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>بالنسبة لمجموعات Milvus على K8s، يمكنك تكوين Pulsar في نفس الأمر الذي يبدأ تشغيل Milvus. أو بدلاً من ذلك، يمكنك تكوين Pulsar باستخدام ملف " <code translate="no">values.yaml</code> " الموجود في المسار /charts/milvus في مستودع <a href="https://github.com/zilliztech/milvus-helm/tree/master/charts/milvus">milvus-helm</a> قبل بدء تشغيل Milvus.</p>
+    </button></h2><p>بالنسبة لمجموعات Milvus على K8s، يمكنك تكوين Pulsar في نفس الأمر الذي يبدأ تشغيل Milvus. أو بدلاً من ذلك، يمكنك تكوين Pulsar باستخدام ملف <code translate="no">values.yaml</code> الموجود في المسار /charts/milvus في مستودع <a href="https://github.com/zilliztech/milvus-helm/tree/master/charts/milvus">milvus-helm</a> قبل بدء تشغيل Milvus.</p>
 <p>للحصول على تفاصيل حول كيفية تكوين Milvus باستخدام Helm، راجع <a href="/docs/ar/configure-helm.md">تكوين Milvus باستخدام مخططات Helm</a>. للحصول على تفاصيل حول عناصر التكوين المتعلقة بـ Pulsar، راجع <a href="/docs/ar/configure_pulsar.md">التكوينات المتعلقة بـ Pulsar</a>.</p>
 <p>أضف مستودع مخططات Milvus Helm وقم بتحديث فهرس المخططات المحلي قبل تثبيت Milvus باستخدام أي من أوامر Helm الموجودة في هذه الصفحة:</p>
 <pre><code translate="no" class="language-shell">helm repo add zilliztech https://zilliztech.github.io/milvus-helm/
 helm repo update
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Using-the-YAML-file" class="common-anchor-header">باستخدام ملف YAML<button data-href="#Using-the-YAML-file" class="anchor-icon" translate="no">
+<h3 id="Using-the-YAML-file" class="common-anchor-header">استخدام ملف YAML<button data-href="#Using-the-YAML-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -181,7 +181,7 @@ helm repo update
         ></path>
       </svg>
     </button></h3><ol>
-<li>قم بتكوين قسم <code translate="no">extraConfigFiles</code> في ملف <code translate="no">values.yaml</code>.</li>
+<li>قم بتكوين قسم <code translate="no">extraConfigFiles</code> في الملف <code translate="no">values.yaml</code>.</li>
 </ol>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">extraConfigFiles:</span>
   <span class="hljs-attr">user.yaml:</span> <span class="hljs-string">|+
@@ -290,7 +290,7 @@ helm repo update
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>كان RocksMQ هو نظام تخزين الرسائل الافتراضي في Milvus المستقل حتى الإصدار 2.5.x؛ أما ابتداءً من الإصدار 2.6.x، فإن Woodpecker هو النظام الافتراضي. للحصول على خطوات تفصيلية حول كيفية تكوين Milvus باستخدام Helm، راجع <a href="/docs/ar/configure-helm.md">تكوين Milvus باستخدام مخططات Helm</a>. للحصول على تفاصيل حول عناصر التكوين المتعلقة بـ RocksMQ، راجع <a href="/docs/ar/configure_rocksmq.md">«التكوينات المتعلقة بـ RocksMQ</a>».</p>
+    </button></h2><p>كان RocksMQ هو تخزين الرسائل الافتراضي في Milvus المستقل حتى الإصدار 2.5.x؛ أما ابتداءً من الإصدار 2.6.x، فإن الإعداد الافتراضي هو Woodpecker. للحصول على خطوات تفصيلية حول كيفية تكوين Milvus باستخدام Helm، راجع <a href="/docs/ar/configure-helm.md">تكوين Milvus باستخدام مخططات Helm</a>. للحصول على تفاصيل حول عناصر التكوين المتعلقة بـ RocksMQ، راجع <a href="/docs/ar/configure_rocksmq.md">«التكوينات المتعلقة بـ RocksMQ</a>».</p>
 <ul>
 <li><p>إذا قمت بتشغيل Milvus باستخدام RocksMQ وأردت تغيير إعداداته، فيمكنك تشغيل الأمر « <code translate="no">helm upgrade -f</code> » مع الإعدادات المعدلة في ملف YAML التالي.</p></li>
 <li><p>إذا كنت قد قمت بتثبيت Milvus بشكل مستقل باستخدام Helm مع مخزن رسائل بخلاف RocksMQ وترغب في إعادته إلى RocksMQ، فقم بتشغيل الأمر ` <code translate="no">helm upgrade -f</code> ` باستخدام ملف YAML التالي بعد مسح جميع المجموعات وإيقاف Milvus.</p></li>

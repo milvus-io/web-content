@@ -3,7 +3,7 @@ id: load-and-release.md
 title: Carregar e Liberar
 summary: >-
   O carregamento de uma coleção é o pré-requisito para realizar pesquisas de
-  similaridade e consultas nas coleções. Esta página centra-se nos procedimentos
+  semelhança e consultas nas coleções. Esta página centra-se nos procedimentos
   para carregar e libertar uma coleção.
 ---
 <h1 id="Load--Release" class="common-anchor-header">Carregar e Liberar<button data-href="#Load--Release" class="anchor-icon" translate="no">
@@ -21,7 +21,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>O carregamento de uma coleção é o pré-requisito para a realização de pesquisas de semelhança e consultas nas coleções. Esta página centra-se nos procedimentos para carregar e libertar uma coleção.</p>
+    </button></h1><p>O carregamento de uma coleção é o pré-requisito para realizar pesquisas de semelhança e consultas nas coleções. Esta página centra-se nos procedimentos para carregar e libertar uma coleção.</p>
 <h2 id="Prerequisites" class="common-anchor-header">Pré-requisitos<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -57,6 +57,12 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>Quando carrega uma coleção, o Milvus carrega os ficheiros de índice e os dados brutos de todos os campos na memória, para uma resposta rápida às pesquisas e consultas. As entidades inseridas após o carregamento de uma coleção são automaticamente indexadas e carregadas.</p>
+<div class="alert note">
+<blockquote>
+<p>Após um reinício, o Milvus Standalone e o Milvus Cluster recarregam automaticamente as coleções carregadas anteriormente, caso os metadados e os dados subjacentes permaneçam intactos. Pode evitar chamar novamente ` <code translate="no">load_collection()</code> ` para essas coleções. As coleções libertadas antes do reinício permanecem descarregadas até que as carregue explicitamente.</p>
+<p>As pesquisas e consultas podem ficar temporariamente indisponíveis enquanto uma coleção é recarregada. Utilize <code translate="no">get_load_state()</code> para confirmar que a coleção está <code translate="no">Loaded</code> antes de retomar as pesquisas e consultas.</p>
+</blockquote>
+</div>
 <p>Os trechos de código seguintes demonstram como carregar uma coleção.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -330,7 +336,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>O Milvus pode carregar apenas os campos envolvidos nas pesquisas e consultas, reduzindo o consumo de memória e melhorando o desempenho das pesquisas.</p>
+    </button></h2><p>O Milvus pode carregar apenas os campos envolvidos nas pesquisas e consultas, reduzindo o consumo de memória e melhorando o desempenho da pesquisa.</p>
 <div class="alert note">
 <p>O carregamento parcial de coleções encontra-se atualmente em fase beta e não é recomendado para utilização em produção.</p>
 </div>
@@ -489,7 +495,7 @@ Console.WriteLine(res.State);
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># The RESTful API does not expose partial collection loading.</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Se optar por carregar campos específicos, é importante ter em conta que apenas os campos incluídos em <code translate="no">load_fields</code> podem ser utilizados como filtros e campos de saída em pesquisas e consultas. Deve incluir sempre os nomes do campo primário e, pelo menos, um campo vetorial em <code translate="no">load_fields</code>.</p>
+<p>Se optar por carregar campos específicos, é importante notar que apenas os campos incluídos em ` <code translate="no">load_fields</code> ` podem ser utilizados como filtros e campos de saída em pesquisas e consultas. Deve incluir sempre os nomes do campo primário e, pelo menos, um campo vetorial em ` <code translate="no">load_fields</code>`.</p>
 <p>Também pode utilizar <code translate="no">skip_load_dynamic_field</code> para determinar se deve carregar o campo dinâmico. O campo dinâmico é um campo JSON reservado denominado <strong>$meta</strong> que guarda todos os campos não definidos no esquema e os seus valores em pares chave-valor. Ao carregar o campo dinâmico, todas as chaves dos campos são carregadas e ficam disponíveis para filtragem e saída. Se nem todas as chaves do campo dinâmico estiverem envolvidas na filtragem e saída de metadados, defina <code translate="no">skip_load_dynamic_field</code> como <code translate="no">True</code>.</p>
 <p>Para carregar mais campos após o carregamento da coleção, é necessário libertar primeiro a coleção para evitar possíveis erros provocados por alterações no índice.</p>
 <h2 id="Release-Collection" class="common-anchor-header">Liberar a coleção<button data-href="#Release-Collection" class="anchor-icon" translate="no">

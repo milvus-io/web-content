@@ -1,16 +1,17 @@
 ---
 id: contextual_retrieval_with_milvus.md
 summary: >-
-  الاسترجاع السياقي هو طريقة استرجاع متطورة اقترحها أنثروبيك لمعالجة مشكلة العزل
-  الدلالي للقطع، والتي تنشأ في حلول الاسترجاع المعززة الحالية (RAG). في نموذج
-  RAG العملي الحالي، يتم تقسيم المستندات في نموذج RAG العملي الحالي إلى عدة
-  أجزاء، ويتم استخدام قاعدة بيانات متجهة للبحث عن الاستعلام، واسترجاع الأجزاء
-  الأكثر صلة. ثم يستجيب LLM للاستعلام باستخدام هذه الأجزاء المسترجعة. ومع ذلك،
-  يمكن أن تؤدي عملية التقطيع هذه إلى فقدان المعلومات السياقية، مما يجعل من الصعب
-  على المسترجع تحديد مدى الصلة.
-title: الاسترجاع السياقي مع ميلفوس
+  يُعد «الاسترجاع السياقي» طريقة متقدمة للاسترجاع اقترحتها شركة «أنثروبيك»
+  لمعالجة مشكلة العزلة الدلالية للمقاطع، وهي المشكلة التي تنشأ في الحلول الحالية
+  لنظام «التوليد المعزز بالاسترجاع» (RAG). في النموذج العملي الحالي لنظام RAG،
+  تُقسَّم الوثائق إلى عدة أجزاء، وتُستخدم قاعدة بيانات متجهة للبحث عن الاستعلام،
+  واسترجاع الأجزاء الأكثر صلة. ثم يستجيب نموذج اللغة الكبير (LLM) للاستعلام
+  باستخدام هذه الأجزاء المسترجعة. ومع ذلك، قد تؤدي عملية تقسيم النص إلى أجزاء
+  هذه إلى فقدان المعلومات السياقية، مما يجعل من الصعب على أداة الاسترجاع تحديد
+  مدى الصلة.
+title: الاسترجاع السياقي باستخدام Milvus
 ---
-<h1 id="Contextual-Retrieval-with-Milvus" class="common-anchor-header">الاسترجاع السياقي مع ميلفوس<button data-href="#Contextual-Retrieval-with-Milvus" class="anchor-icon" translate="no">
+<h1 id="Contextual-Retrieval-with-Milvus" class="common-anchor-header">الاسترجاع السياقي باستخدام Milvus<button data-href="#Contextual-Retrieval-with-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -27,17 +28,20 @@ title: الاسترجاع السياقي مع ميلفوس
       </svg>
     </button></h1><p><a href="https://colab.research.google.com/github/milvus-io/bootcamp/blob/master/tutorials/quickstart/contextual_retrieval_with_milvus.ipynb" target="_parent"><img translate="no" src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
 <a href="https://github.com/milvus-io/bootcamp/blob/master/tutorials/quickstart/contextual_retrieval_with_milvus.ipynb" target="_blank"><img translate="no" src="https://img.shields.io/badge/View%20on%20GitHub-555555?style=flat&logo=github&logoColor=white" alt="GitHub Repository"/></a></p>
-<p>
+<p><span class="img-wrapper">
   
-   <span class="img-wrapper"> <img translate="no" src="https://raw.githubusercontent.com/milvus-io/bootcamp/refs/heads/master/pics/contextual_retrieval_with_milvus.png" alt="image" class="doc-image" id="image" />
-    الاسترجاع </span><a href="https://www.anthropic.com/news/contextual-retrieval">السياقي</a> <span class="img-wrapper"> <span>للصور</span> </span>هو أسلوب استرجاع متقدم اقترحته أنثروبيك لمعالجة مشكلة العزل الدلالي للقطع، والتي تنشأ في حلول الاسترجاع المعزز الحالية (RAG). في نموذج RAG العملي الحالي، يتم تقسيم المستندات في نموذج RAG العملي الحالي إلى عدة أجزاء، ويتم استخدام قاعدة بيانات متجهة للبحث عن الاستعلام، واسترجاع الأجزاء الأكثر صلة. ثم يستجيب LLM للاستعلام باستخدام هذه الأجزاء المسترجعة. ومع ذلك، يمكن أن تؤدي عملية التقطيع هذه إلى فقدان المعلومات السياقية، مما يجعل من الصعب على المسترجع تحديد مدى الصلة.</p>
-<p>يعمل الاسترجاع السياقي على تحسين أنظمة الاسترجاع التقليدية من خلال إضافة السياق ذي الصلة إلى كل جزء من أجزاء المستند قبل التضمين أو الفهرسة، مما يعزز الدقة ويقلل من أخطاء الاسترجاع. وبالاقتران مع تقنيات مثل الاسترجاع الهجين وإعادة الترتيب الهجين، فإنه يعزز أنظمة الاسترجاع المعزز (RAG)، خاصةً بالنسبة لقواعد المعرفة الكبيرة. بالإضافة إلى ذلك، فإنه يوفر حلاً فعالاً من حيث التكلفة عند إقرانه بالتخزين المؤقت الفوري، مما يقلل بشكل كبير من زمن الاستجابة والتكاليف التشغيلية، حيث تبلغ تكلفة القطع السياقية حوالي 1.02 دولار لكل مليون رمز مستند. وهذا يجعله نهجاً قابلاً للتطوير وفعالاً للتعامل مع قواعد المعرفة الكبيرة. يُظهر حل أنثروبيك جانبين ثاقبين:</p>
+   <img translate="no" src="https://raw.githubusercontent.com/milvus-io/bootcamp/refs/heads/master/pics/contextual_retrieval_with_milvus.png" alt="image" class="doc-image" id="image" /> 
+   <span>صورة</span>
+  
+
+ </span><a href="https://www.anthropic.com/news/contextual-retrieval">الاسترجاع السياقي</a> هو طريقة استرجاع متقدمة اقترحتها شركة Anthropic لمعالجة مشكلة العزلة الدلالية للمقاطع، والتي تنشأ في حلول التوليد المعزز بالاسترجاع (RAG) الحالية. في النموذج العملي الحالي لـ RAG، تُقسَّم الوثائق إلى عدة أجزاء، وتُستخدم قاعدة بيانات متجهة للبحث عن الاستعلام، واسترجاع الأجزاء الأكثر صلة. ثم يستجيب نموذج اللغة الكبير (LLM) للاستعلام باستخدام هذه الأجزاء المسترجعة. ومع ذلك، قد تؤدي عملية تقسيم النص إلى أجزاء هذه إلى فقدان المعلومات السياقية، مما يجعل من الصعب على أداة الاسترجاع تحديد مدى الصلة.</p>
+<p>يعمل «الاسترجاع السياقي» على تحسين أنظمة الاسترجاع التقليدية من خلال إضافة سياق ذي صلة إلى كل جزء من الوثيقة قبل التضمين أو الفهرسة، مما يعزز الدقة ويقلل من أخطاء الاسترجاع. وبالاقتران مع تقنيات مثل الاسترجاع الهجين وإعادة الترتيب، فإنه يعزز أنظمة «التوليد المعزز بالاسترجاع» (RAG)، خاصةً بالنسبة لقواعد المعرفة الكبيرة. بالإضافة إلى ذلك، يقدم هذا النهج حلاً فعالاً من حيث التكلفة عند اقترانه بالتخزين المؤقت للموجهات، مما يقلل بشكل كبير من زمن الاستجابة وتكاليف التشغيل، حيث تبلغ تكلفة الأجزاء السياقية حوالي 1.02 دولار لكل مليون رمز وثيقة. وهذا يجعله نهجًا قابلاً للتوسع وفعالاً للتعامل مع قواعد المعرفة الكبيرة. يُظهر حل شركة Anthropic جانبين مهمين:</p>
 <ul>
-<li><code translate="no">Document Enhancement</code>: إعادة كتابة الاستعلام هي تقنية حاسمة في استرجاع المعلومات الحديثة، وغالبًا ما تستخدم المعلومات المساعدة لجعل الاستعلام أكثر إفادة. وبالمثل، ولتحقيق أداء أفضل في استرجاع المعلومات من خلال الفهرسة RAG، فإن المعالجة المسبقة للمستندات باستخدام الفهرسة (على سبيل المثال، تنظيف مصدر البيانات، واستكمال المعلومات المفقودة، والتلخيص، وما إلى ذلك) قبل الفهرسة يمكن أن يحسن بشكل كبير من فرص استرجاع المستندات ذات الصلة. وبعبارة أخرى، تساعد خطوة المعالجة المسبقة هذه في تقريب المستندات من الاستعلامات من حيث الصلة بالموضوع.</li>
-<li><code translate="no">Low-Cost Processing by Caching Long Context</code>: أحد الشواغل الشائعة عند استخدام الآلات ذات المسؤولية المحدودة لمعالجة المستندات هو التكلفة. تعتبر ذاكرة التخزين المؤقت KVC حلاً شائعًا يسمح بإعادة استخدام النتائج الوسيطة لنفس السياق السابق. في حين أن معظم بائعي LLM المستضافين يجعلون هذه الميزة شفافة للمستخدم، فإن أنثروبيك يمنح المستخدمين التحكم في عملية التخزين المؤقت. عند حدوث ضرب في ذاكرة التخزين المؤقت، يمكن حفظ معظم العمليات الحسابية (وهذا أمر شائع عندما يبقى السياق الطويل كما هو، ولكن التعليمات لكل استعلام تتغير). لمزيد من التفاصيل، انقر <a href="https://www.anthropic.com/news/prompt-caching">هنا</a>.</li>
+<li><code translate="no">Document Enhancement</code>: تعد إعادة صياغة الاستعلام تقنية حاسمة في عمليات استرجاع المعلومات الحديثة، وغالبًا ما تستخدم معلومات مساعدة لجعل الاستعلام أكثر إفادة. وبالمثل، لتحقيق أداء أفضل في RAG، فإن المعالجة المسبقة للوثائق باستخدام نموذج اللغة الكبير (LLM) (مثل تنظيف مصدر البيانات، واستكمال المعلومات المفقودة، والتلخيص، وما إلى ذلك) قبل الفهرسة يمكن أن تحسن بشكل كبير فرص استرجاع الوثائق ذات الصلة. بعبارة أخرى، تساعد خطوة المعالجة المسبقة هذه على تقريب الوثائق من الاستعلامات من حيث الصلة.</li>
+<li><code translate="no">Low-Cost Processing by Caching Long Context</code>: أحد المخاوف الشائعة عند استخدام نماذج اللغة الكبيرة (LLM) لمعالجة المستندات هو التكلفة. يُعد KVCache حلاً شائعًا يتيح إعادة استخدام النتائج الوسيطة لنفس السياق السابق. في حين أن معظم مزودي نماذج اللغة الكبيرة المستضافة يجعلون هذه الميزة شفافة للمستخدم، تمنح Anthropic المستخدمين التحكم في عملية التخزين المؤقت. عند حدوث مطابقة في ذاكرة التخزين المؤقت، يمكن توفير معظم العمليات الحسابية (وهذا أمر شائع عندما يظل السياق الطويل كما هو، لكن التعليمات الخاصة بكل استعلام تتغير). لمزيد من التفاصيل، انقر <a href="https://www.anthropic.com/news/prompt-caching">هنا</a>.</li>
 </ul>
-<p>سنوضح في هذا الدفتر كيفية إجراء الاسترجاع السياقي باستخدام Milvus مع LLM، والجمع بين الاسترجاع الهجين الكثيف والمتناثر وإعادة الترتيب لإنشاء نظام استرجاع أكثر قوة بشكل تدريجي. تعتمد البيانات والإعداد التجريبي على الاسترجاع <a href="https://github.com/anthropics/anthropic-cookbook/blob/main/skills/contextual-embeddings/guide.ipynb">السياقي</a>.</p>
-<h2 id="Preparation" class="common-anchor-header">الإعداد<button data-href="#Preparation" class="anchor-icon" translate="no">
+<p>في هذا الدفتر، سنوضح كيفية إجراء الاسترجاع السياقي باستخدام Milvus مع نموذج اللغة الكبير (LLM)، بالجمع بين الاسترجاع الهجين الكثيف-المتفرق وأداة إعادة الترتيب لإنشاء نظام استرجاع أكثر قوة بشكل تدريجي. تستند البيانات وإعداد التجربة إلى <a href="https://github.com/anthropics/claude-cookbooks/blob/main/capabilities/contextual-embeddings/guide.ipynb">الاسترجاع السياقي</a>.</p>
+<h2 id="Preparation" class="common-anchor-header">التحضير<button data-href="#Preparation" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -72,9 +76,9 @@ title: الاسترجاع السياقي مع ميلفوس
 <span class="hljs-meta prompt_">$ </span><span class="language-bash">pip install anthropic</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>إذا كنت تستخدم Google Colab، لتمكين التبعيات المثبتة للتو، قد تحتاج إلى <strong>إعادة تشغيل وقت التشغيل</strong> (انقر على قائمة "وقت التشغيل" في أعلى الشاشة، وحدد "إعادة تشغيل الجلسة" من القائمة المنسدلة).</p>
+<p>إذا كنت تستخدم Google Colab، لتمكين التبعيات التي تم تثبيتها للتو، فقد تحتاج إلى <strong>إعادة تشغيل بيئة التشغيل</strong> (انقر على قائمة «Runtime» في أعلى الشاشة، واختر «Restart session» من القائمة المنسدلة).</p>
 </div>
-<p>ستحتاج إلى مفاتيح API من Cohere و Voyage و Anthropic لتشغيل الكود.</p>
+<p>ستحتاج إلى مفاتيح API من Cohere وVoyage وAnthropic لتشغيل الكود.</p>
 <h2 id="Download-Data" class="common-anchor-header">تنزيل البيانات<button data-href="#Download-Data" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -90,11 +94,11 @@ title: الاسترجاع السياقي مع ميلفوس
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>سيقوم الأمر التالي بتنزيل مثال البيانات المستخدمة في <a href="https://github.com/anthropics/anthropic-cookbook/blob/main/skills/contextual-embeddings/guide.ipynb">العرض التوضيحي</a> الأصلي لأنثروبيك.</p>
-<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://raw.githubusercontent.com/anthropics/anthropic-cookbook/refs/heads/main/skills/contextual-embeddings/data/codebase_chunks.json</span>
-<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://raw.githubusercontent.com/anthropics/anthropic-cookbook/refs/heads/main/skills/contextual-embeddings/data/evaluation_set.jsonl</span>
+    </button></h2><p>سيؤدي الأمر التالي إلى تنزيل البيانات النموذجية المستخدمة في <a href="https://github.com/anthropics/claude-cookbooks/blob/main/capabilities/contextual-embeddings/guide.ipynb">العرض التوضيحي</a> الأصلي لـ Anthropic.</p>
+<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://raw.githubusercontent.com/anthropics/claude-cookbooks/refs/heads/main/capabilities/contextual-embeddings/data/codebase_chunks.json</span>
+<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://raw.githubusercontent.com/anthropics/claude-cookbooks/refs/heads/main/capabilities/contextual-embeddings/data/evaluation_set.jsonl</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Define-Retriever" class="common-anchor-header">تعريف المسترد<button data-href="#Define-Retriever" class="anchor-icon" translate="no">
+<h2 id="Define-Retriever" class="common-anchor-header">تحديد أداة الاسترجاع<button data-href="#Define-Retriever" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -109,7 +113,7 @@ title: الاسترجاع السياقي مع ميلفوس
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>صُممت هذه الفئة لتكون مرنة، مما يسمح لك بالاختيار بين أوضاع الاسترجاع المختلفة بناءً على احتياجاتك. من خلال تحديد خيارات في طريقة التهيئة، يمكنك تحديد ما إذا كنت تريد استخدام الاسترجاع السياقي، أو البحث الهجين (الجمع بين طرق الاسترجاع الكثيفة والمتناثرة)، أو إعادة ترتيب النتائج المحسنة.</p>
+    </button></h2><p>صُممت هذه الفئة لتكون مرنة، مما يتيح لك الاختيار بين أوضاع استرجاع مختلفة بناءً على احتياجاتك. من خلال تحديد الخيارات في طريقة التهيئة، يمكنك تحديد ما إذا كنت تريد استخدام الاسترجاع السياقي، أو البحث الهجين (الذي يجمع بين طرق الاسترجاع الكثيفة والمتفرقة)، أو أداة إعادة الترتيب للحصول على نتائج محسّنة.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.model.dense <span class="hljs-keyword">import</span> VoyageEmbeddingFunction
 <span class="hljs-keyword">from</span> pymilvus.model.hybrid <span class="hljs-keyword">import</span> BGEM3EmbeddingFunction
 <span class="hljs-keyword">from</span> pymilvus.model.reranker <span class="hljs-keyword">import</span> CohereRerankFunction
@@ -453,7 +457,7 @@ title: الاسترجاع السياقي مع ميلفوس
     <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Total Score: <span class="hljs-subst">{results[<span class="hljs-string">&#x27;average_score&#x27;</span>]}</span>&quot;</span>)
     <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Total queries: <span class="hljs-subst">{results[<span class="hljs-string">&#x27;total_queries&#x27;</span>]}</span>&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
-<p>تحتاج الآن إلى تهيئة هذه النماذج للتجارب التالية. يمكنك التبديل بسهولة إلى نماذج أخرى باستخدام مكتبة نماذج PyMilvus.</p>
+<p>الآن تحتاج إلى تهيئة هذه النماذج لإجراء التجارب التالية. يمكنك التبديل بسهولة إلى نماذج أخرى باستخدام مكتبة نماذج PyMilvus.</p>
 <pre><code translate="no" class="language-python">dense_ef = VoyageEmbeddingFunction(api_key=<span class="hljs-string">&quot;your-voyage-api-key&quot;</span>, model_name=<span class="hljs-string">&quot;voyage-2&quot;</span>)
 sparse_ef = BGEM3EmbeddingFunction()
 cohere_rf = CohereRerankFunction(api_key=<span class="hljs-string">&quot;your-cohere-api-key&quot;</span>)
@@ -479,7 +483,7 @@ cohere_rf = CohereRerankFunction(api_key=<span class="hljs-string">&quot;your-co
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يستخدم الاسترجاع القياسي التضمينات الكثيفة فقط لاسترجاع المستندات ذات الصلة. في هذه التجربة، سوف نستخدم Pass@5 لإعادة إنتاج النتائج من الريبو الأصلي.</p>
+    </button></h2><p>يستخدم الاسترجاع القياسي التضمينات الكثيفة فقط لاسترجاع المستندات ذات الصلة. في هذه التجربة، سنستخدم Pass@5 لإعادة إنتاج النتائج من المستودع الأصلي.</p>
 <pre><code translate="no" class="language-python">standard_retriever = MilvusContextualRetriever(
     uri=<span class="hljs-string">&quot;standard.db&quot;</span>, collection_name=<span class="hljs-string">&quot;standard&quot;</span>, dense_embedding_function=dense_ef
 )
@@ -521,7 +525,7 @@ Total queries: 248
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>والآن بعد أن حصلنا على نتائج واعدة باستخدام تضمين Voyage، سننتقل إلى إجراء الاسترجاع الهجين باستخدام نموذج BGE-M3 الذي يولد تضمينات متناثرة قوية. سيتم دمج النتائج من الاسترجاع الكثيف والاسترجاع المتناثر باستخدام طريقة دمج الرتب المتبادلة (RRF) للحصول على نتيجة هجينة.</p>
+    </button></h2><p>الآن بعد أن حصلنا على نتائج واعدة باستخدام التضمين Voyage، سننتقل إلى إجراء الاسترجاع الهجين باستخدام نموذج BGE-M3 الذي يولد تضمينات متفرقة قوية. سيتم دمج نتائج الاسترجاع الكثيف والاسترجاع المتفرق باستخدام طريقة دمج الترتيب التبادلي (RRF) لإنتاج نتيجة هجينة.</p>
 <pre><code translate="no" class="language-python">hybrid_retriever = MilvusContextualRetriever(
     uri=<span class="hljs-string">&quot;hybrid.db&quot;</span>,
     collection_name=<span class="hljs-string">&quot;hybrid&quot;</span>,
@@ -567,7 +571,7 @@ Total queries: 248
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يُظهر الاسترجاع الهجين تحسناً، ولكن يمكن تحسين النتائج بشكل أكبر من خلال تطبيق طريقة الاسترجاع السياقي. ولتحقيق ذلك، سنستخدم نموذج لغة أنثروبيك لإضافة السياق من المستند بأكمله لكل جزء.</p>
+    </button></h2><p>يُظهر الاسترجاع الهجين تحسناً، لكن يمكن تحسين النتائج بشكل أكبر من خلال تطبيق طريقة الاسترجاع السياقي. لتحقيق ذلك، سنستخدم نموذج اللغة من Anthropic لإضافة السياق من الوثيقة بأكملها لكل جزء.</p>
 <pre><code translate="no" class="language-python">anthropic_client = anthropic.Anthropic(
     api_key=<span class="hljs-string">&quot;your-anthropic-api-key&quot;</span>,
 )
@@ -605,7 +609,7 @@ Pass@5: 87.14%
 Total Score: 0.8713517665130568
 Total queries: 248 
 </code></pre>
-<h2 id="Experiment-IV-Contextual-Retrieval-with-Reranker" class="common-anchor-header">التجربة الرابعة: الاسترجاع السياقي باستخدام أداة إعادة التصنيف<button data-href="#Experiment-IV-Contextual-Retrieval-with-Reranker" class="anchor-icon" translate="no">
+<h2 id="Experiment-IV-Contextual-Retrieval-with-Reranker" class="common-anchor-header">التجربة الرابعة: الاسترجاع السياقي باستخدام أداة إعادة الترتيب<button data-href="#Experiment-IV-Contextual-Retrieval-with-Reranker" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -620,7 +624,7 @@ Total queries: 248
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يمكن تحسين النتائج بشكل أكبر من خلال إضافة معيد تصنيف Cohere. بدون تهيئة مسترجِع جديد مع أداة إعادة الترتيب بشكل منفصل، يمكننا ببساطة تهيئة المسترجِع الحالي لاستخدام أداة إعادة الترتيب لتحسين الأداء.</p>
+    </button></h2><p>يمكن تحسين النتائج بشكل أكبر من خلال إضافة أداة إعادة الترتيب من Cohere. دون الحاجة إلى تهيئة أداة استرجاع جديدة مع أداة إعادة الترتيب بشكل منفصل، يمكننا ببساطة تهيئة أداة الاسترجاع الحالية لاستخدام أداة إعادة الترتيب من أجل تحسين الأداء.</p>
 <pre><code translate="no" class="language-python">contextual_retriever.use_reranker = <span class="hljs-literal">True</span>
 contextual_retriever.rerank_function = cohere_rf
 <button class="copy-code-btn"></button></code></pre>
@@ -631,4 +635,4 @@ Pass@5: 90.91%
 Total Score: 0.9090821812596005
 Total queries: 248
 </code></pre>
-<p>لقد أظهرنا عدة طرق لتحسين أداء الاسترجاع. مع المزيد من التصميم المخصص المصمم خصيصًا للسيناريو، يُظهر الاسترجاع السياقي إمكانات كبيرة لمعالجة المستندات مسبقًا بتكلفة منخفضة، مما يؤدي إلى نظام استرجاع أفضل.</p>
+<p>لقد أظهرنا عدة طرق لتحسين أداء الاسترجاع. مع المزيد من التصميمات المخصصة التي تتناسب مع السيناريو، يُظهر الاسترجاع السياقي إمكانات كبيرة لمعالجة المستندات مسبقًا بتكلفة منخفضة، مما يؤدي إلى نظام RAG أفضل.</p>

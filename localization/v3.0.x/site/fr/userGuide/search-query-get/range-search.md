@@ -4,7 +4,7 @@ title: Recherche par intervalle
 summary: >-
   Une recherche par intervalle améliore la pertinence des résultats en limitant
   la distance ou le score des entités renvoyées à un intervalle donné. Cette
-  page vous aide à comprendre ce qu'est la recherche par intervalle et à
+  page vous aide à comprendre ce qu'est une recherche par intervalle et à
   connaître la marche à suivre pour effectuer une telle recherche.
 ---
 <h1 id="Range-Search" class="common-anchor-header">Recherche par intervalle<button data-href="#Range-Search" class="anchor-icon" translate="no">
@@ -38,7 +38,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Lors de l’exécution d’une requête de recherche par plage, Milvus utilise les vecteurs les plus similaires au vecteur de requête issus des résultats de la recherche ANN comme centre, avec le <strong>rayon</strong> spécifié dans la requête de recherche comme rayon du cercle extérieur, et le <strong>paramètre range_filter</strong> comme rayon du cercle intérieur, afin de tracer deux cercles concentriques. Tous les vecteurs dont les scores de similarité se situent dans la région annulaire formée par ces deux cercles concentriques seront renvoyés. Ici, le paramètre <strong>`range_filter`</strong> peut être défini sur <strong>0</strong>, ce qui indique que toutes les entités se situant dans le score de similarité (rayon) spécifié seront renvoyées.</p>
+    </button></h2><p>Lors de l’exécution d’une requête de recherche par plage, Milvus utilise comme centre les vecteurs les plus similaires au vecteur de requête issus des résultats de la recherche ANN, en prenant le <strong>rayon</strong> spécifié dans la requête de recherche comme rayon du cercle extérieur et le <strong>paramètre range_filter</strong> comme rayon du cercle intérieur pour tracer deux cercles concentriques. Tous les vecteurs dont les scores de similarité se situent dans la région annulaire formée par ces deux cercles concentriques seront renvoyés. Ici, le paramètre <strong>`range_filter`</strong> peut être défini sur <strong>0</strong>, ce qui indique que toutes les entités se situant dans le score de similarité spécifié (rayon) seront renvoyées.</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/range-search.png" alt="Range Search" class="doc-image" id="range-search" /> 
@@ -47,7 +47,7 @@ summary: >-
  </span></p>
 <p>Le schéma ci-dessus montre qu’une requête de recherche par plage comporte deux paramètres : <strong>radius</strong> et <strong>range_filter</strong>. À la réception d’une requête de recherche par plage, Milvus procède comme suit :</p>
 <ul>
-<li><p>Il utilise le type de métrique spécifié (<strong>COSINE</strong>) pour trouver tous les vecteurs d’embedding les plus similaires au vecteur de requête.</p></li>
+<li><p>Il utilise le type de métrique spécifié (<strong>COSINE</strong>) pour trouver tous les vecteurs d’embeddings les plus similaires au vecteur de requête.</p></li>
 <li><p>Filtre les vecteurs d’encodage dont <strong>les distances</strong> ou <strong>les scores</strong> par rapport au vecteur de requête se situent dans la plage spécifiée par les paramètres <strong>radius</strong> et <strong>range_filter</strong>.</p></li>
 <li><p>Renvoie les <strong>K premières</strong> entités parmi celles filtrées.</p></li>
 </ul>
@@ -56,11 +56,11 @@ summary: >-
    <tr>
      <th><p>Type de métrique</p></th>
      <th><p>Notations</p></th>
-     <th><p>Conditions requises pour la configuration de radius et range_filter</p></th>
+     <th><p>Conditions de configuration de radius et range_filter</p></th>
    </tr>
    <tr>
      <td><p><code translate="no">L2</code></p></td>
-     <td><p>Une distance L2 plus petite indique une plus grande similarité.</p></td>
+     <td><p>Une distance L2 plus petite indique une similarité plus élevée.</p></td>
      <td><p>Pour ignorer les vecteurs d'embedding les plus similaires, assurez-vous que</p><p><code translate="no">range_filter</code> &lt;= distance &lt; <code translate="no">radius</code></p></td>
    </tr>
    <tr>
@@ -71,16 +71,16 @@ summary: >-
    <tr>
      <td><p><code translate="no">COSINE</code></p></td>
      <td><p>Une distance COSINE plus grande indique une plus grande similitude.</p></td>
-     <td><p>Pour ignorer les vecteurs d'embeddings les plus similaires, assurez-vous que</p><p><code translate="no">radius</code> &lt; distance &lt;= <code translate="no">range_filter</code></p></td>
+     <td><p>Pour ignorer les vecteurs d'embedding les plus similaires, assurez-vous que</p><p><code translate="no">radius</code> &lt; distance &lt;= <code translate="no">range_filter</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">JACCARD</code></p></td>
-     <td><p>Une distance de Jaccard plus petite indique une plus grande similarité.</p></td>
+     <td><p>Une distance de Jaccard plus petite indique une plus grande similitude.</p></td>
      <td><p>Pour ignorer les vecteurs d'embedding les plus similaires, assurez-vous que</p><p><code translate="no">range_filter</code> &lt;= distance &lt; <code translate="no">radius</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">HAMMING</code></p></td>
-     <td><p>Une distance de Hamming plus petite indique une plus grande similarité.</p></td>
+     <td><p>Une distance de Hamming plus petite indique une plus grande similitude.</p></td>
      <td><p>Pour ignorer les vecteurs d'embedding les plus similaires, assurez-vous que</p><p><code translate="no">range_filter</code> &lt;= distance &lt; <code translate="no">radius</code></p></td>
    </tr>
 </table>
@@ -99,7 +99,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Cette section explique comment effectuer une recherche par intervalle. Les requêtes de recherche dans les extraits de code suivants ne spécifient pas de type de métrique, ce qui signifie que la métrique par défaut <strong>COSINE</strong> s'applique. Dans ce cas, assurez-vous que la valeur <strong>du rayon</strong> est inférieure à la valeur <strong>de range_filter</strong>.</p>
+    </button></h2><p>Cette section explique comment effectuer une recherche par intervalle. Les requêtes de recherche dans les extraits de code suivants ne comportent pas de type de métrique, ce qui indique que le type de métrique par défaut, <strong>COSINE</strong>, s'applique. Dans ce cas, assurez-vous que la valeur <strong>du rayon</strong> est inférieure à la valeur <strong>de range_filter</strong>.</p>
 <p>Dans les extraits de code suivants, définissez ` <code translate="no">radius</code> ` sur ` <code translate="no">0.4</code> ` et ` <code translate="no">range_filter</code> ` sur ` <code translate="no">0.6</code> ` afin que Milvus renvoie toutes les entités dont les distances ou les scores par rapport au vecteur de requête se situent entre <strong>0,4</strong> et <strong>0,6</strong>.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -182,9 +182,9 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/index&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -357,5 +357,5 @@ curl --request POST \
 <span class="hljs-comment"># {&quot;code&quot;:0,&quot;cost&quot;:0,&quot;data&quot;:[]}</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Si les vecteurs de requête existent déjà dans la collection cible, envisagez d’utiliser la commande ` <code translate="no">ids</code> ` au lieu de les récupérer avant les recherches. Pour plus de détails, reportez-vous à la section « <a href="/docs/fr/primary-key-search.md">Recherche par clé primaire</a> ».</p>
+<p>Si les vecteurs de requête existent déjà dans la collection cible, envisagez d’utiliser <code translate="no">ids</code> plutôt que de les récupérer avant les recherches. Pour plus de détails, reportez-vous à <a href="/docs/fr/primary-key-search.md">la section Recherche par clé primaire</a>.</p>
 </div>

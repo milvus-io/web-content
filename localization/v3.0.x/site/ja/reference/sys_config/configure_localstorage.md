@@ -2,9 +2,9 @@
 id: configure_localstorage.md
 related_key: configure
 group: system_configuration.md
-summary: MilvusのlocalStorageの設定方法について説明します。
+summary: Milvus 向けに localStorage を設定する方法について学びましょう。
 ---
-<h1 id="localStorage-related-Configurations" class="common-anchor-header">localStorage関連設定<button data-href="#localStorage-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="localStorage-related-Configurations" class="common-anchor-header">localStorage に関連する設定<button data-href="#localStorage-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -44,10 +44,12 @@ summary: MilvusのlocalStorageの設定方法について説明します。
   <tbody>
     <tr>
       <td>
-        <li>MinIOまたはS3サービスへの繰り返しアクセスを避けるため、検索またはクエリ中にベクターデータが保存されるローカルパス。</li>      
-        <li>注意：Milvusを一定期間使用した後にこのパラメータを変更すると、古いデータへのアクセスに影響します。</li>      
-        <li>Milvusを初めて起動する前にこのパラメータを変更することをお勧めします。</li>      </td>
-      <td>/var/lib/milvus/data/.</td>
+        <li>検索やクエリ実行中にベクトルデータが保存されるローカルパス。これにより、MinIOやS3サービスへの繰り返しアクセスを回避します。</li>      
+        <li>絶対ファイルシステムパスでなければなりません。この値が相対パスまたは空の場合、Milvusは起動を拒否します。</li>      
+        <li>旧バージョンで相対パスを使用して書き込まれたデータの移行はサポートされていません。</li>      
+        <li>注意：Milvusを一定期間使用した後にこのパラメータを変更すると、古いデータへのアクセスに影響が出ます。</li>      
+        <li>このパラメータは、Milvusを初めて起動する前に変更することを推奨します。</li>      </td>
+      <td>/var/lib/milvus/data/</td>
     </tr>
   </tbody>
 </table>

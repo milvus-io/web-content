@@ -1,7 +1,7 @@
 ---
 id: load-and-release.md
 title: 載入與釋放
-summary: 載入資料集是在資料集中進行相似性檢索和查詢的先決條件。本頁重點介紹載入和釋放集合的程序。
+summary: 載入集合是進行相似性搜尋及在集合中執行查詢的先決條件。本頁主要介紹載入與釋放集合的程序。
 ---
 <h1 id="Load--Release" class="common-anchor-header">載入與釋放<button data-href="#Load--Release" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -18,8 +18,8 @@ summary: 載入資料集是在資料集中進行相似性檢索和查詢的先�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>載入資料集是在資料集中進行相似性檢索和查詢的先決條件。本頁重點介紹載入和釋放集合的程序。</p>
-<h2 id="Load-Collection" class="common-anchor-header">載入資料集<button data-href="#Load-Collection" class="anchor-icon" translate="no">
+    </button></h1><p>載入集合是進行相似性搜尋及在集合中執行查詢的先決條件。本頁主要說明載入與釋放集合的程序。</p>
+<h2 id="Load-Collection" class="common-anchor-header">載入集合<button data-href="#Load-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -34,10 +34,21 @@ summary: 載入資料集是在資料集中進行相似性檢索和查詢的先�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>當你載入一個資料集時，Milvus 將索引檔案和所有欄位的原始資料載入記憶體，以便快速回應搜尋和查詢。在集合載入後插入的實體會被自動索引和載入。</p>
+    </button></h2><p>當您載入集合時，Milvus 會將索引檔案及所有欄位的原始資料載入記憶體中，以實現對搜尋與查詢的快速回應。在集合載入後插入的實體會自動建立索引並載入。</p>
+<div class="alert note">
+<blockquote>
+<p>重新啟動後，若元資料與底層資料仍完整無缺，Milvus 獨立版與 Milvus 叢集版會自動重新載入先前已載入的集合。對於這些集合，您無需再次呼叫<code translate="no">load_collection()</code> 函式。在重新啟動前已釋放的集合將保持未載入狀態，直到您明確地重新載入它們為止。</p>
+<p>在集合重新載入期間，搜尋與查詢功能可能會暫時無法使用。請在恢復搜尋與查詢之前，使用 `<code translate="no">get_load_state()</code> ` 確認該集合已處於「<code translate="no">Loaded</code> 」狀態。</p>
+</blockquote>
+</div>
 <p>以下程式碼片段示範如何載入集合。</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(
@@ -214,13 +225,18 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus 可以只載入搜尋和查詢所涉及的欄位，減少記憶體使用量並改善搜尋效能。</p>
+    </button></h2><p>Milvus 僅能載入與搜尋及查詢相關的欄位，藉此降低記憶體使用量並提升搜尋效能。</p>
 <div class="alert note">
-<p>部分集合載入目前還處於測試階段，不建議在生產中使用。</p>
+<p>部分集合載入功能目前處於測試階段，不建議在生產環境中使用。</p>
 </div>
-<p>以下程式碼片段假設您建立了一個名為<strong>my_collection</strong> 的集合，且集合中有兩個名為<strong>my_id</strong>和<strong>my_vector</strong>的欄位。</p>
+<p>以下程式碼片段假設您已建立一個名為<strong>my_collection</strong> 的集合，且該集合中包含兩個名為<strong>my_id</strong>和<strong>my_vector</strong>的欄位。</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python">client.load_collection(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,
 <span class="highlighted-wrapper-line">    load_fields=[<span class="hljs-string">&quot;my_id&quot;</span>, <span class="hljs-string">&quot;my_vector&quot;</span>] <span class="hljs-comment"># Load only the specified fields</span></span>
@@ -291,9 +307,9 @@ fmt.Println(state)
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># REST</span>
 Not support yet
 <button class="copy-code-btn"></button></code></pre>
-<p>如果您選擇載入特定欄位，值得注意的是，只有包含在<code translate="no">load_fields</code> 中的欄位才能在搜尋和查詢中作為篩選器和輸出欄位使用。您應該始終在<code translate="no">load_fields</code> 中包含主要欄位和至少一個向量欄位的名稱。</p>
-<p>您也可以使用<code translate="no">skip_load_dynamic_field</code> 來決定是否載入動態欄位。動態欄位是一個保留的 JSON 欄位，名為<strong>$meta</strong>，並將所有非模式定義的欄位及其值儲存在鍵值對中。載入動態欄位時，欄位中的所有鍵都會載入，並可用於篩選和輸出。如果動態欄位中的所有鍵都不參與元資料篩選和輸出，請將<code translate="no">skip_load_dynamic_field</code> 設為<code translate="no">True</code> 。</p>
-<p>若要在集合載入後載入更多欄位，需要先釋放集合，以避免因索引變更而提示可能的錯誤。</p>
+<p>若您選擇載入特定欄位，請注意：僅有包含在 `<code translate="no">load_fields</code> ` 中的欄位，才能在搜尋與查詢中用作篩選條件及輸出欄位。您應始終在 `<code translate="no">load_fields</code>` 中包含主欄位名稱以及至少一個向量欄位。</p>
+<p>您也可以使用<code translate="no">skip_load_dynamic_field</code> 來決定是否載入動態欄位。 動態欄位是一個名為<strong>$meta</strong>的保留 JSON 欄位，會將所有非架構定義的欄位及其值以鍵值對的形式儲存其中。載入動態欄位時，該欄位中的所有鍵都會被載入，並可供篩選與輸出使用。若動態欄位中的所有鍵均未涉及元資料篩選與輸出，請將<code translate="no">skip_load_dynamic_field</code> 設定為<code translate="no">True</code> 。</p>
+<p>若要在載入集合後載入更多欄位，您必須先釋放該集合，以避免因索引變更而引發的潛在錯誤。</p>
 <h2 id="Release-Collection" class="common-anchor-header">釋放集合<button data-href="#Release-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -309,10 +325,15 @@ Not support yet
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>搜尋和查詢是需要大量記憶體的作業。為了節省成本，建議您釋放目前不使用的集合。</p>
+    </button></h2><p>搜尋和查詢是耗用大量記憶體的操作。為節省資源，建議釋放目前未使用的集合。</p>
 <p>以下程式碼片段示範如何釋放集合。</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># 8. Release the collection</span>
 client.release_collection(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>

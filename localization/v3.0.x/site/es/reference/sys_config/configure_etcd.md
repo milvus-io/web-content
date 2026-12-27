@@ -2,7 +2,7 @@
 id: configure_etcd.md
 related_key: configure
 group: system_configuration.md
-summary: Aprenda a configurar etcd para Milvus.
+summary: Descubre cómo configurar etcd para Milvus.
 ---
 <h1 id="etcd-related-Configurations" class="common-anchor-header">Configuraciones relacionadas con etcd<button data-href="#etcd-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -19,7 +19,7 @@ summary: Aprenda a configurar etcd para Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Configuraciones relacionadas con etcd, utilizadas para almacenar los metadatos de Milvus y el descubrimiento de servicios.</p>
+    </button></h1><p>Configuración relacionada con etcd, utilizada para almacenar metadatos de Milvus y la detección de servicios.</p>
 <h2 id="etcdendpoints" class="common-anchor-header"><code translate="no">etcd.endpoints</code><button data-href="#etcdendpoints" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -45,9 +45,9 @@ summary: Aprenda a configurar etcd para Milvus.
   <tbody>
     <tr>
       <td>
-        <li>Endpoints utilizados para acceder al servicio etcd. Puede cambiar este parámetro como los puntos finales de su propio clúster etcd.</li>      
+        <li>Puntos de conexión utilizados para acceder al servicio etcd. Puede modificar este parámetro para que coincida con los puntos de conexión de su propio clúster de etcd.</li>      
         <li>Variable de entorno: ETCD_ENDPOINTS</li>      
-        <li>etcd adquiere preferentemente la dirección válida de la variable de entorno ETCD_ENDPOINTS cuando se inicia Milvus.</li>      </td>
+        <li>etcd obtiene preferentemente la dirección válida de la variable de entorno ETCD_ENDPOINTS al iniciarse Milvus.</li>      </td>
       <td>localhost:2379</td>
     </tr>
   </tbody>
@@ -77,11 +77,11 @@ summary: Aprenda a configurar etcd para Milvus.
   <tbody>
     <tr>
       <td>
-        <li>Prefijo raíz de la clave donde Milvus almacena los datos en etcd.</li>      
+        <li>Prefijo raíz de la clave en la que Milvus almacena datos en etcd.</li>      
         <li>Se recomienda cambiar este parámetro antes de iniciar Milvus por primera vez.</li>      
-        <li>Para compartir una instancia etcd entre múltiples instancias Milvus, considere cambiar esto a un valor diferente para cada instancia Milvus antes de iniciarlas.</li>      
+        <li>Para compartir una instancia de etcd entre varias instancias de Milvus, considera cambiar este valor a uno diferente para cada instancia de Milvus antes de iniciarlas.</li>      
         <li>Establezca una ruta raíz fácil de identificar para Milvus si el servicio etcd ya existe.</li>      
-        <li>Cambiar esto para una instancia Milvus ya en ejecución puede dar lugar a fallos en la lectura de datos heredados.</li>      </td>
+        <li>Cambiar este valor en una instancia de Milvus que ya esté en ejecución puede provocar errores a la hora de leer datos heredados.</li>      </td>
       <td>by-dev</td>
     </tr>
   </tbody>
@@ -105,15 +105,15 @@ summary: Aprenda a configurar etcd para Milvus.
   <thead>
     <tr>
       <th class="width80">Descripción</th>
-      <th class="width20">Valor por defecto</th> 
+      <th class="width20">Valor predeterminado</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
-        <li>Sub-prefijo de la clave donde Milvus almacena la información relacionada con metadatos en etcd.</li>      
-        <li>Precaución: Cambiar este parámetro después de utilizar Milvus durante un periodo de tiempo afectará a su acceso a datos antiguos.</li>      
-        <li>Se recomienda cambiar este parámetro antes de iniciar Milvus por primera vez.</li>      </td>
+        <li>Subprefijo de la clave donde Milvus almacena la información relacionada con los metadatos en etcd.</li>      
+        <li>Precaución: Cambiar este parámetro después de haber utilizado Milvus durante un tiempo afectará a tu acceso a los datos antiguos.</li>      
+        <li>Se recomienda modificar este parámetro antes de iniciar Milvus por primera vez.</li>      </td>
       <td>meta</td>
     </tr>
   </tbody>
@@ -143,9 +143,9 @@ summary: Aprenda a configurar etcd para Milvus.
   <tbody>
     <tr>
       <td>
-        <li>Sub-prefijo de la clave donde Milvus almacena las marcas de tiempo en etcd.</li>      
-        <li>Precaución: Cambiar este parámetro después de usar Milvus por un período de tiempo afectará su acceso a datos antiguos.</li>      
-        <li>Se recomienda no cambiar este parámetro si no hay una razón específica.</li>      </td>
+        <li>Subprefijo de la clave en la que Milvus almacena las marcas de tiempo en etcd.</li>      
+        <li>Precaución: Cambiar este parámetro después de haber utilizado Milvus durante un tiempo afectará a tu acceso a los datos antiguos.</li>      
+        <li>Se recomienda no modificar este parámetro a menos que exista una razón específica para ello.</li>      </td>
       <td>kv</td>
     </tr>
   </tbody>
@@ -174,7 +174,7 @@ summary: Aprenda a configurar etcd para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Sólo admite debug, info, warn, error, panic o fatal. Por defecto 'info'.      </td>
+      <td>        Solo admite «debug», «info», «warn», «error», «panic» o «fatal». El valor por defecto es «info».      </td>
       <td>info</td>
     </tr>
   </tbody>
@@ -204,12 +204,12 @@ summary: Aprenda a configurar etcd para Milvus.
   <tbody>
     <tr>
       <td>
-        <li>path es uno de:</li>      
-        <li> - "default" como os.Stderr,</li>      
-        <li> - "stderr" como os.Stderr,</li>      
-        <li> - "stdout" como os.Stdout,</li>      
-        <li> - ruta del archivo al que añadir los registros del servidor.</li>      
-        <li>por favor ajuste en Milvus incrustado: /tmp/milvus/logs/etcd.log</li>      </td>
+        <li>path puede ser uno de los siguientes:</li>      
+        <li> - «default» como os.Stderr,</li>      
+        <li> - «stderr» como os.Stderr,</li>      
+        <li> - «stdout» como os.Stdout,</li>      
+        <li> - la ruta del archivo al que se añadirán los registros del servidor.</li>      
+        <li>Por favor, ajústalo en Milvus integrado: /tmp/milvus/logs/etcd.log</li>      </td>
       <td>stdout</td>
     </tr>
   </tbody>
@@ -238,8 +238,8 @@ summary: Aprenda a configurar etcd para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Si soporta el modo de conexión segura ETCD    </td>
-      <td>falso</td>
+      <td>        Si se admite el modo de conexión segura de ETCD      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -267,8 +267,8 @@ summary: Aprenda a configurar etcd para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        ruta a su archivo cert    </td>
-      <td>/ruta/para/etcd-cliente.pem</td>
+      <td>        ruta a tu archivo de certificado      </td>
+      <td>/ruta/a/etcd-client.pem</td>
     </tr>
   </tbody>
 </table>
@@ -291,13 +291,13 @@ summary: Aprenda a configurar etcd para Milvus.
   <thead>
     <tr>
       <th class="width80">Descripción</th>
-      <th class="width20">Valor por defecto</th> 
+      <th class="width20">Valor predeterminado</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        ruta al archivo de claves      </td>
-      <td>/ruta/para/etcd-client-key.pem</td>
+      <td>        ruta a tu archivo de clave      </td>
+      <td>/ruta/a/etcd-client-key.pem</td>
     </tr>
   </tbody>
 </table>
@@ -320,12 +320,12 @@ summary: Aprenda a configurar etcd para Milvus.
   <thead>
     <tr>
       <th class="width80">Descripción</th>
-      <th class="width20">Valor por defecto</th> 
+      <th class="width20">Valor predeterminado</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        ruta a su archivo CACert      </td>
+      <td>        ruta a tu archivo CACert      </td>
       <td>/ruta/a/ca.pem</td>
     </tr>
   </tbody>
@@ -356,8 +356,8 @@ summary: Aprenda a configurar etcd para Milvus.
     <tr>
       <td>
         <li>Versión mínima de TLS</li>      
-        <li>Valores opcionales: 1.0, 1.1, 1.2, 1.3。</li>      
-        <li>Se recomienda utilizar la versión 1.2 y superiores.</li>      </td>
+        <li>Valores opcionales: 1.0, 1.1, 1.2, 1.3.</li>      
+        <li>Recomendamos utilizar la versión 1.2 o superior.</li>      </td>
       <td>1.3</td>
     </tr>
   </tbody>
@@ -386,8 +386,95 @@ summary: Aprenda a configurar etcd para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Tiempo de espera de la operación Etcd en milisegundos      </td>
+      <td>        Tiempo de espera de Etcd en milisegundos      </td>
       <td>10000</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="etcddialTimeout" class="common-anchor-header"><code translate="no">etcd.dialTimeout</code><button data-href="#etcddialTimeout" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="etcd.dialTimeout">
+  <thead>
+    <tr>
+      <th class="width80">Descripción</th>
+      <th class="width20">Valor predeterminado</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Tiempo de espera, en milisegundos, para establecer la conexión inicial con los puntos finales de etcd. Auméntalo en entornos en los que se prevean retrasos transitorios en la red durante la ampliación horizontal de los nodos.      </td>
+      <td>5000</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="etcddialKeepAliveTime" class="common-anchor-header"><code translate="no">etcd.dialKeepAliveTime</code><button data-href="#etcddialKeepAliveTime" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="etcd.dialKeepAliveTime">
+  <thead>
+    <tr>
+      <th class="width80">Descripción</th>
+      <th class="width20">Valor predeterminado</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Intervalo, en milisegundos, para los pings de mantenimiento de conexión de gRPC enviados a los puntos finales de etcd.      </td>
+      <td>3000</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="etcddialKeepAliveTimeout" class="common-anchor-header"><code translate="no">etcd.dialKeepAliveTimeout</code><button data-href="#etcddialKeepAliveTimeout" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="etcd.dialKeepAliveTimeout">
+  <thead>
+    <tr>
+      <th class="width80">Descripción</th>
+      <th class="width20">Valor predeterminado</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Tiempo de espera, en milisegundos, para recibir respuestas de mantenimiento de conexión antes de marcar la conexión como no válida.      </td>
+      <td>2000</td>
     </tr>
   </tbody>
 </table>
@@ -410,13 +497,13 @@ summary: Aprenda a configurar etcd para Milvus.
   <thead>
     <tr>
       <th class="width80">Descripción</th>
-      <th class="width20">Valor por defecto</th> 
+      <th class="width20">Valor predeterminado</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Si se habilita Etcd incrustado (un EtcdServer en proceso).      </td>
-      <td>falso</td>
+      <td>        Indica si se debe habilitar Etcd integrado (un EtcdServer en el proceso).      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -444,7 +531,7 @@ summary: Aprenda a configurar etcd para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Sólo Etcd incrustado. por favor ajuste en Milvus incrustado: /tmp/milvus/etcdData/      </td>
+      <td>        Solo para Etcd integrado. Ajústalo en Milvus integrado: /tmp/milvus/etcdData/      </td>
       <td>default.etcd</td>
     </tr>
   </tbody>
@@ -473,8 +560,8 @@ summary: Aprenda a configurar etcd para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Si habilitar la autenticación      </td>
-      <td>falso</td>
+      <td>        Si se debe habilitar la autenticación      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -502,8 +589,8 @@ summary: Aprenda a configurar etcd para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Nombre de usuario para la autenticación etcd    </td>
-      <td></td>
+      <td>        nombre de usuario para la autenticación en etcd      </td>
+      <td>etcdadmin</td>
     </tr>
   </tbody>
 </table>
@@ -526,13 +613,13 @@ summary: Aprenda a configurar etcd para Milvus.
   <thead>
     <tr>
       <th class="width80">Descripción</th>
-      <th class="width20">Valor por defecto</th> 
+      <th class="width20">Valor predeterminado</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        contraseña para autenticación etcd    </td>
-      <td></td>
+      <td>        Contraseña para la autenticación en etcd      </td>
+      <td>etcdadmin</td>
     </tr>
   </tbody>
 </table>

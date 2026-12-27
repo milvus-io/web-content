@@ -22,7 +22,7 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h1><p>Externe Datenquellen ändern sich oft, nachdem Sie eine externe Sammlung erstellt haben. Beispielsweise kann eine Lakehouse-Tabelle, in der bereits Embeddings gespeichert sind, später ein neues Skalarfeld enthalten, wie z. B. eine Punktzahl, eine Kategorie oder einen Zeitstempel, die Sie in Abfrageergebnissen zurückgeben oder in Filtern verwenden möchten.</p>
-<p>Anstatt die externe Sammlung neu zu erstellen oder die Quelldaten in Milvus zu kopieren, fügen Sie ein Milvus-Feld hinzu, das dem vorhandenen Feld in der externen Datenquelle zugeordnet ist. Aktualisieren Sie nach dem Hinzufügen des Feldes die externe Sammlung, damit das neue Feld in Abfragen und Suchvorgängen verwendet werden kann.</p>
+<p>Anstatt die externe Sammlung neu zu erstellen oder die Quelldaten in Milvus zu kopieren, fügen Sie ein Milvus-Feld hinzu, das dem vorhandenen Feld in der externen Datenquelle zugeordnet ist. Aktualisieren Sie nach dem Hinzufügen des Feldes die externe Sammlung, damit das neue Feld in Abfragen und Suchvorgängen verwendet werden kann. Sie können außerdem ein Unterfeld zu einem bestehenden StructArray-Feld hinzufügen, um eine untergeordnete Spalte aus den Quelldaten verfügbar zu machen.</p>
 <h2 id="Limits" class="common-anchor-header">Einschränkungen<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -40,12 +40,12 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><ul>
 <li>Externe Sammlungen unterstützen derzeit das Hinzufügen von Feldern nach ihrer Erstellung. Andere Schemaänderungen, wie das Löschen von Feldern, das Umbenennen von Feldern, das Ändern von Felddatentypen, das Ändern von Vektordimensionen oder das Neuzuordnen von „ <code translate="no">external_field</code> “, werden nicht unterstützt.</li>
-<li>Sie können nur ein Feld hinzufügen, das bereits in der externen Datenquelle vorhanden ist. Dieser Vorgang ordnet ein vorhandenes externes Feld einem Milvus-Feld zu. Es wird dabei kein neues Feld in der externen Datenquelle erstellt und es erfolgt keine Nachverfüllung von Quelldaten.</li>
-<li>Das Hinzufügen von „ <code translate="no">SPARSE_FLOAT_VECTOR</code> “-Feldern zu einer bestehenden externen Sammlung wird nicht unterstützt.</li>
-<li>Das Hinzufügen von „ <code translate="no">milvus-table</code> “-Feldern zu einer bestehenden externen Sammlung wird ab Milvus 3.0.7 nur in Sammlungen unterstützt, die das „ “-Format verwenden. Sie können ein gesamtes „StructArray“-Feld oder ein Unterfeld zu einem bestehenden „StructArray“-Feld hinzufügen. Das Feld muss bereits im Schema des Quell-Snapshots vorhanden sein. Externe Sammlungen in anderen Formaten unterstützen das Hinzufügen von „StructArray“-Feldern nicht: Definieren Sie diese beim Erstellen der Sammlung im Sammlungsschema. Weitere Informationen finden Sie unter <a href="#Add-a-StructArray-field">„Ein ‚StructArray‘-Feld hinzufügen</a>“.</li>
-<li>Bei bestehenden StructArray-Feldern gelten für das Hinzufügen eines Unterfelds dieselben Regeln wie bei verwalteten Sammlungen: Verwenden Sie den Pfad „ <code translate="no">structArray[subfield]</code> “ als Feldnamen, deklarieren Sie das Unterfeld als nullfähig und ordnen Sie es dem gleichnamigen untergeordneten Element in der Quelle zu. Das Umbenennen von Unterfeldern wird nicht unterstützt.</li>
+<li>Sie können nur ein Feld hinzufügen, das durch eine Spalte in der externen Datenquelle gestützt wird. Dieser Vorgang ordnet ein bestehendes externes Feld einem Milvus-Feld zu. Es wird kein neues Feld in der externen Datenquelle erstellt und es erfolgt keine Nachvervollständigung der Quelldaten. Sie können das Feld deklarieren, bevor die Quelldaten die Spalte bereitstellen: Die Aktualisierung veröffentlicht die Zuordnung erst, nachdem überprüft wurde, dass die Quelldateien eine kompatible Spalte enthalten; andernfalls schlägt der Vorgang fehl.</li>
+<li>Sie können ein „ <code translate="no">SPARSE_FLOAT_VECTOR</code> “-Feld wie jedes andere Feld hinzufügen: Deklarieren Sie es als nullfähig, ordnen Sie es mit „ <code translate="no">external_field</code> “ der Quellspalte zu und aktualisieren Sie die Sammlung. Ein „sparse“-Feld, das als Ausgabe einer BM25-Funktion dient, kann nicht hinzugefügt werden, da externe Sammlungen keine Funktionsausgabefelder unterstützen.</li>
+<li>Das Hinzufügen eines gesamten „StructArray“-Feldes zu einer bestehenden externen Sammlung wird ab Milvus 3.0.7 nur in Sammlungen unterstützt, die das „ <code translate="no">milvus-table</code> “-Format verwenden. Das Feld muss noch nicht im Quell-Snapshot vorhanden sein: Sie können es vor den Quelldaten deklarieren, und die Aktualisierung bindet es an die Quellspalte und validiert die Quelldateien. Externe Sammlungen in anderen Formaten unterstützen das Hinzufügen eines gesamten StructArray-Feldes nicht: Definieren Sie es beim Erstellen der Sammlung im Sammlungsschema. Weitere Informationen finden Sie unter <a href="#Add-a-whole-StructArray-field">„Ein gesamtes StructArray-Feld hinzufügen</a>“.</li>
+<li>Ab Milvus 3.0.8 unterstützen externe Sammlungen, die die Formate „ <code translate="no">parquet</code> “, „ <code translate="no">lance-table</code> “, „ <code translate="no">vortex</code> “ oder „ <code translate="no">iceberg-table</code> “ verwenden, auch das Hinzufügen eines Unterfelds zu einem bestehenden StructArray-Feld (<code translate="no">milvus-table</code> unterstützt dies bereits seit Milvus 3.0.7). Das Hinzufügen eines Unterfelds folgt denselben Regeln wie bei verwalteten Sammlungen: Verwenden Sie den Pfad „ <code translate="no">structArray[subfield]</code> “ als Feldnamen, deklarieren Sie das Unterfeld als nullfähig und ordnen Sie es dem gleichnamigen untergeordneten Element in der Quelle zu. Das Umbenennen von Unterfeldern wird nicht unterstützt. Weitere Informationen finden Sie unter <a href="#Add-a-subfield-to-an-existing-StructArray-field">„Ein Unterfeld zu einem bestehenden StructArray-Feld hinzufügen</a>“.</li>
 </ul>
-<h2 id="Add-a-field" class="common-anchor-header">Feld hinzufügen<button data-href="#Add-a-field" class="anchor-icon" translate="no">
+<h2 id="Add-a-field" class="common-anchor-header">Ein Feld hinzufügen<button data-href="#Add-a-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -60,7 +60,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Bevor Sie ein Feld zu einer externen Sammlung hinzufügen, stellen Sie sicher, dass das Feld bereits in der externen Datenquelle vorhanden ist. Rufen Sie anschließend „ <code translate="no">add_collection_field()</code> “ auf, um dieses Feld in Milvus verfügbar zu machen, indem Sie „ <code translate="no">external_field</code> “ auf den Feldnamen in der externen Datenquelle setzen. Setzen Sie „ <code translate="no">data_type</code> “ auf den Milvus-Datentyp, der dem Feld in der externen Datenquelle entspricht. Wenn das zugeordnete Feld beispielsweise Werte mit doppelter Genauigkeit speichert, verwenden Sie „ <code translate="no">DataType.DOUBLE</code> “.</p>
+    </button></h2><p>Bevor Sie ein Feld zu einer externen Sammlung hinzufügen, vergewissern Sie sich, dass das Feld bereits in der externen Datenquelle vorhanden ist. Rufen Sie anschließend „ <code translate="no">add_collection_field()</code> “ auf, um dieses Feld in Milvus verfügbar zu machen, indem Sie „ <code translate="no">external_field</code> “ auf den Feldnamen in der externen Datenquelle setzen. Setzen Sie „ <code translate="no">data_type</code> “ auf den Milvus-Datentyp, der dem Feld in der externen Datenquelle entspricht. Wenn das zugeordnete Feld beispielsweise Werte mit doppelter Genauigkeit speichert, verwenden Sie „ <code translate="no">DataType.DOUBLE</code> “.</p>
 <p>Im Gegensatz zu verwalteten Sammlungen werden die Werte für das hinzugefügte Feld nach dem Aktualisieren der externen Sammlung aus der externen Datenquelle gelesen.</p>
 <h3 id="Add-a-scalar-field" class="common-anchor-header">Ein Skalarfeld hinzufügen<button data-href="#Add-a-scalar-field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -168,7 +168,7 @@ client.<span class="hljs-title function_ invoke__">add_collection_field</span>(
 <span class="hljs-comment"># Add a StructArray field for details.</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>In diesem Beispiel lautet „ <code translate="no">score</code> “ der Milvus-Feldname, und „ <code translate="no">external_field=&quot;score&quot;</code> “ ordnet ihn dem Feld „ <code translate="no">score</code> “ in der externen Datenquelle zu. Legen Sie „ <code translate="no">nullable=True</code> “ fest, da das Feld hinzugefügt wird, nachdem die Sammlung bereits erstellt wurde.</p>
-<h3 id="Add-a-vector-field" class="common-anchor-header">Ein Vektorfeld hinzufügen<button data-href="#Add-a-vector-field" class="anchor-icon" translate="no">
+<h3 id="Add-a-vector-field" class="common-anchor-header">Vektorfeld hinzufügen<button data-href="#Add-a-vector-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -183,7 +183,7 @@ client.<span class="hljs-title function_ invoke__">add_collection_field</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Sie können auch ein Vektorfeld hinzufügen, wenn die externe Datenquelle bereits die Vektorwerte enthält. Legen Sie die Vektoren „ <code translate="no">data_type</code> “ und „ <code translate="no">dim</code> “ so fest, dass sie mit dem Vektorfeld in der externen Datenquelle übereinstimmen.</p>
+    </button></h3><p>Sie können auch ein Vektorfeld hinzufügen, wenn die externe Datenquelle bereits die Vektorwerte enthält. Legen Sie die Vektor- <code translate="no">data_type</code> und <code translate="no">dim</code> so fest, dass sie mit dem Vektorfeld in der externen Datenquelle übereinstimmen.</p>
 <p>Im folgenden Beispiel wird ein dichtes Vektorfeld mit dem Namen „ <code translate="no">image_embedding_v2</code> “ hinzugefügt.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -252,7 +252,7 @@ client.add_collection_field(
 <span class="hljs-comment"># AlterCollectionSchema, which rejects external collections). This applies</span>
 <span class="hljs-comment"># to external collections in formats other than milvus-table.</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Wenn Sie eine Vektorsuche für das hinzugefügte Vektorfeld durchführen möchten, erstellen Sie vor dem Aktualisieren der externen Sammlung einen Index für das Feld.</p>
+<p>Wenn Sie eine Vektorsuche für das hinzugefügte Vektorfeld durchführen möchten, erstellen Sie einen Index für das Feld, bevor Sie die externe Sammlung aktualisieren.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -394,13 +394,28 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>In einer externen „ <code translate="no">milvus-table</code> “-Sammlung können Sie ab Milvus 3.0.7 nach der Erstellung „StructArray“-Felder hinzufügen. Dazu stehen zwei Operationen zur Verfügung:</p>
+    </button></h2><p>Sie können das StructArray-Schema einer externen Sammlung nach der Erstellung auf zwei Arten erweitern, je nach Quellformat:</p>
 <ul>
-<li><strong>Fügen Sie ein komplettes „StructArray“-Feld hinzu</strong>, indem Sie es über „ <code translate="no">external_field</code> “ einem „StructArray“-Feld im Quell-Snapshot-Schema zuordnen.</li>
-<li><strong>Fügen Sie ein Unterfeld zu einem bestehenden StructArray-Feld hinzu</strong>, indem Sie den Pfad „ <code translate="no">structArray[subfield]</code> “ als Feldnamen verwenden. Das Unterfeld wird dem gleichnamigen untergeordneten Element in der Quelle zugeordnet und muss nullfähig sein.</li>
+<li><strong>Fügen Sie ein komplettes „StructArray“-Feld hinzu</strong>, indem Sie es über „ <code translate="no">external_field</code> “ einem „StructArray“-Feld im Quell-Snapshot-Schema zuordnen. Dies wird ab Milvus 3.0.7 nur bei externen Sammlungen vom Typ „ <code translate="no">milvus-table</code> “ unterstützt.</li>
+<li><strong>Fügen Sie ein Unterfeld zu einem bestehenden StructArray-Feld hinzu</strong>, indem Sie den Pfad „ <code translate="no">structArray[subfield]</code> “ als Feldnamen verwenden. Das Unterfeld wird dem gleichnamigen untergeordneten Element in der Quelle zugeordnet und muss nullfähig sein. Ab Milvus 3.0.8 wird dies in externen Sammlungen unterstützt, die neben dem Format „ <code translate="no">milvus-table</code> “ auch die Formate „ <code translate="no">parquet</code> “, „ <code translate="no">lance-table</code> “, „ <code translate="no">vortex</code> “ oder „ <code translate="no">iceberg-table</code> “ verwenden.</li>
 </ul>
-<p>Das Feld, das Sie hinzufügen, muss bereits im Quell-Snapshot-Schema vorhanden sein. Nachdem das Feld hinzugefügt wurde, aktualisieren Sie die externe Sammlung und geben Sie sie frei und laden Sie sie neu, wie oben beschrieben.</p>
-<p>Im folgenden Beispiel wird ein komplettes StructArray-Feld namens „ <code translate="no">extra</code> “ hinzugefügt, das dem Feld „ <code translate="no">extra</code> “ im Quell-Snapshot zugeordnet ist.</p>
+<h3 id="Add-a-whole-StructArray-field" class="common-anchor-header">Ein ganzes StructArray-Feld hinzufügen<button data-href="#Add-a-whole-StructArray-field" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>In einer externen Sammlung vom Typ „ <code translate="no">milvus-table</code> “ können Sie ab Milvus 3.0.7 nach der Erstellung ein komplettes StructArray-Feld hinzufügen, indem Sie es über <code translate="no">external_field</code> einem StructArray-Feld im Schema des Quell-Snapshots zuordnen. Das Feld muss noch nicht im Quell-Snapshot vorhanden sein: Sie können es vor den Quelldaten deklarieren. Zum Zeitpunkt der Aktualisierung bindet die Aktualisierung das Feld an die Quellspalte und validiert die Quelldateien; sollte der Quell-Snapshot die Spalte noch nicht enthalten, schlägt der Aktualisierungsauftrag fehl und die vorherige Revision bleibt aktiv. Nachdem das Feld hinzugefügt wurde, aktualisieren Sie die externe Sammlung und geben Sie sie frei bzw. laden Sie sie neu, wie oben beschrieben.</p>
+<p>Im folgenden Beispiel wird ein komplettes „StructArray“-Feld namens „ <code translate="no">extra</code> “ hinzugefügt, das dem Feld „ <code translate="no">extra</code> “ im Quell-Snapshot zugeordnet ist.</p>
 <div class="multipleCode">
    <a href="#bash">cURL</a>
 </div>
@@ -422,7 +437,24 @@ curl --request POST \
     }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Das folgende Beispiel fügt dem bestehenden „ <code translate="no">metadata</code> “-StructArray-Feld ein Unterfeld namens „ <code translate="no">tag</code> “ hinzu.</p>
+<h3 id="Add-a-subfield-to-an-existing-StructArray-field" class="common-anchor-header">Hinzufügen eines Unterfelds zu einem bestehenden StructArray-Feld<button data-href="#Add-a-subfield-to-an-existing-StructArray-field" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Ab Milvus 3.0.8 unterstützen externe Sammlungen, die auf Parquet-, Lance-, Vortex- und Iceberg-Quellen basieren, das Hinzufügen eines Unterfelds zu einem StructArray-Feld, das bereits im Schema der Sammlung vorhanden ist. Das Format „ <code translate="no">milvus-table</code> “ unterstützt dies bereits seit Milvus 3.0.7.</p>
+<p>Wie bei verwalteten Sammlungen rufen Sie „ <code translate="no">add_collection_field()</code> “ mit dem Pfad „ <code translate="no">structArray[subfield]</code> “ als Feldnamen auf und deklarieren das Unterfeld als nullfähig. Das Unterfeld liest das gleichnamige untergeordnete Element der Quelle unter der zugeordneten Quellspalte des übergeordneten StructArray-Feldes. In externen Sammlungen, die ein anderes Format als „ <code translate="no">milvus-table</code> “ verwenden, setzen Sie „ <code translate="no">external_field</code> “ für das neue Unterfeld entweder auf den Namen der untergeordneten Spalte oder auf deren vollständigen Pfad „ <code translate="no">parent_external_field[child]</code> “. Das Weglassen von „ <code translate="no">external_field</code> “ führt ebenfalls zur Zuordnung zum gleichnamigen untergeordneten Element der Quellspalte des übergeordneten Feldes. Das Umbenennen von Unterfeldern wird nicht unterstützt. Verwenden Sie in der RESTful-API „ <code translate="no">POST /v2/vectordb/collections/fields/add</code> “ mit demselben Klammerpfad wie beim Feldnamen (z. B. „ <code translate="no">metadata[tag]</code> “) und setzen Sie „ <code translate="no">externalField</code> “ auf die untergeordnete Quellspalte. Da die RESTful-Anfrage keine SDK-Erleichterungen bietet, müssen Sie den Unterfeldtyp explizit deklarieren: Setzen Sie „ <code translate="no">dataType</code> “ auf „ <code translate="no">Array</code> “, wobei „ <code translate="no">elementDataType</code> “ auf den Datentyp des untergeordneten Feldes gesetzt sein muss (z. B. <code translate="no">VarChar</code>), und setzen Sie „ <code translate="no">elementNullable</code> “ zusätzlich zu „ <code translate="no">nullable</code> “ auf „ <code translate="no">true</code> “ – der Server lehnt das Unterfeld ab, sofern nicht beide Null-Zulässigkeits-Flags gesetzt sind.</p>
+<p>In einer externen Sammlung vom Typ „ <code translate="no">milvus-table</code> “ muss das Unterfeld ebenfalls noch nicht im Quell-Snapshot vorhanden sein: Sie können es vor den Quelldaten deklarieren, und die Aktualisierung bindet es an das untergeordnete Element der Quelle und validiert die Quelldateien, wobei ein Fehler auftritt, wenn die Quelle die untergeordnete Spalte nicht bereitstellt. Das folgende Beispiel fügt dem bestehenden StructArray-Feld „ <code translate="no">metadata</code> “ ein Unterfeld „ <code translate="no">tag</code> “ hinzu.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
 </div>
@@ -434,4 +466,27 @@ curl --request POST \
     nullable=<span class="hljs-literal">True</span>,
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>Für andere „ <code translate="no">external_source</code> “-Formate als „ <code translate="no">milvus-table</code> “ wird das Hinzufügen von StructArray-Feldern oder -Unterfeldern zu einer bestehenden externen Sammlung nicht unterstützt. Definieren Sie StructArray-Felder im Sammlungsschema, wenn Sie die Sammlung erstellen. Weitere Informationen finden Sie unter <a href="/docs/de/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">„Verwenden eines StructArray-Feldes in einer externen Sammlung</a>“.</p>
+<p>Nachdem das Unterfeld hinzugefügt wurde, aktualisieren Sie die externe Sammlung und geben Sie sie frei und laden Sie sie neu, wie oben beschrieben.</p>
+<p>In externen Sammlungen, die andere Formate verwenden, kann die untergeordnete Spalte erst später bei einer Aktualisierung der Quelle hinzukommen: Die Schemaänderung ist erfolgreich, auch wenn die Quelle die Spalte noch nicht bereitstellt. Das folgende Beispiel fügt ein nullfähiges Unterfeld „ <code translate="no">tag</code> “ vom Typ „ <code translate="no">VARCHAR</code> “ zum bestehenden „ <code translate="no">metadata</code> “-StructArray-Feld einer externen Sammlung hinzu, die auf einer Parquet-Quelle basiert.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+</div>
+<pre><code translate="no" class="language-python">client.add_collection_field(
+    collection_name=<span class="hljs-string">&quot;product_embeddings&quot;</span>,
+    field_name=<span class="hljs-string">&quot;metadata[tag]&quot;</span>,
+    data_type=DataType.VARCHAR,
+    max_length=<span class="hljs-number">64</span>,
+    nullable=<span class="hljs-literal">True</span>,
+<span class="highlighted-wrapper-line">    external_field=<span class="hljs-string">&quot;tag&quot;</span>,</span>
+)
+<button class="copy-code-btn"></button></code></pre>
+<p>Hier ist „ <code translate="no">metadata[tag]</code> “ der Milvus-Unterfeldpfad, und „ <code translate="no">external_field=&quot;tag&quot;</code> “ ordnet ihn der untergeordneten Spalte „ <code translate="no">tag</code> “ unter der Quellspalte zu, auf die das StructArray-Feld „ <code translate="no">metadata</code> “ abgebildet wird. Wenn das übergeordnete Feld einer umbenannten Quellspalte zugeordnet ist, wie beispielsweise <code translate="no">doc_meta</code>, lautet das Ergebnis der Zuordnung <code translate="no">doc_meta[tag]</code>, und die Quelle muss <code translate="no">tag</code> unter <code translate="no">doc_meta</code> bereitstellen. Bis die neue Zuordnung durch eine erfolgreiche Aktualisierung veröffentlicht wird, schlagen Abfragen und Suchvorgänge, die auf <code translate="no">metadata[tag]</code> verweisen, mit einer Fehlermeldung fehl, in der Sie aufgefordert werden, die externe Sammlung zu aktualisieren und neu zu laden, während die bestehenden Unterfelder von <code translate="no">metadata</code> weiterhin funktionieren.</p>
+<p>Machen Sie das neue Unterfeld wie folgt abfragbar:</p>
+<ol>
+<li>Aktualisieren Sie die externe Sammlung wie oben beschrieben. Vor der Veröffentlichung einer neuen Revision überprüft die Aktualisierung jede Quelldatei anhand des StructArray-Schemas. Wenn eine Quelldatei die untergeordnete Spalte nicht enthält oder ihr Datentyp mit dem deklarierten Unterfeld nicht kompatibel ist, schlägt der Aktualisierungsvorgang fehl und meldet den Grund dafür; die vorherige Revision bleibt dabei aktiv: Bestehende Unterfelder funktionieren weiterhin, und Sie können die Quelldaten korrigieren und erneut aktualisieren. Wenn die Quelldateien eines beibehaltenen Segments die „child“-Spalte bereits enthalten, aktualisiert die Aktualisierung nur die Feldbindungen dieses Segments.</li>
+<li>Geben Sie die Sammlung frei und laden Sie sie erneut, falls sie geladen ist, wie oben beschrieben, damit die aktualisierte Revision sichtbar wird.</li>
+</ol>
+<div class="alert note">
+<p>Wenn Sie eine Vektorsuche für ein Vektor-Unterfeld durchführen möchten, z. B. für ein „ <code translate="no">ArrayOfVector</code> “-Unterfeld, erstellen Sie nach erfolgreicher Aktualisierung und vor dem erneuten Laden der Sammlung einen Index dafür.</p>
+</div>
+<p>Für externe Sammlungen vom Typ „ <code translate="no">parquet</code> “, „ <code translate="no">lance-table</code> “, „ <code translate="no">vortex</code> “ und „ <code translate="no">iceberg-table</code> “ wird das Hinzufügen eines gesamten StructArray-Feldes weiterhin nicht unterstützt: Definieren Sie das StructArray-Feld im Sammlungsschema, wenn Sie die Sammlung erstellen. Weitere Informationen finden Sie unter <a href="/docs/de/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">„Verwenden eines StructArray-Feldes in einer externen Sammlung</a>“.</p>

@@ -2,8 +2,8 @@
 id: nullable-and-default.md
 title: Campi nullabili
 summary: >-
-  Configurare i campi con valori nulli e i valori predefiniti, inclusi lo schema
-  e il comportamento relativo a inserimento, indicizzazione, ricerca e filtro.
+  Configurare i campi nullabili e i valori predefiniti, compresi lo schema e i
+  comportamenti relativi a inserimento, indicizzazione, ricerca e filtraggio.
 ---
 <h1 id="Nullable-Fields" class="common-anchor-header">Campi nullabili<button data-href="#Nullable-Fields" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -43,8 +43,8 @@ summary: >-
         ></path>
       </svg>
     </button></h2><ul>
-<li><p>A partire da Milvus 3.0.0, il campo <a href="/docs/it/array-of-structs.md">StructArray</a> padre può essere nullabile. Impostare l'opzion <code translate="no">nullable=True</code> " sul campo StructArray padre, non sui singoli sottocampi. Il valore NULL si applica all'intero campo StructArray, non a un singolo elemento Struct, e Milvus propaga internamente la nullabilità del campo padre ai suoi sottocampi. Un campo StructArray aggiunto a una collezione esistente deve essere nullabile, in modo che le entità esistenti possano restituire NULL per il nuovo campo. A partire da Milvus 3.0.6, un sottocampo può inoltre consentire un valore NULL in un singolo elemento Struct: <code translate="no">nullable=True</code> su un sottocampo scalare o vettoriale, <code translate="no">element_nullable=True</code> su un sottocampo array; un elemento Struct di per sé non può comunque essere NULL. Per i dettagli, consultare <a href="/docs/it/structarray-limits.md#Nullable-and-dynamic-schema-limits">Limiti</a> di <a href="/docs/it/structarray-limits.md#Nullable-and-dynamic-schema-limits">StructArray</a>.</p></li>
-<li><p>L’attributo di nullabilità viene definito al momento della creazione di un campo e non può essere modificato in seguito. Non è possibile abilitare o disabilitare la nullabilità per un campo esistente.</p></li>
+<li><p>A partire da Milvus 3.0.0, il campo <a href="/docs/it/array-of-structs.md">StructArray</a> padre può essere nullabile. Impostare ` <code translate="no">nullable=True</code> ` sul campo StructArray padre, non sui singoli sottocampi. Il valore NULL si applica all’intero campo StructArray, non a un singolo elemento Struct, e Milvus propaga internamente la nullabilità del campo padre ai suoi sottocampi. Un campo StructArray aggiunto a una collezione esistente deve essere nullabile, in modo che le entità esistenti possano restituire NULL per il nuovo campo. A partire da Milvus 3.0.6, un sottocampo può inoltre consentire un valore NULL in un singolo elemento Struct: <code translate="no">nullable=True</code> su un sottocampo scalare o vettoriale, <code translate="no">element_nullable=True</code> su un sottocampo array; un elemento Struct di per sé non può comunque essere NULL. Per i dettagli, consultare <a href="/docs/it/structarray-limits.md#Nullable-and-dynamic-schema-limits">Limiti</a> di <a href="/docs/it/structarray-limits.md#Nullable-and-dynamic-schema-limits">StructArray</a>.</p></li>
+<li><p>L’attributo nullable viene definito al momento della creazione di un campo e non può essere modificato in seguito. Non è possibile abilitare o disabilitare la nullabilità per un campo esistente.</p></li>
 <li><p>I campi contrassegnati come nullabili non possono essere utilizzati come chiavi di partizione. I campi delle chiavi di partizione devono sempre contenere valori validi e non nulli. Per ulteriori informazioni, consultare <a href="/docs/it/use-partition-key.md">Utilizzo della chiave di partizione</a>.</p></li>
 </ul>
 <h2 id="What-is-a-nullable-field" class="common-anchor-header">Che cos’è un campo nullabile?<button data-href="#What-is-a-nullable-field" class="anchor-icon" translate="no">
@@ -63,13 +63,13 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>In Milvus, la possibilità per un campo di memorizzare un valore NULL è controllata da un attributo di campo a livello di schema denominato ` <code translate="no">nullable</code>`.</p>
-<p>Quando un campo è definito con l’attributo ` <code translate="no">nullable=True</code>`, Milvus consente che il valore del campo sia assente durante l’acquisizione dei dati. In pratica, Milvus considera equivalenti i due input seguenti e memorizza il valore del campo come NULL:</p>
+<p>Quando un campo è definito con l’attributo ` <code translate="no">nullable=True</code>`, Milvus consente che il valore del campo sia assente durante l’acquisizione dei dati. In pratica, Milvus considera equivalenti i seguenti due input e memorizza il valore del campo come NULL:</p>
 <ul>
 <li>Il campo è omesso dall’entità di input.</li>
 <li>Il campo è impostato esplicitamente su NULL (ad esempio, ` <code translate="no">None</code> ` in Python).</li>
 </ul>
 <p>Se un campo non è definito come nullabile (comportamento predefinito), ogni entità deve fornire un valore valido per quel campo. L’omissione del campo o l’assegnazione esplicita di un valore NULL causerà il fallimento dell’operazione di inserimento o importazione.</p>
-<p>L'attributo `nullable` è supportato sia per <strong>i campi scalari che</strong> per <strong>quelli vettoriali</strong> in uno schema di raccolta. A partire da Milvus 3.0.0, è supportato anche sul campo padre `StructArray`. Non configurare i sottocampi Struct come nullabili a livello di riga in modo indipendente; definire la nullabilità a livello di riga sul campo padre StructArray e Milvus propagherà internamente tale impostazione ai suoi sottocampi. Per consentire il valore NULL per un sottocampo all’interno di singoli elementi Struct (null a livello di elemento), impostare “ <code translate="no">nullable=True</code> ” su un sottocampo scalare o vettoriale oppure “ <code translate="no">element_nullable=True</code> ” su un sottocampo array in Milvus 3.0.6 e versioni successive; fare riferimento a <a href="/docs/it/create-structarray-field.md#allow-null-values-in-struct-elements--milvus-306">“Creazione di un campo StructArray</a>”.</p>
+<p>L'attributo "nullable" è supportato sia per <strong>i campi scalari che</strong> per <strong>quelli vettoriali</strong> in uno schema di raccolta. A partire da Milvus 3.0.0, è supportato anche sul campo StructArray padre. Non configurare i sottocampi Struct come nullabili a livello di riga in modo indipendente; definire la nullabilità a livello di riga sul campo padre StructArray e Milvus propagherà internamente tale impostazione ai suoi sottocampi. Per consentire il valore NULL per un sottocampo all’interno di singoli elementi Struct (null a livello di elemento), impostare « <code translate="no">nullable=True</code> » su un sottocampo scalare o vettoriale oppure « <code translate="no">element_nullable=True</code> » su un sottocampo array in Milvus 3.0.6 e versioni successive; fare riferimento a <a href="/docs/it/create-structarray-field.md#allow-null-values-in-struct-elements--milvus-306">«Creare un campo StructArray</a>».</p>
 <div class="alert note">
 <p>La nullabilità determina se un valore di campo può essere assente; non definisce quale valore venga utilizzato quando un campo è assente.</p>
 <ul>
@@ -161,8 +161,8 @@ client.createCollection(CreateCollectionReq.builder()
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -324,7 +324,7 @@ curl --request POST \
 <button class="copy-code-btn"></button></code></pre>
 <p>In questo schema:</p>
 <ul>
-<li>Il campo <code translate="no">embedding</code> è esplicitamente contrassegnato come nullable.</li>
+<li>Il campo ` <code translate="no">embedding</code> ` è esplicitamente contrassegnato come nullabile.</li>
 <li>Le entità possono omettere il campo ` <code translate="no">embedding</code> ` oppure assegnargli un valore NULL durante l’inserimento.</li>
 <li>La decisione di consentire valori NULL viene stabilita al momento della creazione della raccolta.</li>
 </ul>
@@ -402,7 +402,7 @@ schema.Fields.Add(<span class="hljs-keyword">new</span> FieldSchema(<span class=
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Una volta che un campo è stato definito come nullable nello schema della collezione, Milvus consente che il valore del campo sia mancante o esplicitamente impostato su NULL durante l’acquisizione dei dati.</p>
+    </button></h2><p>Una volta che un campo è stato definito come nullable nello schema della collezione, Milvus consente che il valore del campo sia mancante o esplicitamente impostato a NULL durante l’acquisizione dei dati.</p>
 <p>L’esempio riportato di seguito inserisce tre entità nella collezione creata in <a href="#Define-a-nullable-field-in-the-collection-schema">Definire un campo nullabile nello schema della collezione</a>, illustrando questi diversi casi.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -465,7 +465,7 @@ client.insert(InsertReq.builder()
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 <span class="hljs-comment">// Assumes `client` is the Milvus client from the Go schema example above.</span>
@@ -585,9 +585,9 @@ status = client-&gt;<span class="hljs-built_in">Insert</span>(milvus::<span clas
     </button></h2><p>Dopo aver inserito i dati, è possibile creare un indice su un campo nullabile come di consueto. La differenza fondamentale sta nel modo in cui Milvus gestisce i valori NULL durante la creazione dell’indice:</p>
 <ul>
 <li>All’indice vengono aggiunte solo le entità con valori non NULL.</li>
-<li>Le entità con valori NULL vengono ignorate e non partecipano alla creazione dell’indice.</li>
+<li>Le entità con valori NULL vengono ignorate e non partecipano alla creazione dell'indice.</li>
 </ul>
-<p>Per un campo vettoriale nullabile, ciò significa che solo le entità con vettori validi diventano ricercabili in base alla similarità vettoriale.</p>
+<p>Per un campo vettoriale nullabile, ciò significa che solo le entità con vettori validi diventano ricercabili in base alla somiglianza vettoriale.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -641,9 +641,9 @@ client.loadCollection(LoadCollectionReq.builder()
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/index&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 <span class="hljs-comment">// Assumes `client` is the Milvus client from the Go schema example above.</span>
@@ -772,7 +772,7 @@ curl --request POST \
 <ul>
 <li>Vengono valutate e classificate solo le entità con valori vettoriali validi.</li>
 <li>Le entità con vettori NULL non generano errori.</li>
-<li>Se il numero di vettori validi è inferiore al numero richiesto di <code translate="no">topK</code> (<code translate="no">limit</code>), Milvus potrebbe restituire un numero di risultati inferiore a <code translate="no">limit</code>.</li>
+<li>Se il numero di vettori validi è inferiore a quello richiesto da ` <code translate="no">topK</code> ` (<code translate="no">limit</code>), Milvus potrebbe restituire un numero di risultati inferiore a quello indicato da ` <code translate="no">limit</code>`.</li>
 </ul>
 <p>L'esempio seguente esegue una ricerca vettoriale sul campo vettoriale nullabile <code translate="no">embedding</code>:</p>
 <div class="multipleCode">
@@ -817,8 +817,8 @@ System.out.println(res);
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 <span class="hljs-comment">// Assumes `client` is the Milvus client from the Go schema example above.</span>
@@ -935,7 +935,7 @@ Console.WriteLine(res);
       </svg>
     </button></h2><div class="alert note">
 <p>A partire da Milvus 3.0.3, è possibile utilizzare <code translate="no">IS NULL</code> e <code translate="no">IS NOT NULL</code> nelle query e nei filtri di ricerca sui campi vettoriali ordinari per selezionare, rispettivamente, le entità il cui campo vettoriale è NULL o non NULL.</p>
-<p>Per trovare le entità il cui campo ` <code translate="no">embedding</code> ` è `NULL`, utilizzare ` <code translate="no">query()</code> ` con il filtro ` <code translate="no">embedding IS NULL</code>`. Questo filtro è valido anche in ` <code translate="no">search()</code>`. Tuttavia, la ricerca su ` <code translate="no">embedding</code> ` con questo filtro non restituisce alcun risultato: le entità prive di un valore ` <code translate="no">embedding</code> ` non dispongono di un vettore da confrontare con il vettore della query.</p>
+<p>Per trovare le entità il cui campo ` <code translate="no">embedding</code> ` è `NULL`, utilizzare ` <code translate="no">query()</code> ` con il filtro ` <code translate="no">embedding IS NULL</code>`. Questo filtro è valido anche in ` <code translate="no">search()</code>`. Tuttavia, la ricerca su ` <code translate="no">embedding</code> ` con questo filtro non restituisce alcun risultato: le entità prive di un valore ` <code translate="no">embedding</code> ` non hanno alcun vettore da confrontare con il vettore della query.</p>
 <p>Per i tipi supportati, la sintassi e gli esempi, consultare <a href="/docs/it/basic-operators.md#IS-NULL-and-IS-NOT-NULL-operators">gli operatori IS NULL e IS NOT NULL</a>.</p>
 </div>
 <p>Per i campi scalari definiti con ` <code translate="no">nullable=True</code>`, le condizioni di confronto come ` <code translate="no">age &gt; 18</code> ` o ` <code translate="no">status == &quot;active&quot;</code> ` non individuano le entità in cui il campo confrontato è `NULL`.</p>
@@ -975,7 +975,7 @@ Console.WriteLine(res);
 <span class="hljs-comment"># &quot;filter&quot;: &quot;age &gt; 18&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Le entità in cui <code translate="no">age</code> è NULL vengono escluse dai risultati poiché un valore NULL non soddisfa la condizione del filtro.</p>
-<p>Analogamente, i controlli di uguaglianza non corrispondono ai valori NULL. Ad esempio:</p>
+<p>Allo stesso modo, i controlli di uguaglianza non corrispondono ai valori NULL. Ad esempio:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -1025,7 +1025,7 @@ Console.WriteLine(res);
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Quando per un campo sono configurati sia ` <code translate="no">nullable</code> ` che ` <code translate="no">default_value</code> `, le seguenti regole determinano come Milvus gestisce gli input NULL o i valori di campo mancanti durante l’inserimento.</p>
+    </button></h2><p>Quando per un campo sono configurati sia ` <code translate="no">nullable</code> ` che ` <code translate="no">default_value</code> `, le seguenti regole determinano come Milvus gestisce gli input NULL o i valori mancanti dei campi durante l’inserimento.</p>
 <table>
 <thead>
 <tr><th>Nullabile abilitato</th><th>Valore predefinito</th><th>Input dell’utente (NULL o omesso)</th><th>Risultato</th></tr>
@@ -1040,9 +1040,9 @@ Console.WriteLine(res);
 </table>
 <p><strong>Punti chiave:</strong></p>
 <ul>
-<li>Quando un campo ha un valore predefinito diverso da NULL, tale valore viene utilizzato indipendentemente dal fatto che l'opzione " <code translate="no">nullable</code> " sia abilitata.</li>
-<li>Quando è abilitato l'<code translate="no">nullable=True</code>, ma non è impostato alcun valore predefinito, il campo memorizza il valore NULL.</li>
-<li>Quando è impostato " <code translate="no">nullable=False</code> " ma non è specificato alcun valore predefinito, l'inserimento fallisce con un errore.</li>
+<li>Quando un campo ha un valore predefinito diverso da NULL, tale valore viene utilizzato indipendentemente dal fatto che sia abilitata l'opzi <code translate="no">nullable</code>.</li>
+<li>Quando è abilitato l'<code translate="no">nullable=True</code>, ma non è impostato alcun valore predefinito, il campo memorizza NULL.</li>
+<li>Quando è impostato " <code translate="no">nullable=False</code> " ma non è specificato alcun valore predefinito, l'inserimento fallisce generando un errore.</li>
 <li>L'impostazione di un valore predefinito NULL su un campo non nullabile non è valida e causa un errore.</li>
 </ul>
 <p>Per esempi completi e informazioni sull’utilizzo delle API relative ai valori predefiniti, consultare <a href="/docs/it/default-values.md">Valori predefiniti</a>.</p>

@@ -45,13 +45,13 @@ summary: >-
 <tr><td><a href="/docs/id/woodpecker.md">Woodpecker</a></td><td style="text-align:center">✔️ (terintegrasi)</td><td style="text-align:center">✔️ (terintegrasi atau layanan)</td><td><strong>Milvus 3.x</strong> (kedua mode)</td><td>Standar dan direkomendasikan. WAL berbasis cloud pada penyimpanan objek; tidak memerlukan layanan eksternal.</td></tr>
 <tr><td><a href="/docs/id/mq_pulsar.md">Pulsar</a></td><td style="text-align:center">✔️</td><td style="text-align:center">✔️</td><td>≤ 2.5.x (pengaturan default kluster)</td><td>Didukung, eksternal atau terintegrasi.</td></tr>
 <tr><td><a href="/docs/id/mq_kafka.md">Kafka</a></td><td style="text-align:center">✔️</td><td style="text-align:center">✔️</td><td>—</td><td>Didukung. Hanya Kafka 2.x atau 3.x.</td></tr>
-<tr><td><a href="/docs/id/mq_rocksmq.md">RocksMQ</a></td><td style="text-align:center">✔️</td><td style="text-align:center">✖️</td><td>≤ 2.5.x (pengaturan default standalone)</td><td>Didukung <strong>hanya</strong> untuk <strong>standalone</strong>.</td></tr>
+<tr><td><a href="/docs/id/mq_rocksmq.md">RocksMQ</a></td><td style="text-align:center">✔️</td><td style="text-align:center">✖️</td><td>≤ 2.5.x (standalone default)</td><td>Didukung <strong>hanya</strong> untuk <strong>standalone</strong>.</td></tr>
 </tbody>
 </table>
 <div class="alert note">
 <ul>
 <li><p>Setiap instance Milvus menggunakan tepat satu antrian pesan.</p></li>
-<li><p><strong>Batasan Antrian Pesan</strong>: Saat melakukan upgrade ke Milvus v3.0.7, Anda harus mempertahankan pilihan antrian pesan saat ini. Pergantian antara sistem antrian pesan yang berbeda selama proses upgrade tidak didukung. Dukungan untuk mengganti sistem antrian pesan akan tersedia di versi mendatang.</p></li>
+<li><p><strong>Batasan Antrian Pesan</strong>: Saat melakukan upgrade ke Milvus v3.0.8, Anda harus mempertahankan pilihan antrian pesan saat ini. Beralih antara sistem antrian pesan yang berbeda selama proses upgrade tidak didukung. Dukungan untuk mengganti sistem antrian pesan akan tersedia di versi mendatang.</p></li>
 <li><p>Untuk mengubah antrian pesan pada instance yang sedang berjalan, lihat <a href="/docs/id/switch-mq-type.md">Mengganti Antrian Pesan</a>. Fitur Mengganti MQ tersedia di <strong>Milvus 3.0 dan versi selanjutnya</strong> — lakukan pembaruan ke Milvus 3.0 atau versi selanjutnya terlebih dahulu.</p></li>
 </ul>
 </div>

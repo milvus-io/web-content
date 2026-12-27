@@ -72,9 +72,9 @@ summary: >-
     <a href="#bash">cURL</a>
     <a href="#cpp">C++</a>
 </div>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> connections, Collection
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
-connections.connect(
+client = MilvusClient(
     uri=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>,
     token=<span class="hljs-string">&quot;root:Milvus&quot;</span>
 )
@@ -83,12 +83,11 @@ connections.connect(
 query_vectors = [
     [<span class="hljs-number">0.3580376395471989</span>, -<span class="hljs-number">0.6023495712049978</span>, <span class="hljs-number">0.18414012509913835</span>, -<span class="hljs-number">0.26286205330961354</span>, <span class="hljs-number">0.9029438446296592</span>]]
 
-collection = Collection(<span class="hljs-string">&quot;iterator_collection&quot;</span>)
-
-iterator = collection.search_iterator(
+iterator = client.search_iterator(
+    collection_name=<span class="hljs-string">&quot;iterator_collection&quot;</span>,
     data=query_vectors,
     anns_field=<span class="hljs-string">&quot;vector&quot;</span>,
-    param={<span class="hljs-string">&quot;metric_type&quot;</span>: <span class="hljs-string">&quot;L2&quot;</span>, <span class="hljs-string">&quot;params&quot;</span>: {<span class="hljs-string">&quot;nprobe&quot;</span>: <span class="hljs-number">16</span>}},
+    search_params={<span class="hljs-string">&quot;metric_type&quot;</span>: <span class="hljs-string">&quot;L2&quot;</span>, <span class="hljs-string">&quot;params&quot;</span>: {<span class="hljs-string">&quot;nprobe&quot;</span>: <span class="hljs-number">16</span>}},
 <span class="highlighted-wrapper-line">    batch_size=<span class="hljs-number">50</span>,</span>
     output_fields=[<span class="hljs-string">&quot;color&quot;</span>],
 <span class="highlighted-wrapper-line">    limit=<span class="hljs-number">20000</span></span>

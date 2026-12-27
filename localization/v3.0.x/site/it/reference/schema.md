@@ -38,8 +38,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Su Milvus, lo schema di una collezione corrisponde a una tabella in un database relazionale, che definisce il modo in cui Milvus organizza i dati all’interno della collezione.</p>
-<p>Uno schema ben progettato è essenziale in quanto astrae il modello di dati e determina se è possibile raggiungere gli obiettivi aziendali tramite una ricerca. Inoltre, poiché ogni riga di dati inserita nella collezione deve seguire lo schema, ciò contribuisce a mantenere la coerenza dei dati e la qualità a lungo termine. Da un punto di vista tecnico, uno schema ben definito porta a un'archiviazione dei dati delle colonne ben organizzata e a una struttura dell’indice più pulita, migliorando le prestazioni di ricerca.</p>
+    </button></h2><p>Su Milvus, lo schema di una collezione corrisponde a una tabella in un database relazionale, che definisce il modo in cui Milvus organizza i dati nella collezione.</p>
+<p>Uno schema ben progettato è essenziale in quanto astrae il modello di dati e determina se è possibile raggiungere gli obiettivi aziendali tramite una ricerca. Inoltre, poiché ogni riga di dati inserita nella collezione deve seguire lo schema, ciò contribuisce a mantenere la coerenza dei dati e la qualità a lungo termine. Da un punto di vista tecnico, uno schema ben definito porta a un’archiviazione dei dati nelle colonne ben organizzata e a una struttura dell’indice più pulita, migliorando le prestazioni di ricerca.</p>
 <p>Uno schema di raccolta presenta una chiave primaria, almeno un campo vettoriale e diversi campi scalari. Il diagramma seguente illustra come mappare un articolo a un elenco di campi dello schema.</p>
 <p><span class="img-wrapper">
   
@@ -47,7 +47,7 @@ summary: >-
    <span>Anatomia della progettazione dello schema</span>
   
  </span></p>
-<p>La progettazione del modello di dati di un sistema di ricerca comporta l’analisi delle esigenze aziendali e l’astrazione delle informazioni in un modello di dati espresso tramite uno schema. Ad esempio, la ricerca di un brano di testo deve essere “indicizzata” convertendo la stringa letterale in un vettore tramite “embedding” e abilitando la ricerca vettoriale. Oltre a questo requisito essenziale, potrebbe essere necessario memorizzare altre proprietà, quali la data e l’ora di pubblicazione e l’autore. Questi metadati consentono di affinare le ricerche semantiche tramite filtri, restituendo solo i testi pubblicati dopo una data specifica o da un autore particolare. È inoltre possibile recuperare questi valori scalari insieme al testo principale per visualizzare il risultato della ricerca nell’applicazione. A ciascuno di essi dovrebbe essere assegnato un identificatore univoco, espresso come numero intero o stringa, per organizzare questi frammenti di testo. Questi elementi sono essenziali per ottenere una logica di ricerca sofisticata.</p>
+<p>La progettazione del modello di dati di un sistema di ricerca comporta l’analisi delle esigenze aziendali e l’astrazione delle informazioni in un modello di dati espresso tramite schema. Ad esempio, la ricerca di un brano di testo deve essere “indicizzata” convertendo la stringa letterale in un vettore tramite “embedding” e abilitando la ricerca vettoriale. Oltre a questo requisito essenziale, potrebbe essere necessario memorizzare altre proprietà, come la data e l’ora di pubblicazione e l’autore. Questi metadati consentono di affinare le ricerche semantiche tramite filtri, restituendo solo i testi pubblicati dopo una data specifica o da un autore particolare. È inoltre possibile recuperare questi valori scalari insieme al testo principale per visualizzare il risultato della ricerca nell’applicazione. A ciascuno di essi dovrebbe essere assegnato un identificatore univoco per organizzare questi frammenti di testo, espresso come numero intero o stringa. Questi elementi sono essenziali per ottenere una logica di ricerca sofisticata.</p>
 <p>Fare riferimento alla <a href="/docs/it/schema-hands-on.md">guida pratica sulla progettazione dello schema</a> per capire come realizzare uno schema ben progettato.</p>
 <h2 id="Create-Schema" class="common-anchor-header">Creazione dello schema<button data-href="#Create-Schema" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -84,7 +84,7 @@ CreateCollectionReq.<span class="hljs-type">CollectionSchema</span> <span class=
 
 <span class="hljs-keyword">const</span> schema = []
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
+<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
 
 schema := entity.NewSchema()
 <button class="copy-code-btn"></button></code></pre>
@@ -92,7 +92,7 @@ schema := entity.NewSchema()
     &quot;fields&quot;: []
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Add-Primary-Field" class="common-anchor-header">Aggiungere il campo primario<button data-href="#Add-Primary-Field" class="anchor-icon" translate="no">
+<h2 id="Add-Primary-Field" class="common-anchor-header">Aggiungere un campo primario<button data-href="#Add-Primary-Field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -159,7 +159,7 @@ schema.addField(AddFieldReq.builder()
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Quando si aggiunge un campo, è possibile specificarne esplicitamente la natura di campo primario impostando la proprietà ` <code translate="no">is_primary</code> ` su ` <code translate="no">True</code>`. Per impostazione predefinita, un campo primario accetta valori <strong>di tipo `Int64`</strong>. In questo caso, il valore del campo primario deve essere un numero intero simile a ` <code translate="no">12345</code>`. Se si sceglie di utilizzare valori <strong>di tipo `VARCHAR`</strong> nel campo primario, il valore deve essere una stringa simile a ` <code translate="no">my_entity_1234</code>`.</p>
-<p>È inoltre possibile impostare le proprietà <code translate="no">autoId</code> su <code translate="no">True</code> per fare in modo che Milvus assegni automaticamente i valori dei campi primari al momento dell’inserimento dei dati.</p>
+<p>È inoltre possibile impostare le proprietà <code translate="no">autoId</code> su <code translate="no">True</code> per fare in modo che Milvus assegni automaticamente i valori del campo primario al momento dell’inserimento dei dati.</p>
 <div class="alert note">
 <p>Si consiglia di affidarsi a <code translate="no">autoId</code> in tutti i casi, a meno che l’impostazione manuale delle chiavi primarie non sia vantaggiosa.</p>
 </div>
@@ -254,8 +254,8 @@ schema.addField(AddFieldReq.builder()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Nei casi più comuni, è possibile utilizzare i campi scalari per memorizzare i metadati delle rappresentazioni vettoriali archiviate in Milvus ed eseguire ricerche ANN con filtraggio dei metadati per migliorare l’accuratezza dei risultati di ricerca. Milvus supporta diversi tipi di campi scalari, tra cui <strong>VARCHAR</strong>, <strong>Boolean</strong>, <strong>Int</strong>, <strong>Float</strong> e <strong>Double</strong>.</p>
-<h3 id="Add-VARCHAR-Fields" class="common-anchor-header">Aggiunta di campi VARCHAR<button data-href="#Add-VARCHAR-Fields" class="anchor-icon" translate="no">
+    </button></h2><p>Nei casi più comuni, è possibile utilizzare i campi scalari per memorizzare i metadati degli embedding vettoriali archiviati in Milvus ed eseguire ricerche ANN con filtraggio dei metadati per migliorare l’accuratezza dei risultati di ricerca. Milvus supporta diversi tipi di campi scalari, tra cui <strong>VARCHAR</strong>, <strong>Boolean</strong>, <strong>Int</strong>, <strong>Float</strong> e <strong>Double</strong>.</p>
+<h3 id="Add-VARCHAR-Fields" class="common-anchor-header">Aggiungere campi VARCHAR<button data-href="#Add-VARCHAR-Fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -333,7 +333,7 @@ schema.addField(AddFieldReq.builder()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>I tipi numerici supportati da Milvus sono <code translate="no">Int8</code>, <code translate="no">Int16</code>, <code translate="no">Int32</code>, <code translate="no">Int64</code>, <code translate="no">Float</code> e <code translate="no">Double</code>. Per ulteriori informazioni sui campi numerici, consultare il <a href="/docs/it/number.md">campo numerico</a>.</p>
+    </button></h3><p>I tipi di numeri supportati da Milvus sono <code translate="no">Int8</code>, <code translate="no">Int16</code>, <code translate="no">Int32</code>, <code translate="no">Int64</code>, <code translate="no">Float</code> e <code translate="no">Double</code>. Per ulteriori informazioni sui campi numerici, consultare il <a href="/docs/it/number.md">campo numerico</a>.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -508,7 +508,7 @@ schema.addField(AddFieldReq.builder()
     ]
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Add-Array-Fields" class="common-anchor-header">Aggiungere campi array<button data-href="#Add-Array-Fields" class="anchor-icon" translate="no">
+<h3 id="Add-Array-Fields" class="common-anchor-header">Aggiungi campi array<button data-href="#Add-Array-Fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

@@ -1,7 +1,7 @@
 ---
 id: standard-tokenizer.md
 title: "Standard Tokenizer"
-summary: "The standard tokenizer in Milvus groups consecutive Unicode letters and numeric characters into tokens, splitting at other characters."
+summary: "The standard tokenizer in Milvus groups consecutive Unicode letters and numeric characters into tokens, splitting at other characters, with an opt-in Unicode UAX #29 mode."
 ---
 
 # Standard Tokenizer
@@ -34,6 +34,19 @@ The following examples use `{"tokenizer": "standard"}` with no filters. The toke
 | `中文测试` | `["中文测试"]` |
 | `version①.¾` | `["version①", "¾"]` |
 | `Hello,World!` | `["Hello", "World"]` |
+
+### Optional UAX #29 word segmentation
+
+Starting with Milvus 3.0.8, the `standard` tokenizer accepts a `uax29` flag that switches token boundaries to the word boundaries defined in [Unicode Standard Annex #29](https://www.unicode.org/reports/tr29/). The flag is disabled by default, so configurations written before 3.0.8 keep the boundaries described above.
+
+| Configuration | Input | Output tokens |
+| --- | --- | --- |
+| `{"tokenizer": "standard"}` (default) | `dog's 32.3` | `["dog", "s", "32", "3"]` |
+| `{"tokenizer": {"type": "standard", "uax29": true}}` | `dog's 32.3` | `["dog's", "32.3"]` |
+
+UAX #29 mode keeps sequences such as contractions (`dog's`) and decimal numbers (`32.3`) as single tokens. Token boundaries determine token positions, which in turn affect phrase and proximity matching. Analyzer settings are fixed when the field is created, so choose the mode before you ingest data. `uax29` must be a boolean; any other value fails schema validation.
+
+This parameter applies to the `standard` tokenizer in a custom analyzer configuration. The built-in [`standard` analyzer](standard-analyzer.md) always uses the default boundaries.
 
 ## Configuration
 
@@ -99,6 +112,93 @@ Dictionary<string, object> analyzerParams = new()
 # restful
 analyzerParams='{
   "tokenizer": "standard"
+}'
+```
+
+The example above uses the shorthand string form, which always uses the default boundaries. To enable UAX #29 word segmentation, pass the tokenizer as an object with `type` set to `standard` and `uax29` set to `true`:
+
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
+</div>
+
+```python
+analyzer_params = {
+    "tokenizer": {
+        "type": "standard",
+        "uax29": True
+    }
+}
+```
+
+```java
+Map<String, Object> analyzerParams = new HashMap<>();
+analyzerParams.put("tokenizer", new HashMap<String, Object>() {{
+    put("type", "standard");
+    put("uax29", true);
+}});
+```
+
+```go
+analyzerParams := map[string]any{
+    "tokenizer": map[string]any{
+        "type":  "standard",
+        "uax29": true,
+    },
+}
+```
+
+```rust
+let analyzer_params = serde_json::json!({
+    "tokenizer": {
+        "type": "standard",
+        "uax29": true
+    }
+});
+```
+
+```cpp
+nlohmann::json analyzer_params = {
+    {"tokenizer", {
+        {"type", "standard"},
+        {"uax29", true}
+    }}
+};
+```
+
+```javascript
+const analyzer_params = {
+    "tokenizer": {
+        "type": "standard",
+        "uax29": true,
+    },
+};
+```
+
+```csharp
+Dictionary<string, object> analyzerParams = new()
+{
+    ["tokenizer"] = new Dictionary<string, object>
+    {
+        ["type"] = "standard",
+        ["uax29"] = true
+    }
+};
+```
+
+```bash
+# restful
+analyzerParams='{
+  "tokenizer": {
+    "type": "standard",
+    "uax29": true
+  }
 }'
 ```
 

@@ -7,10 +7,11 @@ summary: >-
   pipeline di elaborazione asincrona dei documenti per RAG. LlamaIndex offre la
   possibilità di elaborare i documenti e di memorizzarli in un database
   vettoriale come Milvus. Sfruttando l’API asincrona di LlamaIndex e la libreria
-  client Python di Milvus, è possibile aumentare la produttività della pipeline
-  per elaborare e indicizzare in modo efficiente grandi volumi di dati.
+  client Python di Milvus, è possibile aumentare la velocità di elaborazione
+  della pipeline per elaborare e indicizzare in modo efficiente grandi volumi di
+  dati.
 ---
-<h1 id="RAG-with-Milvus-and-LlamaIndex-Async-API" class="common-anchor-header">RAG con Milvus e l'API asincrona di LlamaIndex<button data-href="#RAG-with-Milvus-and-LlamaIndex-Async-API" class="anchor-icon" translate="no">
+<h1 id="RAG-with-Milvus-and-LlamaIndex-Async-API" class="common-anchor-header">RAG con Milvus e l’API asincrona di LlamaIndex<button data-href="#RAG-with-Milvus-and-LlamaIndex-Async-API" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -31,7 +32,7 @@ summary: >-
 <a href="https://github.com/milvus-io/bootcamp/blob/master/integration/llamaindex/llamaindex_milvus_async.ipynb" target="_blank">
 <img translate="no" src="https://img.shields.io/badge/View%20on%20GitHub-555555?style=flat&logo=github&logoColor=white" alt="GitHub Repository"/>
 </a></p>
-<p>Questo tutorial illustra come utilizzare <a href="https://www.llamaindex.ai/">LlamaIndex</a> con <a href="https://milvus.io/">Milvus</a> per creare una pipeline di elaborazione asincrona dei documenti per RAG. LlamaIndex offre la possibilità di elaborare i documenti e memorizzarli in un database vettoriale come Milvus. Sfruttando l’API asincrona di LlamaIndex e la libreria client Python di Milvus, è possibile aumentare la velocità di elaborazione della pipeline per elaborare e indicizzare in modo efficiente grandi volumi di dati.</p>
+<p>Questo tutorial illustra come utilizzare <a href="https://www.llamaindex.ai/">LlamaIndex</a> con <a href="https://milvus.io/">Milvus</a> per creare una pipeline di elaborazione asincrona dei documenti per RAG. LlamaIndex offre la possibilità di elaborare i documenti e memorizzarli in un database vettoriale come Milvus. Sfruttando l’API asincrona di LlamaIndex e la libreria client Python di Milvus, è possibile aumentare la velocità di elaborazione della pipeline per trattare e indicizzare in modo efficiente grandi volumi di dati.</p>
 <p>In questo tutorial, introdurremo innanzitutto l’uso dei metodi asincroni per realizzare un RAG con LlamaIndex e Milvus a livello generale, per poi passare all’uso dei metodi di basso livello e al confronto delle prestazioni tra modalità sincrona e asincrona.</p>
 <h2 id="Before-you-begin" class="common-anchor-header">Prima di iniziare<button data-href="#Before-you-begin" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -81,8 +82,8 @@ nest_asyncio.apply()
       </svg>
     </button></h3><p>È possibile scaricare i dati di esempio con i seguenti comandi:</p>
 <pre><code translate="no" class="language-bash">$ <span class="hljs-built_in">mkdir</span> -p <span class="hljs-string">&#x27;data/&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Build-RAG-with-Asynchronous-Processing" class="common-anchor-header">Creazione di un sistema RAG con elaborazione asincrona<button data-href="#Build-RAG-with-Asynchronous-Processing" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -116,7 +117,7 @@ DIM = <span class="hljs-number">768</span>
 <ul>
 <li>Se si dispone di grandi quantità di dati, è possibile configurare un server Milvus ad alte prestazioni su <a href="https://milvus.io/docs/quickstart.md">Docker o Kubernetes</a>. In questa configurazione, utilizzare l’URI del server, ad esempio<code translate="no">http://localhost:19530</code>, come <code translate="no">uri</code>.</li>
 <li>Se si desidera utilizzare <a href="https://zilliz.com/cloud">Zilliz Cloud</a>, il servizio cloud completamente gestito per Milvus, modificare i valori di ` <code translate="no">uri</code> ` e ` <code translate="no">token</code>`, che corrispondono rispettivamente <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">all’endpoint pubblico e alla chiave API</a> in Zilliz Cloud.</li>
-<li>Nel caso di sistemi complessi (come la comunicazione di rete), l’elaborazione asincrona può comportare un miglioramento delle prestazioni rispetto alla sincronizzazione. Riteniamo quindi che Milvus-Lite non sia adatto all’utilizzo di interfacce asincrone, poiché gli scenari di utilizzo non lo consentono.</li>
+<li>Nel caso di sistemi complessi (come la comunicazione di rete), l'elaborazione asincrona può comportare un miglioramento delle prestazioni rispetto alla sincronizzazione. Riteniamo quindi che Milvus-Lite non sia adatto all'utilizzo di interfacce asincrone, poiché gli scenari di utilizzo non lo consentono.</li>
 </ul>
 </div>
 <p>Definire una funzione di inizializzazione che possiamo riutilizzare per ricostruire la collezione Milvus.</p>
@@ -218,7 +219,7 @@ response = <span class="hljs-keyword">await</span> query_engine.aquery(<span cla
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no">2025-01-24 20:07:38,727 [DEBUG][_create_connection]: Created new connection using: 5e0d130f3b644555ad7ea6b8df5f1fc2 (async_milvus_client.py:600)
 </code></pre>
-<p>Definiamo una funzione di generazione dei nodi, che verrà utilizzata per generare un gran numero di nodi di test per l’indice.</p>
+<p>Definiamo una funzione di generazione dei nodi, che verrà utilizzata per generare un gran numero di nodi di test per l'indice.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">random_id</span>():
     random_num_str = <span class="hljs-string">&quot;&quot;</span>
     <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">16</span>):
@@ -257,7 +258,7 @@ response = <span class="hljs-keyword">await</span> query_engine.aquery(<span cla
 <p>Otteniamo il ciclo di eventi.</p>
 <pre><code translate="no" class="language-python">loop = asyncio.get_event_loop()
 <button class="copy-code-btn"></button></code></pre>
-<p>Aggiungere in modo asincrono i documenti all'archivio vettoriale.</p>
+<p>Aggiungere i documenti all'archivio vettoriale in modo asincrono.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">for</span> count <span class="hljs-keyword">in</span> add_counts:
 
     <span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">measure_async_add</span>():
@@ -275,7 +276,7 @@ Async add for 1000 took 3.22 seconds
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no">2025-01-24 20:07:45,554 [DEBUG][_create_connection]: Created new connection using: b14dde8d6d24489bba26a907593f692d (async_milvus_client.py:600)
 </code></pre>
-<h4 id="Compare-with-synchronous-add" class="common-anchor-header">Confrontiamo con l’aggiunta sincrona</h4><p>Definiamo una funzione di aggiunta sincrona. Quindi misuriamo il tempo di esecuzione nelle stesse condizioni.</p>
+<h4 id="Compare-with-synchronous-add" class="common-anchor-header">Confrontiamo il risultato con l'aggiunta sincrona</h4><p>Definiamo una funzione di aggiunta sincrona. Quindi misuriamo il tempo di esecuzione nelle stesse condizioni.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">sync_add</span>(<span class="hljs-params">num_adding</span>):
     node_list = produce_nodes(num_adding)
     start_time = time.time()
@@ -308,7 +309,7 @@ Sync add for 1000 took 62.91 seconds
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Reinizializzare l’archivio vettoriale e aggiungere alcuni documenti prima di eseguire la ricerca.</p>
+    </button></h3><p>Reinizializzare l'archivio vettoriale e aggiungere alcuni documenti prima di eseguire la ricerca.</p>
 <pre><code translate="no" class="language-python">vector_store = init_vector_store()
 node_list = produce_nodes(num_adding=<span class="hljs-number">1000</span>)
 inserted_ids = vector_store.add(node_list)

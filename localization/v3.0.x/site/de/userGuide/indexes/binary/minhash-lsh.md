@@ -21,8 +21,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Effiziente Deduplizierung und Ähnlichkeitssuche sind für umfangreiche Machine-Learning-Datensätze von entscheidender Bedeutung, insbesondere für Aufgaben wie die Bereinigung von Trainingskorpora für große Sprachmodelle (LLMs). Bei Millionen oder Milliarden von Dokumenten wird das herkömmliche exakte Abgleichverfahren zu langsam und zu aufwendig.</p>
-<p>Der <strong>MINHASH_LSH-Index</strong> in Milvus ermöglicht eine schnelle, skalierbare und genaue annähernde Deduplizierung durch die Kombination zweier leistungsstarker Techniken:</p>
+    </button></h1><p>Effiziente Deduplizierung und Ähnlichkeitssuche sind für umfangreiche Machine-Learning-Datensätze von entscheidender Bedeutung, insbesondere für Aufgaben wie die Bereinigung von Trainingskorpora für große Sprachmodelle (LLMs). Bei Millionen oder Milliarden von Dokumenten wird das herkömmliche exakte Abgleichen zu langsam und zu aufwendig.</p>
+<p>Der <strong>MINHASH_LSH-</strong> Index in Milvus ermöglicht eine schnelle, skalierbare und genaue ungefähre Deduplizierung durch die Kombination zweier leistungsstarker Techniken:</p>
 <ul>
 <li><p><a href="https://en.wikipedia.org/wiki/MinHash">MinHash</a>: Erzeugt schnell kompakte Signaturen (oder „Fingerabdrücke“), um die Ähnlichkeit von Dokumenten abzuschätzen.</p></li>
 <li><p><a href="https://en.wikipedia.org/wiki/Locality-sensitive_hashing">Locality-Sensitive Hashing (LSH)</a>: Findet auf der Grundlage der MinHash-Signaturen schnell Gruppen ähnlicher Dokumente.</p></li>
@@ -178,7 +178,7 @@ summary: >-
 <p>Bei der Verwendung von MinHash in Milvus gilt:</p>
 <ul>
 <li><p>muss das Vektorfeld vom Typ <code translate="no">BINARY_VECTOR</code></p></li>
-<li><p>Die „ <code translate="no">index_type</code> “ muss „ <code translate="no">MINHASH_LSH</code> “ (oder „ <code translate="no">BIN_FLAT</code> “) sein</p></li>
+<li><p>Die „ <code translate="no">index_type</code> “-Metrik muss auf „ <code translate="no">MINHASH_LSH</code> “ (oder „ <code translate="no">BIN_FLAT</code> “) gesetzt sein</p></li>
 <li><p>Die „ <code translate="no">metric_type</code> “ muss auf <code translate="no">MHJACCARD</code></p></li>
 </ul>
 <p>Die Verwendung anderer Metriken ist entweder ungültig oder führt zu falschen Ergebnissen.</p>
@@ -233,7 +233,7 @@ summary: >-
 <p>Sie können MinHash-Signaturen für den „ <code translate="no">MINHASH_LSH</code> “-Index auf zwei Arten vorbereiten:</p>
 <ul>
 <li><p>Generieren Sie Signaturen selbst mithilfe externer Tools und fügen Sie diese in ein BINARY_VECTOR-Feld ein, oder</p></li>
-<li><p>die integrierte MinHash-Funktion verwenden, um automatisch kompatible Binärvektoren aus Text zu generieren. Informationen zum End-to-End-Workflow und zu den Konfigurationsoptionen der MinHash-Funktion finden Sie unter <a href="/docs/de/minhash-function.md">„MinHash-Funktion</a>“.</p></li>
+<li><p>die integrierte MinHash-Funktion nutzen, um automatisch kompatible Binärvektoren aus Text zu generieren. Informationen zum durchgängigen Workflow und zu den Konfigurationsoptionen der MinHash-Funktion finden Sie unter <a href="/docs/de/minhash-function.md">„MinHash-Funktion</a>“.</p></li>
 </ul>
 </div>
 <h3 id="Choose-a-method-to-generate-MinHash-signatures" class="common-anchor-header">Wählen Sie eine Methode zur Generierung von MinHash-Signaturen<button data-href="#Choose-a-method-to-generate-MinHash-signatures" class="anchor-icon" translate="no">
@@ -304,7 +304,7 @@ HASH_BIT_WIDTH = <span class="hljs-number">64</span>
         m.update(token.encode(<span class="hljs-string">&quot;utf8&quot;</span>))
     <span class="hljs-keyword">return</span> m.hashvalues.astype(<span class="hljs-string">&#x27;&gt;u8&#x27;</span>).tobytes()  <span class="hljs-comment"># Returns 2048 bytes</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Jede Signatur ist 256 × 64 Bit = 2048 Byte groß. Diese Byte-Zeichenkette kann direkt in ein Feld von „ <code translate="no">BINARY_VECTOR</code> “ eingefügt werden. Weitere Informationen zu den in Milvus verwendeten Binärvektoren finden Sie unter <a href="/docs/de/binary-vector.md">„Binärvektor</a>“.</p>
+<p>Jede Signatur ist 256 × 64 Bit = 2048 Byte groß. Diese Byte-Zeichenkette kann direkt in ein Feld von „ <code translate="no">BINARY_VECTOR</code> “ eingefügt werden. Weitere Informationen zu den in Milvus verwendeten Binärvektoren finden Sie unter <a href="/docs/de/binary-vector.md">„Binary Vector</a>“.</p>
 <h3 id="Optional-Prepare-raw-token-sets-for-refined-search" class="common-anchor-header">(Optional) Roh-Token-Sätze vorbereiten (für die verfeinerte Suche)<button data-href="#Optional-Prepare-raw-token-sets-for-refined-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -320,7 +320,7 @@ HASH_BIT_WIDTH = <span class="hljs-number">64</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Standardmäßig verwendet Milvus nur die MinHash-Signaturen und den LSH-Index, um ungefähre Nachbarn zu finden. Dies ist schnell, kann jedoch zu falsch-positiven Ergebnissen führen oder nahe Übereinstimmungen übersehen.</p>
+    </button></h3><p>Standardmäßig verwendet Milvus nur die MinHash-Signaturen und den LSH-Index, um ungefähre Nachbarn zu finden. Dies ist schnell, kann jedoch zu falsch-positiven Ergebnissen führen oder enge Übereinstimmungen übersehen.</p>
 <p>Wenn Sie <strong>eine genaue Jaccard-Ähnlichkeit</strong> wünschen, unterstützt Milvus eine verfeinerte Suche, die die ursprünglichen Token-Sätze verwendet. So aktivieren Sie diese:</p>
 <ul>
 <li><p>Speichern Sie die Token-Sätze als separates Feld „ <code translate="no">VARCHAR</code> “</p></li>
@@ -347,7 +347,7 @@ HASH_BIT_WIDTH = <span class="hljs-number">64</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Sobald Ihre MinHash-Vektoren und ursprünglichen Token-Sätze bereitstehen, können Sie diese mit Milvus unter Verwendung von „ <code translate="no">MINHASH_LSH</code> “ speichern, indizieren und durchsuchen.</p>
+    </button></h2><p>Sobald Ihre MinHash-Vektoren und ursprünglichen Token-Sätze bereitstehen, können Sie diese mit Milvus und „ <code translate="no">MINHASH_LSH</code> “ speichern, indizieren und durchsuchen.</p>
 <h3 id="Connect-to-your-cluster" class="common-anchor-header">Stellen Sie eine Verbindung zu Ihrem Cluster her<button data-href="#Connect-to-your-cluster" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1413,16 +1413,28 @@ curl --request POST \
      <td><p>Verwenden Sie „ <code translate="no">false</code> “ für große Datensätze (&gt;1 Mio. Sätze), um den Speicherbedarf zu reduzieren. Verwenden Sie „ <code translate="no">true</code> “ für kleinere Datensätze, bei denen maximale Suchgeschwindigkeit erforderlich ist.</p></td>
    </tr>
    <tr>
+     <td><p><code translate="no">mh_lsh_shared_bloom_filter</code></p></td>
+     <td><p>Gibt an, ob alle LSH-Bänder einen einzigen Bloom-Filter (<code translate="no">true</code>) gemeinsam nutzen, anstatt eines Bloom-Filters pro Band (<code translate="no">false</code>). Die gemeinsame Nutzung eines Filters reduziert den von Bloom-Filtern belegten Speicher proportional zur Anzahl der Bänder. Wird beim Laden des Indexes wirksam.</p></td>
+     <td><p>true, false<p><strong>Standardwert</strong>: <code translate="no">false</code></p></td>
+     <td><p>Setzen Sie den Wert auf „ <code translate="no">true</code> “ für große Datensätze mit vielen Bändern, um den von Bloom-Filtern beanspruchten Speicher zu reduzieren. Behalten Sie den Standardwert „ <code translate="no">false</code> “ bei, um den Suchaufwand bei kleineren Datensätzen zu verringern.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">mh_lsh_aligned_block_size</code></p></td>
+     <td><p>Blockgröße (in Byte), die zum Organisieren der LSH-Banddaten beim Schreiben von Indexdateien verwendet wird. Bestimmt das Datenformat des Index auf der Festplatte.</p></td>
+     <td><p>[4096, <em>int_max</em>]<p><strong>Standardwert</strong>: <code translate="no">4096</code></p></td>
+     <td><p>Behalten Sie den Standardwert „ <code translate="no">4096</code> “ bei, der die Indexdateien an die Speicher-Seitengröße von 4 KB ausrichtet. Größere Werte können das Lesen von Teilseiten reduzieren, führen jedoch zu größeren Indexdateien.</p></td>
+   </tr>
+   <tr>
      <td><p><code translate="no">with_raw_data</code></p></td>
      <td><p>Gibt an, ob ursprüngliche MinHash-Signaturen zur Verfeinerung neben den LSH-Codes gespeichert werden sollen.</p></td>
      <td><p>true, false</p></td>
-     <td><p>Verwenden Sie „ <code translate="no">true</code> “, wenn hohe Genauigkeit erforderlich ist und die Speicherkosten akzeptabel sind. Verwenden Sie „ <code translate="no">false</code> “, um den Speicheraufwand bei geringfügiger Genauigkeitsminderung zu minimieren.</p></td>
+     <td><p>Verwenden Sie „ <code translate="no">true</code> “, wenn hohe Genauigkeit erforderlich ist und der Speicherbedarf akzeptabel ist. Verwenden Sie „ <code translate="no">false</code> “, um den Speicheraufwand bei geringfügiger Genauigkeitsminderung zu minimieren.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_bloom_false_positive_prob</code></p></td>
-     <td><p>Wahrscheinlichkeit für falsch-positive Ergebnisse beim Bloom-Filter, der bei der LSH-Bucket-Optimierung verwendet wird.</p></td>
-     <td><p>[0,001; 0,1]</p></td>
-     <td><p>Verwenden Sie „ <code translate="no">0.01</code> “, um Speicherverbrauch und Genauigkeit ausgewogen zu halten. Niedrigere Werte (<code translate="no">0.001</code>) reduzieren Fehlalarme, erhöhen jedoch den Speicherbedarf. Höhere Werte (<code translate="no">0.05</code>) sparen Speicherplatz, können jedoch die Genauigkeit verringern.</p></td>
+     <td><p>Falsch-Positiv-Wahrscheinlichkeit für den Bloom-Filter, der bei der LSH-Bucket-Optimierung verwendet wird.</p></td>
+     <td><p>[0,0; 1,0]<p><strong>Standardwert</strong>: <code translate="no">0.01</code></p></td>
+     <td><p>Verwenden Sie „ <code translate="no">0.01</code> “, um eine ausgewogene Balance zwischen Speicherverbrauch und Genauigkeit zu erzielen. Niedrigere Werte (<code translate="no">0.001</code>) reduzieren Fehlalarme, erhöhen jedoch den Speicherbedarf. Höhere Werte (<code translate="no">0.05</code>) sparen Speicherplatz, können jedoch die Genauigkeit verringern.</p></td>
    </tr>
 </table>
 <h3 id="Index-specific-search-params" class="common-anchor-header">Indexspezifische Suchparameter<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
@@ -1457,8 +1469,8 @@ curl --request POST \
    <tr>
      <td><p><code translate="no">refine_k</code></p></td>
      <td><p>Anzahl der Kandidaten, die vor der Jaccard-Verfeinerung abgerufen werden sollen. Nur wirksam, wenn „ <code translate="no">mh_search_with_jaccard</code> “ auf „ <code translate="no">true</code> “ gesetzt ist.</p></td>
-     <td><p>[<em>top_k</em>, <em>top_k &amp;ast; 10</em>]</p></td>
-     <td><p>Stellen Sie den Wert auf das 2- bis 5-fache des gewünschten <em>top_k</em> ein, um ein gutes Gleichgewicht zwischen Recall und Leistung zu erzielen. Höhere Werte verbessern den Recall, erhöhen jedoch den Rechenaufwand.</p></td>
+     <td><p>[1, <em>int_max</em>]<p><strong>Standardwert</strong>: <code translate="no">1</code></p></td>
+     <td><p>Stellen Sie den Wert auf das 2- bis 5-fache des gewünschten <em>„top_k“</em> ein, um ein gutes Gleichgewicht zwischen Recall und Leistung zu erzielen. Höhere Werte verbessern den Recall, erhöhen jedoch den Rechenaufwand.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_batch_search</code></p></td>

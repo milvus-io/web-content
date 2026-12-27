@@ -21,7 +21,7 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Используйте Function Chain для настройки способа объединения, оценки, упорядочивания и отсеивания кандидатов, <a href="/docs/ru/multi-vector-search.md">полученных</a> в <a href="/docs/ru/multi-vector-search.md">результате</a> обычного и <a href="/docs/ru/multi-vector-search.md">гибридного поиска</a>. В данном справочнике описаны структура цепочки, операторы, встроенные выражения, поведение на отдельных этапах, минимальные требования к версии и ограничения совместимости.</p>
+    </button></h1><p>Используйте Function Chain для настройки способа объединения, оценки, упорядочивания и отсеивания кандидатов, полученных в результате поиска и <a href="/docs/ru/multi-vector-search.md">гибридного поиска</a>. В данном справочнике описаны структура цепочки, операторы, встроенные выражения, поведение на отдельных этапах, минимальные требования к версии и ограничения совместимости.</p>
 <p>Полное пошаговое руководство по работе см. в разделе <a href="/docs/ru/get-started-with-function-chain.md">«Начало работы с цепочкой функций</a>». Руководства, ориентированные на конкретные задачи, см. в разделах <a href="/docs/ru/rerank-hybrid-search-with-function-chain.md">«Переранжирование гибридного поиска с помощью цепочки функций</a>», <a href="/docs/ru/rerank-with-xgboost.md">«Переранжирование с помощью XGBoost</a>» и <a href="/docs/ru/choose-between-function-chain-and-rerank-functions.md">«Выбор между цепочкой функций и функциями переранжирования</a>». Модель выполнения в QueryNodes и Proxy см. в разделе <a href="/docs/ru/function-chain-overview.md">«Обзор цепочки функций</a>».</p>
 <h2 id="Version-requirements" class="common-anchor-header">Требования к версии<button data-href="#Version-requirements" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -47,6 +47,7 @@ beta: Milvus 3.0.0+
 <tr><td style="text-align:left">Обычный поиск <code translate="no">L0_RERANK</code> и <code translate="no">L2_RERANK</code>, включая <code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">Milvus v3.0.0</td></tr>
 <tr><td style="text-align:left"><code translate="no">L1_RERANK</code> stage</td><td style="text-align:left">Milvus v3.0.1</td></tr>
 <tr><td style="text-align:left">Гибридный поиск <code translate="no">merge</code> на верхнем уровне <code translate="no">L2_RERANK</code> и для каждого подпоиска <code translate="no">L0_RERANK</code> / <code translate="no">L1_RERANK</code></td><td style="text-align:left">Milvus v3.0.3</td></tr>
+<tr><td style="text-align:left">Пути динамических полей (<code translate="no">$meta[...]</code>) в качестве входных данных выражений</td><td style="text-align:left">Milvus v3.0.3</td></tr>
 </tbody>
 </table>
 <h2 id="Anatomy-of-a-function-chain" class="common-anchor-header">Структура цепочки функций<button data-href="#Anatomy-of-a-function-chain" class="anchor-icon" translate="no">
@@ -121,7 +122,7 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Используйте ` <code translate="no">merge(strategy, *, weights=None, norm_score=None, k=None)</code> ` в качестве <strong>первого и единственного</strong> оператора слияния в цепочке верхнего уровня <code translate="no">L2_RERANK</code> для <a href="/docs/ru/multi-vector-search.md">гибридного поиска</a>. ` <code translate="no">merge</code> ` объединяет наборы кандидатов из всех подпоисков <code translate="no">AnnSearchRequest</code>, удаляет дубликаты совпадений по идентичности кандидатов, вычисляет начальное объединенное значение <code translate="no">$score</code> и передает один унифицированный набор кандидатов последующим операторам <code translate="no">map</code>, <code translate="no">sort</code> и <code translate="no">limit</code>.</p>
+    </button></h3><p>Используйте ` <code translate="no">merge(strategy, *, weights=None, norm_score=None, k=None)</code> ` в качестве <strong>первого и единственного</strong> оператора слияния в цепочке верхнего уровня <code translate="no">L2_RERANK</code> для <a href="/docs/ru/multi-vector-search.md">гибридного поиска</a>. ` <code translate="no">merge</code> ` объединяет наборы кандидатов из всех подпоисков <code translate="no">AnnSearchRequest</code>, удаляет дубликаты совпадений по идентификатору кандидата, вычисляет начальное объединенное значение <code translate="no">$score</code> и передает один унифицированный набор кандидатов последующим операторам <code translate="no">map</code>, <code translate="no">sort</code> и <code translate="no">limit</code>.</p>
 <p>Приведённый ниже фрагмент кода демонстрирует гибридную цепочку L2 верхнего уровня, начинающуюся с <code translate="no">merge</code>, наряду с опциональной цепочкой <code translate="no">L0_RERANK</code> для каждого подпоиска на <code translate="no">AnnSearchRequest</code>:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> AnnSearchRequest, FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
@@ -153,11 +154,11 @@ results = client.hybrid_search(
 <tr><th style="text-align:left">Стратегия</th><th style="text-align:left">Допустимые параметры</th><th style="text-align:left">Поведение</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">&quot;rrf&quot;</code></td><td style="text-align:left"><code translate="no">k</code> (по умолчанию <code translate="no">60</code>, конечный в <code translate="no">(0, 16384)</code>), опциональный <code translate="no">weights</code> (одно число с плавающей запятой в <code translate="no">[0, 1]</code> на каждый подпоиск)</td><td style="text-align:left">Взаимное объединение рангов между подпоисками. Отклоняет <code translate="no">norm_score</code>.</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">Обязательно <code translate="no">weights</code> (одно число с плавающей запятой в <code translate="no">[0, 1]</code> на каждый подискат), опционально <code translate="no">norm_score</code> (по умолчанию <code translate="no">True</code> в PyMilvus; <code translate="no">false</code> на сервере, если не указано)</td><td style="text-align:left">Взвешенная линейная комбинация оценок подуровней поиска. Отбрасывает <code translate="no">k</code>.</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;max&quot;</code></td><td style="text-align:left">Опциональный параметр <code translate="no">norm_score</code> (по умолчанию в PyMilvus — <code translate="no">True</code>; на сервере — <code translate="no">false</code>, если не указан)</td><td style="text-align:left">Сохраняет максимальный балл среди всех подпоисковых запросов. Отбрасывает значения <code translate="no">weights</code> и <code translate="no">k</code>.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;rrf&quot;</code></td><td style="text-align:left"><code translate="no">k</code> (по умолчанию <code translate="no">60</code>, конечная в <code translate="no">(0, 16384)</code>), опциональная <code translate="no">weights</code> (одно число с плавающей запятой в <code translate="no">[0, 1]</code> на каждый подискат)</td><td style="text-align:left">Взаимное объединение рангов между подпоисками. Отклоняет <code translate="no">norm_score</code>.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">Обязательно <code translate="no">weights</code> (одно число с плавающей запятой в <code translate="no">[0, 1]</code> на каждый подиска), опционально <code translate="no">norm_score</code> (по умолчанию <code translate="no">True</code> в PyMilvus; <code translate="no">false</code> на сервере, если не указано)</td><td style="text-align:left">Взвешенная линейная комбинация оценок подуровней поиска. Отбрасывает <code translate="no">k</code>.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;max&quot;</code></td><td style="text-align:left">Опциональный параметр <code translate="no">norm_score</code> (по умолчанию в PyMilvus — <code translate="no">True</code>; на сервере — <code translate="no">false</code>, если не указан)</td><td style="text-align:left">Сохраняет максимальный балл среди всех подпоисков. Отбраковывает <code translate="no">weights</code> и <code translate="no">k</code>.</td></tr>
 <tr><td style="text-align:left"><code translate="no">&quot;sum&quot;</code></td><td style="text-align:left">Необязательный параметр <code translate="no">norm_score</code> (по умолчанию в PyMilvus — <code translate="no">True</code>; на сервере — <code translate="no">false</code>, если не указан)</td><td style="text-align:left">Суммирует оценки по всем подзапросам. Отклоняет значения <code translate="no">weights</code> и <code translate="no">k</code>.</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;avg&quot;</code></td><td style="text-align:left">Необязательный параметр <code translate="no">norm_score</code> (по умолчанию в PyMilvus — <code translate="no">True</code>; на сервере — <code translate="no">false</code>, если не указан)</td><td style="text-align:left">Усредняет оценки по всем подзапросам, соответствующим кандидату. Отклоняет <code translate="no">weights</code> и <code translate="no">k</code>.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;avg&quot;</code></td><td style="text-align:left">Необязательный параметр <code translate="no">norm_score</code> (по умолчанию в PyMilvus — <code translate="no">True</code>; на сервере — <code translate="no">false</code>, если не указан)</td><td style="text-align:left">Усредняет оценки по всем подзапросам, которые соответствовали кандидату. Отклоняет <code translate="no">weights</code> и <code translate="no">k</code>.</td></tr>
 </tbody>
 </table>
 <p>Ограничения для <code translate="no">merge</code>:</p>
@@ -269,7 +270,7 @@ article_chain.<span class="hljs-built_in">map</span>(
 </thead>
 <tbody>
 <tr><td style="text-align:left"><code translate="no">limit</code></td><td style="text-align:left">Максимальное количество кандидатов, которые будут сохранены после <code translate="no">offset</code>. Должно быть положительным целым числом.</td></tr>
-<tr><td style="text-align:left"><code translate="no">offset</code></td><td style="text-align:left">Количество ведущих кандидатов, которые следует пропустить перед сохранением результатов. Должно быть неотрицательным целым числом. По умолчанию установлено значение <code translate="no">0</code>.</td></tr>
+<tr><td style="text-align:left"><code translate="no">offset</code></td><td style="text-align:left">Количество ведущих кандидатов, которые следует пропустить перед сохранением результатов. Должно быть неотрицательным целым числом. По умолчанию — <code translate="no">0</code>.</td></tr>
 </tbody>
 </table>
 <p>При выборе кандидатов с наивысшим рейтингом сначала выполняется операция « <code translate="no">sort</code> », а затем — « <code translate="no">limit</code> ». Операция « <code translate="no">limit</code> » является верхней границей: если после выполнения операции « <code translate="no">offset</code> » остается меньше кандидатов, Milvus сохраняет только доступные и не извлекает дополнительные сущности.</p>
@@ -288,14 +289,56 @@ article_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Передавайте выражения в <code translate="no">map(output, expr)</code> и обращайтесь к полям ввода коллекций, системным полям (<code translate="no">$id</code>, <code translate="no">$score</code>) или ранее заданным промежуточным переменным с помощью <code translate="no">col(...)</code>.</p>
-<p>Сводная таблица встроенных выражений:</p>
+    </button></h2><p>Передавайте выражения в <code translate="no">map(output, expr)</code> и обращайтесь к полям ввода коллекций, системным полям (<code translate="no">$id</code>, <code translate="no">$score</code>) или ранее заданным промежуточным переменным через <code translate="no">col(...)</code>.</p>
+<h3 id="JSON-and-dynamic-field-inputs" class="common-anchor-header">Ввод данных в формате JSON и динамических полей<button data-href="#JSON-and-dynamic-field-inputs" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Входом выражения также может быть путь в скобках, который считывает значение, вложенное внутри поля JSON или <a href="/docs/ru/enable-dynamic-field.md">динамического поля</a>, с использованием того же синтаксиса идентификаторов, что и в выражениях фильтра:</p>
+<pre><code translate="no" class="language-python">col(<span class="hljs-string">&#x27;metadata[&quot;price&quot;]&#x27;</span>)             <span class="hljs-comment"># Path inside a JSON field named metadata</span>
+col(<span class="hljs-string">&#x27;$meta[&quot;ctr&quot;]&#x27;</span>)                  <span class="hljs-comment"># Path inside the dynamic field</span>
+col(<span class="hljs-string">&#x27;metadata[&quot;product&quot;][&quot;price&quot;]&#x27;</span>)  <span class="hljs-comment"># Multi-level path</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Milvus разрешает имя ввода в следующем порядке: точное имя поля схемы разрешается как это поле; ссылка в скобках, префикс которой является полем JSON, разрешается как путь внутри этого поля; а ссылка <code translate="no">$meta[...]</code> разрешается как путь внутри динамического поля. Все остальное отклоняется.</p>
+<table>
+<thead>
+<tr><th style="text-align:left">Ссылка на входные данные</th><th style="text-align:left">Разрешение</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align:left"><code translate="no">col(&quot;ts&quot;)</code> — простое имя, совпадающее с полем схемы</td><td style="text-align:left">Поле коллекции.</td></tr>
+<tr><td style="text-align:left"><code translate="no">col('metadata[&quot;price&quot;]')</code> — префикс является полем JSON</td><td style="text-align:left">Путь внутри этого поля JSON.</td></tr>
+<tr><td style="text-align:left"><code translate="no">col('$meta[&quot;ctr&quot;]')</code></td><td style="text-align:left">Путь внутри динамического поля.</td></tr>
+<tr><td style="text-align:left"><code translate="no">col(&quot;ctr&quot;)</code> — простое имя, не совпадающее ни с одним полем схемы</td><td style="text-align:left"><strong>Отклонено.</strong> При вводе данных в динамические поля необходимо использовать явный синтаксис <code translate="no">$meta[...]</code>.</td></tr>
+<tr><td style="text-align:left"><code translate="no">col(&quot;metadata&quot;)</code> или <code translate="no">col(&quot;$meta&quot;)</code> — весь корень JSON</td><td style="text-align:left"><strong>Отклонено.</strong> Вместо этого укажите путь.</td></tr>
+</tbody>
+</table>
+<p>Дополнительные правила:</p>
+<ul>
+<li>Корни JSON и пути JSON нельзя использовать в качестве выходов типа « <code translate="no">map</code> »; запись допускается только для именованных выходов и выходов типа « <code translate="no">$score</code> ».</li>
+<li>Входные данные JSON-path требуют явного указания типа данных. Поддерживаются следующие подсказки: <code translate="no">BOOL</code>, <code translate="no">INT64</code>, <code translate="no">DOUBLE</code> и <code translate="no">VARCHAR</code>; при этом подсказка должна соответствовать типу сохраненного значения JSON (<code translate="no">JSON</code> сам по себе отклоняется). Входные данные в виде простых полей принимают необязательную подсказку, которая должна быть совместима с типом данных поля.</li>
+</ul>
+<p>Подсказки о типе данных предоставляются для каждого оператора <code translate="no">map</code> через параметр <code translate="no">$input_data_types</code> оператора: массив значений перечисления типов данных, по одному для каждого входа выражения в порядке ввода, длина которого должна равняться количеству входов оператора.</p>
+<div class="alert note">
+<p><strong>Поддержка SDK</strong>: начиная с версий SDK, выпускаемых вместе с Milvus v3.0.8 (pymilvus 3.0.5, Java SDK 3.0.15, Node.js SDK 3.0.12), ни один из SDK не предоставляет специального параметра type-hint — конструкторы pymilvus <code translate="no">map()</code> и <code translate="no">fn.*</code> не передают <code translate="no">$input_data_types</code>, поэтому входные данные JSON-path и dynamic-path пока не доступны через публичные API pymilvus. Пока ваш SDK не предоставит параметр hint, вместо этого используйте в выражениях ссылки на простые поля схемы.</p>
+</div>
+<p>Краткий обзор встроенных выражений:</p>
 <table>
 <thead>
 <tr><th style="text-align:left">Выражение</th><th style="text-align:left">Поддерживаемые этапы</th><th style="text-align:left">Поля ввода</th><th style="text-align:left">Тип вывода</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">fn.decay(...)</code></td><td style="text-align:left">L0, L1, L2</td><td style="text-align:left">1 числовое поле или поле типа « <code translate="no">TIMESTAMPTZ</code> »</td><td style="text-align:left"><code translate="no">FLOAT</code> в <code translate="no">[0, 1]</code></td></tr>
+<tr><td style="text-align:left"><code translate="no">fn.decay(...)</code></td><td style="text-align:left">L0, L1, L2</td><td style="text-align:left">1 числовое или поле типа « <code translate="no">TIMESTAMPTZ</code> »</td><td style="text-align:left"><code translate="no">FLOAT</code> в <code translate="no">[0, 1]</code></td></tr>
 <tr><td style="text-align:left"><code translate="no">fn.num_combine(...)</code></td><td style="text-align:left">L0, L1, L2</td><td style="text-align:left">2 или более числовых полей</td><td style="text-align:left"><code translate="no">FLOAT</code></td></tr>
 <tr><td style="text-align:left"><code translate="no">fn.round_decimal(...)</code></td><td style="text-align:left">L0, L1, L2</td><td style="text-align:left">1 поле типа « <code translate="no">FLOAT</code> »</td><td style="text-align:left"><code translate="no">FLOAT</code></td></tr>
 <tr><td style="text-align:left"><code translate="no">fn.rerank_model(...)</code></td><td style="text-align:left">только L2</td><td style="text-align:left">1 поле типа « <code translate="no">VARCHAR</code> »</td><td style="text-align:left"><code translate="no">FLOAT</code></td></tr>
@@ -317,7 +360,7 @@ article_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">fn.decay(value, *, function, origin, scale, offset=0, decay=0.5)</code> преобразует расстояние от опорной точки в показатель затухания « <code translate="no">FLOAT</code> » в « <code translate="no">[0, 1]</code> ».</p>
+    </button></h3><p><code translate="no">fn.decay(value, *, function, origin, scale, offset=0, decay=0.5)</code> преобразует расстояние от опорной точки в оценку затухания « <code translate="no">FLOAT</code> » в « <code translate="no">[0, 1]</code> ».</p>
 <pre><code translate="no" class="language-python">fn.decay(
     col(<span class="hljs-string">&quot;published_at&quot;</span>),
     function=<span class="hljs-string">&quot;exp&quot;</span>,
@@ -336,7 +379,7 @@ article_chain.<span class="hljs-built_in">map</span>(
 <tr><td style="text-align:left"><code translate="no">function</code></td><td style="text-align:left">Да</td><td style="text-align:left">Кривая затухания: <code translate="no">&quot;gauss&quot;</code>, <code translate="no">&quot;exp&quot;</code> или <code translate="no">&quot;linear&quot;</code>.</td></tr>
 <tr><td style="text-align:left"><code translate="no">origin</code></td><td style="text-align:left">Да</td><td style="text-align:left">Опорная точка, в которой показатель затухания равен <code translate="no">1.0</code>. Необходимо использовать те же единицы измерения, что и для <code translate="no">value</code>.</td></tr>
 <tr><td style="text-align:left"><code translate="no">scale</code></td><td style="text-align:left">Да</td><td style="text-align:left">Расстояние от <code translate="no">origin</code> (за пределами <code translate="no">offset</code>), где показатель достигает <code translate="no">decay</code>. Должно быть <code translate="no">&gt; 0</code>.</td></tr>
-<tr><td style="text-align:left"><code translate="no">offset</code></td><td style="text-align:left">Нет</td><td style="text-align:left">Расстояние плато с нулевым затуханием вокруг <code translate="no">origin</code>. Должно быть <code translate="no">&gt;= 0</code>. По умолчанию принимается значение <code translate="no">0</code>.</td></tr>
+<tr><td style="text-align:left"><code translate="no">offset</code></td><td style="text-align:left">Нет</td><td style="text-align:left">Расстояние плато с нулевым затуханием вокруг <code translate="no">origin</code>. Должно быть <code translate="no">&gt;= 0</code>. По умолчанию установлено значение <code translate="no">0</code>.</td></tr>
 <tr><td style="text-align:left"><code translate="no">decay</code></td><td style="text-align:left">Нет</td><td style="text-align:left">Целевое значение на расстоянии <code translate="no">origin ± (offset + scale)</code>. Должно удовлетворять условию <code translate="no">0.001 &lt;= decay &lt;= 0.999</code>. По умолчанию: <code translate="no">0.5</code>.</td></tr>
 </tbody>
 </table>
@@ -380,7 +423,7 @@ article_chain.<span class="hljs-built_in">map</span>(
 <tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">Умножает каждое входное значение на соответствующий вес в режиме « <code translate="no">weights</code> » и суммирует произведения.</td></tr>
 </tbody>
 </table>
-<p><code translate="no">weights</code> Требуется при использовании режима « <code translate="no">mode=&quot;weighted&quot;</code> » (с одним числовым весом на каждое входное значение в соответствующем порядке) и отклоняется для всех остальных режимов. Веса выражают относительную важность без нормализации диапазонов входных значений — см. раздел <a href="/docs/ru/metric.md">«Типы метрик»</a> для семантики оценки расстояния и сходства.</p>
+<p><code translate="no">weights</code> требуется при использовании режима « <code translate="no">mode=&quot;weighted&quot;</code> » (с одним числовым весом на каждое входное значение в соответствующем порядке) и отклоняется для всех остальных режимов. Веса выражают относительную важность без нормализации диапазонов входных значений — см. раздел <a href="/docs/ru/metric.md">«Типы метрик»</a> для семантики оценки расстояния и сходства.</p>
 <h3 id="fnrounddecimal" class="common-anchor-header"><code translate="no">fn.round_decimal</code><button data-href="#fnrounddecimal" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -396,14 +439,14 @@ article_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">fn.round_decimal(value, *, decimal)</code> Округляет поле ввода типа « <code translate="no">FLOAT</code> » (32-разрядное число с плавающей запятой) до <code translate="no">decimal</code> десятичных знаков и выводит значение типа « <code translate="no">FLOAT</code> ». Не принимаются входы типа « <code translate="no">DOUBLE</code> » и целые числа. Значения NULL остаются NULL.</p>
+    </button></h3><p><code translate="no">fn.round_decimal(value, *, decimal)</code> Округляет поле ввода типа « <code translate="no">FLOAT</code> » (32-битное число с плавающей запятой) до <code translate="no">decimal</code> десятичных знаков и выводит значение типа « <code translate="no">FLOAT</code> ». Не принимаются входы типа « <code translate="no">DOUBLE</code> » и целые числа. Значения NULL остаются NULL.</p>
 <pre><code translate="no" class="language-python">rounding_chain = FunctionChain(FunctionChainStage.L2_RERANK, name=<span class="hljs-string">&quot;rounded_scores&quot;</span>)
 rounding_chain.<span class="hljs-built_in">map</span>(
     output=<span class="hljs-string">&quot;$score&quot;</span>,
 <span class="highlighted-wrapper-line">    expr=fn.round_decimal(col(<span class="hljs-string">&quot;$score&quot;</span>), decimal=<span class="hljs-number">3</span>),</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">decimal</code> Должно быть целым числом в диапазоне от <code translate="no">0</code> до <code translate="no">6</code>. Округление изменяет само числовое значение оценки; если в результате округления возникают равные оценки, передайте <code translate="no">tie_break_col</code> в последующий <code translate="no">sort</code>.</p>
+<p><code translate="no">decimal</code> Должно быть целым числом от <code translate="no">0</code> до <code translate="no">6</code>. Округление изменяет само числовое значение оценки; если в результате округления возникают равные оценки, передайте <code translate="no">tie_break_col</code> в последующий <code translate="no">sort</code>.</p>
 <h3 id="fnrerankmodel" class="common-anchor-header"><code translate="no">fn.rerank_model</code><button data-href="#fnrerankmodel" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -438,7 +481,7 @@ rounding_chain.<span class="hljs-built_in">map</span>(
 <button class="copy-code-btn"></button></code></pre>
 <table>
 <thead>
-<tr><th style="text-align:left">Параметр</th><th style="text-align:left">Обязательные</th><th style="text-align:left">Ограничения и поведение</th></tr>
+<tr><th style="text-align:left">Параметр</th><th style="text-align:left">Обязательный</th><th style="text-align:left">Ограничения и поведение</th></tr>
 </thead>
 <tbody>
 <tr><td style="text-align:left"><code translate="no">value</code></td><td style="text-align:left">Да</td><td style="text-align:left"><code translate="no">col(...)</code> ссылка на одно текстовое поле <code translate="no">VARCHAR</code>.</td></tr>
@@ -498,7 +541,7 @@ rounding_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Заявленный этап определяет, какие операторы и выражения допускаются, какую область кандидатов видит цепочка и применяет ли Milvus автоматические конечные операции. Концептуальные рекомендации по выбору между L0, L1 и L2 см. в разделе <a href="/docs/ru/function-chain-overview.md">«Обзор цепочки функций</a>».</p>
+    </button></h2><p>Объявленный этап определяет, какие операторы и выражения допускаются, какую область кандидатов видит цепочка и применяет ли Milvus автоматические конечные операции. Концептуальные рекомендации по выбору между L0, L1 и L2 см. в разделе <a href="/docs/ru/function-chain-overview.md">«Обзор цепочки функций</a>».</p>
 <h3 id="Stage-capability-matrix" class="common-anchor-header">Матрица возможностей этапов<button data-href="#Stage-capability-matrix" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -514,7 +557,7 @@ rounding_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Все три этапа поддерживают <code translate="no">fn.decay(...)</code>, <code translate="no">fn.num_combine(...)</code> и <code translate="no">fn.round_decimal(...)</code>. В матрице перечислены доступные операторы и выражения для конкретных этапов:</p>
+    </button></h3><p>Все три этапа поддерживают <code translate="no">fn.decay(...)</code>, <code translate="no">fn.num_combine(...)</code> и <code translate="no">fn.round_decimal(...)</code>. В матрице перечислены доступные операторы и выражения для каждого этапа:</p>
 <table>
 <thead>
 <tr><th style="text-align:left">Тип поиска</th><th style="text-align:left">Этап</th><th style="text-align:left">Поддерживаемые операторы</th><th style="text-align:left">Выражения, специфичные для этапа</th><th style="text-align:left">Упорядочивание и пагинация после формирования цепочки</th></tr>
@@ -544,8 +587,8 @@ rounding_chain.<span class="hljs-built_in">map</span>(
         ></path>
       </svg>
     </button></h3><ul>
-<li><strong>L0 (<code translate="no">L0_RERANK</code>)</strong>: Выполняется для каждого сегмента внутри каждого QueryNode перед локальной редукцией сегмента. Поскольку Milvus после L0 автоматически сортирует кандидаты каждого сегмента по <code translate="no">$score</code> в порядке убывания (при равенстве — по <code translate="no">$id</code> в порядке возрастания), перезапись <code translate="no">$score</code> изменяет, какие кандидаты остаются после редукции сегмента. <code translate="no">sort</code> и <code translate="no">limit</code> отбрасываются на этапе L0.</li>
-<li><strong>L1 (<code translate="no">L1_RERANK</code>)</strong>: Выполняется на каждом QueryNode после локальной редукции сегментов и перед возвратом кандидатов вверх по потоку. Определённые пользователем <code translate="no">sort</code> и <code translate="no">limit</code> выполняются локально на этом QueryNode — кандидаты, удалённые L1 <code translate="no">limit</code>, не могут достичь редукции выше по потоку или L2 — после чего Milvus нормализует оставшиеся кандидаты по <code translate="no">$score</code> в порядке убывания, <code translate="no">$id</code> в порядке возрастания, прежде чем вернуть их выше по потоку.</li>
+<li><strong>L0 (<code translate="no">L0_RERANK</code>)</strong>: Выполняется для каждого сегмента внутри каждого QueryNode перед локальной редукцией сегмента. Поскольку Milvus после этапа L0 автоматически сортирует кандидаты каждого сегмента по <code translate="no">$score</code> в порядке убывания (при равенстве — по <code translate="no">$id</code> в порядке возрастания), перезапись <code translate="no">$score</code> изменяет то, какие кандидаты остаются после редукции сегмента. <code translate="no">sort</code> и <code translate="no">limit</code> отбрасываются на этапе L0.</li>
+<li><strong>L1 (<code translate="no">L1_RERANK</code>)</strong>: Выполняется на каждом QueryNode после локальной редукции сегментов и перед возвратом кандидатов вверх по потоку. Определённые пользователем <code translate="no">sort</code> и <code translate="no">limit</code> выполняются локально на этом QueryNode — кандидаты, удалённые L1 <code translate="no">limit</code>, не могут достичь редукции выше по потоку или L2 — и затем Milvus нормализует оставшиеся кандидаты по <code translate="no">$score</code> в порядке убывания, <code translate="no">$id</code> в порядке возрастания перед их возвратом вверх по потоку.</li>
 <li><strong>L2 (<code translate="no">L2_RERANK</code>)</strong>: Выполняется в Proxy после меж-QueryNode редукции (и после <code translate="no">merge</code> в гибридном поиске). В обычном поиске Milvus не добавляет неявные <code translate="no">sort</code> или <code translate="no">limit</code>; добавьте явные <code translate="no">sort</code> после перезаписи <code translate="no">$score</code>, чтобы переписанный балл определял порядок ответов.</li>
 </ul>
 <p>Промежуточные переменные имеют область действия, строго ограниченную цепочкой, в которой они были созданы. Они не переносятся между этапами (<code translate="no">L0 → L1 → L2</code>), между гибридными подпоисками или из подпоисков в гибридную цепочку L2 верхнего уровня.</p>
@@ -564,20 +607,20 @@ rounding_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>При сочетании «Цепочки функций» с другими функциями поиска ознакомьтесь со следующими правилами на уровне запросов:</p>
+    </button></h2><p>При сочетании Function Chain с другими функциями поиска ознакомьтесь со следующими правилами на уровне запросов:</p>
 <table>
 <thead>
 <tr><th style="text-align:left">Функция или настройка</th><th style="text-align:left">Совместимость с «Цепочкой функций»</th></tr>
 </thead>
 <tbody>
 <tr><td style="text-align:left">Устаревшая цепочка <code translate="no">ranker</code> / <code translate="no">function_score</code> (обычный поиск)</td><td style="text-align:left"><strong>Несовместимо.</strong> Обычный поиск отклоняет запросы, которые проходят как проверку « <code translate="no">function_chains</code> », так и проверку « <code translate="no">ranker</code> » (<code translate="no">function_score</code>).</td></tr>
-<tr><td style="text-align:left">Устаревшие <code translate="no">ranker</code> / <code translate="no">function_score</code> (гибридный поиск)</td><td style="text-align:left"><strong>Взаимоисключаются на верхнем уровне. Цепочки</strong> <code translate="no">function_chains</code> верхнего уровня нельзя комбинировать с устаревшими цепочками <code translate="no">ranker</code> или <code translate="no">function_score</code>. Цепочки L0/L1 для отдельных подпоисков могут сосуществовать с устаревшими цепочками верхнего уровня <code translate="no">ranker</code> или цепочками верхнего уровня L2 <code translate="no">function_chains</code>, но не с цепочками верхнего уровня <code translate="no">function_score</code>.</td></tr>
+<tr><td style="text-align:left">Устаревшие <code translate="no">ranker</code> / <code translate="no">function_score</code> (гибридный поиск)</td><td style="text-align:left"><strong>Взаимоисключающиеся на верхнем уровне.</strong> Цепочки верхнего уровня <code translate="no">function_chains</code> не могут сочетаться с устаревшими цепочками <code translate="no">ranker</code> или <code translate="no">function_score</code>. Цепочки L0/L1 для отдельных подпоисков могут сосуществовать с устаревшими цепочками верхнего уровня <code translate="no">ranker</code> или цепочками верхнего уровня L2 <code translate="no">function_chains</code>, но не с цепочками верхнего уровня <code translate="no">function_score</code>.</td></tr>
 <tr><td style="text-align:left"><a href="/docs/ru/with-iterators.md">Итераторы поиска</a></td><td style="text-align:left"><strong>Несовместимо.</strong> Цепочка функций не может использоваться с итераторами поиска (<code translate="no">SearchIteratorV2</code>).</td></tr>
 <tr><td style="text-align:left"><code translate="no">order_by</code></td><td style="text-align:left"><strong>Несовместимо.</strong> В запросах нельзя одновременно указывать <code translate="no">order_by</code> и <code translate="no">function_chains</code>.</td></tr>
 <tr><td style="text-align:left"><a href="/docs/ru/search-aggregation.md">Агрегация поиска</a></td><td style="text-align:left"><strong>L1 несовместимо.</strong> Цепочки <code translate="no">L1_RERANK</code> нельзя использовать с <code translate="no">search_aggregation</code>.</td></tr>
 <tr><td style="text-align:left"><a href="/docs/ru/grouping-search.md">Групповой поиск</a> (<code translate="no">group_by_field</code>)</td><td style="text-align:left"><strong>Поддерживается.</strong> При обычном поиске цепочки L1 и L2 принимают <code translate="no">group_by_field</code>. При гибридном поиске <code translate="no">group_by_field</code> на уровне запроса выполняется в каждом подпоиске, в то время как цепочка L2 верхнего уровня отвечает за окончательную сортировку и формирование результатов после <code translate="no">merge</code>.</td></tr>
 <tr><td style="text-align:left"><code translate="no">output_fields</code></td><td style="text-align:left"><strong>Независимо.</strong> Milvus автоматически извлекает поля коллекции, на которые ссылается цепочка, не добавляя их в ответ; в каждой возвращаемой сущности отображаются только поля, перечисленные в <code translate="no">output_fields</code>. См. <a href="/docs/ru/function-chain-overview.md">«Обзор цепочек функций</a> » для ознакомления с потоком проекции «вход-выход».</td></tr>
-<tr><td style="text-align:left">Системные поля</td><td style="text-align:left"><code translate="no">$id</code> доступен только для чтения; <code translate="no">$score</code> доступен как для чтения, так и для записи. Запись любого другого системного имени с префиксом <code translate="no">$</code> отклоняется.</td></tr>
+<tr><td style="text-align:left">Системные поля</td><td style="text-align:left"><code translate="no">$id</code> доступна только для чтения; <code translate="no">$score</code> доступна как для чтения, так и для записи. Запись любого другого системного имени с префиксом <code translate="no">$</code> отклоняется.</td></tr>
 <tr><td style="text-align:left">Кардинальность этапов</td><td style="text-align:left">Не более одной цепочки на каждый этап в запросе; дубликаты этапов и пустые цепочки (операторы с нулевым аргументом) отклоняются.</td></tr>
 </tbody>
 </table>

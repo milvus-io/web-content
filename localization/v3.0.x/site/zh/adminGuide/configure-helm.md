@@ -226,7 +226,7 @@ title: 使用 Helm Charts 配置 Milvus
 </tbody>
 </table>
 </div>
-<p>有关其他专门针对 Kubernetes 安装的参数，请参阅<a href="https://github.com/milvus-io/milvus-helm/tree/master/charts/milvus#configuration">Milvus Helm 图表配置</a>。</p>
+<p>有关其他专门针对 Kubernetes 安装的参数，请参阅<a href="https://github.com/zilliztech/milvus-helm/tree/master/charts/milvus#configuration">Milvus Helm 图表配置</a>。</p>
 <h3 id="Start-Milvus" class="common-anchor-header">启动 Milvus<button data-href="#Start-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -245,6 +245,258 @@ title: 使用 Helm Charts 配置 Milvus
     </button></h3><p>完成配置文件的修改后，即可使用该文件启动 Milvus。</p>
 <pre><code translate="no"><span class="hljs-meta prompt_">$ </span><span class="language-bash">helm upgrade my-release milvus/milvus -f values.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
+<h2 id="Configure-multiple-Deployments-and-strict-resource-group-isolation" class="common-anchor-header">配置多个 Deployment 并实现严格的资源组隔离<button data-href="#Configure-multiple-Deployments-and-strict-resource-group-isolation" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><div class="alert note">
+<p>部署组需要使用 Milvus Helm 图表<code translate="no">5.0.36</code> 或更高版本（来自<a href="https://github.com/zilliztech/milvus-helm/tree/master/charts/milvus">zilliztech/milvus-helm</a>）。较早版本的图表会默认忽略 `<code translate="no">groups</code> ` 字段，并为每个组件生成单个部署。</p>
+</div>
+<p>Milvus Helm 图表可将选定的 Milvus 组件拆分为多个 Kubernetes Deployment。当您希望将不同的 Pod 部署在不同的可用区 (AZ) 中、为每个 Deployment 附加不同的 Kubernetes 标签，或者将 QueryNode 和 StreamingNode Pod 分配给静态的 Milvus 资源组时，此功能非常有用。</p>
+<p>以下组件支持多个部署组：</p>
+<ul>
+<li><code translate="no">proxy.groups</code></li>
+<li><code translate="no">dataNode.groups</code></li>
+<li><code translate="no">queryNode.groups</code></li>
+<li><code translate="no">streamingNode.groups</code></li>
+</ul>
+<p><code translate="no">groups</code> 列表中的每一项都会生成一个Deployment。<code translate="no">mixCoordinator</code> 始终生成单个Deployment，但您仍可为该Deployment配置<code translate="no">mixCoordinator.labels</code> 、<code translate="no">mixCoordinator.extraEnv</code> 、<code translate="no">mixCoordinator.nodeSelector</code> 、<code translate="no">mixCoordinator.affinity</code> 、<code translate="no">mixCoordinator.tolerations</code> 和<code translate="no">mixCoordinator.topologySpreadConstraints</code> 。</p>
+<p>如果某个组件的<code translate="no">groups</code> 列表为空，Helm 将保持原有行为，并为该组件渲染一个 Deployment。 出于兼容性考虑，仍支持旧版<code translate="no">replicaResourceGroups</code> 设置，但请勿在同一发布中将其与<code translate="no">queryNode.groups</code> 或<code translate="no">streamingNode.groups</code> 混合使用。<code translate="no">replicaResourceGroups</code> 会渲染针对特定资源组的QueryNode和StreamingNode部署，并将集群级别的负载设置写入生成的Milvus配置中；而<code translate="no">groups</code> 则将Milvus负载计划的控制权交由您自行管理。</p>
+<p>部署组中常用的字段包括：</p>
+<pre><code translate="no" class="language-yaml"><span class="hljs-attr">name:</span> <span class="hljs-string">az1</span>
+<span class="hljs-attr">replicas:</span> <span class="hljs-number">2</span>
+<span class="hljs-attr">labels:</span> {}
+<span class="hljs-attr">annotations:</span> {}
+<span class="hljs-attr">extraEnv:</span> []
+<span class="hljs-attr">nodeSelector:</span> {}
+<span class="hljs-attr">affinity:</span> {}
+<span class="hljs-attr">tolerations:</span> []
+<span class="hljs-attr">topologySpreadConstraints:</span> []
+<button class="copy-code-btn"></button></code></pre>
+<p><code translate="no">labels</code> Kubernetes Deployment 和 pod-template 标签。这些标签本身不会分配 Milvus 资源组。若要将 QueryNode 或 StreamingNode 分配到 Milvus 资源组，请通过<code translate="no">extraEnv</code> 设置<code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> 环境变量。</p>
+<h3 id="Split-Deployments-by-AZ" class="common-anchor-header">按可用区（AZ）拆分部署<button data-href="#Split-Deployments-by-AZ" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>以下示例将 Proxy 和 DataNode 分布在两个可用区（AZ）中。通过组级别的<code translate="no">replicas</code> 字段，可以使每个可用区拥有不同数量的 Pod。</p>
+<pre><code translate="no" class="language-yaml"><span class="hljs-attr">proxy:</span>
+  <span class="hljs-attr">groups:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">az1</span>
+      <span class="hljs-attr">replicas:</span> <span class="hljs-number">2</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">topology.milvus.io/az:</span> <span class="hljs-string">az1</span>
+      <span class="hljs-attr">nodeSelector:</span>
+        <span class="hljs-attr">topology.kubernetes.io/zone:</span> <span class="hljs-string">us-east-1a</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">az2</span>
+      <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">topology.milvus.io/az:</span> <span class="hljs-string">az2</span>
+      <span class="hljs-attr">nodeSelector:</span>
+        <span class="hljs-attr">topology.kubernetes.io/zone:</span> <span class="hljs-string">us-east-1b</span>
+
+<span class="hljs-attr">dataNode:</span>
+  <span class="hljs-attr">groups:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">az1</span>
+      <span class="hljs-attr">replicas:</span> <span class="hljs-number">2</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">topology.milvus.io/az:</span> <span class="hljs-string">az1</span>
+      <span class="hljs-attr">nodeSelector:</span>
+        <span class="hljs-attr">topology.kubernetes.io/zone:</span> <span class="hljs-string">us-east-1a</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">az2</span>
+      <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">topology.milvus.io/az:</span> <span class="hljs-string">az2</span>
+      <span class="hljs-attr">nodeSelector:</span>
+        <span class="hljs-attr">topology.kubernetes.io/zone:</span> <span class="hljs-string">us-east-1b</span>
+<button class="copy-code-btn"></button></code></pre>
+<h3 id="Split-QueryNode-and-StreamingNode-by-resource-group" class="common-anchor-header">按资源组拆分 QueryNode 和 StreamingNode<button data-href="#Split-QueryNode-and-StreamingNode-by-resource-group" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>对于 QueryNode 和 StreamingNode，请使用 Helm 部署组来管理 Kubernetes 布局，并使用<code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> 来管理 Milvus 资源组成员资格。这样可以确保 Kubernetes 部署的分区与 Milvus 资源组机制相互独立。</p>
+<pre><code translate="no" class="language-yaml"><span class="hljs-attr">queryNode:</span>
+  <span class="hljs-attr">groups:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">rg-blue-az1</span>
+      <span class="hljs-attr">replicas:</span> <span class="hljs-number">2</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">topology.milvus.io/az:</span> <span class="hljs-string">az1</span>
+        <span class="hljs-attr">milvus.io/resource-group:</span> <span class="hljs-string">rg-blue-a</span>
+      <span class="hljs-attr">nodeSelector:</span>
+        <span class="hljs-attr">topology.kubernetes.io/zone:</span> <span class="hljs-string">us-east-1a</span>
+      <span class="hljs-attr">extraEnv:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">MILVUS_SERVER_LABEL_RESOURCE_GROUP</span>
+          <span class="hljs-attr">value:</span> <span class="hljs-string">rg-blue-a</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">rg-blue-az2</span>
+      <span class="hljs-attr">replicas:</span> <span class="hljs-number">2</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">topology.milvus.io/az:</span> <span class="hljs-string">az2</span>
+        <span class="hljs-attr">milvus.io/resource-group:</span> <span class="hljs-string">rg-blue-b</span>
+      <span class="hljs-attr">nodeSelector:</span>
+        <span class="hljs-attr">topology.kubernetes.io/zone:</span> <span class="hljs-string">us-east-1b</span>
+      <span class="hljs-attr">extraEnv:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">MILVUS_SERVER_LABEL_RESOURCE_GROUP</span>
+          <span class="hljs-attr">value:</span> <span class="hljs-string">rg-blue-b</span>
+
+<span class="hljs-attr">streamingNode:</span>
+  <span class="hljs-attr">groups:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">rg-blue-az1</span>
+      <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">topology.milvus.io/az:</span> <span class="hljs-string">az1</span>
+        <span class="hljs-attr">milvus.io/resource-group:</span> <span class="hljs-string">rg-blue-a</span>
+      <span class="hljs-attr">nodeSelector:</span>
+        <span class="hljs-attr">topology.kubernetes.io/zone:</span> <span class="hljs-string">us-east-1a</span>
+      <span class="hljs-attr">extraEnv:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">MILVUS_SERVER_LABEL_RESOURCE_GROUP</span>
+          <span class="hljs-attr">value:</span> <span class="hljs-string">rg-blue-a</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">rg-blue-az2</span>
+      <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">topology.milvus.io/az:</span> <span class="hljs-string">az2</span>
+        <span class="hljs-attr">milvus.io/resource-group:</span> <span class="hljs-string">rg-blue-b</span>
+      <span class="hljs-attr">nodeSelector:</span>
+        <span class="hljs-attr">topology.kubernetes.io/zone:</span> <span class="hljs-string">us-east-1b</span>
+      <span class="hljs-attr">extraEnv:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">MILVUS_SERVER_LABEL_RESOURCE_GROUP</span>
+          <span class="hljs-attr">value:</span> <span class="hljs-string">rg-blue-b</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>若需严格的资源组隔离，请通过 etcd 中的动态配置来设置 Milvus 负载计划，而非使用 `<code translate="no">user.yaml</code>`。以下命令假设 Milvus 根路径为 `<code translate="no">by-dev</code>`，这是 Helm 安装的默认路径。如果您的发布版本使用了其他根路径，请将 `<code translate="no">by-dev</code> ` 替换为您配置的根路径。</p>
+<pre><code translate="no" class="language-bash">ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
+  by-dev/config/queryCoord.clusterLevelLoadReplicaNumber 2
+ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
+  by-dev/config/queryCoord.clusterLevelLoadResourceGroups rg-blue-a,rg-blue-b
+ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
+  by-dev/config/queryCoord.clusterLevelLoadForceOverrideUserReplicaMode <span class="hljs-literal">true</span>
+ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
+  by-dev/config/streaming.primaryResourceGroup rg-blue-a
+ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
+  by-dev/config/streaming.strictResourceGroupIsolation.enabled <span class="hljs-literal">true</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>在此模型中，<code translate="no">queryCoord.clusterLevelLoadReplicaNumber</code> 控制 Collection 负载的副本数量，而<code translate="no">queryCoord.clusterLevelLoadResourceGroups</code> 控制这些副本的部署位置。Helm 组中的<code translate="no">replicas</code> 字段仅控制该 Deployment 中 Kubernetes Pod 的数量。</p>
+<h3 id="Run-a-blue-green-resource-group-switch" class="common-anchor-header">执行蓝绿资源组切换<button data-href="#Run-a-blue-green-resource-group-switch" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>要从一组资源组切换到另一组，首先使用 Helm 部署蓝色和绿色的 QueryNode 及 StreamingNode 组，然后更新 etcd 中的动态配置。</p>
+<pre><code translate="no" class="language-yaml"><span class="hljs-attr">queryNode:</span>
+  <span class="hljs-attr">groups:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">blue-a</span>
+      <span class="hljs-attr">replicas:</span> <span class="hljs-number">2</span>
+      <span class="hljs-attr">extraEnv:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">MILVUS_SERVER_LABEL_RESOURCE_GROUP</span>
+          <span class="hljs-attr">value:</span> <span class="hljs-string">rg-blue-a</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">blue-b</span>
+      <span class="hljs-attr">replicas:</span> <span class="hljs-number">2</span>
+      <span class="hljs-attr">extraEnv:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">MILVUS_SERVER_LABEL_RESOURCE_GROUP</span>
+          <span class="hljs-attr">value:</span> <span class="hljs-string">rg-blue-b</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">green-a</span>
+      <span class="hljs-attr">replicas:</span> <span class="hljs-number">2</span>
+      <span class="hljs-attr">extraEnv:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">MILVUS_SERVER_LABEL_RESOURCE_GROUP</span>
+          <span class="hljs-attr">value:</span> <span class="hljs-string">rg-green-a</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">green-b</span>
+      <span class="hljs-attr">replicas:</span> <span class="hljs-number">2</span>
+      <span class="hljs-attr">extraEnv:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">MILVUS_SERVER_LABEL_RESOURCE_GROUP</span>
+          <span class="hljs-attr">value:</span> <span class="hljs-string">rg-green-b</span>
+
+<span class="hljs-attr">streamingNode:</span>
+  <span class="hljs-attr">groups:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">blue-a</span>
+      <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
+      <span class="hljs-attr">extraEnv:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">MILVUS_SERVER_LABEL_RESOURCE_GROUP</span>
+          <span class="hljs-attr">value:</span> <span class="hljs-string">rg-blue-a</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">blue-b</span>
+      <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
+      <span class="hljs-attr">extraEnv:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">MILVUS_SERVER_LABEL_RESOURCE_GROUP</span>
+          <span class="hljs-attr">value:</span> <span class="hljs-string">rg-blue-b</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">green-a</span>
+      <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
+      <span class="hljs-attr">extraEnv:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">MILVUS_SERVER_LABEL_RESOURCE_GROUP</span>
+          <span class="hljs-attr">value:</span> <span class="hljs-string">rg-green-a</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">green-b</span>
+      <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
+      <span class="hljs-attr">extraEnv:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">MILVUS_SERVER_LABEL_RESOURCE_GROUP</span>
+          <span class="hljs-attr">value:</span> <span class="hljs-string">rg-green-b</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>随后分阶段迁移 Milvus 负载计划：</p>
+<pre><code translate="no" class="language-bash"><span class="hljs-comment"># Blue: two loaded replicas on the current resource groups.</span>
+ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
+  by-dev/config/queryCoord.clusterLevelLoadReplicaNumber 2
+ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
+  by-dev/config/queryCoord.clusterLevelLoadResourceGroups rg-blue-a,rg-blue-b
+ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
+  by-dev/config/queryCoord.clusterLevelLoadForceOverrideUserReplicaMode <span class="hljs-literal">true</span>
+ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
+  by-dev/config/streaming.primaryResourceGroup rg-blue-a
+
+<span class="hljs-comment"># Overlap: load replicas on both blue and green resource groups.</span>
+ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
+  by-dev/config/queryCoord.clusterLevelLoadReplicaNumber 4
+ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
+  by-dev/config/queryCoord.clusterLevelLoadResourceGroups rg-blue-a,rg-blue-b,rg-green-a,rg-green-b
+
+<span class="hljs-comment"># Green: serve from the new resource groups.</span>
+ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
+  by-dev/config/streaming.primaryResourceGroup rg-green-a
+ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
+  by-dev/config/queryCoord.clusterLevelLoadReplicaNumber 2
+ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
+  by-dev/config/queryCoord.clusterLevelLoadResourceGroups rg-green-a,rg-green-b
+<button class="copy-code-btn"></button></code></pre>
+<p>在移除蓝色组之前，请检查新负载计划是否符合规范：</p>
+<pre><code translate="no" class="language-bash">curl http://&lt;mixcoord-management-endpoint&gt;/management/replica/loadconfig/compliance
+<button class="copy-code-btn"></button></code></pre>
+<p>在负载计划符合要求后，使用另一次 Helm 升级移除蓝色 QueryNode 和 StreamingNode 部署组。</p>
 <h2 id="Configure-Milvus-via-command-line" class="common-anchor-header">通过命令行配置 Milvus<button data-href="#Configure-Milvus-via-command-line" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -261,7 +513,7 @@ title: 使用 Helm Charts 配置 Milvus
         ></path>
       </svg>
     </button></h2><p>此外，您还可以直接使用 Helm 命令升级 Milvus 配置。</p>
-<h3 id="Check-the-configurable-parameters" class="common-anchor-header">查看可配置参数<button data-href="#Check-the-configurable-parameters" class="anchor-icon" translate="no">
+<h3 id="Check-the-configurable-parameters" class="common-anchor-header">检查可配置参数<button data-href="#Check-the-configurable-parameters" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -276,7 +528,7 @@ title: 使用 Helm Charts 配置 Milvus
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>升级前，您可以通过使用 Helm 图表查看可配置参数。</p>
+    </button></h3><p>升级前，您可以通过使用 Helm 图表检查可配置参数。</p>
 <pre><code translate="no"><span class="hljs-meta prompt_">$ </span><span class="language-bash">helm show values milvus/milvus</span>
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="Start-Milvus" class="common-anchor-header">启动 Milvus<button data-href="#Start-Milvus" class="anchor-icon" translate="no">

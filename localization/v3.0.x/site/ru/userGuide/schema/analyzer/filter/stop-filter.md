@@ -2,8 +2,8 @@
 id: stop-filter.md
 title: Стоп
 summary: >-
-  Используйте фильтр стоп-слов, чтобы удалить из разбитого на лексемы текста
-  настроенные стоп-слова во время анализа.
+  Используйте фильтр стоп-слов, чтобы удалить настроенные стоп-слова из
+  токенизированного текста во время анализа.
 ---
 <h1 id="Stop" class="common-anchor-header">Стоп<button data-href="#Stop" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -20,7 +20,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Фильтр « <code translate="no">stop</code> » удаляет указанные стоп-слова из токенизированного текста, помогая исключить распространенные, малозначимые слова. Список стоп-слов можно настроить с помощью параметра « <code translate="no">stop_words</code> ».</p>
+    </button></h1><p>Фильтр « <code translate="no">stop</code> » удаляет указанные стоп-слова из токенизированного текста, помогая исключить распространённые слова с низкой информативной ценностью. Список стоп-слов можно настроить с помощью параметра « <code translate="no">stop_words</code> ».</p>
 <h2 id="Configuration" class="common-anchor-header">Настройка<button data-href="#Configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -36,8 +36,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Фильтр « <code translate="no">stop</code> » принимает список стоп-слов либо непосредственно через параметр ` <code translate="no">stop_words</code> `, либо из зарегистрированного файлового ресурса через параметр ` <code translate="no">stop_words_file</code> `.</p>
-<h3 id="Inline-stop-words-list" class="common-anchor-header">Список стоп-слов, указанный непосредственно в конфигурации<button data-href="#Inline-stop-words-list" class="anchor-icon" translate="no">
+    </button></h2><p>Фильтр « <code translate="no">stop</code> » принимает список стоп-слов либо непосредственно в коде через параметр ` <code translate="no">stop_words</code> `, либо из зарегистрированного файлового ресурса через параметр ` <code translate="no">stop_words_file</code> `.</p>
+<h3 id="Inline-stop-words-list" class="common-anchor-header">Список стоп-слов, указанный непосредственно в коде<button data-href="#Inline-stop-words-list" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -157,7 +157,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
    </tr>
    <tr>
      <td><p><code translate="no">stop_words</code></p></td>
-     <td><p>Список слов, которые следует исключить из токенизации. По умолчанию фильтр использует встроенный словарь « <code translate="no">_english_</code> ». Его можно переопределить или расширить тремя способами:</p><ul><li><p><strong>Встроенные словари</strong> — укажите один из следующих языковых псевдонимов, чтобы использовать предопределенный словарь:</p><p><code translate="no">"_arabic_"</code>, <code translate="no">"_english_"</code>, <code translate="no">"_danish_"</code>, <code translate="no">"_dutch_"</code>, <code translate="no">"_finnish_"</code>, <code translate="no">"_french_"</code>, <code translate="no">"_german_"</code>, <code translate="no">"_hungarian_"</code>, <code translate="no">"_italian_"</code>, <code translate="no">"_norwegian_"</code>, <code translate="no">"_portuguese_"</code>, <code translate="no">"_russian_"</code>, <code translate="no">"_spanish_"</code>, <code translate="no">"_swedish_"</code>, <code translate="no">"_thai_"</code></p></li><li><p><strong>Пользовательский список</strong> — передайте массив собственных терминов, например, <code translate="no">["foo", "bar", "baz"]</code>.</p></li><li><p><strong>Смешанный список</strong> — сочетание псевдонимов и пользовательских терминов, например: <code translate="no">["of", "to", "_english_"]</code>.</p><p>Подробности о точном содержании каждого предопределённого словаря см. в разделе <a href="https://github.com/milvus-io/milvus/blob/master/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words.rs">stop_words</a>. Чтобы ознакомиться с арабским или тайским словарём, см. <a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/arabic.txt">список стоп-слов на арабском языке</a> или <a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/thai.txt">список стоп-слов на тайском языке</a>.</p></li></ul></td>
+     <td><p>Список слов, которые следует исключить из токенизации. По умолчанию фильтр использует встроенный словарь « <code translate="no">_english_</code> ». Его можно переопределить или расширить тремя способами:</p><ul><li><p><strong>Встроенные словари</strong> — укажите один из следующих языковых псевдонимов, чтобы использовать предопределенный словарь:</p><p><code translate="no">"_arabic_"</code>, <code translate="no">"_english_"</code>, <code translate="no">"_danish_"</code>, <code translate="no">"_dutch_"</code>, <code translate="no">"_finnish_"</code>, <code translate="no">"_french_"</code>, <code translate="no">"_german_"</code>, <code translate="no">"_hungarian_"</code>, <code translate="no">"_italian_"</code>, <code translate="no">"_norwegian_"</code>, <code translate="no">"_portuguese_"</code>, <code translate="no">"_russian_"</code>, <code translate="no">"_spanish_"</code>, <code translate="no">"_swedish_"</code>, <code translate="no">"_thai_"</code></p></li><li><p><strong>Пользовательский список</strong> — передайте массив собственных терминов, например <code translate="no">["foo", "bar", "baz"]</code>.</p></li><li><p><strong>Смешанный список</strong> — сочетание псевдонимов и пользовательских терминов, например: <code translate="no">["of", "to", "_english_"]</code>.</p><p>Подробности о точном содержании каждого предопределенного словаря см. в разделе <a href="https://github.com/milvus-io/milvus/blob/master/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words.rs">stop_words</a>. Чтобы ознакомиться с арабским или тайским словарем, см. <a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/arabic.txt">список стоп-слов на арабском языке</a> или <a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/thai.txt">список стоп-слов на тайском языке</a>.</p></li></ul></td>
    </tr>
 </table>
 <p>Фильтр « <code translate="no">stop</code> » работает с терминами, сгенерированными токенизатором, поэтому его необходимо использовать в сочетании с токенизатором. Список токенизаторов, доступных в Milvus, см. на <a href="/docs/ru/standard-tokenizer.md">странице «Стандартный токенизатор»</a> и связанных с ней страницах.</p>
@@ -177,8 +177,8 @@ analyzerParams=<span class="hljs-string">&#x27;{
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Для больших пользовательских списков стоп-слов — языковых списков, словарей конкретных областей знаний или списков, которые вы хотите использовать во многих коллекциях — сохраните слова в файле и зарегистрируйте файл в качестве удалённого файлового ресурса, а затем укажите на него в фильтре с помощью параметра « <code translate="no">stop_words_file</code> ». Параметр ` <code translate="no">stop_words_file</code> ` можно использовать как отдельно, так и вместе со встроенным параметром ` <code translate="no">stop_words</code>`; если оба параметра заданы, фильтр объединяет эти два источника в единый список стоп-слов.</p>
-<p>Файл представляет собой обычный текст в кодировке UTF‑8, в котором <strong>каждое стоп-слово занимает отдельную строку</strong>. Например:</p>
+    </button></h3><p>Для больших пользовательских списков стоп-слов — языковых списков, словарей конкретных областей или списков, которые вы хотите использовать во многих коллекциях — сохраните слова в файле и зарегистрируйте файл в качестве удалённого файлового ресурса, а затем укажите на него в фильтре с помощью параметра « <code translate="no">stop_words_file</code> ». Параметр « <code translate="no">stop_words_file</code> » можно использовать отдельно или вместе со встроенным параметром « <code translate="no">stop_words</code> »; если заданы оба параметра, фильтр объединяет эти два источника в один список стоп-слов.</p>
+<p>Файл представляет собой простой текст в кодировке UTF‑8, в котором <strong>каждое стоп-слово занимает отдельную строку</strong>. Например:</p>
 <pre><code translate="no" class="language-plaintext">the
 of
 for
@@ -191,9 +191,10 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
 <span class="hljs-comment"># Register the uploaded file under a name you&#x27;ll reference from analyzer configs.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;en_stop_words&quot;</span>,
-    path=<span class="hljs-string">&quot;file/stop_words.txt&quot;</span>,    <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/stop_words.txt&quot;</span>,    <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
+<p>Путь регистрации должен представлять собой полный ключ объекта в подкаталоге по умолчанию <code translate="no">file_resource</code> вашего настроенного ресурса <code translate="no">rootPath</code>, а размер файла не должен превышать ограничение на регистрацию в 64 MiB (<code translate="no">common.fileResource.maxFileSize</code>). Полные правила префиксов и альтернативную форму <code translate="no">&quot;type&quot;: &quot;local&quot;</code> см. в разделе <a href="/docs/ru/manage-file-resources.md">«Управление файловыми ресурсами</a>».</p>
 <p>Ссылайтесь на зарегистрированный ресурс в фильтре с помощью <code translate="no">stop_words_file</code>:</p>
 <pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
@@ -207,7 +208,7 @@ client.add_file_resource(
     }],
 }
 <button class="copy-code-btn"></button></code></pre>
-<p>Параметр ` <code translate="no">stop_words_file</code> ` принимает объект со следующими полями:</p>
+<p>Параметр <code translate="no">stop_words_file</code> принимает объект со следующими полями:</p>
 <table>
    <tr>
      <th><p><strong>Поле</strong></p></th>
@@ -215,7 +216,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">type</code></p></td>
-     <td><p>Тип ресурса. Используйте <code translate="no">"remote"</code> для файла, зарегистрированного с помощью <code translate="no">add_file_resource</code>. Для варианта <code translate="no">"local"</code>, используемого в самохостируемых развертываниях, см. раздел <a href="/docs/ru/manage-file-resources.md">«Управление файловыми ресурсами</a>».</p></td>
+     <td><p>Тип ресурса. Используйте <code translate="no">"remote"</code> для файла, зарегистрированного с помощью <code translate="no">add_file_resource</code>. Информацию о варианте <code translate="no">"local"</code>, используемом в развертываниях с собственным хостингом, см. в разделе <a href="/docs/ru/manage-file-resources.md">«Управление файловыми ресурсами</a>».</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">resource_name</code></p></td>
@@ -223,7 +224,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">file_name</code></p></td>
-     <td><p>Часть пути к хранилищу объектов зарегистрированного ресурса, соответствующая имени файла (например, <code translate="no">"stop_words.txt"</code>, если ресурс был зарегистрирован на сайте <code translate="no">path="file/stop_words.txt"</code>).</p></td>
+     <td><p>Часть пути к хранилищу объектов зарегистрированного ресурса, соответствующая имени файла (например, <code translate="no">"stop_words.txt"</code>, если ресурс был зарегистрирован на сайте <code translate="no">path="file/file_resource/stop_words.txt"</code>).</p></td>
    </tr>
 </table>
 <h2 id="Examples" class="common-anchor-header">Примеры<button data-href="#Examples" class="anchor-icon" translate="no">

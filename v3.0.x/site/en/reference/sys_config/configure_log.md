@@ -21,7 +21,7 @@ Configures the system log output.
   <tbody>
     <tr>
       <td>
-        <li>Milvus log level. Option: debug, info, warn, error, panic, and fatal. </li>      
+        <li>Milvus log level. Option: trace, debug, info, warn, error, panic, and fatal.</li>      
         <li>It is recommended to use debug level under test and development environments, and info level in production environment.</li>      </td>
       <td>info</td>
     </tr>

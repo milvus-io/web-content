@@ -136,8 +136,8 @@ import (
     "context"
     "fmt"
 
-    "github.com/milvus-io/milvus/client/v2/entity"
-    "github.com/milvus-io/milvus/client/v2/milvusclient"
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -320,6 +320,7 @@ for (auto& result : response.Results().Results()) {
 }
 ```
 
+
 In the request above, `limit=3` indicates that the system will return search results from three groups, with each group containing the single most similar entity to the query vector.
 
 ## Configure group size
@@ -388,8 +389,8 @@ import (
     "context"
     "fmt"
 
-    "github.com/milvus-io/milvus/client/v2/entity"
-    "github.com/milvus-io/milvus/client/v2/milvusclient"
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -572,6 +573,7 @@ for (auto& result : response.Results().Results()) {
 }
 ```
 
+
 In the example above:
 
 - `group_size`: Specifies the desired number of entities to return per group. For instance, setting `group_size=2` means each group (or each `docId`) should ideally return two of the most similar paragraphs (or **chunks**). If `group_size` is not set, the system defaults to returning one result per group.
@@ -579,6 +581,89 @@ In the example above:
 - `strict_group_size`: This boolean parameter controls whether the system should strictly enforce the count set by `group_size`. When `strict_group_size=True`, the system will attempt to include the exact number of entities specified by `group_size` in each group (e.g., two paragraphs), unless there isn’t enough data in that group. By default (`strict_group_size=False`), the system prioritizes meeting the number of groups specified by the `limit` parameter, rather than ensuring each group contains `group_size` entities. This approach is generally more efficient in cases where data distribution is uneven.
 
 For additional parameter details, refer to [search](https://docs.zilliz.com/reference/python/python/Vector-search).
+
+## Group by multiple fields or JSON paths
+
+Besides a single scalar field, you can group search results by a combination of scalar fields or by a path into a JSON field. Use `group_by_fields` (a list of field names) to group by composite keys, and use a bracketed path as the grouping field to group by a JSON value.
+
+To group by multiple scalar fields, pass the field names together. The following example groups results by the combined values of `category` and `brand`, so that each group represents a unique category-brand pair:
+
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#bash">cURL</a>
+</div>
+
+```python
+res = client.search(
+    collection_name="product_catalog",
+    data=query_vectors,
+    anns_field="embedding",
+    limit=10,
+    # highlight-start
+    group_by_fields=["category", "brand"],
+    # highlight-end
+    output_fields=["category", "brand"]
+)
+```
+
+```bash
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/search" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "product_catalog",
+    "data": [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    "annsField": "embedding",
+    "limit": 10,
+    "searchParams": {"group_by_fields": "category,brand"},
+    "outputFields": ["category", "brand"]
+}'
+```
+
+To group by a value nested inside a JSON field, pass the path instead of a plain field name. The path can reference a JSON field, such as `metadata["category"]` (including multi-level paths such as `metadata["product"]["category"]`), or a key stored in the [dynamic field](enable-dynamic-field.md), such as `$meta["label"]`. Milvus resolves a grouping field by exact schema-field name first; a bracketed reference whose prefix is a JSON field is treated as a JSON path, and any other unmatched name is resolved against the dynamic field.
+
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#bash">cURL</a>
+</div>
+
+```python
+# Group by a path inside a JSON field
+res = client.search(
+    collection_name="product_catalog",
+    data=query_vectors,
+    anns_field="embedding",
+    limit=10,
+    # highlight-start
+    group_by_field='metadata["category"]',
+    # highlight-end
+    output_fields=['metadata["category"]']
+)
+```
+
+```bash
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/search" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "product_catalog",
+    "data": [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    "annsField": "embedding",
+    "limit": 10,
+    "searchParams": {"group_by_field": "metadata[\"category\"]"},
+    "outputFields": ["metadata[\"category\"]"]
+}'
+```
+
+Note the following constraints:
+
+- **JSON paths are single-field only.** A JSON or dynamic-field path cannot be combined with other grouping fields in the same request. Among the grouping fields, at most one can be a JSON field (with or without a path).
+- **Path resolution.** The path prefix must be a JSON field in the schema or the dynamic field. A name that matches neither errors when the collection has no dynamic field.
+- **Groupable data types.** ANN search can group by `BOOL`, `INT8`–`INT64`, `VARCHAR`, `TIMESTAMPTZ`, and `JSON` fields (whole field or path). Grouping by floating-point, array, or binary-vector fields returns an error.
+- **Singular and plural spellings.** If both `group_by_field` (singular) and `group_by_fields` (plural) are supplied, Milvus uses the singular value and ignores the plural list. In the RESTful API, do not mix the top-level `groupingField` with `group_by_field`/`group_by_fields` in `searchParams`; such requests are rejected as ambiguous.
+- **Scalar-query aggregation differs.** Grouping in [aggregate queries](get-and-scalar-query.md#Aggregate-Query-Results) (`query()` with `group_by_fields` and aggregation expressions) supports multiple fields but only `INT8`–`INT64`, `VARCHAR`, and `TIMESTAMPTZ`, and does not accept JSON fields or JSON paths.
 
 ## Order groups by a scalar field
 
@@ -772,6 +857,7 @@ for (const auto& result : response.Results().Results()) {
     std::cout << rows << std::endl;
 }
 ```
+
 
 In the request above, `limit=20` means Milvus selects up to 20 groups, not 20 entities. Because `group_size=3`, the flat result list can contain up to 60 entities in total.
 

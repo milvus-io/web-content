@@ -8,7 +8,7 @@ summary: >-
   permite processar documentos e armazená-los numa base de dados vetorial, como
   o Milvus. Ao tirar partido da API assíncrona do LlamaIndex e da biblioteca
   cliente Python do Milvus, podemos aumentar a capacidade de processamento do
-  pipeline para processar e indexar eficientemente grandes volumes de dados.
+  pipeline para processar e indexar de forma eficiente grandes volumes de dados.
 ---
 <h1 id="RAG-with-Milvus-and-LlamaIndex-Async-API" class="common-anchor-header">RAG com o Milvus e a API assíncrona do LlamaIndex<button data-href="#RAG-with-Milvus-and-LlamaIndex-Async-API" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -31,8 +31,8 @@ summary: >-
 <a href="https://github.com/milvus-io/bootcamp/blob/master/integration/llamaindex/llamaindex_milvus_async.ipynb" target="_blank">
 <img translate="no" src="https://img.shields.io/badge/View%20on%20GitHub-555555?style=flat&logo=github&logoColor=white" alt="GitHub Repository"/>
 </a></p>
-<p>Este tutorial demonstra como utilizar <a href="https://www.llamaindex.ai/">o LlamaIndex</a> com <a href="https://milvus.io/">o Milvus</a> para criar um pipeline de processamento assíncrono de documentos para RAG. O LlamaIndex permite processar documentos e armazená-los numa base de dados vetorial, como o Milvus. Ao tirar partido da API assíncrona do LlamaIndex e da biblioteca cliente Python do Milvus, podemos aumentar a capacidade de processamento do pipeline para processar e indexar eficientemente grandes volumes de dados.</p>
-<p>Neste tutorial, iremos primeiro apresentar, a um nível geral, a utilização de métodos assíncronos para criar um RAG com o LlamaIndex e o Milvus e, em seguida, abordar a utilização de métodos de baixo nível e a comparação de desempenho entre os métodos síncronos e assíncronos.</p>
+<p>Este tutorial demonstra como utilizar <a href="https://www.llamaindex.ai/">o LlamaIndex</a> com <a href="https://milvus.io/">o Milvus</a> para criar um pipeline de processamento assíncrono de documentos para RAG. O LlamaIndex permite processar documentos e armazená-los numa base de dados vetorial como o Milvus. Ao tirar partido da API assíncrona do LlamaIndex e da biblioteca cliente Python do Milvus, podemos aumentar a taxa de processamento do pipeline para processar e indexar de forma eficiente grandes volumes de dados.</p>
+<p>Neste tutorial, iremos primeiro apresentar, a um nível geral, a utilização de métodos assíncronos para criar um RAG com o LlamaIndex e o Milvus e, em seguida, abordar a utilização de métodos de baixo nível e a comparação de desempenho entre os modos síncrono e assíncrono.</p>
 <h2 id="Before-you-begin" class="common-anchor-header">Antes de começar<button data-href="#Before-you-begin" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -81,8 +81,8 @@ nest_asyncio.apply()
       </svg>
     </button></h3><p>Pode descarregar dados de exemplo com os seguintes comandos:</p>
 <pre><code translate="no" class="language-bash">$ <span class="hljs-built_in">mkdir</span> -p <span class="hljs-string">&#x27;data/&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Build-RAG-with-Asynchronous-Processing" class="common-anchor-header">Criar um RAG com processamento assíncrono<button data-href="#Build-RAG-with-Asynchronous-Processing" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -99,7 +99,7 @@ $ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-lla
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Esta secção mostra como criar um sistema RAG capaz de processar documentos de forma assíncrona.</p>
+    </button></h2><p>Esta secção mostra como construir um sistema RAG capaz de processar documentos de forma assíncrona.</p>
 <p>Importe as bibliotecas necessárias e defina o URI do Milvus e a dimensão da incorporação.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> asyncio
 <span class="hljs-keyword">import</span> random
@@ -157,7 +157,7 @@ documents = SimpleDirectoryReader(
 embed_model = HuggingFaceEmbedding(model_name=<span class="hljs-string">&quot;BAAI/bge-base-en-v1.5&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
 <p>Crie um índice e insira o documento.</p>
-<p>Definimos o parâmetro ` <code translate="no">use_async</code> ` para ` <code translate="no">True</code> ` para ativar o modo de inserção assíncrona.</p>
+<p>Definimos o parâmetro ` <code translate="no">use_async</code> ` como ` <code translate="no">True</code> ` para ativar o modo de inserção assíncrona.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Create an index over the documents</span>
 <span class="hljs-keyword">from</span> llama_index.core <span class="hljs-keyword">import</span> VectorStoreIndex, StorageContext
 
@@ -257,7 +257,7 @@ response = <span class="hljs-keyword">await</span> query_engine.aquery(<span cla
 <p>Obter o ciclo de eventos.</p>
 <pre><code translate="no" class="language-python">loop = asyncio.get_event_loop()
 <button class="copy-code-btn"></button></code></pre>
-<p>Adicione documentos de forma assíncrona ao armazenamento de vetores.</p>
+<p>Adicione documentos de forma assíncrona ao armazenamento vetorial.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">for</span> count <span class="hljs-keyword">in</span> add_counts:
 
     <span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">measure_async_add</span>():

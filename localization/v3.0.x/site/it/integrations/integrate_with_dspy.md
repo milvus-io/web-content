@@ -1,11 +1,11 @@
 ---
 id: integrate_with_dspy.md
 summary: >-
-  Questa guida mostra come utilizzare MilvusRM, uno dei moduli retriever di
-  DSPy, per ottimizzare i programmi RAG.
-title: Integrare Milvus con DSPy
+  Questa guida illustra come utilizzare MilvusRM, uno dei moduli di recupero
+  dati di DSPy, per ottimizzare i programmi RAG.
+title: Integra Milvus con DSPy
 ---
-<h1 id="Integrate-Milvus-with-DSPy" class="common-anchor-header">Integrare Milvus con DSPy<button data-href="#Integrate-Milvus-with-DSPy" class="anchor-icon" translate="no">
+<h1 id="Integrate-Milvus-with-DSPy" class="common-anchor-header">Integra Milvus con DSPy<button data-href="#Integrate-Milvus-with-DSPy" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -22,7 +22,7 @@ title: Integrare Milvus con DSPy
       </svg>
     </button></h1><p><a href="https://colab.research.google.com/github/milvus-io/bootcamp/blob/master/integration/milvus_and_DSPy.ipynb" target="_parent"><img translate="no" src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
 <a href="https://github.com/milvus-io/bootcamp/blob/master/integration/milvus_and_DSPy.ipynb" target="_blank"><img translate="no" src="https://img.shields.io/badge/View%20on%20GitHub-555555?style=flat&logo=github&logoColor=white" alt="GitHub Repository"/></a></p>
-<h2 id="What-is-DSPy" class="common-anchor-header">Cos'è DSPy<button data-href="#What-is-DSPy" class="anchor-icon" translate="no">
+<h2 id="What-is-DSPy" class="common-anchor-header">Che cos'è DSPy<button data-href="#What-is-DSPy" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -37,8 +37,8 @@ title: Integrare Milvus con DSPy
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>DSPy, introdotto dallo Stanford NLP Group, è un framework programmatico innovativo progettato per ottimizzare i prompt e i pesi all'interno dei modelli linguistici, particolarmente utile in scenari in cui i modelli linguistici di grandi dimensioni (LLM) sono integrati in più fasi di una pipeline. A differenza delle tecniche convenzionali di ingegneria dei prompt, che si affidano alla creazione e alla modifica manuale, DSPy adotta un approccio basato sull'apprendimento. Assimilando esempi di domande e risposte, DSPy genera dinamicamente prompt ottimizzati, adatti a compiti specifici. Questa metodologia innovativa consente di riassemblare senza problemi intere pipeline, eliminando la necessità di continui aggiustamenti manuali dei prompt. La sintassi pitonica di DSPy offre vari moduli componibili e dichiarativi, semplificando l'istruzione degli LLM.</p>
-<h2 id="Benefits-of-using-DSPy" class="common-anchor-header">Vantaggi dell'uso di DSPy<button data-href="#Benefits-of-using-DSPy" class="anchor-icon" translate="no">
+    </button></h2><p>DSPy, introdotto dallo Stanford NLP Group, è un framework programmatico rivoluzionario progettato per ottimizzare i prompt e i pesi all'interno dei modelli linguistici, particolarmente utile in scenari in cui i modelli linguistici di grandi dimensioni (LLM) sono integrati in più fasi di una pipeline. A differenza delle tecniche convenzionali di ingegneria dei prompt, che si basano sulla creazione e la messa a punto manuale, DSPy adotta un approccio basato sull’apprendimento. Assimilando esempi di domande e risposte, DSPy genera dinamicamente prompt ottimizzati, su misura per compiti specifici. Questa metodologia innovativa consente il riassemblaggio senza soluzione di continuità di intere pipeline, eliminando la necessità di continue regolazioni manuali dei prompt. La sintassi in stile Python di DSPy offre vari moduli componibili e dichiarativi, semplificando l’istruzione degli LLM.</p>
+<h2 id="Benefits-of-using-DSPy" class="common-anchor-header">Vantaggi dell’utilizzo di DSPy<button data-href="#Benefits-of-using-DSPy" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -54,11 +54,11 @@ title: Integrare Milvus con DSPy
         ></path>
       </svg>
     </button></h2><ul>
-<li>Approccio alla programmazione: DSPy fornisce un approccio di programmazione sistematico per lo sviluppo di pipeline LM, astraendo le pipeline come grafici di trasformazione del testo, invece di limitarsi a richiedere le LLM. I suoi moduli dichiarativi consentono una progettazione e un'ottimizzazione strutturate, sostituendo il metodo "trial-and-error" dei modelli di prompt tradizionali.</li>
-<li>Miglioramento delle prestazioni: DSPy dimostra un significativo aumento delle prestazioni rispetto ai metodi esistenti. Attraverso casi di studio, supera il prompting standard e le dimostrazioni create da esperti, dimostrando la sua versatilità ed efficacia anche quando viene compilato in modelli LM più piccoli.</li>
-<li>Astrazione modularizzata: DSPy astrae efficacemente gli aspetti più complessi dello sviluppo di pipeline LM, come la decomposizione, la messa a punto e la selezione dei modelli. Con DSPy, un programma conciso può essere tradotto senza problemi in istruzioni per vari modelli, come GPT-4, Llama2-13b o T5-base, semplificando lo sviluppo e migliorando le prestazioni.</li>
+<li>Approccio di programmazione: DSPy fornisce un approccio di programmazione sistematico per lo sviluppo di pipeline di modelli di linguaggio (LM), astraendo le pipeline come grafi di trasformazione del testo anziché limitarsi a fornire prompt ai modelli di linguaggio di grandi dimensioni (LLM). I suoi moduli dichiarativi consentono una progettazione strutturata e l’ottimizzazione, sostituendo il metodo per tentativi ed errori dei tradizionali modelli di prompt.</li>
+<li>Miglioramento delle prestazioni: DSPy dimostra significativi miglioramenti delle prestazioni rispetto ai metodi esistenti. Attraverso casi di studio, supera le prestazioni del prompting standard e delle dimostrazioni create da esperti, mettendo in evidenza la sua versatilità ed efficacia anche quando viene compilato per modelli LM più piccoli.</li>
+<li>Astrazione modularizzata: DSPy astrae efficacemente gli aspetti complessi dello sviluppo delle pipeline LM, quali la scomposizione, la messa a punto e la selezione dei modelli. Con DSPy, un programma conciso può tradursi senza soluzione di continuità in istruzioni per vari modelli, quali GPT-4, Llama2-13b o T5-base, semplificando lo sviluppo e migliorando le prestazioni.</li>
 </ul>
-<h2 id="Modules" class="common-anchor-header">I moduli<button data-href="#Modules" class="anchor-icon" translate="no">
+<h2 id="Modules" class="common-anchor-header">Moduli<button data-href="#Modules" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -73,12 +73,16 @@ title: Integrare Milvus con DSPy
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Sono numerosi i componenti che contribuiscono alla costruzione di una pipeline LLM. Qui descriveremo alcuni componenti chiave per fornire una comprensione di alto livello del funzionamento di DSPy.</p>
-<p>
+    </button></h2><p>Esistono numerosi componenti che contribuiscono alla costruzione di una pipeline LLM. Qui descriveremo alcuni componenti chiave per fornire una comprensione di alto livello di come funziona DSPy.</p>
+<p><span class="img-wrapper">
   
-   <span class="img-wrapper"> <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/dspy-01.png" alt="DSPy Modules" class="doc-image" id="dspy-modules" />
-   </span> <span class="img-wrapper"> <span>Moduli DSPy</span> </span></p>
-<p>Firma: Le firme in DSPy servono come specifiche dichiarative, delineando il comportamento di input/output dei moduli, guidando il modello linguistico nell'esecuzione dei task. Modulo: I moduli di DSPy sono componenti fondamentali per i programmi che sfruttano i modelli linguistici (LM). Essi astraggono da varie tecniche di prompting, come la catena del pensiero o ReAct, e sono adattabili per gestire qualsiasi DSPy Signature. Grazie ai parametri apprendibili e alla capacità di elaborare gli input e produrre output, questi moduli possono essere combinati per formare programmi più ampi, ispirandosi ai moduli NN di PyTorch ma adattandoli alle applicazioni LM. Ottimizzatore: Gli ottimizzatori in DSPy mettono a punto i parametri dei programmi DSPy, come i prompt e i pesi LLM, per massimizzare metriche specifiche come l'accuratezza, migliorando l'efficienza del programma.</p>
+   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/dspy-01.png" alt="DSPy Modules" class="doc-image" id="dspy-modules" /> 
+   <span>Moduli DSPy</span>
+  
+ </span></p>
+<p>Firma: le firme in DSPy fungono da specifiche dichiarative, delineando il comportamento di input/output dei moduli e guidando il modello linguistico nell’esecuzione dei compiti.
+Modulo: i moduli DSPy fungono da componenti fondamentali per i programmi che sfruttano i modelli linguistici (LM). Essi astraggono varie tecniche di prompting, come la catena di pensiero o ReAct, e sono adattabili per gestire qualsiasi firma DSPy. Grazie a parametri addestrabili e alla capacità di elaborare input e produrre output, questi moduli possono essere combinati per formare programmi più grandi, traendo ispirazione dai moduli di reti neurali (NN) in PyTorch ma su misura per le applicazioni LM.
+Ottimizzatore: Gli ottimizzatori in DSPy mettono a punto i parametri dei programmi DSPy, come i prompt e i pesi degli LLM, per massimizzare metriche specificate quali l’accuratezza, migliorando l’efficienza del programma.</p>
 <h2 id="Why-Milvus-in-DSPy" class="common-anchor-header">Perché Milvus in DSPy<button data-href="#Why-Milvus-in-DSPy" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -94,7 +98,7 @@ title: Integrare Milvus con DSPy
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>DSPy è un potente framework di programmazione che potenzia le applicazioni RAG. Tali applicazioni devono recuperare informazioni utili per migliorare la qualità delle risposte, il che richiede un database vettoriale. Milvus è un noto database vettoriale open-source per migliorare le prestazioni e la scalabilità. Con MilvusRM, un modulo di recupero in DSPy, l'integrazione di Milvus diventa semplice. Ora gli sviluppatori possono facilmente definire e ottimizzare i programmi RAG utilizzando DSPy, sfruttando le forti capacità di ricerca vettoriale di Milvus. Questa collaborazione rende le applicazioni RAG più efficienti e scalabili, combinando le capacità di programmazione di DSPy con le funzioni di ricerca di Milvus.</p>
+    </button></h2><p>DSPy è un potente framework di programmazione che potenzia le applicazioni RAG. Tali applicazioni necessitano di recuperare informazioni utili per migliorare la qualità delle risposte, il che richiede un database vettoriale. Milvus è un noto database vettoriale open source che migliora le prestazioni e la scalabilità. Grazie a MilvusRM, un modulo di recupero presente in DSPy, l’integrazione di Milvus avviene in modo trasparente. Ora gli sviluppatori possono definire e ottimizzare facilmente i programmi RAG utilizzando DSPy, sfruttando le potenti capacità di ricerca vettoriale di Milvus. Questa collaborazione rende le applicazioni RAG più efficienti e scalabili, combinando le capacità di programmazione di DSPy con le funzionalità di ricerca di Milvus.</p>
 <h2 id="Examples" class="common-anchor-header">Esempi<button data-href="#Examples" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -110,7 +114,7 @@ title: Integrare Milvus con DSPy
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Vediamo ora un rapido esempio per dimostrare come sfruttare Milvus in DSPy per ottimizzare un'applicazione RAG.</p>
+    </button></h2><p>Vediamo ora un breve esempio per illustrare come sfruttare Milvus in DSPy per ottimizzare un’applicazione RAG.</p>
 <h3 id="Prerequisites" class="common-anchor-header">Prerequisiti<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -126,12 +130,13 @@ title: Integrare Milvus con DSPy
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Prima di creare l'applicazione RAG, installare DSPy e PyMilvus.</p>
+    </button></h3><p>Prima di creare l’app RAG, installa DSPy e PyMilvus.</p>
 <pre><code translate="no" class="language-python">$ pip install <span class="hljs-string">&quot;dspy-ai[milvus]&quot;</span>
 $ pip install -U pymilvus
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-Se si utilizza Google Colab, per abilitare le dipendenze appena installate, potrebbe essere necessario **riavviare il runtime** (fare clic sul menu "Runtime" nella parte superiore dello schermo e selezionare "Restart session" dal menu a discesa).</div>
+Se si utilizza Google Colab, per abilitare le dipendenze appena installate, potrebbe essere necessario **riavviare il runtime** (fare clic sul menu "Runtime" nella parte superiore dello schermo e selezionare "Riavvia sessione" dal menu a discesa).
+</div>
 <h3 id="Loading-the-dataset" class="common-anchor-header">Caricamento del set di dati<button data-href="#Loading-the-dataset" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -147,7 +152,7 @@ Se si utilizza Google Colab, per abilitare le dipendenze appena installate, potr
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>In questo esempio, utilizziamo HotPotQA, una raccolta di coppie complesse domanda-risposta, come dataset di allenamento. Possiamo caricarli attraverso la classe HotPotQA.</p>
+    </button></h3><p>In questo esempio, utilizziamo HotPotQA, una raccolta di coppie complesse di domande e risposte, come set di dati di addestramento. Possiamo caricarle tramite la classe HotPotQA.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> dspy.datasets <span class="hljs-keyword">import</span> HotPotQA
 
 <span class="hljs-comment"># Load the dataset.</span>
@@ -159,7 +164,7 @@ dataset = HotPotQA(
 trainset = [x.with_inputs(<span class="hljs-string">&quot;question&quot;</span>) <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> dataset.train]
 devset = [x.with_inputs(<span class="hljs-string">&quot;question&quot;</span>) <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> dataset.dev]
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Ingest-data-into-the-Milvus-vector-database" class="common-anchor-header">Inserire i dati nel database vettoriale di Milvus<button data-href="#Ingest-data-into-the-Milvus-vector-database" class="anchor-icon" translate="no">
+<h3 id="Ingest-data-into-the-Milvus-vector-database" class="common-anchor-header">Inserimento dei dati nel database vettoriale Milvus<button data-href="#Ingest-data-into-the-Milvus-vector-database" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -174,7 +179,7 @@ devset = [x.with_inputs(<span class="hljs-string">&quot;question&quot;</span>) <
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Inseriamo le informazioni sul contesto nella raccolta Milvus per il recupero dei vettori. Questa collezione dovrebbe avere un campo <code translate="no">embedding</code> e un campo <code translate="no">text</code>. In questo caso utilizziamo il modello <code translate="no">text-embedding-3-small</code> di OpenAI come funzione predefinita di incorporazione della query.</p>
+    </button></h3><p>Inserire le informazioni di contesto nella collezione Milvus per il recupero vettoriale. Questa collezione dovrebbe avere un campo ` <code translate="no">embedding</code> ` e un campo ` <code translate="no">text</code> `. In questo caso utilizziamo il modello ` <code translate="no">text-embedding-3-small</code> ` di OpenAI come funzione di embedding predefinita per le query.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> requests
 <span class="hljs-keyword">import</span> os
 
@@ -182,7 +187,7 @@ os.environ[<span class="hljs-string">&quot;OPENAI_API_KEY&quot;</span>] = <span 
 MILVUS_URI = <span class="hljs-string">&quot;example.db&quot;</span>
 MILVUS_TOKEN = <span class="hljs-string">&quot;&quot;</span>
 
-<span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType, Collection
+<span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType
 <span class="hljs-keyword">from</span> dspy.retrieve.milvus_rm <span class="hljs-keyword">import</span> openai_embedding_function
 
 client = MilvusClient(uri=MILVUS_URI, token=MILVUS_TOKEN)
@@ -245,7 +250,7 @@ retriever_model = MilvusRM(
 turbo = dspy.OpenAI(model=<span class="hljs-string">&quot;gpt-3.5-turbo&quot;</span>)
 dspy.settings.configure(lm=turbo)
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Building-signatures" class="common-anchor-header">Creare le firme<button data-href="#Building-signatures" class="anchor-icon" translate="no">
+<h3 id="Building-signatures" class="common-anchor-header">Creazione delle firme<button data-href="#Building-signatures" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -260,7 +265,7 @@ dspy.settings.configure(lm=turbo)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Ora che abbiamo caricato i dati, iniziamo a definire le firme per le sottoattività della nostra pipeline. Possiamo identificare i nostri semplici input <code translate="no">question</code> e output <code translate="no">answer</code>, ma poiché stiamo costruendo una pipeline RAG, recupereremo informazioni contestuali da Milvus. Definiamo quindi la nostra firma come <code translate="no">context, question --&gt; answer</code>.</p>
+    </button></h3><p>Ora che abbiamo caricato i dati, iniziamo a definire le firme per le sotto-attività della nostra pipeline. Possiamo identificare il nostro semplice input <code translate="no">question</code> e l’output <code translate="no">answer</code>, ma poiché stiamo costruendo una pipeline RAG, recupereremo le informazioni contestuali da Milvus. Definiamo quindi la nostra firma come <code translate="no">context, question --&gt; answer</code>.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">GenerateAnswer</span>(dspy.Signature):
     <span class="hljs-string">&quot;&quot;&quot;Answer questions with short factoid answers.&quot;&quot;&quot;</span>
 
@@ -269,7 +274,7 @@ dspy.settings.configure(lm=turbo)
     answer = dspy.OutputField(desc=<span class="hljs-string">&quot;often between 1 and 5 words&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
 <p>Includiamo brevi descrizioni per i campi <code translate="no">context</code> e <code translate="no">answer</code> per definire linee guida più chiare su ciò che il modello riceverà e dovrà generare.</p>
-<h3 id="Building-the-pipeline" class="common-anchor-header">Costruire la pipeline<button data-href="#Building-the-pipeline" class="anchor-icon" translate="no">
+<h3 id="Building-the-pipeline" class="common-anchor-header">Creazione della pipeline<button data-href="#Building-the-pipeline" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -317,7 +322,7 @@ dspy.settings.configure(lm=turbo)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Ora abbiamo costruito questa pipeline RAG. Proviamo e otteniamo i risultati.</p>
+    </button></h3><p>Ora che abbiamo costruito questa pipeline RAG, proviamola e otteniamo i risultati.</p>
 <pre><code translate="no" class="language-python">rag = RAG(retriever_model)
 <span class="hljs-built_in">print</span>(rag(<span class="hljs-string">&quot;who write At My Window&quot;</span>).answer)
 <button class="copy-code-btn"></button></code></pre>
@@ -350,11 +355,11 @@ score = evaluate_on_hotpotqa(rag, metric=metric)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Dopo aver definito il programma, il passo successivo è la compilazione. Questo processo aggiorna i parametri di ogni modulo per migliorare le prestazioni. Il processo di compilazione dipende da tre fattori critici:</p>
+    </button></h3><p>Dopo aver definito questo programma, il passo successivo è la compilazione. Questo processo aggiorna i parametri all’interno di ciascun modulo per migliorare le prestazioni. Il processo di compilazione dipende da tre fattori fondamentali:</p>
 <ul>
-<li>Set di allenamento: Per questa dimostrazione utilizzeremo i 20 esempi di domande e risposte del nostro set di dati di allenamento.</li>
-<li>Metrica di convalida: Stabiliremo una semplice metrica <code translate="no">validate_context_and_answer</code>. Questa metrica verifica l'accuratezza della risposta prevista e assicura che il contesto recuperato includa la risposta.</li>
-<li>Ottimizzatore specifico (Teleprompter): Il compilatore di DSPy incorpora diversi teleprompter progettati per ottimizzare efficacemente i programmi.</li>
+<li>Set di addestramento: per questa dimostrazione utilizzeremo i 20 esempi di domande e risposte del nostro set di dati di addestramento.</li>
+<li>Metrica di validazione: stabiliremo una semplice metrica di " <code translate="no">validate_context_and_answer</code> ". Questa metrica verifica l’accuratezza della risposta prevista e garantisce che il contesto recuperato includa la risposta.</li>
+<li>Ottimizzatore specifico (Teleprompter): il compilatore di DSPy incorpora diversi teleprompter progettati per ottimizzare efficacemente i vostri programmi.</li>
 </ul>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> dspy.teleprompt <span class="hljs-keyword">import</span> BootstrapFewShot
 
@@ -379,7 +384,7 @@ score = evaluate_on_hotpotqa(compiled_rag, metric=metric)
 <span class="hljs-built_in">print</span>(score)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;compile_rag:&quot;</span>, score)
 <button class="copy-code-btn"></button></code></pre>
-<p>Il punteggio Ragas è aumentato dal precedente valore di 50,0 a 52,0, indicando un miglioramento della qualità delle risposte.</p>
+<p>Il punteggio Ragas è aumentato dal valore precedente di 50,0 a 52,0, indicando un miglioramento nella qualità delle risposte.</p>
 <h2 id="Summary" class="common-anchor-header">Sintesi<button data-href="#Summary" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -395,4 +400,4 @@ score = evaluate_on_hotpotqa(compiled_rag, metric=metric)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>DSPy segna un salto di qualità nelle interazioni con i modelli linguistici grazie alla sua interfaccia programmabile, che facilita l'ottimizzazione algoritmica e automatica dei prompt e dei pesi dei modelli. Sfruttando DSPy per l'implementazione delle RAG, l'adattabilità a modelli linguistici o insiemi di dati diversi diventa un gioco da ragazzi, riducendo drasticamente la necessità di noiosi interventi manuali.</p>
+    </button></h2><p>DSPy segna un balzo in avanti nelle interazioni con i modelli linguistici grazie alla sua interfaccia programmabile, che facilita l’ottimizzazione algoritmica e automatizzata dei prompt e dei pesi del modello. Sfruttando DSPy per l’implementazione di RAG, l’adattabilità a diversi modelli linguistici o set di dati diventa un gioco da ragazzi, riducendo drasticamente la necessità di noiosi interventi manuali.</p>

@@ -20,7 +20,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Le filtre « <code translate="no">decompounder</code> » divise les mots composés en leurs différents composants à l’aide d’un dictionnaire spécifié, ce qui facilite la recherche de parties de termes composés. Ce filtre est particulièrement utile pour les langues qui utilisent fréquemment des mots composés, comme l’allemand.</p>
+    </button></h1><p>Le filtre « <code translate="no">decompounder</code> » divise les mots composés en leurs composants individuels en fonction d’un dictionnaire spécifié, ce qui facilite la recherche de parties de termes composés. Ce filtre est particulièrement utile pour les langues qui utilisent fréquemment des mots composés, comme l’allemand.</p>
 <p>Le dictionnaire des composants peut être fourni directement via le paramètre « <code translate="no">word_list</code> » ou chargé à partir d’une <a href="/docs/fr/manage-file-resources.md">ressource de fichier enregistrée</a> via le paramètre « <code translate="no">word_list_file</code> ».</p>
 <h2 id="Configuration" class="common-anchor-header">Configuration<button data-href="#Configuration" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -166,7 +166,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
 </table>
 <p>Le filtre « <code translate="no">decompounder</code> » opère sur les termes générés par le tokenizer ; il doit donc être utilisé en combinaison avec un tokenizer. Pour obtenir la liste des tokenizers disponibles dans Milvus, consultez la page « <a href="/docs/fr/standard-tokenizer.md">Standard Tokenizer</a> » et les pages associées.</p>
 <p>Après avoir défini les paramètres d’ <code translate="no">analyzer_params</code>, vous pouvez les appliquer à un champ « <code translate="no">VARCHAR</code> » lors de la définition d’un schéma de collection. Cela permet à Milvus de traiter le texte de ce champ à l’aide de l’analyseur spécifié, pour une tokenisation et un filtrage efficaces. Pour plus de détails, consultez la section « <a href="/docs/fr/analyzer-overview.md#Example-use">Exemple d’utilisation</a> ».</p>
-<h3 id="Load-word-components-from-a-file-resource" class="common-anchor-header">Chargement des composants de mots à partir d’une ressource de fichier<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Load-word-components-from-a-file-resource" class="anchor-icon" translate="no">
+<h3 id="Load-word-components-from-a-file-resource" class="common-anchor-header">Charger des composants de mots à partir d’une ressource de fichier<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Load-word-components-from-a-file-resource" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -181,8 +181,8 @@ analyzerParams=<span class="hljs-string">&#x27;{
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Pour les dictionnaires de composants volumineux — en particulier les listes de mots couvrant une langue entière —, stockez les composants dans un fichier et enregistrez ce dernier en tant que ressource de fichier distante, puis référencez-le depuis le filtre via le paramètre « <code translate="no">word_list_file</code> ». Vous pouvez utiliser « <code translate="no">word_list_file</code> » seul ou en complément de l’ <code translate="no">word_list</code> intégré ; lorsque les deux sont définis, le filtre fusionne les deux sources en une seule liste de composants.</p>
-<p>Le fichier est un texte brut au format UTF-8 contenant <strong>un mot composant par ligne</strong>. Par exemple :</p>
+    </button></h3><p>Pour les dictionnaires de composants volumineux — en particulier les listes de mots couvrant une langue entière —, stockez les composants dans un fichier et enregistrez ce fichier en tant que ressource de fichier distante, puis référencez-le depuis le filtre via le paramètre « <code translate="no">word_list_file</code> ». Vous pouvez utiliser « <code translate="no">word_list_file</code> » seul ou en complément de l’ <code translate="no">word_list</code> intégré ; lorsque les deux sont définis, le filtre fusionne les deux sources en une seule liste de composants.</p>
+<p>Le fichier est un texte brut au format UTF-8, avec <strong>un mot de composant par ligne</strong>. Par exemple :</p>
 <pre><code translate="no" class="language-plaintext">dampf
 schiff
 fahrt
@@ -198,9 +198,10 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
 <span class="hljs-comment"># Register the uploaded file under a name you&#x27;ll reference from analyzer configs.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;de_components&quot;</span>,
-    path=<span class="hljs-string">&quot;file/decompounder.txt&quot;</span>,    <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/decompounder.txt&quot;</span>,    <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
+<p>Le chemin d’enregistrement doit correspondre à une clé d’objet complète située dans le sous-répertoire par défaut <code translate="no">file_resource</code> de votre <code translate="no">rootPath</code> configuré, et le fichier ne doit pas dépasser la limite d’enregistrement de 64 Mio (<code translate="no">common.fileResource.maxFileSize</code>). Pour connaître l’ensemble des règles de préfixe et le format alternatif <code translate="no">&quot;type&quot;: &quot;local&quot;</code>, consultez <a href="/docs/fr/manage-file-resources.md">la section Gérer les ressources de fichiers</a>.</p>
 <p>Faites référence à la ressource enregistrée dans le filtre via ` <code translate="no">word_list_file</code>` :</p>
 <pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
@@ -222,15 +223,15 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">type</code></p></td>
-     <td><p>Le type de ressource. Utilisez <code translate="no">"remote"</code> pour un fichier enregistré via <code translate="no">add_file_resource</code>. Pour la variante <code translate="no">"local"</code> utilisée dans les déploiements auto-hébergés, reportez-vous à la section <a href="/docs/fr/manage-file-resources.md">Gérer les ressources de fichiers</a>.</p></td>
+     <td><p>Le type de ressource. Utilisez <code translate="no">"remote"</code> pour un fichier enregistré via <code translate="no">add_file_resource</code>. Pour la variante <code translate="no">"local"</code> utilisée dans les déploiements auto-hébergés, reportez-vous à la section « <a href="/docs/fr/manage-file-resources.md">Gérer les ressources de fichiers</a> ».</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">resource_name</code></p></td>
-     <td><p>Le nom utilisé lors de l’enregistrement du fichier sur <code translate="no">add_file_resource</code>.</p></td>
+     <td><p>Le nom utilisé lors de l'enregistrement du fichier sur <code translate="no">add_file_resource</code>.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">file_name</code></p></td>
-     <td><p>La partie « nom de fichier » du chemin d’accès au magasin d’objets de la ressource enregistrée (par exemple, <code translate="no">"decompounder.txt"</code> si la ressource a été enregistrée via <code translate="no">path="file/decompounder.txt"</code>).</p></td>
+     <td><p>La partie « nom de fichier » du chemin d’accès au magasin d’objets de la ressource enregistrée (par exemple, <code translate="no">"decompounder.txt"</code> si la ressource a été enregistrée via <code translate="no">path="file/file_resource/decompounder.txt"</code>).</p></td>
    </tr>
 </table>
 <h2 id="Examples" class="common-anchor-header">Exemples<button data-href="#Examples" class="anchor-icon" translate="no">

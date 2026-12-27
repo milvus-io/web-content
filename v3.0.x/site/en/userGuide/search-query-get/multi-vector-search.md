@@ -967,9 +967,36 @@ In addition, by configuring the `expr` parameter in an `AnnSearchRequest`, you c
 
 <div class="alert note">
 
-In Hybrid Search, each `AnnSearchRequest` supports only one query data.
+In Hybrid Search, each `AnnSearchRequest` can contain one or more queries. All `AnnSearchRequest` objects in the same hybrid search must contain the same number of queries. Milvus pairs the queries across requests by position and returns the merged results separately for each position. It does not validate the query order, so list the queries in the same order in every request; a mismatched order pairs different logical queries and mixes their merged results.
 
 </div>
+
+The following example builds two `AnnSearchRequest` objects, each carrying two queries:
+
+```python
+from pymilvus import AnnSearchRequest
+
+query_dense_vectors = [generate_dense_vector(768), generate_dense_vector(768)]
+query_texts = ["noise-cancelling over-ear headphones", "portable bluetooth speaker"]
+
+# text semantic search (dense): two queries in one request
+search_param_1 = {
+    "data": query_dense_vectors,
+    "anns_field": "text_dense",
+    "param": {"nprobe": 10},
+    "limit": 2
+}
+request_1 = AnnSearchRequest(**search_param_1)
+
+# full-text search (sparse): also two queries, matching the first request
+search_param_2 = {
+    "data": query_texts,
+    "anns_field": "text_sparse",
+    "param": {},
+    "limit": 2
+}
+request_2 = AnnSearchRequest(**search_param_2)
+```
 
 To demonstrate the capabilities of various search vector fields, we will construct three `AnnSearchRequest` search requests using a sample query. We will also use its pre-computed dense vectors for this process. The search requests will target the following vector fields:
 

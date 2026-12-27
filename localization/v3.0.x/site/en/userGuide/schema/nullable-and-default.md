@@ -44,7 +44,7 @@ summary: >-
       </svg>
     </button></h2><ul>
 <li><p>Starting in Milvus 3.0.0, the parent <a href="/docs/array-of-structs.md">StructArray</a> field can be nullable. Set <code translate="no">nullable=True</code> on the parent StructArray field, not on individual subfields. NULL applies to the whole StructArray field, not to an individual Struct element, and Milvus propagates the parent’s nullability to its subfields internally. A StructArray field added to an existing collection must be nullable so existing entities can return NULL for the new field. Starting in Milvus 3.0.6, a subfield can additionally allow a NULL value in an individual Struct element: <code translate="no">nullable=True</code> on a scalar or vector subfield, <code translate="no">element_nullable=True</code> on an array subfield; a Struct element itself still cannot be NULL. For details, refer to <a href="/docs/structarray-limits.md#Nullable-and-dynamic-schema-limits">StructArray Limits</a>.</p></li>
-<li><p>The nullable attribute is defined when a field is created and cannot be modified afterward. You cannot enable or disable nullability for an existing field.</p></li>
+<li><p>The <code translate="no">nullable</code> and <code translate="no">element_nullable</code> attributes are defined when a field is created and cannot be modified afterward. You cannot enable or disable row-level or element-level nullability for an existing field.</p></li>
 <li><p>Fields marked as nullable cannot be used as partition keys. Partition key fields must always contain valid, non-null values. For more information, refer to <a href="/docs/use-partition-key.md">Use Partition Key</a>.</p></li>
 </ul>
 <h2 id="What-is-a-nullable-field" class="common-anchor-header">What is a nullable field?<button data-href="#What-is-a-nullable-field" class="anchor-icon" translate="no">
@@ -161,8 +161,8 @@ client.createCollection(CreateCollectionReq.builder()
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -465,7 +465,7 @@ client.insert(InsertReq.builder()
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 <span class="hljs-comment">// Assumes `client` is the Milvus client from the Go schema example above.</span>
@@ -641,9 +641,9 @@ client.loadCollection(LoadCollectionReq.builder()
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/index&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 <span class="hljs-comment">// Assumes `client` is the Milvus client from the Go schema example above.</span>
@@ -817,8 +817,8 @@ System.out.println(res);
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 <span class="hljs-comment">// Assumes `client` is the Milvus client from the Go schema example above.</span>
@@ -938,7 +938,7 @@ Console.WriteLine(res);
 <p>To find entities whose <code translate="no">embedding</code> field is NULL, use <code translate="no">query()</code> with the filter <code translate="no">embedding IS NULL</code>. This filter is also valid in <code translate="no">search()</code>. However, searching on <code translate="no">embedding</code> with this filter returns no hits: entities without an <code translate="no">embedding</code> value have no vector to compare with the query vector.</p>
 <p>For supported types, syntax, and examples, see <a href="/docs/basic-operators.md#IS-NULL-and-IS-NOT-NULL-operators">IS NULL and IS NOT NULL operators</a>.</p>
 </div>
-<p>For scalar fields defined with <code translate="no">nullable=True</code>, comparison conditions such as <code translate="no">age &gt; 18</code> or <code translate="no">status == &quot;active&quot;</code> do not match entities where the compared field is NULL.</p>
+<p>For scalar fields defined with <code translate="no">nullable=True</code>, comparison conditions such as <code translate="no">age &gt; 18</code> or <code translate="no">status == &quot;active&quot;</code> do not match entities where the compared field is NULL. Milvus filter expressions follow SQL three-valued logic: a predicate evaluates to TRUE, FALSE, or UNKNOWN, and a comparison against a NULL value — or against a JSON key that is missing — evaluates to UNKNOWN. In the final filtering stage, only entities whose predicate evaluates to TRUE are returned; both FALSE and UNKNOWN are excluded.</p>
 <p>For example, given a nullable scalar field <code translate="no">age</code>, the following filter selects entities whose age is greater than 18:</p>
 <div class="multipleCode">
     <a href="#python">Python</a>
@@ -974,7 +974,7 @@ Console.WriteLine(res);
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># Use in query/search filter parameter, for example:</span>
 <span class="hljs-comment"># &quot;filter&quot;: &quot;age &gt; 18&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Entities where <code translate="no">age</code> is NULL are excluded from the results because a NULL value does not satisfy the filter condition.</p>
+<p>Entities where <code translate="no">age</code> is NULL are excluded from the results because the comparison evaluates to UNKNOWN rather than TRUE.</p>
 <p>Similarly, equality checks do not match NULL values. For example:</p>
 <div class="multipleCode">
     <a href="#python">Python</a>
@@ -1010,7 +1010,9 @@ Console.WriteLine(res);
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># &quot;filter&quot;: &quot;status == \&quot;active\&quot;&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Entities where <code translate="no">status</code> is NULL are excluded from the results.</p>
-<h2 id="Nullable-fields-and-default-values" class="common-anchor-header">Nullable fields and default values<button data-href="#Nullable-fields-and-default-values" class="anchor-icon" translate="no">
+<p>Negating a predicate does not make NULL values match. <code translate="no">NOT UNKNOWN</code> still evaluates to UNKNOWN, so negated predicates such as <code translate="no">!=</code> and <code translate="no">not in</code> do not return entities whose value is NULL or whose JSON key is missing. For example, the filter <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> does not match an entity whose <code translate="no">metadata</code> field lacks the key <code translate="no">k</code>: the membership check evaluates to UNKNOWN, and negating UNKNOWN leaves UNKNOWN.</p>
+<p>UNKNOWN applies beyond nullable scalar fields: <a href="/docs/array_data_type.md#Nullable-elements-in-ARRAY-fields">Nullable elements in ARRAY fields</a> and <a href="/docs/struct-array-operators.md#Null-values-in-element-level-predicates--Milvus-306">Null values in element-level predicates</a> describe how null ARRAY elements and null StructArray subfield values are evaluated.</p>
+<h2 id="Element-level-nullability-for-ARRAY-fields" class="common-anchor-header">Element-level nullability for ARRAY fields<button data-href="#Element-level-nullability-for-ARRAY-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1025,7 +1027,20 @@ Console.WriteLine(res);
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>When both <code translate="no">nullable</code> and <code translate="no">default_value</code> are configured for a field, the following rules determine how Milvus handles NULL input or missing field values during insertion.</p>
+    </button></h2><p>Starting in Milvus v3.0.8, in addition to row-level <code translate="no">nullable</code>, a top-level single-level scalar <code translate="no">ARRAY</code> field can set <code translate="no">element_nullable=True</code> (<code translate="no">element_nullable=True</code> in PyMilvus v3.0.3 and later, <code translate="no">WithElementNullable(true)</code> in the Go SDK, <code translate="no">&quot;elementNullable&quot;: true</code> in RESTful API v2) to allow individual elements inside a non-null array to be <code translate="no">NULL</code>.</p>
+<p><code translate="no">nullable</code> and <code translate="no">element_nullable</code> are configured independently:</p>
+<table>
+<thead>
+<tr><th><code translate="no">nullable</code></th><th><code translate="no">element_nullable</code></th><th>Behavior</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">True</code></td><td><code translate="no">False</code></td><td>The entire array field can be <code translate="no">NULL</code> or omitted; elements inside a non-null array cannot be <code translate="no">NULL</code>.</td></tr>
+<tr><td><code translate="no">False</code></td><td><code translate="no">True</code></td><td>Every entity must provide a non-null array, and individual elements inside the array can be <code translate="no">NULL</code> (for example, <code translate="no">[10, None, 30]</code>).</td></tr>
+<tr><td><code translate="no">True</code></td><td><code translate="no">True</code></td><td>Both the entire array field and individual elements inside a non-null array can be <code translate="no">NULL</code>.</td></tr>
+</tbody>
+</table>
+<p>When <code translate="no">element_nullable=True</code>, a null row (<code translate="no">None</code> / <code translate="no">null</code>), an empty array (<code translate="no">[]</code>), and an array containing null elements (<code translate="no">[None]</code> / <code translate="no">[null]</code>) are distinct states, and <code translate="no">max_capacity</code> counts all logical slots including null elements. The <code translate="no">ARRAY_APPEND</code> / <code translate="no">ARRAY_REMOVE</code> partial-update operators are not supported on <code translate="no">element_nullable=True</code> array fields, and scalar indexes are not supported on them either (element-level filters on these fields always evaluate against raw data). For schema examples, <code translate="no">PATH_REPLACE</code>, filtering semantics, bulk import, and limits, refer to <a href="/docs/array_data_type.md#Nullable-elements-in-ARRAY-fields">Nullable elements in ARRAY fields</a>.</p>
+<p>When both <code translate="no">nullable</code> and <code translate="no">default_value</code> are configured for a field, the following rules determine how Milvus handles NULL input or missing field values during insertion.</p>
 <table>
 <thead>
 <tr><th>Nullable enabled</th><th>Default value</th><th>User input (NULL or omitted)</th><th>Result</th></tr>

@@ -261,7 +261,11 @@
                                             "lakebase_storage",
                                             "lakebase_storage_request",
                                             "spark_batch_cu",
-                                            "overage_vcpu"
+                                            "overage_vcpu",
+                                            "model_input_tokens",
+                                            "model_output_tokens",
+                                            "model_cache_read_tokens",
+                                            "model_cache_write_tokens"
                                           ],
                                           "x-i18n": {
                                             "zh-CN": {

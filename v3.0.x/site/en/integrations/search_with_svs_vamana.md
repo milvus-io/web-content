@@ -19,7 +19,7 @@ Vamana is the graph structure that [DISKANN](https://milvus.io/docs/diskann.md) 
 
 <div class="alert note">
 
-SVS is not included in the default Milvus build. To use the `SVSVamana` factories, build Milvus from source with `make USE_SVS=ON`. In a build without SVS, index building fails because Faiss does not recognize the factory string.
+Milvus binaries for Linux x86-64 released since v3.0.7 include SVS by default; to opt out, build from source with `make USE_SVS=OFF`. In a build without SVS, index building fails because Faiss does not recognize the factory string. SVS indexes require an x86-64 CPU, and the LeanVec and LVQ index types additionally require an SVS runtime build that supports them on the host CPU.
 
 </div>
 

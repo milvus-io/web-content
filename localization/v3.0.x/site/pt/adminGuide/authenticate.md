@@ -56,7 +56,7 @@ title: Autenticar o acesso do utilizador
 <button class="copy-code-btn"></button></code></pre>
 </div>
 <div class="filter-helm">
-<p>Para ativar a autenticação de utilizadores no seu servidor Milvus, defina `authorizationEnabled` como `true` no ficheiro de configuração do Milvus <code translate="no">values.yaml</code>. Para mais informações sobre configurações, consulte <a href="https://milvus.io/docs/configure-helm.md?tab=component">«Configurar o Milvus com Helm Charts</a>».</p>
+<p>Para ativar a autenticação de utilizadores no seu servidor Milvus, defina authorizationEnabled como «true» no ficheiro de configuração do Milvus <code translate="no">values.yaml</code>. Para mais informações sobre configurações, consulte <a href="https://milvus.io/docs/configure-helm.md?tab=component">«Configurar o Milvus com Helm Charts</a>».</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">...</span>
 <span class="hljs-attr">extraConfigFiles:</span>
   <span class="hljs-attr">user.yaml:</span> <span class="hljs-string">|+
@@ -67,7 +67,7 @@ title: Autenticar o acesso do utilizador
 <button class="copy-code-btn"></button></code></pre>
 </div>
 <div class="filter-operator">
-<p>Para ativar a autenticação, defina ` <code translate="no">spec.config.common.security.authorizationEnabled</code> ` como ` <code translate="no">true</code> ` no CRD ` <code translate="no">Milvus</code> `. Para mais informações sobre o CRD do Milvus, consulte <a href="https://milvus.io/docs/configure_operator.md?tab=component">«Configurar o Milvus com o Milvus Operator</a>».</p>
+<p>Para ativar a autenticação, defina « <code translate="no">spec.config.common.security.authorizationEnabled</code> » como « <code translate="no">true</code> » no CRD « <code translate="no">Milvus</code> ». Para mais informações sobre o CRD do Milvus, consulte <a href="https://milvus.io/docs/configure_operator.md?tab=component">«Configurar o Milvus com o Milvus Operator</a>».</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1beta1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus</span>
 <span class="hljs-attr">metadata:</span>
@@ -197,7 +197,7 @@ client.update_password(
 )
 <button class="copy-code-btn"></button></code></pre>
 <p>Para mais informações sobre a atualização de palavras-passe de utilizadores, consulte <a href="https://milvus.io/api-reference/pymilvus/v3.0.x/MilvusClient/Authentication/update_password.md">update_password()</a>.</p>
-<p>Se se esquecer da sua palavra-passe antiga, o Milvus disponibiliza um parâmetro de configuração que lhe permite designar determinados utilizadores como superutilizadores. Isto elimina a necessidade de introduzir a palavra-passe antiga ao redefinir a palavra-passe.</p>
+<p>Se se esquecer da sua palavra-passe antiga, o Milvus disponibiliza um item de configuração que lhe permite designar determinados utilizadores como superutilizadores. Isto elimina a necessidade de introduzir a palavra-passe antiga ao redefinir a palavra-passe.</p>
 <p>Por predefinição, o campo « <code translate="no">common.security.superUsers</code> » no ficheiro de configuração do Milvus está vazio, o que significa que todos os utilizadores têm de fornecer a palavra-passe antiga ao redefinirem a sua palavra-passe. No entanto, pode designar utilizadores específicos como superutilizadores, que não precisam de fornecer a palavra-passe antiga. No trecho de código abaixo, <code translate="no">root</code> e <code translate="no">foo</code> são designados como superutilizadores.</p>
 <p>Deve adicionar o item de configuração abaixo no ficheiro de configuração do Milvus que rege o funcionamento da sua instância do Milvus.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">common:</span>
@@ -265,7 +265,41 @@ client.list_users()
   <span class="hljs-attr">security:</span>
     <span class="hljs-attr">adminAuthEnabled:</span> <span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Com esta configuração, as sondas de integridade e a recolha de métricas permanecem abertas. Os pedidos que não incluam nem o cabeçalho « <code translate="no">Origin</code> » nem os cabeçalhos «Fetch Metadata» devem incluir o cabeçalho « <code translate="no">X-Milvus-Admin-Request: true</code> ». Atualize os clientes que acedem a estes pontos de extremidade, tais como scripts de encerramento gradual e de perfilagem, antes de ativar esta configuração. A porta de métricas continua a utilizar HTTP simples, pelo que deve expô-la apenas numa rede de confiança ou atrás de um proxy TLS. Esta configuração não pode ser alterada através de <code translate="no">/management/config/alter</code>.</p>
+<p>Com esta configuração, as verificações de integridade e a recolha de métricas permanecem abertas. Os pedidos que não incluam nem o cabeçalho « <code translate="no">Origin</code> » nem os cabeçalhos «Fetch Metadata» devem incluir o cabeçalho « <code translate="no">X-Milvus-Admin-Request: true</code> ». Atualize os clientes que acedem a estes pontos de extremidade, tais como scripts de encerramento gradual e de perfilagem, antes de ativar esta configuração. A porta de métricas continua a utilizar HTTP simples, pelo que deve expô-la apenas numa rede de confiança ou atrás de um proxy TLS. Esta configuração não pode ser alterada através de <code translate="no">/management/config/alter</code>.</p>
+<h2 id="Cluster-diagnostics-authorization" class="common-anchor-header">Autorização de diagnóstico do cluster<button data-href="#Cluster-diagnostics-authorization" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Alguns pontos de extremidade na porta de métricas, a operação gRPC « <code translate="no">GetMetrics</code> » e um ponto de extremidade RESTful de quota apresentam dados sobre todo o cluster: endereços e hardware dos nós, segmentos, tarefas e o tamanho e o número de linhas de cada coleção em cada base de dados.</p>
+<table>
+<thead>
+<tr><th>Ponto de extremidade ou operação</th><th>O que devolve</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">GetMetrics</code> (gRPC), incluindo a métrica <code translate="no">system_info</code> </td><td>Informações sobre o cluster e os nós comunicadas através da estrutura de métricas</td></tr>
+<tr><td><code translate="no">POST /v2/vectordb/quotacenter/describe</code> (RESTful; o servidor suporta-o com um RPC interno « <code translate="no">GetQuotaMetrics</code> »)</td><td>Métricas de quota e limitação de taxa do cluster</td></tr>
+<tr><td>Rotas de diagnóstico da consola Web na porta de métricas, em <code translate="no">/api/v1</code>: <code translate="no">/api/v1/_cluster/info</code>, <code translate="no">/api/v1/_qc/*</code>, <code translate="no">/api/v1/_qn/*</code>, <code translate="no">/api/v1/_dc/*</code>, <code translate="no">/api/v1/_dn/*</code>, <code translate="no">/api/v1/_index/list</code></td><td>Distribuições, destinos, réplicas, grupos de recursos, segmentos, tarefas e índices do QueryCoord, QueryNode, DataCoord e DataNode</td></tr>
+</tbody>
+</table>
+<p>Quando <code translate="no">common.security.authorizationEnabled</code> é <code translate="no">true</code>, todas as ações acima referidas requerem privilégios de administrador do cluster. Um utilizador que efetua a chamada deve utilizar qualquer uma das seguintes identidades:</p>
+<ul>
+<li>O utilizador « <code translate="no">root</code> ».</li>
+<li>Pertença ao grupo de privilégios integrado « <code translate="no">ClusterAdmin</code> », que inclui o privilégio « <code translate="no">ManageOwnership</code> ».</li>
+<li>Qualquer função à qual tenha sido atribuído o privilégio « <code translate="no">ManageOwnership</code> » globalmente.</li>
+</ul>
+<p>Esta verificação é executada mesmo quando o <code translate="no">adminAuthEnabled</code> é <code translate="no">false</code>. Com o portão de gestão desativado, a porta de métricas autentica qualquer utilizador configurado: um pedido que não contenha credenciais de utilizador válidas é recusado com um código de estado HTTP 401 na camada de autenticação da porta, e um pedido que seja autenticado mas não possua a concessão cluster-admin é recusado com um código de estado HTTP 403 por esta verificação. Com a opção « <code translate="no">adminAuthEnabled</code> » ativada, apenas <code translate="no">root</code> passa pelo filtro de gestão inicialmente, e essas solicitações passam então por esta verificação. Quando a autorização está desativada, nada muda.</p>
+<p>Os diagnósticos da consola web são independentes da recolha de dados pelo Prometheus: as sondas de integridade e a recolha de métricas da porta de métricas permanecem ativas, independentemente desta configuração.</p>
 <h2 id="Limitations" class="common-anchor-header">Limitações<button data-href="#Limitations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -312,7 +346,7 @@ client.list_users()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Por predefinição, as palavras-passe devem ter entre 6 e 72 bytes UTF-8. Cada caractere ASCII ocupa um byte; os caracteres multibyte ocupam mais do que um. O Milvus não exige uma combinação específica de letras maiúsculas, letras minúsculas, números ou caracteres especiais.</p>
+    </button></h3><p>Por predefinição, as palavras-passe devem ter entre 6 e 72 bytes UTF-8. Cada carácter ASCII ocupa um byte; os caracteres multibyte ocupam mais do que um. O Milvus não exige uma combinação específica de letras maiúsculas, letras minúsculas, números ou caracteres especiais.</p>
 <p>Para alterar os limites de comprimento, configure <code translate="no">proxy.minPasswordLength</code> e <code translate="no">proxy.maxPasswordLength</code>. O máximo não pode exceder 72 bytes. Um valor de <code translate="no">proxy.maxPasswordLength</code> igual a zero ou inferior, ou superior a 72, é tratado como 72. Para obter instruções de configuração, consulte <a href="/docs/pt/dynamic_config.md">«Configurar o Milvus em tempo real</a>».</p>
 <h2 id="Whats-next" class="common-anchor-header">Próximos passos<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -334,7 +368,7 @@ client.list_users()
 <ul>
 <li><a href="/docs/pt/scaleout.md">Dimensionar um cluster Milvus</a></li>
 </ul></li>
-<li>Se estiver pronto para implementar o seu cluster na nuvem:
+<li>Se estiver pronto para implementar o seu cluster em nuvens:
 <ul>
 <li>Saiba como <a href="/docs/pt/eks.md">implementar o Milvus no Amazon EKS com o Terraform</a></li>
 <li>Aprenda a <a href="/docs/pt/gcp.md">implementar um cluster Milvus no GCP com o Kubernetes</a></li>

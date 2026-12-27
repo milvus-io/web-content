@@ -18,7 +18,7 @@ summary: 使用分組搜尋功能，可依據欄位值彙總 ANN 搜尋結果，
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>分組搜尋可讓 Milvus 根據指定欄位的值對搜尋結果進行分組，以在更高層級彙總資料。 例如，您可以使用基本的 ANN 搜尋來尋找與當前書籍相似的書籍，但若要找出可能涉及該書所討論主題的書籍類別，則可使用分組搜尋。本主題將說明如何使用分組搜尋，並列出相關的重要考量事項。</p>
+    </button></h1><p>分組搜尋可讓 Milvus 根據指定欄位的值將搜尋結果分組，以便在更高層級彙總資料。 例如，您可以使用基本的 ANN 搜尋來尋找與當前書籍相似的書籍，但若要找出可能涉及該書所討論主題的書籍類別，則可使用分組搜尋。本主題將說明如何使用分組搜尋，並列出相關的重要考量事項。</p>
 <h2 id="Overview" class="common-anchor-header">概述<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -34,7 +34,7 @@ summary: 使用分組搜尋功能，可依據欄位值彙總 ANN 搜尋結果，
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>當搜尋結果中的實體在某個標量欄位中具有相同的值時，這表示它們在某個特定屬性上相似，這可能會對搜尋結果產生負面影響。</p>
+    </button></h2><p>當搜尋結果中的實體在某個標量欄位中具有相同的值時，這表示它們在特定屬性上相似，這可能會對搜尋結果產生負面影響。</p>
 <p>假設某個集合儲存了多個文件（以<strong>docId</strong> 表示）。 為了在將文件轉換為向量時盡可能保留語義資訊，每個文件都會被分割成較小且易於管理的段落（<strong>或片段</strong>），並作為獨立實體儲存。即使文件已被分割成較小的部分，使用者通常仍希望識別出哪些文件最符合其需求。</p>
 <p><span class="img-wrapper">
   
@@ -42,7 +42,7 @@ summary: 使用分組搜尋功能，可依據欄位值彙總 ANN 搜尋結果，
    <span>Ann 搜尋</span>
   
  </span></p>
-<p>當對此類集合執行近似最近鄰（ANN）搜尋時，搜尋結果可能會包含來自同一份文件的數個段落，這可能導致其他文件被忽略，而這可能不符合預期的使用情境。</p>
+<p>當對此類文獻集合執行近似最近鄰（ANN）搜尋時，搜尋結果可能會包含來自同一份文獻的數個段落，這可能導致其他文獻被忽略，而這可能不符合預期的使用情境。</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/grouping-search.png" alt="Grouping Search" class="doc-image" id="grouping-search" /> 
@@ -53,10 +53,10 @@ summary: 使用分組搜尋功能，可依據欄位值彙總 ANN 搜尋結果，
 <ul>
 <li><p>根據提供的查詢向量執行人工神經網路（ANN）搜尋，以找出與查詢最相似的所有實體。</p></li>
 <li><p>根據指定的「<code translate="no">group_by_field</code> 」（例如<code translate="no">docId</code> ）對搜尋結果進行分組。</p></li>
-<li><p>根據「<code translate="no">limit</code> 」參數的定義，針對每個群組返回頂部結果，並包含該群組中最相似的實體。</p></li>
+<li><p>根據<code translate="no">limit</code> 參數的定義，針對每個群組返回頂端結果，並包含該群組中最相似的實體。</p></li>
 </ul>
 <div class="alert note">
-<p>預設情況下，分組搜尋每組僅返回一個實體。若要增加每組返回的結果數量，可透過 `<code translate="no">group_size</code> ` 和 `<code translate="no">strict_group_size</code> ` 參數進行控制。</p>
+<p>預設情況下，分組搜尋每個群組僅返回一個實體。若要增加每個群組返回的結果數量，可透過 `<code translate="no">group_size</code> ` 和 `<code translate="no">strict_group_size</code> ` 參數進行控制。</p>
 </div>
 <h2 id="Perform-Grouping-Search" class="common-anchor-header">執行分組搜尋<button data-href="#Perform-Grouping-Search" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -88,7 +88,7 @@ summary: 使用分組搜尋功能，可依據欄位值彙總 ANN 搜尋結果，
 ]
 
 <button class="copy-code-btn"></button></code></pre>
-<p>在搜尋請求中，將<code translate="no">group_by_field</code> 和<code translate="no">output_fields</code> 兩者皆設定為<code translate="no">docId</code> 。Milvus 會根據指定的欄位對結果進行分組，並從每個組中返回最相似的實體，同時包含每個返回實體的<code translate="no">docId</code> 值。</p>
+<p>在搜尋請求中，將<code translate="no">group_by_field</code> 和<code translate="no">output_fields</code> 兩者皆設定為<code translate="no">docId</code> 。Milvus 會根據指定的欄位對結果進行分組，並從每個組別中返回最相似的實體，同時包含每個返回實體的<code translate="no">docId</code> 值。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -163,8 +163,8 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -350,7 +350,7 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>預設情況下，分組搜尋每組僅會返回一個實體。若您希望每組包含多個結果，請調整<code translate="no">group_size</code> 和<code translate="no">strict_group_size</code> 參數。</p>
+    </button></h2><p>預設情況下，分組搜尋 (Grouping Search) 每組僅返回一個實體。若您希望每組包含多個結果，請調整<code translate="no">group_size</code> 和<code translate="no">strict_group_size</code> 參數。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -407,8 +407,8 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -580,10 +580,89 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
 <button class="copy-code-btn"></button></code></pre>
 <p>在上述範例中：</p>
 <ul>
-<li><p><code translate="no">group_size</code>: 指定每個群組期望回傳的實體數量。例如，將<code translate="no">group_size=2</code> 設為 2 表示每個群組（或每個<code translate="no">docId</code> ）應盡可能回傳兩個最相似的段落（<strong>或片段</strong>）。若未設定<code translate="no">group_size</code> ，系統預設會每組回傳一個結果。</p></li>
+<li><p><code translate="no">group_size</code>: 指定每組期望回傳的實體數量。例如，設定<code translate="no">group_size=2</code> 表示每個群組（或每個<code translate="no">docId</code> ）理想上應回傳兩個最相似的段落（或<strong>片段</strong>）。若未設定<code translate="no">group_size</code> ，系統預設會每組回傳一個結果。</p></li>
 <li><p><code translate="no">strict_group_size</code>: 此布林參數控制系統是否應嚴格執行由<code translate="no">group_size</code> 設定的數量。當<code translate="no">strict_group_size=True</code> 時，系統將嘗試在每個群組中包含<code translate="no">group_size</code> 所指定的確切實體數量（例如兩個段落），除非該群組中的資料不足。 預設情況下（<code translate="no">strict_group_size=False</code> ），系統會優先確保符合由<code translate="no">limit</code> 參數指定的群組數量，而非確保每個群組包含<code translate="no">group_size</code> 個實體。在資料分佈不均勻的情況下，此方法通常更為有效率。</p></li>
 </ul>
 <p>有關參數的更多詳細資訊，請參閱<a href="https://docs.zilliz.com/reference/python/python/Vector-search">search</a>。</p>
+<h2 id="Group-by-multiple-fields-or-JSON-paths" class="common-anchor-header">依多個欄位或 JSON 路徑分組<button data-href="#Group-by-multiple-fields-or-JSON-paths" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>除了單一標量欄位外，您還可以透過標量欄位的組合，或透過 JSON 欄位的路徑來對搜尋結果進行分組。使用<code translate="no">group_by_fields</code> （一組欄位名稱）來依複合鍵進行分組，並使用方括號包圍的路徑作為分組欄位，以依 JSON 值進行分組。</p>
+<p>若要依多個標量欄位進行分組，請將欄位名稱一併傳入。以下範例根據<code translate="no">category</code> 與<code translate="no">brand</code> 的組合值對結果進行分組，使每個群組代表一組唯一的類別-品牌對：</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">res = client.search(
+    collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,
+    data=query_vectors,
+    anns_field=<span class="hljs-string">&quot;embedding&quot;</span>,
+    limit=<span class="hljs-number">10</span>,
+<span class="highlighted-comment-line">    group_by_fields=[<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>],</span>
+    output_fields=[<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>]
+)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/search&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;product_catalog&quot;,
+    &quot;data&quot;: [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    &quot;annsField&quot;: &quot;embedding&quot;,
+    &quot;limit&quot;: 10,
+    &quot;searchParams&quot;: {&quot;group_by_fields&quot;: &quot;category,brand&quot;},
+    &quot;outputFields&quot;: [&quot;category&quot;, &quot;brand&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>若要根據嵌套在 JSON 欄位內的值進行分組，請傳遞路徑而非單純的欄位名稱。該路徑可以參照 JSON 欄位（例如<code translate="no">metadata[&quot;category&quot;]</code> ，包括多層級路徑如<code translate="no">metadata[&quot;product&quot;][&quot;category&quot;]</code> ），或<a href="/docs/zh-hant/enable-dynamic-field.md">動態欄位</a>中儲存的鍵（例如<code translate="no">$meta[&quot;label&quot;]</code> ）。 Milvus 會優先根據精確的架構欄位名稱解析分組欄位；若為方括號包圍的參照且其前綴為 JSON 欄位，則會被視為 JSON 路徑；任何其他未匹配的名稱則會根據動態欄位進行解析。</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Group by a path inside a JSON field</span>
+res = client.search(
+    collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,
+    data=query_vectors,
+    anns_field=<span class="hljs-string">&quot;embedding&quot;</span>,
+    limit=<span class="hljs-number">10</span>,
+<span class="highlighted-comment-line">    group_by_field=<span class="hljs-string">&#x27;metadata[&quot;category&quot;]&#x27;</span>,</span>
+    output_fields=[<span class="hljs-string">&#x27;metadata[&quot;category&quot;]&#x27;</span>]
+)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/search&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;product_catalog&quot;,
+    &quot;data&quot;: [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    &quot;annsField&quot;: &quot;embedding&quot;,
+    &quot;limit&quot;: 10,
+    &quot;searchParams&quot;: {&quot;group_by_field&quot;: &quot;metadata[\&quot;category\&quot;]&quot;},
+    &quot;outputFields&quot;: [&quot;metadata[\&quot;category\&quot;]&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>請注意以下限制：</p>
+<ul>
+<li><strong>JSON 路徑僅限單一欄位。</strong>同一請求中，JSON 或動態欄位路徑不得與其他分組欄位結合使用。在所有分組欄位中，至多僅能有一個為 JSON 欄位（不論是否包含路徑）。</li>
+<li><strong>路徑解析。</strong>路徑前綴必須是模式中的 JSON 欄位或動態欄位。若名稱與兩者皆不匹配，且集合中沒有動態欄位時，將產生錯誤。</li>
+<li><strong>可分組的資料類型。</strong>ANN 搜尋可依據<code translate="no">BOOL</code> 、<code translate="no">INT8</code>–<code translate="no">INT64</code> 、<code translate="no">VARCHAR</code> 、<code translate="no">TIMESTAMPTZ</code> 以及<code translate="no">JSON</code> 欄位（整個欄位或路徑）進行分組。若依據浮點數、陣列或二進位向量欄位進行分組，將產生錯誤。</li>
+<li><strong>單數與複數拼寫。</strong>若同時提供<code translate="no">group_by_field</code> （單數）和<code translate="no">group_by_fields</code> （複數），Milvus 將採用單數值並忽略複數清單。在 RESTful API 中，請勿將頂層的<code translate="no">groupingField</code> 與<code translate="no">searchParams</code> 中的<code translate="no">group_by_field</code>/<code translate="no">group_by_fields</code> 混用；此類請求將因含糊不清而被拒絕。</li>
+<li><strong>標量查詢的聚合方式則有所不同。</strong> <a href="/docs/zh-hant/get-and-scalar-query.md#Aggregate-Query-Results">聚合查詢</a>中的分組（<code translate="no">query()</code> 搭配<code translate="no">group_by_fields</code> 及聚合表達式）支援多個欄位，但僅接受<code translate="no">INT8</code>–<code translate="no">INT64</code> 、<code translate="no">VARCHAR</code> 及<code translate="no">TIMESTAMPTZ</code> ，且不接受 JSON 欄位或 JSON 路徑。</li>
+</ul>
 <h2 id="Order-groups-by-a-scalar-field" class="common-anchor-header">依標量欄位對群組排序<button data-href="#Order-groups-by-a-scalar-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -599,8 +678,8 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>您可以將「分組搜尋」與「<code translate="no">order_by_fields</code> 」結合使用，以標量欄位對群組進行排序。當您希望各群組的結果各不相同，但仍希望群組遵循與業務相關的排序（例如價格或評分）時，此方法非常實用。</p>
-<p>以下範例根據「<code translate="no">category</code> 」對搜尋結果進行分組，每組最多返回三個實體，並根據「<code translate="no">price</code> 」將返回的分組從低到高排序。</p>
+    </button></h2><p>您可以將「分組搜尋」與「<code translate="no">order_by_fields</code> 」結合使用，以標量欄位對群組進行排序。當您希望各群組的結果各不相同，但仍希望群組遵循與業務相關的排序（例如價格或評分）時，此功能便十分實用。</p>
+<p>以下範例會根據「<code translate="no">category</code> 」對搜尋結果進行分組，每組最多返回三個實體，並根據「<code translate="no">price</code> 」將返回的分組從低到高排序。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -769,8 +848,8 @@ milvus::SearchResponse response;
     std::cout &lt;&lt; rows &lt;&lt; std::endl;
 }
 <button class="copy-code-btn"></button></code></pre>
-<p>在上述請求中，<code translate="no">limit=20</code> 表示 Milvus 會選取最多 20 個群組，而非 20 個實體。由於<code translate="no">group_size=3</code> ，因此平鋪的結果清單總計最多可包含 60 個實體。</p>
-<p>當您將<code translate="no">order_by_fields</code> 與<code translate="no">group_by_field</code> 搭配使用時，Milvus 會根據每個群組中頂端實體的指定標量欄位值來排序群組。在每個群組內，實體仍會依照其與查詢向量的相似度分數進行排序。</p>
+<p>在上述請求中，<code translate="no">limit=20</code> 表示 Milvus 會選取最多 20 個群組，而非 20 個實體。由於<code translate="no">group_size=3</code> ，因此平鋪結果清單中最多可包含 60 個實體。</p>
+<p>當您將<code translate="no">order_by_fields</code> 與<code translate="no">group_by_field</code> 搭配使用時，Milvus 會根據各群組中頂端實體的指定標量欄位值來排序群組。在每個群組內，實體仍會依照其與查詢向量的相似度分數進行排序。</p>
 <h2 id="Considerations" class="common-anchor-header">注意事項<button data-href="#Considerations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -790,6 +869,6 @@ milvus::SearchResponse response;
 <li><p><strong>索引</strong>： 此分組功能僅適用於使用以下索引類型建立索引的集合：<strong>FLAT</strong>、<strong>IVF_FLAT</strong>、<strong>IVF_SQ8</strong>、<strong>HNSW</strong>、<strong>HNSW_PQ</strong>、<strong>HNSW_PRQ</strong>、<strong>HNSW_SQ</strong>、<strong>DISKANN</strong>、<strong>SPARSE_INVERTED_INDEX</strong>。</p></li>
 <li><p><strong>群組數量</strong>：<code translate="no">limit</code> 參數控制搜尋結果所來自的群組數量，而非各群組內的具體實體數量。設定適當的<code translate="no">limit</code> 有助於控制搜尋多樣性與查詢效能。若資料分佈密集或需考量效能，降低<code translate="no">limit</code> 可減少運算成本。</p></li>
 <li><p><strong>每組實體數</strong>：<code translate="no">group_size</code> 參數控制每組返回的實體數量。根據您的使用情境調整<code translate="no">group_size</code> ，可增加搜尋結果的豐富度。然而，若資料分佈不均，某些組別返回的實體數可能會少於<code translate="no">group_size</code> 所指定的數量，特別是在資料有限的情境下。</p></li>
-<li><p><strong>嚴格的群組大小</strong>：當設定為<code translate="no">strict_group_size=True</code> 時，系統將嘗試為每個群組返回指定數量的實體（<code translate="no">group_size</code> ），除非該群組中的資料不足。此設定可確保每個群組的實體數量一致，但在資料分佈不均或資源有限的情況下，可能會導致效能下降。若無需嚴格控制實體數量，設定<code translate="no">strict_group_size=False</code> 可提升查詢速度。</p></li>
+<li><p><strong>嚴格的分組大小</strong>：當設定為<code translate="no">strict_group_size=True</code> 時，系統將嘗試針對每個分組返回指定數量的實體（<code translate="no">group_size</code> ），除非該分組中的資料不足。此設定可確保每個分組的實體數量一致，但在資料分佈不均或資源有限的情況下，可能會導致效能下降。若無需嚴格控制實體數量，設定<code translate="no">strict_group_size=False</code> 可提升查詢速度。</p></li>
 <li><p>若查詢向量已存在於目標集合中，請考慮使用<code translate="no">ids</code> ，而非在搜尋前先將其擷取出來。詳細資訊請參閱《<a href="/docs/zh-hant/primary-key-search.md">主鍵搜尋</a>》。</p></li>
 </ul>

@@ -47,6 +47,7 @@ beta: Milvus 3.0.0+
 <tr><td style="text-align:left">Ordinary search <code translate="no">L0_RERANK</code> and <code translate="no">L2_RERANK</code>, including <code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">Milvus v3.0.0</td></tr>
 <tr><td style="text-align:left"><code translate="no">L1_RERANK</code> stage</td><td style="text-align:left">Milvus v3.0.1</td></tr>
 <tr><td style="text-align:left">Hybrid search <code translate="no">merge</code> at top-level <code translate="no">L2_RERANK</code> and per-sub-search <code translate="no">L0_RERANK</code> / <code translate="no">L1_RERANK</code></td><td style="text-align:left">Milvus v3.0.3</td></tr>
+<tr><td style="text-align:left">Dynamic-field (<code translate="no">$meta[...]</code>) paths as expression inputs</td><td style="text-align:left">Milvus v3.0.3</td></tr>
 </tbody>
 </table>
 <h2 id="Anatomy-of-a-function-chain" class="common-anchor-header">Anatomy of a function chain<button data-href="#Anatomy-of-a-function-chain" class="anchor-icon" translate="no">
@@ -289,6 +290,48 @@ article_chain.<span class="hljs-built_in">map</span>(
         ></path>
       </svg>
     </button></h2><p>Pass expressions to <code translate="no">map(output, expr)</code> and reference collection input fields, system fields (<code translate="no">$id</code>, <code translate="no">$score</code>), or earlier intermediate variables through <code translate="no">col(...)</code>.</p>
+<h3 id="JSON-and-dynamic-field-inputs" class="common-anchor-header">JSON and dynamic-field inputs<button data-href="#JSON-and-dynamic-field-inputs" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>An expression input can also be a bracketed path that reads a value nested inside a JSON field or the <a href="/docs/enable-dynamic-field.md">dynamic field</a>, using the same identifier syntax as filter expressions:</p>
+<pre><code translate="no" class="language-python">col(<span class="hljs-string">&#x27;metadata[&quot;price&quot;]&#x27;</span>)             <span class="hljs-comment"># Path inside a JSON field named metadata</span>
+col(<span class="hljs-string">&#x27;$meta[&quot;ctr&quot;]&#x27;</span>)                  <span class="hljs-comment"># Path inside the dynamic field</span>
+col(<span class="hljs-string">&#x27;metadata[&quot;product&quot;][&quot;price&quot;]&#x27;</span>)  <span class="hljs-comment"># Multi-level path</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Milvus resolves an input name in this order: an exact schema-field name resolves to that field; a bracketed reference whose prefix is a JSON field resolves as a path inside that field; and a <code translate="no">$meta[...]</code> reference resolves as a path inside the dynamic field. Everything else is rejected.</p>
+<table>
+<thead>
+<tr><th style="text-align:left">Input reference</th><th style="text-align:left">Resolution</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align:left"><code translate="no">col(&quot;ts&quot;)</code> — plain name matching a schema field</td><td style="text-align:left">The collection field.</td></tr>
+<tr><td style="text-align:left"><code translate="no">col('metadata[&quot;price&quot;]')</code> — prefix is a JSON field</td><td style="text-align:left">Path inside that JSON field.</td></tr>
+<tr><td style="text-align:left"><code translate="no">col('$meta[&quot;ctr&quot;]')</code></td><td style="text-align:left">Path inside the dynamic field.</td></tr>
+<tr><td style="text-align:left"><code translate="no">col(&quot;ctr&quot;)</code> — bare name that matches no schema field</td><td style="text-align:left"><strong>Rejected.</strong> Dynamic-field inputs must use explicit <code translate="no">$meta[...]</code> syntax.</td></tr>
+<tr><td style="text-align:left"><code translate="no">col(&quot;metadata&quot;)</code> or <code translate="no">col(&quot;$meta&quot;)</code> — whole JSON root</td><td style="text-align:left"><strong>Rejected.</strong> Specify a path instead.</td></tr>
+</tbody>
+</table>
+<p>Additional rules:</p>
+<ul>
+<li>JSON roots and JSON paths cannot be used as <code translate="no">map</code> outputs; only named outputs and <code translate="no">$score</code> are writable.</li>
+<li>A JSON-path input requires an explicit input data type. Supported hints are <code translate="no">BOOL</code>, <code translate="no">INT64</code>, <code translate="no">DOUBLE</code>, and <code translate="no">VARCHAR</code>, and the hint must match the stored JSON value type (<code translate="no">JSON</code> itself is rejected). Plain-field inputs take an optional hint, which must be compatible with the field’s data type.</li>
+</ul>
+<p>The data type hints are supplied per <code translate="no">map</code> operator through the operator’s <code translate="no">$input_data_types</code> parameter: an array of data type enum values, one per expression input in input order, whose length must equal the operator’s input count.</p>
+<div class="alert note">
+<p><strong>SDK support</strong>: as of the SDK releases paired with Milvus v3.0.8 (pymilvus 3.0.5, Java SDK 3.0.15, Node.js SDK 3.0.12), no SDK exposes a dedicated type-hint parameter — pymilvus <code translate="no">map()</code> and the <code translate="no">fn.*</code> builders do not pass <code translate="no">$input_data_types</code>, so JSON-path and dynamic-path inputs are not yet usable through pymilvus public APIs. Until your SDK exposes the hint parameter, reference plain schema fields in expressions instead.</p>
+</div>
 <p>Summary of built-in expressions:</p>
 <table>
 <thead>

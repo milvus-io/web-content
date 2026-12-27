@@ -18,7 +18,7 @@ summary: MinHash LSH 인덱스를 사용하여 대규모 텍스트 데이터셋�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>대규모 머신러닝 데이터셋, 특히 대규모 언어 모델(LLM)의 훈련 코퍼스 정제와 같은 작업에서는 효율적인 중복 제거 및 유사도 검색이 매우 중요합니다. 수백만 또는 수십억 건의 문서를 처리할 때, 기존의 정확한 일치 검색 방식은 처리 속도가 너무 느리고 비용이 많이 듭니다.</p>
+    </button></h1><p>대규모 머신러닝 데이터셋, 특히 대규모 언어 모델(LLM)의 훈련 코퍼스 정제와 같은 작업에서는 효율적인 중복 제거 및 유사도 검색이 매우 중요합니다. 수백만 또는 수십억 개의 문서를 처리할 때, 기존의 정확한 일치 방식은 처리 속도가 너무 느리고 비용이 많이 듭니다.</p>
 <p>Milvus의 <strong>MINHASH_LSH</strong> 인덱스는 두 가지 강력한 기술을 결합하여 빠르고 확장 가능하며 정확한 근사 중복 제거를 가능하게 합니다:</p>
 <ul>
 <li><p><a href="https://en.wikipedia.org/wiki/MinHash">MinHash</a>: 문서 유사성을 추정하기 위해 간결한 시그니처(또는 “지문”)를 신속하게 생성합니다.</p></li>
@@ -58,7 +58,7 @@ summary: MinHash LSH 인덱스를 사용하여 대규모 텍스트 데이터셋�
     </button></h3><p>자카드 유사도는 두 집합 A와 B 간의 중첩 정도를 측정하며, 공식적으로 다음과 같이 정의됩니다.</p>
 <p><span class="katex-display" translate="no"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>J</mi><mo stretchy="false">(</mo><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∣</mi><mi>A</mi><mo>∩</mo><mi>B</mi><mi mathvariant="normal">∣</mi></mrow><mrow><mi mathvariant="normal">∣</mi><mi>A</mi><mo>∪</mo><mi>B</mi><mi mathvariant="normal">∣</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">J(A, B) = \frac{|A \cap B|}{|A \cup B|}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∪</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord">∣</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∩</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord">∣</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
 <p>이 값의 범위는 0(완전히 서로 겹치지 않음)에서 1(동일함)까지입니다.</p>
-<p>그러나 대규모 데이터셋에서 모든 문서 쌍 간의 자카드 유사도를 정확하게 계산하는 것은 계산 비용이 많이 듭니다. <strong>n이</strong> 클 경우 시간과 메모리 측면에서<strong>O(n²)</strong> 의 복잡도를 보입니다. 이로 인해 LLM 훈련 코퍼스 정리나 웹 규모의 문서 분석과 같은 사용 사례에서는 적용이 어렵습니다.</p>
+<p>그러나 대규모 데이터셋에서 모든 문서 쌍 간의 자카드 유사도를 정확하게 계산하는 것은 계산 비용이 많이 듭니다. <strong>n이</strong> 클 경우 시간과 메모리 측면에서<strong>O(n²)</strong> 의 복잡도를 보입니다. 이로 인해 LLM 훈련 코퍼스 정리나 웹 규모의 문서 분석과 같은 사용 사례에서는 적용하기 어렵습니다.</p>
 <h3 id="MinHash-signatures-Approximate-Jaccard-similarity" class="common-anchor-header">MinHash 시그니처: 자카드 유사도의 근사치<button data-href="#MinHash-signatures-Approximate-Jaccard-similarity" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -76,13 +76,13 @@ summary: MinHash LSH 인덱스를 사용하여 대규모 텍스트 데이터셋�
       </svg>
     </button></h3><p><a href="https://en.wikipedia.org/wiki/MinHash">MinHash는</a> 자카드 유사도를 효율적으로 추정하는 방법을 제공하는 확률적 기법입니다. 이 기법은 각 집합을 간결한 <strong>시그니처 벡터로</strong> 변환하여, 집합 간 유사도를 효율적으로 근사하는 데 필요한 충분한 정보를 보존하는 방식으로 작동합니다.</p>
 <p><strong>핵심 개념</strong>:</p>
-<p>두 집합이 서로 더 유사할수록, 해당 집합들의 MinHash 시그니처가 동일한 위치에서 일치할 확률이 높아집니다. 이 특성 덕분에 MinHash는 집합 간의 자카드 유사도를 근사할 수 있습니다.</p>
+<p>두 집합이 서로 더 유사할수록, 해당 집합들의 MinHash 서명이 동일한 위치에서 일치할 확률이 높아집니다. 이 특성 덕분에 MinHash는 집합 간의 자카드 유사도를 근사할 수 있습니다.</p>
 <p>이러한 특성 덕분에 MinHash는 전체 집합을 직접 비교할 필요 없이 집합 간의 <strong>자카드 유사도를 근사할</strong> 수 있습니다.</p>
 <p>MinHash 과정은 다음을 포함합니다:</p>
 <ol>
 <li><p><strong>싱글링</strong>(<strong>Shingling</strong>): 문서를 중첩된 토큰 시퀀스 집합(싱글)으로 변환</p></li>
 <li><p><strong>해싱</strong>: 각 싱글에 여러 개의 독립적인 해시 함수를 적용</p></li>
-<li><p><strong>최소값 선택</strong>: 각 해시 함수에 대해 모든 싱글에서 <strong>가장 작은</strong> 해시 값을 기록합니다</p></li>
+<li><p>최소값<strong>선택(Min Selection</strong>): 각 해시 함수에 대해 모든 싱글에서 <strong>가장 작은</strong> 해시 값을 기록합니다</p></li>
 </ol>
 <p>아래 그림에서 전체 과정을 확인할 수 있습니다:</p>
 <p><span class="img-wrapper">
@@ -225,9 +225,9 @@ summary: MinHash LSH 인덱스를 사용하여 대규모 텍스트 데이터셋�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus에서 MinHash LSH를 사용하기 전에 먼저 <strong>MinHash 서명을</strong> 생성해야 합니다. 이 간결한 이진 서명은 집합 간의 Jaccard 유사도를 근사적으로 나타내며, Milvus에서 <code translate="no">MHJACCARD</code> 기반 검색을 수행하는 데 필수적입니다.</p>
+    </button></h2><p>Milvus에서 MinHash LSH를 사용하기 전에 먼저 <strong>MinHash 서명을</strong> 생성해야 합니다. 이 간결한 이진 서명은 집합 간의 Jaccard 유사도를 근사화하며, Milvus에서 <code translate="no">MHJACCARD</code> 기반 검색을 수행하는 데 필수적입니다.</p>
 <div class="alert note">
-<p><code translate="no">MINHASH_LSH</code> 인덱스용 MinHash 시그니처를 준비하는 방법에는 두 가지가 있습니다.</p>
+<p><code translate="no">MINHASH_LSH</code> 인덱스용 MinHash 시그니처를 준비하는 방법은 두 가지가 있습니다.</p>
 <ul>
 <li><p>외부 도구를 사용하여 직접 시그니처를 생성한 후 BINARY_VECTOR 필드에 삽입하거나,</p></li>
 <li><p>내장된 MinHash 함수를 사용하여 텍스트로부터 호환 가능한 이진 벡터를 자동으로 생성할 수 있습니다. MinHash 함수의 종단 간 워크플로우 및 구성 옵션에 대해서는 <a href="/docs/ko/minhash-function.md">MinHash 함수를</a> 참조하십시오.</p></li>
@@ -251,7 +251,7 @@ summary: MinHash LSH 인덱스를 사용하여 대규모 텍스트 데이터셋�
     </button></h3><p>워크로드에 따라 다음 중 하나를 선택할 수 있습니다:</p>
 <ul>
 <li><p>간편성을 위해 Python의 <a href="https://ekzhu.github.io/datasketch/"><code translate="no">datasketch</code></a> (간편함을 위해, 프로토타이핑 시 권장)</p></li>
-<li><p>대규모 데이터 세트의 경우 분산 도구(예: Spark, Ray)를 사용합니다</p></li>
+<li><p>대규모 데이터 세트의 경우 분산 도구(예: Spark, Ray)를 사용하십시오</p></li>
 <li><p>성능 조정이 중요한 경우 사용자 정의 로직(NumPy, C++ 등)을 구현하십시오</p></li>
 </ul>
 <p>이 가이드에서는 간편성과 Milvus 입력 형식과의 호환성을 위해 <code translate="no">datasketch</code> 를 사용합니다.</p>
@@ -321,8 +321,8 @@ HASH_BIT_WIDTH = <span class="hljs-number">64</span>
 <p><strong>정확한 자카드 유사도를</strong> 원할 경우, Milvus는 원본 토큰 세트를 사용하는 정밀 검색을 지원합니다. 이를 활성화하려면:</p>
 <ul>
 <li><p>토큰 세트를 별도의 ‘ <code translate="no">VARCHAR</code> ’ 필드로 저장합니다</p></li>
-<li><p><a href="/docs/ko/minhash-lsh.md#Build-index-parameters-and-create-collection">인덱스 매개변수를 생성할</a> 때 ` <code translate="no">&quot;with_raw_data&quot;: True</code> `을 설정하세요</p></li>
-<li><p>그리고 <a href="/docs/ko/minhash-lsh.md#Perform-similarity-search">유사도 검색을 수행할</a> 때 <code translate="no">&quot;mh_search_with_jaccard&quot;: True</code> 를 활성화하세요</p></li>
+<li><p><a href="/docs/ko/minhash-lsh.md#Build-index-parameters-and-create-collection">인덱스 매개변수를 생성할</a> 때 ` <code translate="no">&quot;with_raw_data&quot;: True</code> `을 설정하십시오</p></li>
+<li><p>그리고 <a href="/docs/ko/minhash-lsh.md#Perform-similarity-search">유사도 검색을 수행할</a> 때 <code translate="no">&quot;mh_search_with_jaccard&quot;: True</code> 를 활성화하십시오</p></li>
 </ul>
 <p><strong>토큰 집합 추출 예시</strong>:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">extract_token_set</span>(<span class="hljs-params">text: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">str</span>:
@@ -962,7 +962,7 @@ curl --request POST \
       </svg>
     </button></h3><p>Milvus는 MinHash LSH를 사용한 두 가지 유사도 검색 모드를 지원합니다:</p>
 <ul>
-<li><p><strong>근사 검색</strong> — MinHash 시그니처와 LSH만을 사용하여 빠르지만 확률적인 결과를 제공합니다.</p></li>
+<li><p><strong>대략적 검색</strong> — MinHash 시그니처와 LSH만을 사용하여 빠르지만 확률적인 결과를 제공합니다.</p></li>
 <li><p><strong>정밀 검색</strong> — 정확도를 높이기 위해 원본 토큰 집합을 사용하여 Jaccard 유사도를 재계산합니다.</p></li>
 </ul>
 <h4 id="51-Prepare-the-query" class="common-anchor-header">5.1 쿼리 준비</h4><p>유사도 검색을 수행하려면 쿼리 문서에 대한 MinHash 시그니처를 생성해야 합니다. 이 시그니처는 데이터 삽입 시 사용된 것과 동일한 차원 및 인코딩 형식과 일치해야 합니다.</p>
@@ -1367,7 +1367,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>이 섹션에서는 인덱스를 구축하고 인덱스를 대상으로 검색을 수행하는 데 사용되는 매개변수에 대한 개요를 제공합니다.</p>
+    </button></h2><p>이 섹션에서는 인덱스를 구축하고 인덱스를 기반으로 검색을 수행하는 데 사용되는 매개변수에 대한 개요를 제공합니다.</p>
 <h3 id="Index-building-params" class="common-anchor-header">인덱스 구축 매개변수<button data-href="#Index-building-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1395,7 +1395,7 @@ curl --request POST \
      <td><p><code translate="no">mh_element_bit_width</code></p></td>
      <td><p>MinHash 서명 내 각 해시 값의 비트 폭입니다. 8의 배수여야 합니다.</p></td>
      <td><p>8, 16, 32, 64</p></td>
-     <td><p>균형 잡힌 성능과 정확도를 얻으려면 <code translate="no">32</code> 를 사용하십시오. 대용량 데이터 세트에서 더 높은 정밀도를 얻으려면 <code translate="no">64</code> 를 사용하십시오. 허용 가능한 수준의 정확도 손실을 감수하고 메모리를 절약하려면 <code translate="no">16</code> 를 사용하십시오.</p></td>
+     <td><p>균형 잡힌 성능과 정확도를 얻으려면 <code translate="no">32</code> 를 사용하십시오. 더 큰 데이터 세트에서 더 높은 정밀도를 얻으려면 <code translate="no">64</code> 를 사용하십시오. 허용 가능한 수준의 정확도 손실을 감수하고 메모리를 절약하려면 <code translate="no">16</code> 를 사용하십시오.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_band</code></p></td>
@@ -1407,18 +1407,30 @@ curl --request POST \
      <td><p><code translate="no">mh_lsh_code_in_mem</code></p></td>
      <td><p>LSH 해시 코드를 익명 메모리(<code translate="no">true</code>)에 저장할지, 아니면 메모리 매핑(<code translate="no">false</code>)을 사용할지 여부를 지정합니다.</p></td>
      <td><p>true, false</p></td>
-     <td><p>대규모 데이터셋(100만 세트 이상)의 경우 메모리 사용량을 줄이기 위해 <code translate="no">false</code> 를 사용합니다. 최대 검색 속도가 필요한 소규모 데이터셋의 경우 <code translate="no">true</code> 를 사용합니다.</p></td>
+     <td><p>대용량 데이터셋(100만 세트 이상)의 경우 메모리 사용량을 줄이기 위해 <code translate="no">false</code> 를 사용합니다. 최대 검색 속도가 필요한 소규모 데이터셋의 경우 <code translate="no">true</code> 를 사용합니다.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">mh_lsh_shared_bloom_filter</code></p></td>
+     <td><p>모든 LSH 밴드가 밴드당 하나의 블룸 필터(<code translate="no">false</code>)를 사용하는 대신, 하나의 블룸 필터(<code translate="no">true</code>)를 공유할지 여부입니다. 하나의 필터를 공유하면 밴드 수에 비례하여 블룸 필터가 사용하는 메모리가 줄어듭니다. 인덱스가 로드될 때 적용됩니다.</p></td>
+     <td><p>true, false<p><strong>기본값</strong>: <code translate="no">false</code></p></td>
+     <td><p>밴드 수가 많은 대규모 데이터 세트의 경우 <code translate="no">true</code> 로 설정하여 블룸 필터가 사용하는 메모리를 줄이십시오. 소규모 데이터 세트에서 조회 오버헤드를 줄이려면 기본값인 <code translate="no">false</code> 를 유지하십시오.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">mh_lsh_aligned_block_size</code></p></td>
+     <td><p>인덱스 파일을 작성할 때 LSH 밴드 데이터를 구성하는 데 사용되는 블록 크기(바이트 단위). 인덱스의 디스크 상 데이터 형식을 결정합니다.</p></td>
+     <td><p>[4096, <em>int_max</em>]<p><strong>기본값</strong>: <code translate="no">4096</code></p></td>
+     <td><p>기본값 <code translate="no">4096</code> 을 유지하면 인덱스 파일이 4KB 저장소 페이지 크기에 맞춰 정렬됩니다. 더 큰 값을 설정하면 인덱스 파일 크기가 커지는 대신 부분 페이지 읽기 횟수를 줄일 수 있습니다.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">with_raw_data</code></p></td>
-     <td><p>정밀화를 위해 LSH 코드와 함께 원본 MinHash 서명을 저장할지 여부.</p></td>
+     <td><p>정밀도 향상을 위해 LSH 코드와 함께 원본 MinHash 서명을 저장할지 여부.</p></td>
      <td><p>true, false</p></td>
-     <td><p>높은 정밀도가 필요하고 저장 비용이 허용 가능한 경우 <code translate="no">true</code> 를 사용합니다. 정확도를 약간 낮추고 저장 오버헤드를 최소화하려면 <code translate="no">false</code> 를 사용합니다.</p></td>
+     <td><p>높은 정밀도가 필요하고 저장 공간이 허용되는 경우 <code translate="no">true</code> 를 사용합니다. 정확도를 약간 낮추는 대신 저장 오버헤드를 최소화하려면 <code translate="no">false</code> 를 사용합니다.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_bloom_false_positive_prob</code></p></td>
-     <td><p>LSH 버킷 최적화에 사용되는 블룸 필터의 오탐지 확률입니다.</p></td>
-     <td><p>[0.001, 0.1]</p></td>
+     <td><p>LSH 버킷 최적화에 사용되는 블룸 필터의 오탐지 확률.</p></td>
+     <td><p>[0.0, 1.0]<p><strong>기본값</strong>: <code translate="no">0.01</code></p></td>
      <td><p>메모리 사용량과 정확도의 균형을 맞추려면 <code translate="no">0.01</code> 를 사용하십시오. 값이 낮을수록(<code translate="no">0.001</code>) 오탐 확률은 줄어들지만 메모리 사용량은 증가합니다. 값이 높을수록(<code translate="no">0.05</code>) 메모리를 절약할 수 있지만 정밀도가 떨어질 수 있습니다.</p></td>
    </tr>
 </table>
@@ -1454,8 +1466,8 @@ curl --request POST \
    <tr>
      <td><p><code translate="no">refine_k</code></p></td>
      <td><p>Jaccard 정제 전에 검색할 후보의 수입니다. 이 설정은 <code translate="no">mh_search_with_jaccard</code> 가 <code translate="no">true</code> 일 때만 유효합니다.</p></td>
-     <td><p>[<em>top_k</em>, <em>top_k &amp;ast; 10</em>]</p></td>
-     <td><p>리콜과 성능 간의 적절한 균형을 맞추려면 원하는 <em>top_k</em> 값의 2~5배로 설정하십시오. 값을 높이면 리콜은 향상되지만 계산 비용이 증가합니다.</p></td>
+     <td><p>[1, <em>int_max</em>]<p><strong>기본값</strong>: <code translate="no">1</code></p></td>
+     <td><p>리콜과 성능의 균형을 잘 맞추려면 원하는 <em>top_k</em> 값의 2~5배로 설정하십시오. 값을 높이면 리콜은 향상되지만 계산 비용이 증가합니다.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_batch_search</code></p></td>

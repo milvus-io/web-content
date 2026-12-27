@@ -283,11 +283,11 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">collection.ttl.seconds</code></p></td>
-     <td><p>إذا كانت هناك حاجة إلى حذف بيانات المجموعة بعد فترة محددة، ففكر في تعيين مدة الصلاحية (TTL) بالثواني. بمجرد انتهاء مدة الصلاحية (TTL)، يقوم Milvus بحذف جميع الكيانات من المجموعة. </p><p>يتم الحذف بشكل غير متزامن، مما يعني أنه لا يزال من الممكن إجراء عمليات البحث والاستعلام قبل اكتمال الحذف.</p><p>للحصول على التفاصيل، راجع " <a href="/docs/ar/set-collection-ttl.md">تعيين مدة صلاحية المجموعة (TTL</a>)".</p></td>
+     <td><p>إذا كانت هناك حاجة إلى حذف بيانات المجموعة بعد فترة محددة، ففكر في تعيين مدة صلاحيتها (TTL) بالثواني. بمجرد انتهاء مدة الصلاحية (TTL)، يقوم Milvus بحذف جميع الكيانات من المجموعة. </p><p>يتم الحذف بشكل غير متزامن، مما يعني أنه لا يزال من الممكن إجراء عمليات البحث والاستعلام قبل اكتمال الحذف.</p><p>للحصول على التفاصيل، راجع " <a href="/docs/ar/set-collection-ttl.md">تعيين مدة صلاحية المجموعة (TTL</a>)".</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">ttl_field</code></p></td>
-     <td><p>اسم حقل " <code translate="no">TIMESTAMPTZ</code> " الذي يخزن الطابع الزمني المطلق لانتهاء صلاحية كل كيان (TTL على مستوى الكيان). تنتهي صلاحية كل كيان عندما يصل الوقت الفعلي إلى القيمة المخزنة في هذا الحقل؛ ويعني وجود قيمة " <code translate="no">NULL</code> " في الحقل أن الكيان لا تنتهي صلاحيته أبدًا. يتعارض هذا الحقل مع حقل " <code translate="no">collection.ttl.seconds</code>".</p><p>للحصول على التفاصيل، راجع <a href="/docs/ar/set-collection-ttl.md">«تعيين TTL على مستوى الكيان</a>».</p></td>
+     <td><p>اسم حقل " <code translate="no">TIMESTAMPTZ</code> " الذي يخزن الطابع الزمني المطلق لانتهاء صلاحية كل كيان (TTL على مستوى الكيان). تنتهي صلاحية كل كيان عندما يصل الوقت الفعلي إلى القيمة المخزنة في هذا الحقل؛ ويشير وجود قيمة " <code translate="no">NULL</code> " في الحقل إلى أن الكيان لا تنتهي صلاحيته أبدًا. يتعارض هذا الحقل مع حقل " <code translate="no">collection.ttl.seconds</code>".</p><p>للحصول على التفاصيل، راجع <a href="/docs/ar/set-collection-ttl.md">«تعيين TTL على مستوى الكيان</a>».</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mmap.enabled</code></p></td>
@@ -311,10 +311,18 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">consistency_level</code></p></td>
-     <td><p>يغير مستوى الاتساق للمجموعة. ينطبق المستوى الجديد على عمليات البحث والاستعلامات اللاحقة على هذه المجموعة التي لا تحدد مستوى اتساق خاص بها؛ ولا تزال الإعدادات لكل طلب لها الأسبقية. يجب أن تكون القيمة إحدى القيم التالية: <strong>Strong</strong> أو <strong>Session</strong> أو <strong>Bounded</strong> (الافتراضي) أو <strong>Eventually</strong>. لا يتطلب تغيير هذه الخاصية تحرير المجموعة. للحصول على التفاصيل، راجع <a href="/docs/ar/tune_consistency.md">«مستوى الاتساق</a>».</p></td>
+     <td><p>يغير مستوى الاتساق للمجموعة. ينطبق المستوى الجديد على عمليات البحث والاستعلامات اللاحقة على هذه المجموعة التي لا تحدد مستوى اتساق خاص بها؛ ولا تزال الإعدادات لكل طلب لها الأسبقية. يجب أن تكون القيمة واحدة من <strong>القيم التالية: Strong</strong>، أو <strong>Session</strong>، أو <strong>Bounded</strong> (الافتراضي)، أو <strong>Eventually</strong>. لا يتطلب تغيير هذه الخاصية تحرير المجموعة. للحصول على التفاصيل، راجع <a href="/docs/ar/tune_consistency.md">«مستوى الاتساق</a>».</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">collection.replica.number</code></p></td>
+     <td><p>عدد النسخ المتماثلة للمجموعة. يستخدم Milvus هذه القيمة كعدد النسخ المتماثلة الافتراضي عند تحميل المجموعة، ويؤدي تغييرها في مجموعة محملة إلى تغيير حجم النسخ المتماثلة في مكانها، دون تحرير المجموعة وإعادة تحميلها. لمزيد من التفاصيل، راجع <a href="/docs/ar/resource_group.md">إدارة مجموعات الموارد</a>.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">collection.resource_groups</code></p></td>
+     <td><p>مجموعات الموارد التي تستضيف النسخ المتماثلة للمجموعة، بتنسيق سلسلة مفصولة بفواصل بدون مسافات (على سبيل المثال، <strong>rg1,rg2</strong>). يقوم Milvus بتحميل النسخ المتماثلة إلى مجموعات الموارد هذه، ويؤدي تغيير هذه الخاصية في مجموعة محملة إلى إعادة توزيع النسخ المتماثلة عبر مجموعات الموارد المحددة في مكانها. للحصول على التفاصيل، راجع <a href="/docs/ar/resource_group.md">«إدارة مجموعات الموارد</a>».</p></td>
    </tr>
 </table>
-<h3 id="Example-1-Set-collection-level-TTL" class="common-anchor-header">مثال 1: تعيين TTL على مستوى المجموعة<button data-href="#Example-1-Set-collection-level-TTL" class="anchor-icon" translate="no">
+<h3 id="Example-1-Set-collection-level-TTL" class="common-anchor-header">مثال 1: تعيين مدة صلاحية (TTL) على مستوى المجموعة<button data-href="#Example-1-Set-collection-level-TTL" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -329,7 +337,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>يوضح مقتطف الشفرة التالي كيفية تعيين TTL للمجموعة.</p>
+    </button></h3><p>يوضح مقتطف الشفرة التالي كيفية تعيين مدة صلاحية (TTL) المجموعة.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -433,7 +441,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>يحدد المقتطف البرمجي التالي حقلًا موجودًا في " <code translate="no">TIMESTAMPTZ</code> " (<code translate="no">expire_at</code>) كحقل TTL لمستوى الكيان. يجب أن تحتوي المجموعة بالفعل على حقل " <code translate="no">TIMESTAMPTZ</code> " بهذا الاسم، ويجب ألا يتم تعيين " <code translate="no">collection.ttl.seconds</code> " — حيث إن وضعي TTL هذين متنافيان.</p>
+    </button></h3><p>يحدد المقتطف البرمجي التالي حقلًا موجودًا في " <code translate="no">TIMESTAMPTZ</code> " (<code translate="no">expire_at</code>) كحقل TTL لـ TTL على مستوى الكيان. يجب أن تحتوي المجموعة بالفعل على حقل " <code translate="no">TIMESTAMPTZ</code> " بهذا الاسم، ويجب ألا يتم تعيين " <code translate="no">collection.ttl.seconds</code> " — حيث إن وضعي TTL هذين متنافيان.</p>
 <p>للاطلاع على سير العمل الكامل لـ TTL على مستوى الكيان (إعداد المخطط، الإدراج، الاستعلام، التحديث، الحذف)، راجع <a href="/docs/ar/set-collection-ttl.md">تعيين TTL على مستوى الكيان</a>.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -844,7 +852,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>تسمح الخاصية <code translate="no">allow_insert_auto_id</code> للمجموعة التي تم تمكين ميزة AutoID فيها بقبول قيم المفتاح الأساسي التي يقدمها المستخدم أثناء عمليات الإدراج (insert) والتحديث مع الإدراج (upsert) والاستيراد المجمّع. عند تعيينها على <strong>"true"</strong>، يستخدم Milvus قيمة المفتاح الأساسي التي يقدمها المستخدم إن وجدت؛ وإلا فإنه يقوم بإنشائها تلقائيًا. القيمة الافتراضية هي <strong>"false".</strong></p>
+    </button></h3><p>تسمح الخاصية <code translate="no">allow_insert_auto_id</code> للمجموعة التي تم تمكين ميزة AutoID فيها بقبول قيم المفتاح الأساسي التي يقدمها المستخدم أثناء عمليات الإدراج (insert) والتحديث مع الإدراج (upsert) والاستيراد المجمّع (bulk import). عند تعيينها على <strong>"true"</strong>، يستخدم Milvus قيمة المفتاح الأساسي التي يقدمها المستخدم إن وجدت؛ وإلا فإنه يقوم بإنشائها تلقائيًا. القيمة الافتراضية هي <strong>"false".</strong></p>
 <p>يوضح المثال أدناه كيفية تمكين <code translate="no">allow_insert_auto_id</code>:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>

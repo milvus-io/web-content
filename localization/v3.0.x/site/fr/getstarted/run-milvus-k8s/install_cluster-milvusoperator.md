@@ -5,7 +5,7 @@ related_key: Kubernetes
 summary: >-
   Découvrez comment installer un cluster Milvus sur Kubernetes à l'aide de
   Milvus Operator
-title: Installer Milvus Cluster avec Milvus Operator
+title: Installer le cluster Milvus avec Milvus Operator
 ---
 <h1 id="Run-Milvus-in-Kubernetes-with-Milvus-Operator" class="common-anchor-header">Exécuter Milvus dans Kubernetes avec Milvus Operator<button data-href="#Run-Milvus-in-Kubernetes-with-Milvus-Operator" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -62,7 +62,7 @@ title: Installer Milvus Cluster avec Milvus Operator
 NAME                  PROVISIONER                  RECLAIMPOLICY    VOLUMEBIINDINGMODE    ALLOWVOLUMEEXPANSION     AGE
 standard (default)    k8s.io/minikube-hostpath     Delete           Immediate             <span class="hljs-literal">false</span> 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>Vérifiez <a href="/docs/fr/prerequisite-helm.md">la configuration matérielle et logicielle requise</a> avant l'installation.</p></li>
+<li><p>Vérifiez <a href="/docs/fr/prerequisite-helm.md">la configuration matérielle et logicielle requise</a> avant l’installation.</p></li>
 <li><p>Avant d’installer Milvus, il est recommandé d’utiliser <a href="https://milvus.io/tools/sizing">l’outil de dimensionnement Milvus</a> pour estimer la configuration matérielle requise en fonction du volume de vos données. Cela permet de garantir des performances optimales et une allocation optimale des ressources pour votre installation Milvus.</p></li>
 </ul>
 <div class="alert note">
@@ -118,10 +118,10 @@ CRD Documentation can be found in https://github.com/zilliztech/milvus-operator/
 <button class="copy-code-btn"></button></code></pre>
 </div>
 <div class="filter-kubectl">
-<p>Exécutez la commande suivante pour installer Milvus Operator à l'aide d'<code translate="no">kubectl</code>.</p>
+<p>Exécutez la commande suivante pour installer Milvus Operator à l’aide d’ <code translate="no">kubectl</code>.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl apply -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/deploy/manifests/deployment.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Une fois le processus d'installation terminé, vous verrez s'afficher un résultat similaire à celui-ci.</p>
+<p>Une fois le processus d'installation terminé, vous verrez s'afficher un message similaire à celui-ci.</p>
 <pre><code translate="no" class="language-shell">namespace/milvus-operator created
 customresourcedefinition.apiextensions.k8s.io/milvusclusters.milvus.io created
 serviceaccount/milvus-operator-controller-manager created
@@ -175,12 +175,12 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
         ></path>
       </svg>
     </button></h3><p>Une fois que le pod Milvus Operator est en cours d'exécution, vous pouvez déployer un cluster Milvus comme suit.</p>
-<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl apply -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker.yaml</span>
+<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>La commande ci-dessus déploie un cluster Milvus avec <strong>Woodpecker</strong> comme file d’attente de messages (recommandé pour la version 3.0.7) et tous les nouveaux composants architecturaux, y compris le nœud de streaming.</p>
+<p>La commande ci-dessus déploie un cluster Milvus avec <strong>Woodpecker</strong> comme file d’attente de messages (recommandé pour la version 3.0.8) et tous les nouveaux composants architecturaux, y compris le nœud de streaming.</p>
 <p><strong>Points forts de l'architecture dans ce déploiement :</strong></p>
 <ul>
-<li><strong>File d'attente de messages</strong>: <a href="/docs/fr/woodpecker.md">utilise Woodpecker</a> (réduit la maintenance de l'infrastructure)</li>
+<li><strong>File d’attente de messages</strong>: <a href="/docs/fr/woodpecker.md">utilise Woodpecker</a> (réduit la maintenance de l’infrastructure)</li>
 <li><strong>Nœud de streaming</strong>: activé pour un traitement amélioré des données</li>
 <li><strong>Coordinateur Mix</strong>: composants de coordination consolidés pour une efficacité accrue</li>
 </ul>
@@ -188,7 +188,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
 <div class="alert note">
 <ul>
 <li>Le nom de la version ne doit contenir que des lettres, des chiffres et des tirets. Les points ne sont pas autorisés dans le nom de la version.</li>
-<li>Pour déployer une version spécifique de Milvus (par exemple, <code translate="no">v3.0.7</code>), téléchargez <code translate="no">milvus_cluster_woodpecker.yaml</code> et définissez <code translate="no">spec.components.image</code> sur <code translate="no">milvusdb/milvus:v3.0.7</code> avant d’exécuter <code translate="no">kubectl apply</code>.</li>
+<li><code translate="no">kubectl create -f</code> Cela évite une mise à jour progressive involontaire d’un cluster d’ <code translate="no">my-release</code> existant (l’erreur «<code translate="no">AlreadyExists</code> » est renvoyée en cas de conflit de nom). Pour déployer une version spécifique de Milvus (par exemple, <code translate="no">v3.0.8</code>), téléchargez <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> et définissez <code translate="no">spec.components.image</code> sur <code translate="no">milvusdb/milvus:v3.0.8</code> avant d’exécuter <code translate="no">kubectl create -f</code>.</li>
 <li>Vous pouvez également déployer une instance Milvus en mode autonome, où tous ses composants sont regroupés dans un seul pod. Pour ce faire, remplacez l’URL du fichier de configuration dans la commande ci-dessus par <code translate="no">https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_default.yaml</code></li>
 </ul>
 </div>
@@ -309,7 +309,7 @@ Forwarding from 0.0.0.0:27017 -&gt; 19530
   -p <span class="hljs-string">&#x27;{&quot;spec&quot;:{&quot;components&quot;:{&quot;disableMetric&quot;:false}}}&#x27;</span> \
   --dry-run=client -o yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Pour les éléments de configuration concernés, reportez-vous à la section « <a href="/docs/fr/system_configuration.md">Configuration du système</a> ».</p></li>
+<p>Pour les éléments de configuration concernés, reportez-vous à la section <a href="/docs/fr/system_configuration.md">Configuration du système</a>.</p></li>
 <li><p>Mettez à jour les configurations.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl patch milvus my-release --<span class="hljs-built_in">type</span>=<span class="hljs-string">&#x27;merge&#x27;</span>\
   -p <span class="hljs-string">&#x27;{&quot;spec&quot;:{&quot;components&quot;:{&quot;disableMetric&quot;:false}}}&#x27;</span></span> 
@@ -356,7 +356,7 @@ Forwarding from 0.0.0.0:27018 -&gt; 9091
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
 <ul>
-<li>Lorsque vous supprimez le cluster Milvus en utilisant la configuration par défaut, les dépendances telles que etcd et MinIO ne sont pas supprimées. Par conséquent, la prochaine fois que vous installerez la même instance de cluster Milvus, ces dépendances seront réutilisées.</li>
+<li>Lorsque vous supprimez le cluster Milvus à l’aide de la configuration par défaut, les dépendances telles qu’etcd et MinIO ne sont pas supprimées. Par conséquent, la prochaine fois que vous installerez la même instance de cluster Milvus, ces dépendances seront réutilisées.</li>
 <li>Pour supprimer les dépendances et les revendications de volume persistant (PVC) en même temps que le cluster Milvus, consultez <a href="https://github.com/zilliztech/milvus-operator/blob/main/config/samples/milvus_deletion.yaml">le fichier de configuration</a>.</li>
 </ul>
 </div>

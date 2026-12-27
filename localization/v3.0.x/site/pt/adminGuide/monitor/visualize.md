@@ -21,7 +21,7 @@ summary: Saiba como visualizar as métricas do Milvus no Grafana.
       </svg>
     </button></h1><p>Este tópico descreve como visualizar as métricas do Milvus utilizando o Grafana.</p>
 <p>Conforme descrito no <a href="/docs/pt/monitor.md">guia de monitorização</a>, as métricas contêm informações úteis, tais como a quantidade de memória utilizada por um componente específico do Milvus. A monitorização das métricas ajuda-o a compreender melhor o desempenho do Milvus e o seu estado de funcionamento, para que possa ajustar a alocação de recursos atempadamente.</p>
-<p>A visualização consiste num gráfico que mostra a evolução da utilização de recursos ao longo do tempo, o que facilita a identificação rápida das alterações na utilização de recursos, especialmente quando ocorre um evento.</p>
+<p>A visualização consiste num gráfico que mostra a evolução da utilização de recursos ao longo do tempo, o que facilita a identificação rápida de alterações na utilização de recursos, especialmente quando ocorre um evento.</p>
 <p>Este tutorial utiliza o Grafana, uma plataforma de código aberto para análise de séries temporais, para visualizar várias métricas de desempenho de um cluster do Milvus implementado no Kubernetes (K8s).</p>
 <h2 id="Prerequisites" class="common-anchor-header">Pré-requisitos<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -39,7 +39,7 @@ summary: Saiba como visualizar as métricas do Milvus no Grafana.
         ></path>
       </svg>
     </button></h2><ul>
-<li>Tem de ter <a href="/docs/pt/install_cluster-helm.md">instalado um cluster do Milvus no K8s.</a></li>
+<li>Já <a href="/docs/pt/install_cluster-helm.md">instalou um cluster Milvus no K8s.</a></li>
 <li><code translate="no">user:password</code> É necessário <a href="/docs/pt/monitor.md">configurar o Prometheus</a> para monitorizar e recolher métricas antes de utilizar o Grafana para visualizar as métricas. Se a configuração for bem-sucedida, pode aceder ao Grafana em <code translate="no">http://localhost:3000</code>. Ou também pode aceder ao Grafana utilizando o URL padrão do Grafana: <code translate="no">admin:admin</code>.</li>
 </ul>
 <h2 id="Visualize-metrics-using-Grafana" class="common-anchor-header">Visualizar métricas utilizando o Grafana<button data-href="#Visualize-metrics-using-Grafana" class="anchor-icon" translate="no">
@@ -73,7 +73,7 @@ summary: Saiba como visualizar as métricas do Milvus no Grafana.
         ></path>
       </svg>
     </button></h3><p>Descarregue e importe o painel do Milvus a partir do ficheiro JSON.</p>
-<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/deployments/monitor/grafana/milvus-dashboard.json
+<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.8/deployments/monitor/grafana/milvus-dashboard.json
 <button class="copy-code-btn"></button></code></pre>
 <p><span class="img-wrapper">
   

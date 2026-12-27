@@ -51,7 +51,7 @@ summary: >-
    </tr>
    <tr>
      <td><p>FLOAT_VECTOR</p></td>
-     <td><ul><li><p>FLAT</p></li><li><p>IVF_FLAT</p></li><li><p>IVF_SQ8</p></li><li><p>IVF_PQ</p></li><li><p>IVF_RABITQ</p></li><li><p>IVF_RABITQ_FASTSCAN</p></li><li><p>HNSW</p></li><li><p>HNSW_SQ</p></li><li><p>HNSW_PQ</p></li><li><p>HNSW_PRQ</p></li><li><p>DISKANN</p></li><li><p>SCANN</p></li><li><p>AISAQ</p></li><li><p>FAISS</p></li><li><p>GPU_CAGRA</p></li><li><p>GPU_IVF_FLAT</p></li><li><p>GPU_IVF_PQ</p></li><li><p>GPU_FORÇA_BRUTA</p></li></ul></td>
+     <td><ul><li><p>FLAT</p></li><li><p>IVF_FLAT</p></li><li><p>IVF_SQ8</p></li><li><p>IVF_PQ</p></li><li><p>IVF_RABITQ</p></li><li><p>IVF_RABITQ_FASTSCAN</p></li><li><p>HNSW</p></li><li><p>HNSW_SQ</p></li><li><p>HNSW_PQ</p></li><li><p>HNSW_PRQ</p></li><li><p>HNSW_RABITQ</p></li><li><p>DISKANN</p></li><li><p>SCANN</p></li><li><p>AISAQ</p></li><li><p>FAISS</p></li><li><p>GPU_CAGRA</p></li><li><p>GPU_IVF_FLAT</p></li><li><p>GPU_IVF_PQ</p></li><li><p>GPU_FORÇA_BRUTA</p></li></ul></td>
    </tr>
    <tr>
      <td><ul><li><p>FLOAT16_VECTOR</p></li><li><p>BFLOAT16_VECTOR</p></li><li><p>INT8_VECTOR</p></li></ul></td>
@@ -63,7 +63,7 @@ summary: >-
    </tr>
    <tr>
      <td><p>SPARSE_FLOAT_VECTOR</p></td>
-     <td><p>SPARSE_INVERTED_INDEX</p></td>
+     <td><ul><li><p>SPARSE_INVERTED_INDEX</p></li><li><p>SPARSE_WAND <sup>(obsoleto desde o Milvus 2.5.4; ainda aceite por motivos de compatibilidade com versões anteriores)</sup></p></li></ul></td>
    </tr>
    <tr>
      <td><p>VARCHAR</p></td>
@@ -118,7 +118,7 @@ summary: >-
    <span>Anatomia do índice vetorial</span>
   
  </span></p>
-<p>Durante a criação do índice, o Milvus combina a estrutura de dados e o método de quantização escolhidos para determinar uma <strong>taxa de expansão</strong> ótima. No momento da consulta, o sistema recupera um conjunto de vetores candidatos ( <code translate="no">topK × expansion rate</code> ), aplica o refinador para recalcular distâncias com maior precisão e, por fim, devolve os resultados mais precisos ( <code translate="no">topK</code> ). Esta abordagem híbrida equilibra velocidade e precisão, restringindo o refinamento — que consome muitos recursos — a um subconjunto filtrado de candidatos.</p>
+<p>Durante a criação do índice, o Milvus combina a estrutura de dados e o método de quantização escolhidos para determinar uma <strong>taxa de expansão</strong> ótima. No momento da consulta, o sistema recupera um <code translate="no">topK × expansion rate</code> e vetores candidatos, aplica o refinador para recalcular distâncias com maior precisão e, por fim, devolve os resultados mais precisos <code translate="no">topK</code>. Esta abordagem híbrida equilibra velocidade e precisão, restringindo o refinamento, que consome muitos recursos, a um subconjunto filtrado de candidatos.</p>
 <h3 id="Data-structure" class="common-anchor-header">Estrutura de dados<button data-href="#Data-structure" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -161,7 +161,7 @@ summary: >-
     </button></h3><p>A quantização reduz o consumo de memória e os custos computacionais através de uma representação mais grosseira:</p>
 <ul>
 <li><p><strong>A quantização escalar</strong> (por exemplo, <strong>SQ8</strong>) permite ao Milvus comprimir cada dimensão do vetor num único byte (8 bits), reduzindo a utilização de memória em 75% em comparação com números flutuantes de 32 bits, ao mesmo tempo que preserva uma precisão razoável.</p></li>
-<li><p><strong>A quantização de produto</strong> (<strong>PQ</strong>) permite que o Milvus divida vetores em subvetores e os codifique utilizando agrupamento baseado em livro de códigos. Isto permite obter rácios de compressão mais elevados (por exemplo, 4-32x) à custa de uma ligeira redução na taxa de recuperação, tornando-a adequada para ambientes com restrições de memória.</p></li>
+<li><p><strong>A quantização de produto</strong> (<strong>PQ</strong>) permite que o Milvus divida vetores em subvetores e os codifique utilizando agrupamento baseado em livro de códigos. Isto permite obter taxas de compressão mais elevadas (por exemplo, 4-32x) à custa de uma redução marginal da taxa de recuperação, tornando-a adequada para ambientes com restrições de memória.</p></li>
 </ul>
 <h3 id="Refiner" class="common-anchor-header">Refinador<button data-href="#Refiner" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -262,7 +262,7 @@ summary: >-
 <ul>
 <li><p>Se a taxa de filtragem for inferior a 85%, os tipos de índice baseados em grafos apresentam melhor desempenho do que as variantes IVF.</p></li>
 <li><p>Se a taxa de filtragem estiver entre 85% e 95%, utilize variantes IVF.</p></li>
-<li><p>Se a taxa de filtragem for superior a 98%, utilize o método Brute-Force (FLAT) para obter os resultados de pesquisa mais precisos.</p></li>
+<li><p>Se a taxa de filtragem for superior a 98%, utilize o método Brute-Force (FLAT) para obter resultados de pesquisa mais precisos.</p></li>
 </ul>
 <div class="alert note">
 <p>Os itens acima nem sempre estão corretos. Recomenda-se ajustar a recuperação com diferentes tipos de índice para determinar qual o tipo de índice que funciona melhor.</p>
@@ -313,7 +313,7 @@ summary: >-
    <tr>
      <td><p>Os dados brutos cabem na memória</p></td>
      <td><p>HNSW, IVF + Refinamento</p></td>
-     <td><p>Utilize o HNSW para baixo<code translate="no">k</code> o / elevado recall.</p></td>
+     <td><p>Utilize o HNSW para baixo<code translate="no">k</code> o / alto recall.</p></td>
    </tr>
    <tr>
      <td><p>Dados brutos no disco, SSD</p></td>
@@ -333,7 +333,7 @@ summary: >-
    <tr>
      <td><p><code translate="no">k</code> e grande (≥1% do conjunto de dados)</p></td>
      <td><p>IVF</p></td>
-     <td><p>A poda de clusters reduz o esforço computacional.</p></td>
+     <td><p>A poda de clusters reduz a carga computacional.</p></td>
    </tr>
    <tr>
      <td><p>Taxa de recall extremamente elevada (&gt;99%)</p></td>
@@ -359,7 +359,7 @@ summary: >-
     </button></h2><div class="alert note">
 <p>Esta secção centra-se no cálculo do consumo de memória de um tipo específico de índice e inclui muitos detalhes técnicos. Pode ignorar esta secção sem problemas, caso não seja do seu interesse.</p>
 </div>
-<p>O consumo de memória de um índice é influenciado pela sua estrutura de dados, pela taxa de compressão através da quantização e pelo refinador utilizado. De um modo geral, os índices baseados em grafos têm normalmente uma pegada de memória mais elevada devido à estrutura do grafo (por exemplo, <strong>HNSW</strong>), o que implica, geralmente, uma sobrecarga significativa no espaço por vetor. Em contrapartida, o IVF e as suas variantes são mais eficientes em termos de memória, uma vez que implicam menos sobrecarga por espaço vetorial. No entanto, técnicas avançadas como <strong>o DiskANN</strong> permitem que partes do índice, como o grafo ou o refinador, residam no disco, reduzindo a carga de memória e mantendo o desempenho.</p>
+<p>O consumo de memória de um índice é influenciado pela sua estrutura de dados, pela taxa de compressão através da quantização e pelo refinador utilizado. De um modo geral, os índices baseados em grafos têm normalmente uma pegada de memória mais elevada devido à estrutura do grafo (por exemplo, <strong>HNSW</strong>), o que implica, normalmente, uma sobrecarga significativa por espaço vetorial. Em contrapartida, o IVF e as suas variantes são mais eficientes em termos de memória, uma vez que implicam menos sobrecarga por espaço vetorial. No entanto, técnicas avançadas como <strong>o DiskANN</strong> permitem que partes do índice, como o grafo ou o refinador, residam no disco, reduzindo a carga de memória e mantendo o desempenho.</p>
 <p>Mais especificamente, a utilização de memória de um índice pode ser calculada da seguinte forma:</p>
 <h3 id="IVF-index-memory-usage" class="common-anchor-header">Utilização de memória do índice IVF<button data-href="#IVF-index-memory-usage" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -445,10 +445,10 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Os tipos de índice baseados em grafos, como o HNSW, requerem uma quantidade significativa de memória para armazenar tanto a estrutura do grafo como as incorporações vetoriais brutas. Segue-se uma análise detalhada da memória consumida por 1 milhão de vetores de 128 dimensões indexados utilizando o tipo de índice HNSW.</p>
+    </button></h3><p>Os tipos de índice baseados em grafos, como o HNSW, requerem uma quantidade significativa de memória para armazenar tanto a estrutura do grafo como as incorporações vetoriais brutas. Abaixo encontra-se uma análise detalhada da memória consumida por 1 milhão de vetores de 128 dimensões indexados utilizando o tipo de índice HNSW.</p>
 <ol>
 <li><p><strong>Calcular a memória utilizada pela estrutura do grafo.</strong></p>
-<p>Cada vetor no HNSW mantém ligações aos seus vizinhos. Com um grau do grafo (arestas por nó) de 32, a memória consumida pode ser calculada da seguinte forma:</p>
+<p>Cada vetor no HNSW mantém ligações com os seus vizinhos. Com um grau do grafo (arestas por nó) de 32, a memória consumida pode ser calculada da seguinte forma:</p>
 <pre><code translate="no" class="language-plaintext">1,000,000 vectors × 32 links × 4 bytes (for 32-bit integer storage) = 128 MB  
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p><strong>Calcular a memória utilizada pelas representações vetoriais em bruto.</strong></p>
@@ -460,9 +460,9 @@ summary: >-
 <p>A quantização reduz o tamanho dos vetores. Por exemplo, a utilização de PQ com 8 subquantizadores (8 bytes por vetor) resulta numa compressão drástica. A memória consumida pelas representações vetoriais comprimidas pode ser calculada da seguinte forma:</p>
 <pre><code translate="no" class="language-plaintext">1,000,000 vectors × 8 bytes = 8 MB
 <button class="copy-code-btn"></button></code></pre>
-<p>Isto permite uma taxa de compressão de 64 vezes em comparação com as representações vetoriais não processadas, e a memória total utilizada pelo tipo de índice <strong>HNSWPQ</strong> seria de <strong>128 MB (grafo) + 8 MB (vetor comprimido) = 136 MB</strong>.</p></li>
+<p>Isto permite uma taxa de compressão de 64 vezes em comparação com as representações vetoriais não comprimidas, e a memória total utilizada pelo tipo de índice <strong>HNSWPQ</strong> seria de <strong>128 MB (grafo) + 8 MB (vetor comprimido) = 136 MB</strong>.</p></li>
 <li><p><strong>Calcular a sobrecarga do refinamento.</strong></p>
-<p>O refinamento, como a reclassificação com vetores brutos, carrega temporariamente dados de alta precisão na memória. Para uma pesquisa que recupere os 10 melhores resultados com uma taxa de expansão de 5, a sobrecarga de refinamento pode ser estimada da seguinte forma:</p>
+<p>O refinamento, como a reclassificação com vetores brutos, carrega temporariamente dados de alta precisão na memória. Para uma pesquisa que recupere os 10 primeiros resultados com uma taxa de expansão de 5, a sobrecarga de refinamento pode ser estimada da seguinte forma:</p>
 <pre><code translate="no" class="language-plaintext">10 (topK) x 5 (expansion rate) = 50 candidates
 50 candidates x 128 dimensions x 4 bytes = 25.6 KB
 <button class="copy-code-btn"></button></code></pre></li>
@@ -484,6 +484,6 @@ summary: >-
       </svg>
     </button></h3><p>Embora os índices IVF e baseados em grafos otimizem a utilização da memória através da quantização, os ficheiros mapeados na memória (mmap) e o DiskANN respondem a cenários em que os conjuntos de dados excedem a memória de acesso aleatório (RAM) disponível.</p>
 <h4 id="DiskANN" class="common-anchor-header">DiskANN</h4><p>O DiskANN é um índice baseado no grafo Vamana que liga pontos de dados para uma navegação eficiente durante a pesquisa, ao mesmo tempo que aplica PQ para reduzir o tamanho dos vetores e permitir o cálculo rápido e aproximado da distância entre vetores.</p>
-<p>O grafo Vamana é armazenado no disco, o que permite ao DiskANN lidar com grandes conjuntos de dados que, de outra forma, seriam demasiado grandes para caber na memória. Isto é particularmente útil para conjuntos de dados com milhares de milhões de pontos.</p>
+<p>O grafo Vamana é armazenado no disco, o que permite ao DiskANN lidar com grandes conjuntos de dados que, de outra forma, seriam demasiado grandes para caberem na memória. Isto é particularmente útil para conjuntos de dados com milhares de milhões de pontos.</p>
 <h4 id="Memory-mapped-files-mmap" class="common-anchor-header">Ficheiros mapeados na memória (mmap)</h4><p>O mapeamento de memória (mmap) permite o acesso direto à memória de ficheiros de grande dimensão no disco, permitindo que o Milvus armazene índices e dados tanto na memória como nos discos rígidos. Esta abordagem ajuda a otimizar as operações de E/S, reduzindo a sobrecarga das chamadas de E/S com base na frequência de acesso, expandindo assim a capacidade de armazenamento das coleções sem afetar significativamente o desempenho da pesquisa.</p>
 <p>Mais especificamente, é possível configurar o Milvus para mapear na memória os dados brutos em determinados campos, em vez de os carregar na totalidade na memória. Desta forma, é possível obter acesso direto à memória desses campos sem se preocupar com problemas de memória e ampliar a capacidade da coleção.</p>

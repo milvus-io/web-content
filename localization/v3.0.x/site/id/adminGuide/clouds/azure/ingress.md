@@ -1,10 +1,10 @@
 ---
 id: ingress.md
-title: Mengonfigurasi ingress nginx dengan Milvus
+title: Mengonfigurasi Ingress Nginx dengan Milvus
 related_key: ingress nginx
-summary: Pelajari cara mengonfigurasi akses masuk nginx dengan Milvus.
+summary: Pelajari cara mengonfigurasi Ingress Nginx dengan Milvus.
 ---
-<h1 id="Configure-ingress-nginx-with-Milvus" class="common-anchor-header">Mengonfigurasi ingress nginx dengan Milvus<button data-href="#Configure-ingress-nginx-with-Milvus" class="anchor-icon" translate="no">
+<h1 id="Configure-ingress-nginx-with-Milvus" class="common-anchor-header">Mengonfigurasi Ingress Nginx dengan Milvus<button data-href="#Configure-ingress-nginx-with-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,8 +19,9 @@ summary: Pelajari cara mengonfigurasi akses masuk nginx dengan Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Topik ini memperkenalkan cara mengonfigurasi ingress nginx dengan Milvus. Untuk detail lebih lanjut, lihat <a href="https://learn.microsoft.com/en-us/azure/aks/ingress-tls?tabs=azure-cli">ingress-nginx</a>.</p>
-<h2 id="Configure-ingress-nginx" class="common-anchor-header">Mengonfigurasi ingress nginx<button data-href="#Configure-ingress-nginx" class="anchor-icon" translate="no">
+    </button></h1><p>Topik ini menjelaskan cara mengonfigurasi ingress Nginx dengan Milvus.
+Untuk detail lebih lanjut, lihat <a href="https://learn.microsoft.com/en-us/azure/aks/ingress-tls?tabs=azure-cli">ingress-nginx</a>.</p>
+<h2 id="Configure-ingress-nginx" class="common-anchor-header">Konfigurasi ingress Nginx<button data-href="#Configure-ingress-nginx" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -36,7 +37,7 @@ summary: Pelajari cara mengonfigurasi akses masuk nginx dengan Milvus.
         ></path>
       </svg>
     </button></h2><ul>
-<li>Tetapkan env.</li>
+<li>Atur variabel lingkungan.</li>
 </ul>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> DNS_LABEL=<span class="hljs-string">&quot;milvustest&quot;</span> <span class="hljs-comment"># Your DNS label must be unique within its Azure location.</span>
 <span class="hljs-built_in">export</span> NAMESPACE=<span class="hljs-string">&quot;ingress-basic&quot;</span>
@@ -58,7 +59,7 @@ helm install ingress-nginx ingress-nginx/ingress-nginx \
 <pre><code translate="no" class="language-bash">kubectl --namespace <span class="hljs-variable">$NAMESPACE</span> get services -o wide -w ingress-nginx-controller
 <button class="copy-code-btn"></button></code></pre>
 <ul>
-<li>Konfigurasikan FQDN untuk pengontrol akses masuk Anda.</li>
+<li>Konfigurasikan FQDN untuk pengontrol ingress Anda.</li>
 </ul>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># Public IP address of your ingress controller</span>
 IP=<span class="hljs-string">&quot;MY_EXTERNAL_IP&quot;</span>
@@ -94,7 +95,7 @@ helm install cert-manager jetstack/cert-manager \
     --namespace <span class="hljs-variable">$NAMESPACE</span> \
     --<span class="hljs-built_in">set</span> installCRDs=<span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Create-a-CA-cluster-issuer" class="common-anchor-header">Membuat penerbit klaster CA<button data-href="#Create-a-CA-cluster-issuer" class="anchor-icon" translate="no">
+<h2 id="Create-a-CA-cluster-issuer" class="common-anchor-header">Buat penerbit CA cluster<button data-href="#Create-a-CA-cluster-issuer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -110,7 +111,7 @@ helm install cert-manager jetstack/cert-manager \
         ></path>
       </svg>
     </button></h2><ul>
-<li>Buatlah penerbit klaster, seperti cluster-issuer.yaml, dengan menggunakan manifes contoh berikut. Ganti MY_EMAIL_ADDRESS dengan alamat yang valid dari organisasi Anda.</li>
+<li>Buat penerbit kluster, seperti cluster-issuer.yaml, menggunakan contoh manifes berikut. Ganti MY_EMAIL_ADDRESS dengan alamat email yang valid dari organisasi Anda.</li>
 </ul>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">cert-manager.io/v1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">ClusterIssuer</span>
@@ -128,11 +129,11 @@ helm install cert-manager jetstack/cert-manager \
           <span class="hljs-attr">class:</span> <span class="hljs-string">nginx</span>
 <button class="copy-code-btn"></button></code></pre>
 <ul>
-<li>Terapkan penerbit menggunakan perintah kubectl apply.</li>
+<li>Terapkan penerbit menggunakan perintah `kubectl apply`.</li>
 </ul>
 <pre><code translate="no" class="language-bash">kubectl apply -f cluster-issuer.yaml
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Deploy-Milvus" class="common-anchor-header">Menerapkan Milvus<button data-href="#Deploy-Milvus" class="anchor-icon" translate="no">
+<h2 id="Deploy-Milvus" class="common-anchor-header">Terapkan Milvus<button data-href="#Deploy-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -147,8 +148,8 @@ helm install cert-manager jetstack/cert-manager \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>lihat <a href="https://milvus.io/docs/azure.md">Azure</a>, perhatikan nilai config <code translate="no">service.type</code>, Anda perlu mengubahnya menjadi <code translate="no">ClusterIP</code>.</p>
-<h2 id="Create-Milvus-ingress-route" class="common-anchor-header">Membuat rute masuk Milvus<button data-href="#Create-Milvus-ingress-route" class="anchor-icon" translate="no">
+    </button></h2><p>Lihat <a href="https://milvus.io/docs/azure.md">Azure</a>, perhatikan nilai ` <code translate="no">service.type</code> ` pada konfigurasi; Anda perlu mengubahnya menjadi ` <code translate="no">ClusterIP</code>`.</p>
+<h2 id="Create-Milvus-ingress-route" class="common-anchor-header">Buat rute ingress Milvus<button data-href="#Create-Milvus-ingress-route" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -165,7 +166,7 @@ helm install cert-manager jetstack/cert-manager \
       </svg>
     </button></h2><pre><code translate="no" class="language-bash">kubectl apply -f ingress.yaml
 <button class="copy-code-btn"></button></code></pre>
-<p>konten ingress.yaml:</p>
+<p>Isi berkas ingress.yaml:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">networking.k8s.io/v1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Ingress</span>
 <span class="hljs-attr">metadata:</span>
@@ -230,6 +231,8 @@ my-release-milvus   nginx   milvustest.eastus2.cloudapp.azure.com   EXTERNAL-IP 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Silakan merujuk ke <a href="https://milvus.io/docs/v2.3.x/example_code.md">Hello Milvus</a>, ubah uri args, lalu jalankan kodenya.</p>
-<pre><code translate="no" class="language-python">connections.connect(<span class="hljs-string">&quot;default&quot;</span>,uri=<span class="hljs-string">&quot;https://milvustest.eastus2.cloudapp.azure.com:443&quot;</span>) 
+    </button></h2><p>Silakan lihat <a href="/docs/id/quickstart.md">Panduan Cepat</a>, perbarui argumen ` <code translate="no">uri</code> `, dan jalankan kode:</p>
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
+
+client = MilvusClient(uri=<span class="hljs-string">&quot;https://milvustest.eastus2.cloudapp.azure.com:443&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>

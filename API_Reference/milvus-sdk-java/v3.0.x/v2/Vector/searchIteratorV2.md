@@ -42,7 +42,7 @@ searchIteratorV2(SearchIteratorReqV2.builder()
 
 - `clusterId(String clusterId)`
 
-    **Deprecated.** Request-level cluster routing is no longer used. Pass the cluster ID through `MilvusClientV2Session` instead.
+    **Deprecated.** Request-level cluster routing is no longer used.
 
 - `collectionName(String collectionName)`
 

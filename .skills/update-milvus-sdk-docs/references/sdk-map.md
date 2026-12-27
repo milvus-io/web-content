@@ -60,6 +60,34 @@ So when the user quotes an `api-reference/<route>/...` URL, map it back to the
 local directory via this table before editing. Current latest version line is
 `v3.0.x` (Milvus 3.0); the `v2.6.x` line corresponds to Milvus 2.6.
 
+## Zilliz Cloud-only session family (cross-SDK)
+
+A cluster-scoped DQL "session" capability exists in several SDKs (`session()` /
+`MilvusClientSession` / `MilvusClientV2Session`), obtained via
+`session(clusterId)` / `Session(clusterId)` / `session(cluster_id)` and closed
+with `close()`. It injects `cluster_id` into search/query/get requests for
+global-cluster routing. **This is a Zilliz Cloud-only capability with no
+self-hosted Milvus equivalent** — it is NOT documented in this tree. Retire any
+such pages, client method-list entries, and cross-references (see SKILL.md
+Ground rules). Affected pages to date: cpp `Client/Session.md` +
+`Client/MilvusClientV2Session.md`, csharp `Client/Session.md` +
+`Client/MilvusClientV2Session.md`, pymilvus `MilvusClient/Client/session.md`,
+rust inline section in `Client/MilvusClientV2.md`, and the java
+`searchIteratorV2.md` deprecation note referencing `MilvusClientV2Session`.
+
+## external_collection family (cross-SDK)
+
+The `refresh_external_collection()` / `refreshExternalCollection()` /
+`RefreshExternalCollection()` family (refresh, list jobs, get progress, plus
+their `RefreshExternalCollectionJobInfo` /
+`RefreshExternalCollectionStateCode` result types) belongs under the
+**Collections** category (`Collections/`, java `v2/Collections/`, go
+`Collection/`, pymilvus `MilvusClient/Collections/`), NOT `Management/`. This
+is collection lifecycle work. Pages historically misplaced under
+`Management/` in cpp/csharp/java/rust v3.0.x were moved to `Collections/`;
+treat any `Management/` placement as a violation to fix (see SKILL.md repo
+layout & page conventions).
+
 ## Rerank / ranker family (cross-SDK)
 
 Every SDK documents the same reranking family used by `hybrid_search()` and

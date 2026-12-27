@@ -40,7 +40,7 @@ summary: >-
       </svg>
     </button></h2><p>Indeks IVF_SQ8 dibangun berdasarkan dua komponen utama:</p>
 <ul>
-<li><p><strong>Inverted File (IVF)</strong>: Mengorganisir data ke dalam kluster, sehingga memungkinkan algoritma pencarian untuk berfokus hanya pada subset vektor yang paling relevan.</p></li>
+<li><p><strong>Inverted File (IVF)</strong>: Mengorganisir data ke dalam kluster, sehingga algoritma pencarian dapat berfokus hanya pada subset vektor yang paling relevan.</p></li>
 <li><p><strong>Kuantisasi Skalar (SQ8)</strong>: Mengompres vektor ke dalam bentuk yang lebih ringkas, sehingga secara drastis mengurangi penggunaan memori sambil tetap mempertahankan presisi yang cukup untuk perhitungan kesamaan yang cepat.</p></li>
 </ul>
 <h3 id="IVF" class="common-anchor-header">IVF<button data-href="#IVF" class="anchor-icon" translate="no">
@@ -82,7 +82,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Kuantisasi Skalar (SQ) adalah teknik yang digunakan untuk mengurangi ukuran vektor berdimensi tinggi dengan mengganti nilainya dengan representasi yang lebih kecil dan lebih ringkas. Varian <strong>SQ8</strong> menggunakan bilangan bulat 8-bit, bukan bilangan floating point 32-bit yang umum digunakan, untuk menyimpan setiap nilai dimensi vektor. Hal ini sangat mengurangi jumlah memori yang diperlukan untuk menyimpan data.</p>
+    </button></h3><p>Kuantisasi Skalar (SQ) adalah teknik yang digunakan untuk mengurangi ukuran vektor berdimensi tinggi dengan mengganti nilainya dengan representasi yang lebih kecil dan lebih ringkas. Varian <strong>SQ8</strong> menggunakan bilangan bulat 8-bit alih-alih bilangan floating-point 32-bit yang umum untuk menyimpan nilai setiap dimensi vektor. Hal ini secara signifikan mengurangi jumlah memori yang diperlukan untuk menyimpan data.</p>
+<p>Milvus menerapkan varian 8-bit secara default. Jika memori sangat terbatas, parameter pembuatan indeks " <code translate="no">sq_type</code> " juga memungkinkan Anda beralih ke varian yang lebih ringan, yaitu " <code translate="no">SQ6</code> " atau " <code translate="no">SQ4</code> ", dengan sedikit pengorbanan akurasi. Untuk detailnya, lihat <a href="/docs/id/ivf-sq8.md#Index-building-params">Parameter Pembuatan Indeks</a>.</p>
 <p>Berikut cara kerja SQ8:</p>
 <ol>
 <li><p><strong>Identifikasi Rentang:</strong> Pertama, identifikasi nilai minimum dan maksimum dalam vektor. Rentang ini menentukan batas-batas kuantisasi.</p></li>
@@ -197,7 +198,7 @@ res = MilvusClient.search(
 <ul>
 <li><code translate="no">nprobe</code>: Jumlah kluster untuk mencari kandidat.</li>
 </ul>
-<p>Untuk mempelajari lebih lanjut tentang parameter pencarian yang tersedia untuk indeks <code translate="no">IVF_SQ8</code>, lihat <a href="/docs/id/ivf-sq8.md#Index-specific-search-params">Parameter pencarian khusus indeks</a>.</p></li>
+<p>Untuk mempelajari lebih lanjut tentang parameter pencarian yang tersedia untuk indeks " <code translate="no">IVF_SQ8</code> ", lihat <a href="/docs/id/ivf-sq8.md#Index-specific-search-params">Parameter pencarian khusus indeks</a>.</p></li>
 </ul>
 <h2 id="Index-params" class="common-anchor-header">Parameter indeks<button data-href="#Index-params" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -246,10 +247,38 @@ res = MilvusClient.search(
      <td><p><strong>Jenis</strong>: Bilangan bulat
  <strong>Rentang</strong>: [1, 65536]</p>
 <p><strong>Nilai default</strong>: <code translate="no">128</code></p></td>
-     <td><p>Nilai <code translate="no">nlist</code> yang lebih besar meningkatkan recall dengan membuat kluster yang lebih terperinci, tetapi memperpanjang waktu pembuatan indeks. Optimalkan berdasarkan ukuran dataset dan sumber daya yang tersedia.
+     <td><p>Nilai <code translate="no">nlist</code> yang lebih besar meningkatkan recall dengan membuat kluster yang lebih terperinci, tetapi memperpanjang waktu pembuatan indeks. Lakukan pengoptimalan berdasarkan ukuran dataset dan sumber daya yang tersedia.
  Dalam kebanyakan kasus, kami menyarankan Anda menetapkan nilai dalam rentang ini: [32, 4096].</p></td>
    </tr>
+   <tr>
+     <td rowspan="3"><p>SQ</p></td>
+     <td><p><code translate="no">sq_type</code></p></td>
+     <td><p>Varian kuantisasi skalar yang digunakan untuk mengompres vektor. <code translate="no">SQ8</code> menyimpan setiap nilai dimensi sebagai bilangan bulat 8-bit; <code translate="no">SQ6</code> dan <code translate="no">SQ4</code> menyimpan kode 6-bit dan 4-bit untuk mengurangi penggunaan memori dengan mengorbankan akurasi.</p></td>
+     <td><p><strong>Tipe</strong>: String
+ <strong>Rentang</strong>: [<code translate="no">SQ4</code>, <code translate="no">SQ6</code>, <code translate="no">SQ8</code>]</p>
+<p><strong>Nilai default</strong>: <code translate="no">SQ8</code></p></td>
+     <td><p>Nilai default <code translate="no">SQ8</code> menawarkan keseimbangan antara penggunaan memori dan akurasi.
+Pilih <code translate="no">SQ6</code> atau <code translate="no">SQ4</code> hanya jika tekanan memori sangat tinggi dan kehilangan akurasi yang kecil dapat diterima.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">refine</code></p></td>
+     <td><p>Sebuah bendera boolean yang mengontrol apakah langkah penyempurnaan diterapkan selama pencarian. Penyempurnaan melibatkan pengurutan ulang hasil awal dengan menghitung jarak yang tepat antara vektor kueri dan kandidat.</p></td>
+     <td><p><strong>Tipe</strong>: Boolean
+ <strong>Rentang</strong>: [<code translate="no">true</code>, <code translate="no">false</code>]</p>
+<p><strong>Nilai default</strong>: <code translate="no">false</code></p></td>
+     <td><p>Atur ke <code translate="no">true</code> jika akurasi tinggi sangat penting dan Anda dapat mentoleransi waktu pencarian yang sedikit lebih lambat. Gunakan <code translate="no">false</code> jika kecepatan menjadi prioritas dan sedikit penurunan akurasi dapat diterima.</p>
+<p>Jika <code translate="no">refine</code> diatur ke <code translate="no">true</code>, <code translate="no">refine_type</code> juga harus diatur; jika tidak, proses penyempurnaan tidak akan dilakukan.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">refine_type</code></p></td>
+     <td><p>Menentukan presisi data yang digunakan selama proses penyempurnaan. Presisi ini harus lebih tinggi daripada presisi vektor terkompresi (sebagaimana ditetapkan oleh parameter <code translate="no">sq_type</code> ). Diperlukan ketika <code translate="no">refine</code> diatur ke <code translate="no">true</code>.</p></td>
+     <td><p><strong>Tipe</strong>: String
+ <strong>Rentang</strong>: [<code translate="no">SQ6</code>, <code translate="no">SQ8</code>, <code translate="no">BF16</code>, <code translate="no">FP16</code>, <code translate="no">FP32</code>, <code translate="no">FLAT</code>]</p>
+<p><strong>Nilai default</strong>: Tidak ada</p></td>
+     <td><p>Gunakan <code translate="no">FP32</code> atau <code translate="no">FLAT</code> untuk presisi maksimum dengan biaya memori yang lebih tinggi, atau <code translate="no">SQ6</code>/<code translate="no">SQ8</code> untuk kompresi yang lebih baik. <code translate="no">BF16</code> dan <code translate="no">FP16</code> menawarkan alternatif yang seimbang.</p></td>
+   </tr>
 </table>
+<p>Secara default, IVF_SQ8 melatih pengelompokan k-means yang menghasilkan partisi <code translate="no">nlist</code> menggunakan <strong>SuperKMeans</strong>, sebuah implementasi k-means yang dioptimalkan (<code translate="no">use_super_kmeans</code> secara default menggunakan <code translate="no">true</code>). Ketika dimensi vektor di bawah 32, pembuatan indeks secara otomatis beralih ke pengelompokan k-means standar. Untuk menonaktifkan SuperKMeans, atur ` <code translate="no">use_super_kmeans</code> ` menjadi ` <code translate="no">false</code> ` di file ` <code translate="no">params</code>` yang digunakan untuk pembuatan indeks.</p>
 <h3 id="Index-specific-search-params" class="common-anchor-header">Parameter pencarian khusus indeks<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -282,7 +311,16 @@ res = MilvusClient.search(
  <strong>Rentang</strong>: [1, <em>nlist</em>]</p>
 <p><strong>Nilai default</strong>: <code translate="no">8</code></p></td>
      <td><p>Nilai yang lebih tinggi memungkinkan pencarian pada lebih banyak kluster, sehingga meningkatkan recall dengan memperluas cakupan pencarian, namun dengan konsekuensi peningkatan latensi kueri.
-Atur <code translate="no">nprobe</code> secara proporsional terhadap <code translate="no">nlist</code> untuk menyeimbangkan kecepatan dan akurasi.</p>
+Atur nilai ` <code translate="no">nprobe</code> ` secara proporsional terhadap ` <code translate="no">nlist</code> ` untuk menyeimbangkan kecepatan dan akurasi.</p>
 <p>Dalam kebanyakan kasus, kami menyarankan Anda menetapkan nilai dalam rentang ini: [1, nlist].</p></td>
+   </tr>
+   <tr>
+     <td><p>SQ</p></td>
+     <td><p><code translate="no">refine_k</code></p></td>
+     <td><p>Faktor pembesaran yang mengontrol berapa banyak kandidat tambahan yang diperiksa selama tahap penyempurnaan (penyortiran ulang), relatif terhadap K hasil teratas yang diminta. Hanya berlaku jika indeks dibangun dengan <code translate="no">refine</code> diatur ke <code translate="no">true</code>.</p></td>
+     <td><p><strong>Tipe</strong>: Float
+ <strong>Rentang</strong>: [1, <em>float_max</em>)</p>
+<p><strong>Nilai default</strong>: <code translate="no">1</code></p></td>
+     <td><p>Nilai <code translate="no">refine_k</code> yang lebih tinggi dapat meningkatkan recall dan akurasi, tetapi juga akan meningkatkan waktu pencarian dan penggunaan sumber daya. Nilai 1 berarti proses penyempurnaan hanya mempertimbangkan K hasil teratas awal.</p></td>
    </tr>
 </table>

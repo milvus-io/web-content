@@ -17,7 +17,7 @@ In current release, all parameters take effect only after being configured at th
 
 ## Sections
 
-For the convenience of maintenance, Milvus classifies its configurations into sections based on its components, dependencies, and general usage.
+For the convenience of maintenance, Milvus classifies its configurations into 32 sections based on its components, dependencies, and general usage.
 
 ### `etcd`
 
@@ -57,19 +57,25 @@ See [minio-related Configurations](configure_minio.md) for detailed description 
 
 ### `mq`
 
-Milvus supports four MQ: rocksmq(based on RockDB), Pulsar, Kafka and Woodpecker.
+Milvus supports four message queues (MQ): rocksmq (based on RocksDB), Pulsar, Kafka, and Woodpecker.
 
-You can change your mq by setting mq.type field.
+You can change the MQ by setting the mq.type field.
 
-If you don't set mq.type field as default, there is a note about enabling priority if we config multiple mq in this file.
+If the mq.type field is not set, the following priority is used when multiple MQs are configured in this file:
 
-1. standalone(local) mode: rocksmq(default) > Pulsar > Kafka
+1. standalone (local) mode: rocksmq (default) > Pulsar > Kafka > Woodpecker
 
-2. cluster mode:  Pulsar(default) > Kafka (rocksmq is unsupported in cluster mode)
+2. cluster mode: Pulsar (default) > Kafka (rocksmq is unsupported in cluster mode) > Woodpecker
 
-3. Woodpecker can be used in both standalone and cluster mode by setting mq.type to woodpecker.
+Note: These MQ priorities are compatible with existing instances. For new instances, it is recommended to explicitly use Woodpecker to achieve better performance, operational simplicity, and cost efficiency.
 
 See [mq-related Configurations](configure_mq.md) for detailed description for each parameter under this section.
+
+### `woodpecker`
+
+Related configuration of woodpecker, used to manage Milvus logs of recent mutation operations, output streaming log, and provide embedded log sequential read and write.
+
+See [woodpecker-related Configurations](configure_woodpecker.md) for detailed description for each parameter under this section.
 
 ### `pulsar`
 
@@ -105,11 +111,27 @@ kafka:
 
     tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_ssl_cert(), if any
 
+  producer:
+
+    message:
+
+      max:
+
+        bytes: 10485760 # Maximum size of a Kafka producer message in bytes. Requires a restart to take effect.
+
   readTimeout: 10
+
+  queuedmaxkbytes: 100000
 
 
 
 See [rocksmq-related Configurations](configure_rocksmq.md) for detailed description for each parameter under this section.
+
+### `mixCoord`
+
+Related configuration of mixCoord
+
+See [mixCoord-related Configurations](configure_mixcoord.md) for detailed description for each parameter under this section.
 
 ### `rootCoord`
 
@@ -260,4 +282,34 @@ See [streaming-related Configurations](configure_streaming.md) for detailed desc
 Any configuration related to the knowhere vector search engine
 
 See [knowhere-related Configurations](configure_knowhere.md) for detailed description for each parameter under this section.
+
+### `credential`
+
+credential configs, support apikey, AKSK, gcp credential
+
+examples:
+
+credential:
+
+ your_apikey_crendential_name:
+
+   apikey:  # Your apikey credential
+
+ your_aksk_crendential_name:
+
+   access_key_id:
+
+   secret_access_key:
+
+ your_gcp_credential_name:
+
+   credential_json:
+
+See [credential-related Configurations](configure_credential.md) for detailed description for each parameter under this section.
+
+### `function`
+
+Any configuration related to functions
+
+See [function-related Configurations](configure_function.md) for detailed description for each parameter under this section.
 

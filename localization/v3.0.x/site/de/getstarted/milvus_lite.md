@@ -20,7 +20,7 @@ title: Milvus Lite lokal ausführen
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Auf dieser Seite wird erläutert, wie Sie mit Milvus Lite eine lokale Vektorsuche durchführen. Dabei werden die Installation, die Datenspeicherung, die Filterung sowie der Export von Daten in eine andere Milvus-Installation behandelt.</p>
+    </button></h1><p>Auf dieser Seite wird erläutert, wie Sie mit Milvus Lite eine lokale Vektorsuche durchführen. Dabei werden die Installation, die Datenspeicherung, die Filterung sowie der Export von Daten in eine andere Milvus-Bereitstellung behandelt.</p>
 <h2 id="Overview" class="common-anchor-header">Übersicht<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -36,7 +36,7 @@ title: Milvus Lite lokal ausführen
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus Lite ist ein schlankes lokales Backend für das <a href="https://github.com/milvus-io/pymilvus">Milvus-Python-SDK</a>. Installieren Sie es mit dem optionalen Zusatz „ <code translate="no">milvus-lite</code> “; durch die Installation von „ <code translate="no">pymilvus</code> “ allein wird dieses Backend in der unten verwendeten SDK-Version nicht installiert.</p>
+    </button></h2><p>Milvus Lite ist ein schlankes lokales Backend für das <a href="https://github.com/milvus-io/pymilvus">Milvus-Python-SDK</a>. Installieren Sie es mit dem optionalen Zusatz „ <code translate="no">milvus-lite</code> “; die Installation von „ <code translate="no">pymilvus</code> “ allein führt in der unten verwendeten SDK-Version nicht zur Installation dieses Backends.</p>
 <p>Milvus Lite eignet sich für die lokale Entwicklung und kleine Workloads in Umgebungen wie:</p>
 <ul>
 <li>Jupyter Notebook oder Google Colab</li>
@@ -59,14 +59,14 @@ title: Milvus Lite lokal ausführen
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>In dieser Anleitung werden PyMilvus <strong>3.0.4</strong> und Milvus Lite <strong>3.2.2</strong> verwendet. Richten Sie folgende Umgebung ein:</p>
+    </button></h2><p>In dieser Anleitung werden PyMilvus <strong>3.0.5</strong> und Milvus Lite <strong>3.2.2</strong> verwendet. Richten Sie folgende Umgebung ein:</p>
 <ul>
 <li>Python 3.10 oder neuer. Das lokale Lite-Backend erfordert eine höhere Mindestversion von Python als der Remote-PyMilvus-Client.</li>
 <li>macOS, Linux oder Windows mit kompatiblen Wheels für Abhängigkeiten wie <code translate="no">faiss-cpu</code> und <code translate="no">pyarrow</code>. Milvus Lite 3.2.2 ist ein reines Python-Paket, daher müssen das Betriebssystem und die Architektur diese Abhängigkeiten erfüllen und nicht das Lite-Paket selbst.</li>
 <li>Ein beschreibbares lokales Verzeichnis für die Speicherung der Datenbank.</li>
 </ul>
-<p>Unter Windows überspringt pip das Extra „ <code translate="no">milvus-lite</code> “ von PyMilvus 3.0.4 aufgrund seines Plattform-Markers, daher muss „ <code translate="no">milvus-lite</code> “ explizit angegeben werden. Der unten stehende Installationsbefehl tut dies bereits. Für andere Paket- und Plattformkombinationen konsultieren Sie bitte die <a href="https://github.com/milvus-io/milvus-lite/blob/v3.2.2/README.md#requirements">Milvus Lite-Release-Anforderungen</a>.</p>
-<h2 id="Set-up-Milvus-Lite" class="common-anchor-header">Milvus Lite einrichten<button data-href="#Set-up-Milvus-Lite" class="anchor-icon" translate="no">
+<p>Unter Windows überspringt pip das Extra „ <code translate="no">milvus-lite</code> “ von PyMilvus 3.0.5 aufgrund seines Plattform-Markers, daher muss „ <code translate="no">milvus-lite</code> “ explizit angegeben werden. Der unten stehende Installationsbefehl tut dies bereits. Für andere Paket- und Plattformkombinationen konsultieren Sie bitte die <a href="https://github.com/milvus-io/milvus-lite/blob/v3.2.2/README.md#requirements">Milvus Lite-Release-Anforderungen</a>.</p>
+<h2 id="Set-up-Milvus-Lite" class="common-anchor-header">Einrichtung von Milvus Lite<button data-href="#Set-up-Milvus-Lite" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -84,7 +84,7 @@ title: Milvus Lite lokal ausführen
     </button></h2><p>Erstellen Sie eine isolierte Python-Umgebung und installieren Sie beide Pakete:</p>
 <pre><code translate="no" class="language-bash">python3 -m venv .venv
 <span class="hljs-built_in">source</span> .venv/bin/activate
-python -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.4&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
+python -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.5&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Setzen Sie den Ausdruck „extras“ in Anführungszeichen, damit Shells wie zsh die Klammern nicht interpretieren. Aktivieren Sie in Windows PowerShell die Umgebung mit „ <code translate="no">.venv\Scripts\Activate.ps1</code> “ anstelle von „ <code translate="no">source .venv/bin/activate</code> “. Durch die explizite Angabe der Versionen bleiben das SDK und das lokale Backend mit dieser Anleitung synchronisiert.</p>
 <div class="alert note">
@@ -112,7 +112,7 @@ python -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0
 
 client = MilvusClient(<span class="hljs-string">&quot;./milvus_demo.db&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
-<p>Bei Milvus Lite 3.2.2 wird dadurch im Arbeitsverzeichnis ein <strong>Verzeichnis „milvus_demo.db“</strong> erstellt. Das Verzeichnis enthält die Speicherdateien der Datenbank; die Endung „ <code translate="no">.db</code> “ bedeutet nicht, dass es sich um eine einzelne portable Datei handelt. Verwenden Sie denselben Pfad, um die Datenbank nach dem Schließen des Clients oder dem Neustart der Anwendung erneut zu öffnen.</p>
+<p>Bei Milvus Lite 3.2.2 wird dadurch im Arbeitsverzeichnis ein <strong>Verzeichnis „milvus_demo.db“</strong> erstellt. Das Verzeichnis enthält die Speicherdateien der Datenbank; die Endung „ <code translate="no">.db</code> “ bedeutet nicht, dass es sich um eine einzelne portable Datei handelt. Verwenden Sie denselben Pfad erneut, um die Datenbank nach dem Schließen des Clients oder dem Neustart der Anwendung wieder zu öffnen.</p>
 <p>Verwenden Sie für eine neue Datenbank einen anderen Pfad. Um stattdessen eine Verbindung zu einem entfernten Milvus-Server herzustellen, übergeben Sie dessen Endpunkt und Anmeldedaten:</p>
 <pre><code translate="no" class="language-python">client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>, token=<span class="hljs-string">&quot;username:password&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
@@ -213,12 +213,12 @@ client.close()
 <p>Diese Version ist nicht auf „ <code translate="no">FLAT</code> “-Indizes beschränkt. Die Verfügbarkeit und das Verhalten von Indizes hängen von der Lite-Version ab; wenden Sie die Einschränkungen des ursprünglichen 2.x-Backends nicht auf die 3.x-Engine an.</p>
 <p>Prüfen Sie diese Einschränkungen, bevor Sie sich für Lite als Lösung für eine Anwendung entscheiden:</p>
 <ul>
-<li>Es kann jeweils nur ein Prozess Eigentümer eines Datenbank-Speicherverzeichnisses sein. Die Engine schützt das Verzeichnis mit einer Dateisperre.</li>
+<li>Ein Datenbank-Speicherverzeichnis kann jeweils nur von einem Prozess belegt werden. Die Engine schützt das Verzeichnis durch eine Dateisperre.</li>
 <li>Serialisieren Sie Schreibvorgänge in dieselbe Sammlung. Gleichzeitige Schreibvorgänge werden nicht sicher unterstützt.</li>
 <li>Der lokale Adapter implementiert nicht alle Milvus-RPCs. Nicht unterstützte Operationen geben „ <code translate="no">UNIMPLEMENTED</code> “ zurück; Schemaänderungen sowie das Laden oder Freigeben auf Partitionsebene sind nicht verfügbar.</li>
 <li>Authentifizierung, Benutzer, Rollen, RBAC und TLS werden nicht unterstützt. Setzen Sie den lokalen Server keinem nicht vertrauenswürdigen Netzwerk aus.</li>
 <li>Vektorfelder vom Typ „Binary“, „float16“, „bfloat16“ und „int8“ sowie Produktquantisierungsindizes werden nicht unterstützt.</li>
-<li>Lite ist für lokale Workloads konzipiert. Die Kompatibilität mit der lokalen API bietet weder verteilte Skalierung noch die Produktionsisolierung und Verfügbarkeit einer Remote-Bereitstellung.</li>
+<li>„Lite“ ist für lokale Workloads konzipiert. Die Kompatibilität mit der lokalen API bietet weder verteilte Skalierung noch die Produktionsisolierung und Verfügbarkeit einer Remote-Bereitstellung.</li>
 </ul>
 <p>Lesen Sie die <a href="https://github.com/milvus-io/milvus-lite/blob/v3.2.2/README.md#known-limitations">versionierten bekannten Einschränkungen</a>, bevor Sie sich auf eine Serverfunktion verlassen, die im lokalen Beispiel nicht genutzt wird.</p>
 <h2 id="Migrating-data-from-Milvus-Lite" class="common-anchor-header">Migration von Daten aus Milvus Lite<button data-href="#Migrating-data-from-Milvus-Lite" class="anchor-icon" translate="no">
@@ -236,9 +236,9 @@ client.close()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Verwenden Sie „ <code translate="no">milvus-lite dump</code> “, um eine Sammlung als Milvus-BulkWriter-JSON-Dateien zu exportieren. Diese Dateien können in eine selbst gehostete Milvus-Bereitstellung oder in die Zilliz Cloud importiert werden.</p>
+    </button></h2><p>Verwenden Sie „ <code translate="no">milvus-lite dump</code> “, um eine Sammlung als Milvus BulkWriter-JSON-Dateien zu exportieren. Diese Dateien können in eine selbst gehostete Milvus-Bereitstellung oder in die Zilliz Cloud importiert werden.</p>
 <p>Installieren Sie die Bulk-Writer-Abhängigkeiten des SDK in der Umgebung, in der die Quelldatenbank geöffnet ist:</p>
-<pre><code translate="no" class="language-bash">python -m pip install <span class="hljs-string">&quot;pymilvus[bulk_writer]==3.0.4&quot;</span>
+<pre><code translate="no" class="language-bash">python -m pip install <span class="hljs-string">&quot;pymilvus[bulk_writer]==3.0.5&quot;</span>
 milvus-lite dump -h
 <button class="copy-code-btn"></button></code></pre>
 <p>Schließen Sie die Python-Anwendung, die die lokale Datenbank verwaltet, bevor Sie den Befehl in einem anderen Prozess ausführen. Exportieren Sie die Sammlung aus dem vorangegangenen Beispiel:</p>

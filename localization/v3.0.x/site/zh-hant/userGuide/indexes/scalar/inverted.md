@@ -1,9 +1,9 @@
 ---
 id: inverted.md
-title: 反轉
-summary: 對於標量欄位、陣列及具型別的 JSON 路徑，請使用「反向索引」進行值篩選。
+title: INVERTED
+summary: 若要對標量欄位、陣列及具型別的 JSON 路徑進行標量篩選，請使用 INVERTED。請查閱支援的篩選條件、記憶體使用量及索引建立相關資訊。
 ---
-<h1 id="INVERTED" class="common-anchor-header">反轉<button data-href="#INVERTED" class="anchor-icon" translate="no">
+<h1 id="INVERTED" class="common-anchor-header">INVERTED<button data-href="#INVERTED" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -18,7 +18,8 @@ summary: 對於標量欄位、陣列及具型別的 JSON 路徑，請使用「�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">INVERTED</code> 將字段值映射至包含該值的實體，以加速標量篩選。</p>
+    </button></h1><p><code translate="no">INVERTED</code> 是一種通用的標量索引，會將每個不同的欄位值映射至包含該值的實體。在進行標量篩選時，它無需掃描每個實體，而是直接從這些「值到實體」的映射關係中查詢相符的實體 ID。</p>
+<p>請使用<code translate="no">INVERTED</code> 來加速常見標量欄位、具有大量不同值的高基數欄位、<code translate="no">ARRAY</code> 元素，以及帶有型別的<code translate="no">JSON</code> 路徑的篩選作業。本頁涵蓋受支援的目標與篩選器、記憶體考量事項，以及索引建立。</p>
 <h2 id="Overview" class="common-anchor-header">概述<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -35,7 +36,7 @@ summary: 對於標量欄位、陣列及具型別的 JSON 路徑，請使用「�
         ></path>
       </svg>
     </button></h2><p><a id="When-to-use-INVERTED-indexes"></a></p>
-<p>請使用 `<code translate="no">INVERTED</code> ` 對相容的欄位或 JSON 路徑（例如 `<code translate="no">category == &quot;electronics&quot;</code>`）進行等值、成員資格及範圍篩選。</p>
+<p>使用<code translate="no">INVERTED</code> 對相容的欄位或 JSON 路徑（例如<code translate="no">category == &quot;electronics&quot;</code> ）進行等值、成員資格及範圍篩選。</p>
 <p><a id="Supported-data-types"></a>
 <a id="Queries-accelerated-by-INVERTED"></a>
 <a id="Supported-filters"></a>
@@ -63,9 +64,9 @@ summary: 對於標量欄位、陣列及具型別的 JSON 路徑，請使用「�
 <tbody>
 <tr><td><code translate="no">BOOL</code> 欄位</td><td>相等 (<code translate="no">==</code>,<code translate="no">!=</code>) 及隸屬關係 (<code translate="no">in</code>,<code translate="no">not in</code>)。</td></tr>
 <tr><td>數值欄位（<code translate="no">INT8</code> 、<code translate="no">INT16</code> 、<code translate="no">INT32</code> 、<code translate="no">INT64</code> 、<code translate="no">FLOAT</code> 、<code translate="no">DOUBLE</code> ）</td><td>相等性、成員關係與區間 (<code translate="no">&lt;</code>,<code translate="no">&lt;=</code>,<code translate="no">&gt;</code>,<code translate="no">&gt;=</code>)。</td></tr>
-<tr><td><code translate="no">VARCHAR</code> 欄位</td><td>相等、成員關係、範圍、前綴匹配（例如<code translate="no">name LIKE &quot;abc%&quot;</code> ）以及一般 LIKE 運算（例如<code translate="no">name LIKE &quot;a%b_c&quot;</code> ）。</td></tr>
-<tr><td>帶有<code translate="no">BOOL</code> 、<code translate="no">INT8</code> 、<code translate="no">INT16</code> 、<code translate="no">INT32</code> 、<code translate="no">INT64</code> 、<code translate="no">FLOAT</code> 、<code translate="no">DOUBLE</code> 或<code translate="no">VARCHAR</code> 元素的普通<code translate="no">ARRAY</code> 欄位</td><td>元素包含關係及符合資格的整組陣列比較。請參閱「<a href="/docs/zh-hant/array_data_type.md#Array-index-support">陣列索引支援</a>」。</td></tr>
-<tr><td>帶型別的 JSON 路徑</td><td>適用於索引轉換的篩選條件。請指定路徑與轉換參數；有關轉換相容性，請參閱「<a href="/docs/zh-hant/json-indexing.md#Understand-cast-types">JSON 索引</a>」；關於查詢行為，請參閱「<a href="/docs/zh-hant/json-indexing.md#Supported-filters">JSON 篩選條件」詳情</a>。</td></tr>
+<tr><td><code translate="no">VARCHAR</code> 欄位</td><td>相等、成員關係、範圍、前綴匹配（例如<code translate="no">name LIKE &quot;abc%&quot;</code> ）以及一般的 LIKE 運算（例如<code translate="no">name LIKE &quot;a%b_c&quot;</code> ）。</td></tr>
+<tr><td>帶有<code translate="no">BOOL</code> 、<code translate="no">INT8</code> 、<code translate="no">INT16</code> 、<code translate="no">INT32</code> 、<code translate="no">INT64</code> 、<code translate="no">FLOAT</code> 、<code translate="no">DOUBLE</code> 或<code translate="no">VARCHAR</code> 元素的普通<code translate="no">ARRAY</code> 欄位</td><td>元素包含關係與符合資格的整組陣列比較。請參閱「<a href="/docs/zh-hant/array_data_type.md#Array-index-support">陣列索引支援</a>」。</td></tr>
+<tr><td>帶型別的 JSON 路徑</td><td>適用於索引轉換的篩選條件。請指定路徑與轉換參數；有關轉換相容性，請參閱<a href="/docs/zh-hant/json-indexing.md#Understand-cast-types">「JSON 索引</a>」；關於查詢行為的<a href="/docs/zh-hant/json-indexing.md#Supported-filters">詳細資訊</a>，請參閱「<a href="/docs/zh-hant/json-indexing.md#Supported-filters">JSON 篩選條件</a>」。</td></tr>
 </tbody>
 </table>
 <div class="alert note">
@@ -73,7 +74,7 @@ summary: 對於標量欄位、陣列及具型別的 JSON 路徑，請使用「�
 <p>標量索引（包括<code translate="no">AUTOINDEX</code> ）不支援遞迴的 ARRAY 欄位或包含可為 null 元素的陣列。請參閱<a href="/docs/zh-hant/array_data_type.md#Array-index-support">「陣列索引支援</a>」以了解一般陣列篩選器，以及「<a href="/docs/zh-hant/index-structarray-fields.md#Create-scalar-indexes">索引 StructArray 欄位</a>」以了解子欄位規則。</p>
 </blockquote>
 </div>
-<p>簡單的後綴（<code translate="no">LIKE &quot;%abc&quot;</code> ）和子字串（<code translate="no">LIKE &quot;%abc%&quot;</code> ）篩選器會使用掃描路徑，儘管較複雜的 LIKE 模式亦可使用此索引。正規表達式篩選器不會直接使用 INVERTED 模式查詢。這些規則在<a href="/docs/zh-hant/pattern-matching.md#Accelerate-pattern-matching-with-indexes">查詢規劃簡化後才</a>適用。</p>
+<p>簡單的後綴（<code translate="no">LIKE &quot;%abc&quot;</code> ）和子字串（<code translate="no">LIKE &quot;%abc%&quot;</code> ）篩選器會使用掃描路徑，儘管較複雜的 LIKE 模式亦可使用此索引。正規表達式篩選器不會直接使用 INVERTED 模式查詢。這些規則<a href="/docs/zh-hant/pattern-matching.md#Accelerate-pattern-matching-with-indexes">在查詢規劃簡化後才</a>適用。</p>
 <p>標量<code translate="no">INVERTED</code> 索引不支援基於標記的<code translate="no">TEXT_MATCH</code> 或<code translate="no">PHRASE_MATCH</code> ；請參閱「<a href="/docs/zh-hant/keyword-match.md">文字比對</a>」。</p>
 <div class="alert note">
 <blockquote>
@@ -95,11 +96,11 @@ summary: 對於標量欄位、陣列及具型別的 JSON 路徑，請使用「�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>若要粗略估算已載入記憶體的大小，請使用<code translate="no">S</code> 位元組，其中<code translate="no">S</code> 為儲存壓縮前所建立索引的大小。請針對具代表性的資料建立索引以取得<code translate="no">S</code> ；原始欄位資料大小不能作為替代參考。</p>
-<p>這些粗略估算值涵蓋了在停用記憶體映射情況下，已載入索引所需的記憶體。請針對每個區段分別計算，然後將所有已載入區段及其複本的數值相加。</p>
+    </button></h3><p>若要粗略估算已載入記憶體的大小，請使用<code translate="no">S</code> 位元組，其中<code translate="no">S</code> 為儲存壓縮前已建立索引的大小。請針對具代表性的資料建立索引以取得<code translate="no">S</code> ；原始欄位資料大小不能作為替代參考。</p>
+<p>這些粗略估算值適用於停用記憶體映射時已載入索引的記憶體需求。請針對每個區段分別計算，然後將所有已載入區段及其複本的數值相加。</p>
 <div class="alert note">
 <blockquote>
-<p>請預留額外記憶體以因應已載入的欄位資料、向量索引、集合與索引的開銷，以及臨時分配。請使用具代表性的資料和查詢進行驗證；陣列、JSON、舊版索引格式以及記憶體映射均需另行測量。</p>
+<p>請預留額外記憶體以因應已載入的欄位資料、向量索引、集合與索引的開銷，以及臨時分配。請使用具代表性的資料和查詢進行驗證；陣列、JSON、舊版索引格式以及記憶體映射均需分別進行測量。</p>
 </blockquote>
 </div>
 <p><a id="How-INVERTED-indexes-work"></a></p>
@@ -120,7 +121,7 @@ summary: 對於標量欄位、陣列及具型別的 JSON 路徑，請使用「�
       </svg>
     </button></h3><p><details>
 <summary><strong>查看值查詢範例</strong></summary></p>
-<p>反向索引將實體 ID 到欄位值的映射關係顛倒。在圖中，<strong>「electronics」</strong>映射至 ID<strong>1</strong>和<strong>3，而</strong> <strong>「books」</strong>則映射至 ID<strong>2</strong>和<strong>5</strong>。</p>
+<p>反向索引將實體 ID 與欄位值之間的對應關係顛倒。在圖中，<strong>「electronics」</strong>對應於 ID<strong>1</strong>和<strong>3，</strong>而<strong>「books」</strong>對應於 ID<strong>2</strong>和<strong>5</strong>。</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/how-inverted-index-works.png" alt="How Inverted Index Works" class="doc-image" id="how-inverted-index-works" /> 
@@ -640,6 +641,6 @@ curl --request POST \
         ></path>
       </svg>
     </button></h2><ul>
-<li><p>請參閱《<a href="/docs/zh-hant/scalar_index.md#Whats-next">標量索引》</a>以比較標量索引並規劃資源。</p></li>
+<li><p>請參閱「<a href="/docs/zh-hant/scalar_index.md#Whats-next">標量索引</a>」以比較標量索引並規劃資源。</p></li>
 <li><p>有關進階的 JSON 索引情境，請參閱「<a href="/docs/zh-hant/json-indexing.md">JSON 索引</a>」。</p></li>
 </ul>

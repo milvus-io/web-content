@@ -22,7 +22,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus consente di memorizzare e indicizzare dati strutturati all'interno di un singolo campo utilizzando il tipo di dati <code translate="no">JSON</code>. Ciò permette di utilizzare schemi flessibili con attributi annidati, garantendo al contempo un filtraggio efficiente tramite l'indicizzazione JSON.</p>
+    </button></h1><p>Milvus consente di memorizzare e indicizzare dati strutturati all'interno di un singolo campo utilizzando il tipo di dati <code translate="no">JSON</code>. Ciò permette di creare schemi flessibili con attributi annidati, garantendo al contempo un filtraggio efficiente tramite l'indicizzazione JSON.</p>
 <h2 id="What-is-a-JSON-field" class="common-anchor-header">Che cos'è un campo JSON?<button data-href="#What-is-a-JSON-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -38,7 +38,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Un campo JSON è un campo definito dallo schema in Milvus che memorizza dati strutturati di tipo chiave-valore. I valori possono includere stringhe, numeri, valori booleani, array o oggetti profondamente annidati.</p>
+    </button></h2><p>Un campo JSON è un campo definito dallo schema in Milvus che memorizza dati strutturati in formato chiave-valore. I valori possono includere stringhe, numeri, valori booleani, array o oggetti profondamente annidati.</p>
 <p>Ecco un esempio di come potrebbe apparire un campo JSON in un documento:</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;metadata&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -178,8 +178,8 @@ client.createCollection(requestCreate);
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
     <span class="hljs-string">&quot;context&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -440,7 +440,7 @@ curl --request POST \
 }&quot;</span>
 
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Index-values-inside-the-JSON-field" class="common-anchor-header">Indicizzazione dei valori all’interno del campo JSON<button data-href="#Index-values-inside-the-JSON-field" class="anchor-icon" translate="no">
+<h2 id="Index-values-inside-the-JSON-field" class="common-anchor-header">Indice dei valori all’interno del campo JSON<button data-href="#Index-values-inside-the-JSON-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -457,7 +457,7 @@ curl --request POST \
       </svg>
     </button></h2><p>Per accelerare il filtraggio scalare sui campi JSON, Milvus supporta <strong>l’indicizzazione dei percorsi JSON</strong>, che indicizza percorsi JSON specifici con un tipo scalare dichiarato.</p>
 <div class="alert note">
-<p>L’indicizzazione dei campi JSON è <strong>facoltativa</strong>. È comunque possibile eseguire query o filtri in base ai percorsi JSON senza un indice, ma ciò potrebbe comportare un rallentamento delle prestazioni a causa della ricerca per forza bruta.</p>
+<p>L'indicizzazione dei campi JSON è <strong>facoltativa</strong>. È comunque possibile eseguire query o filtri in base ai percorsi JSON senza un indice, ma ciò potrebbe comportare un rallentamento delle prestazioni a causa della ricerca per forza bruta.</p>
 </div>
 <h3 id="JSON-path-indexing" class="common-anchor-header">Indicizzazione dei percorsi JSON<button data-href="#JSON-path-indexing" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -483,11 +483,11 @@ curl --request POST \
 <li><p>Per una chiave, <code translate="no">metadata[&quot;category&quot;]</code></p></li>
 <li><p>Per un campo annidato, <code translate="no">metadata[&quot;contact&quot;][&quot;email&quot;]</code></p></li>
 </ul>
-<p>Questo definisce dove il motore di indicizzazione deve cercare all'interno della struttura JSON.</p></li>
+<p>Questo definisce dove il motore di indicizzazione deve cercare all’interno della struttura JSON.</p></li>
 </ul></li>
 <li><p><strong>Tipo di conversione JSON</strong> (<code translate="no">json_cast_type</code>): il tipo di dati che Milvus deve utilizzare per interpretare e indicizzare il valore nel percorso specificato.</p>
 <ul>
-<li><p>Questo tipo deve corrispondere al tipo di dati effettivo del campo che si sta indicizzando. Se si desidera convertire il tipo di dati in un altro durante l’indicizzazione, si consiglia <a href="/docs/it/use-json-fields.md#Use-JSON-cast-functions-for-type-conversion--Milvus-2514">di utilizzare una funzione di conversione</a>.</p></li>
+<li><p>Questo tipo deve corrispondere al tipo di dati effettivo del campo da indicizzare. Se si desidera convertire il tipo di dati in un altro durante l’indicizzazione, si consiglia <a href="/docs/it/use-json-fields.md#Use-JSON-cast-functions-for-type-conversion--Milvus-2514">di utilizzare una funzione di conversione</a>.</p></li>
 <li><p>Per un elenco completo, vedere <a href="/docs/it/use-json-fields.md#Supported-JSON-cast-types">di seguito</a>.</p></li>
 </ul></li>
 </ul>
@@ -611,13 +611,14 @@ indexParams.add(IndexParam.builder()
 
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
-jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;category&quot;]`</span>)
-    .WithIndexName(<span class="hljs-string">&quot;category_index&quot;</span>)
-jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;array_varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;tags&quot;]`</span>)
-    .WithIndexName(<span class="hljs-string">&quot;tags_array_index&quot;</span>)
+jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;category&quot;]`</span>).
+    WithIndexName(<span class="hljs-string">&quot;category_index&quot;</span>)
+jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;array_varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;tags&quot;]`</span>).
+    WithIndexName(<span class="hljs-string">&quot;tags_array_index&quot;</span>)
 
 indexOpt1 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;product_catalog&quot;</span>, <span class="hljs-string">&quot;metadata&quot;</span>, jsonIndex1)
 indexOpt2 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;product_catalog&quot;</span>, <span class="hljs-string">&quot;metadata&quot;</span>, jsonIndex2)
@@ -864,13 +865,13 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>A questo punto, hai imparato come definire, inserire e, facoltativamente, indicizzare valori strutturati all'interno di un campo JSON.</p>
-<p>Per completare il flusso di lavoro in un'applicazione reale, dovrai anche:</p>
+    </button></h2><p>A questo punto, hai imparato come definire, inserire e, facoltativamente, indicizzare valori strutturati all’interno di un campo JSON.</p>
+<p>Per completare il flusso di lavoro in un'applicazione reale, dovrai inoltre:</p>
 <ul>
 <li><p><strong>Creare un indice sui campi vettoriali</strong> (obbligatorio per ogni campo vettoriale in una collezione)</p>
 <p>Fare riferimento a <a href="/docs/it/create-collection.md#Optional-Set-Index-Parameters">Impostazione dei parametri di indice</a></p></li>
 <li><p><strong>Caricare la collezione</strong></p>
-<p>Consultare <a href="/docs/it/load-and-release.md">Caricare e rilasciare</a></p></li>
+<p>Consultare <a href="/docs/it/load-and-release.md">Carica e rilascia</a></p></li>
 <li><p><strong>Effettuare ricerche o query utilizzando i filtri JSON path</strong></p>
 <p>Vedi " <a href="/docs/it/filtered-search.md">Ricerca filtrata</a> e <a href="/docs/it/json-operators.md">operatori JSON</a>"</p></li>
 </ul>
@@ -909,8 +910,8 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <li><p><strong>Il campo dinamico</strong> è un oggetto JSON nascosto (<code translate="no">$meta</code>) che memorizza automaticamente qualsiasi campo non definito nello schema.</p></li>
 </ul>
 <p>Entrambi supportano strutture annidate e l'indicizzazione tramite percorso JSON, ma i campi dinamici sono più adatti a strutture di dati opzionali o in evoluzione.</p>
-<p>Per ulteriori dettagli, consultare la sezione " <a href="/docs/it/enable-dynamic-field.md">Campo dinamico</a> ".</p>
-<h3 id="Are-there-any-limitations-on-the-size-of-a-JSON-field" class="common-anchor-header">Esistono limitazioni alle dimensioni di un campo JSON?<button data-href="#Are-there-any-limitations-on-the-size-of-a-JSON-field" class="anchor-icon" translate="no">
+<p>Per ulteriori dettagli, consultare la sezione <a href="/docs/it/enable-dynamic-field.md">Campi dinamici</a>.</p>
+<h3 id="Are-there-any-limitations-on-the-size-of-a-JSON-field" class="common-anchor-header">Esistono limitazioni relative alle dimensioni di un campo JSON?<button data-href="#Are-there-any-limitations-on-the-size-of-a-JSON-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -960,8 +961,8 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
       </svg>
     </button></h3><p>Sì, per garantire la compatibilità con le query e l'indicizzazione:</p>
 <ul>
-<li><p>utilizzare solo lettere, numeri e trattini bassi nelle chiavi JSON.</p></li>
-<li><p>Evitare l'uso di caratteri speciali, spazi o punti (<code translate="no">.</code>, <code translate="no">/</code>, ecc.).</p></li>
+<li><p>Utilizzare solo lettere, numeri e trattini bassi nelle chiavi JSON.</p></li>
+<li><p>Evita di utilizzare caratteri speciali, spazi o punti (<code translate="no">.</code>, <code translate="no">/</code>, ecc.).</p></li>
 <li><p>Le chiavi incompatibili possono causare problemi di analisi nelle espressioni di filtro.</p></li>
 </ul>
 <h3 id="How-does-Milvus-handle-string-values-in-JSON-fields" class="common-anchor-header">In che modo Milvus gestisce i valori stringa nei campi JSON?<button data-href="#How-does-Milvus-handle-string-values-in-JSON-fields" class="anchor-icon" translate="no">
@@ -979,7 +980,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Milvus memorizza i valori stringa esattamente come appaiono nell’input JSON, senza alcuna trasformazione semantica. Le stringhe non racchiuse correttamente tra virgolette possono causare errori durante l’analisi sintattica.</p>
+    </button></h3><p>Milvus memorizza i valori stringa esattamente come appaiono nell’input JSON, senza alcuna trasformazione semantica. Le stringhe non racchiuse correttamente tra virgolette possono causare errori durante l’analisi.</p>
 <p><strong>Esempi di stringhe valide</strong>:</p>
 <pre><code translate="no" class="language-plaintext">&quot;a\&quot;b&quot;, &quot;a&#x27;b&quot;, &quot;a\\b&quot;
 <button class="copy-code-btn"></button></code></pre>
@@ -1007,7 +1008,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <li><p><strong>Indicizzazione delle stringhe</strong>:</p>
 <p>Se un indice utilizza <code translate="no">json_cast_type=&quot;varchar&quot;</code>, solo le condizioni di filtro basate su stringhe trarranno vantaggio dall’indice; gli altri tipi potrebbero ricorrere a una scansione brute-force.</p></li>
 <li><p><strong>Indicizzazione booleana</strong>:</p>
-<p>L'indicizzazione booleana funziona in modo simile a quella delle stringhe, con l'utilizzo dell'indice solo quando la condizione corrisponde rigorosamente a vero o falso.</p></li>
+<p>L'indicizzazione booleana funziona in modo simile a quella delle stringhe, con l'utilizzo dell'indice solo quando la condizione corrisponde esattamente a vero o falso.</p></li>
 </ul>
 <h3 id="What-about-numeric-precision-when-indexing-JSON-fields" class="common-anchor-header">E per quanto riguarda la precisione numerica durante l’indicizzazione dei campi JSON?<button data-href="#What-about-numeric-precision-when-indexing-JSON-fields" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -1025,7 +1026,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
         ></path>
       </svg>
     </button></h3><p>Milvus memorizza tutti i valori numerici indicizzati come double.</p>
-<p>Se un valore numerico supera <strong>2^53</strong>, potrebbe verificarsi una perdita di precisione. Questa perdita di precisione può comportare che le query di filtro non trovino esattamente corrispondenze con valori fuori intervallo.</p>
+<p>Se un valore numerico supera <strong>2^53</strong>, potrebbe verificarsi una perdita di precisione. Questa perdita di precisione può comportare che le query di filtro non corrispondano esattamente ai valori fuori intervallo.</p>
 <h3 id="Can-I-create-multiple-indexes-on-the-same-JSON-path-with-different-cast-types" class="common-anchor-header">È possibile creare più indici sullo stesso percorso JSON con tipi di conversione diversi?<button data-href="#Can-I-create-multiple-indexes-on-the-same-JSON-path-with-different-cast-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

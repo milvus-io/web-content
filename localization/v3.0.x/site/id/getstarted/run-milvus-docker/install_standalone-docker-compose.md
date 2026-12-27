@@ -2,7 +2,7 @@
 id: install_standalone-docker-compose.md
 label: Docker Compose
 related_key: Docker Compose
-summary: Pelajari cara menginstal Milvus versi mandiri menggunakan Docker Compose.
+summary: Pelajari cara menginstal Milvus standalone menggunakan Docker Compose.
 title: Menjalankan Milvus dengan Docker Compose (Linux)
 ---
 <h1 id="Run-Milvus-with-Docker-Compose-Linux" class="common-anchor-header">Menjalankan Milvus dengan Docker Compose (Linux)<button data-href="#Run-Milvus-with-Docker-Compose-Linux" class="anchor-icon" translate="no">
@@ -56,16 +56,16 @@ title: Menjalankan Milvus dengan Docker Compose (Linux)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus menyediakan berkas konfigurasi Docker Compose di repositori Milvus. Unduh konfigurasi untuk v3.0.7 menggunakan perintah <code translate="no">wget</code> di bawah ini. Segera setelah unduhan selesai, sebelum Anda mengedit berkas atau menjalankan Milvus dengan <code translate="no">sudo docker compose up -d</code>, jalankan <code translate="no">sha256sum docker-compose.yaml</code> dan bandingkan hasilnya dengan ringkasan <code translate="no">sha256</code> yang tercantum untuk <code translate="no">milvus-standalone-docker-compose.yaml</code> di <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.7">halaman rilis v3.0.7</a>:</p>
+    </button></h2><p>Milvus menyediakan berkas konfigurasi Docker Compose di repositori Milvus. Unduh konfigurasi untuk v3.0.8 menggunakan perintah <code translate="no">wget</code> di bawah ini. Segera setelah unduhan selesai, sebelum Anda mengedit berkas atau menjalankan Milvus dengan <code translate="no">sudo docker compose up -d</code>, jalankan <code translate="no">sha256sum docker-compose.yaml</code> dan bandingkan hasilnya dengan ringkasan <code translate="no">sha256</code> yang tercantum untuk <code translate="no">milvus-standalone-docker-compose.yaml</code> di <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.8">halaman rilis v3.0.8</a>:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_"># </span><span class="language-bash">Download the configuration file</span>
-<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yaml</span>
+<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.8/milvus-standalone-docker-compose.yaml -O docker-compose.yaml</span>
 <span class="hljs-meta prompt_">
 # </span><span class="language-bash">Start Milvus</span>
 <span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose up -d</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p><strong>Penerapan default (v3.0.7):</strong> <code translate="no">docker compose up -d</code> memulai tiga kontainer yang berjalan dalam waktu lama — <code translate="no">milvus-etcd</code> (metadata), <code translate="no">milvus-minio</code> (penyimpanan objek), dan <code translate="no">milvus-standalone</code>. Antrian pesan yang digunakan adalah <strong>Woodpecker (terintegrasi, dengan MinIO / penyimpanan objek sebagai backend WAL-nya)</strong>, sehingga tidak diperlukan kontainer antrian pesan terpisah.</p>
-<p>Konfigurasi ini juga menjalankan layanan satu kali <code translate="no">milvus-volume-init</code> untuk mempersiapkan kepemilikan direktori data. Layanan ini akan berhenti setelah menyelesaikan tugas tersebut.</p>
+<p><strong>Penerapan default (v3.0.8):</strong> <code translate="no">docker compose up -d</code> memulai tiga kontainer yang berjalan dalam waktu lama — <code translate="no">milvus-etcd</code> (metadata), <code translate="no">milvus-minio</code> (penyimpanan objek), dan <code translate="no">milvus-standalone</code>. Antrian pesan yang digunakan adalah <strong>Woodpecker (terintegrasi, dengan MinIO / penyimpanan objek sebagai backend WAL-nya)</strong>, sehingga tidak diperlukan kontainer antrian pesan terpisah.</p>
+<p>Konfigurasi ini juga menjalankan layanan satu kali <code translate="no">milvus-volume-init</code> untuk menyiapkan kepemilikan direktori data. Layanan ini akan berhenti setelah menyelesaikan tugas tersebut.</p>
 <p><strong>Antrian pesan default berdasarkan versi:</strong></p>
 <ul>
 <li><strong>2.5.x</strong> — antrian pesan default adalah <strong>RocksMQ</strong>.</li>
@@ -86,10 +86,10 @@ title: Menjalankan Milvus dengan Docker Compose (Linux)
 <li>Kontainer <strong>milvus-standalone</strong> membuka port <strong>19530</strong> dan <strong>9091</strong> dengan pengaturan default dan memetakan datanya ke <strong>volumes/milvus</strong> di folder saat ini.</li>
 </ul></li>
 </ul>
-<p>Layanan <code translate="no">standalone</code> menetapkan ` <code translate="no">security_opt: seccomp:unconfined</code>`, sehingga kontainer Milvus berjalan tanpa profil seccomp Docker default.</p>
+<p>Layanan <code translate="no">standalone</code> menetapkan ` <code translate="no">security_opt: seccomp:unconfined</code>`, sehingga kontainer Milvus berjalan tanpa profil seccomp Docker bawaan.</p>
 <div class="alert warning">
 <blockquote>
-<p>Berkas konfigurasi menerbitkan port-port ini tanpa alamat host. Docker menerbitkan port tanpa alamat host ke semua alamat host, sehingga mesin lain yang dapat menjangkau host ini juga dapat terhubung ke Milvus dan MinIO. MinIO menggunakan kunci akses dan kunci rahasia <code translate="no">minioadmin</code>, yang ditetapkan dalam berkas konfigurasi. Untuk membatasi akses ke host ini, tambahkan <code translate="no">127.0.0.1:</code> ke entri <code translate="no">ports</code> pada layanan <code translate="no">minio</code> dan <code translate="no">standalone</code> di <code translate="no">docker-compose.yaml</code>, misalnya <code translate="no">&quot;127.0.0.1:19530:19530&quot;</code>, lalu jalankan kembali perintah <code translate="no">sudo docker compose up -d</code>. Untuk menggunakan kredensial MinIO lainnya, ubah <code translate="no">MINIO_ACCESS_KEY</code> dan <code translate="no">MINIO_SECRET_KEY</code> pada layanan <code translate="no">minio</code>, serta tetapkan nilai yang sama di <code translate="no">minio.accessKeyID</code> dan <code translate="no">minio.secretAccessKey</code> pada konfigurasi Milvus. Untuk mewajibkan kredensial pada koneksi Milvus, lihat bagian <a href="/docs/id/authenticate.md">"Authenticate User Access"</a>.</p>
+<p>Berkas konfigurasi mempublikasikan port-port ini tanpa alamat host. Docker mempublikasikan port tanpa alamat host ke semua alamat host, sehingga mesin lain yang dapat menjangkau host ini juga dapat terhubung ke Milvus dan MinIO. MinIO menggunakan kunci akses dan kunci rahasia <code translate="no">minioadmin</code>, yang ditetapkan dalam berkas konfigurasi. Untuk membatasi akses ke host ini, tambahkan <code translate="no">127.0.0.1:</code> ke entri <code translate="no">ports</code> pada layanan <code translate="no">minio</code> dan <code translate="no">standalone</code> di <code translate="no">docker-compose.yaml</code>, misalnya <code translate="no">&quot;127.0.0.1:19530:19530&quot;</code>, lalu jalankan kembali perintah <code translate="no">sudo docker compose up -d</code>. Untuk menggunakan kredensial MinIO lainnya, ubah <code translate="no">MINIO_ACCESS_KEY</code> dan <code translate="no">MINIO_SECRET_KEY</code> pada layanan <code translate="no">minio</code>, dan tetapkan nilai yang sama di <code translate="no">minio.accessKeyID</code> dan <code translate="no">minio.secretAccessKey</code> pada konfigurasi Milvus. Untuk mewajibkan kredensial pada koneksi Milvus, lihat bagian <a href="/docs/id/authenticate.md">"Authenticate User Access"</a>.</p>
 </blockquote>
 </div>
 <p>Anda dapat memeriksa apakah kontainer sudah aktif dan berjalan menggunakan perintah berikut:</p>
@@ -135,7 +135,7 @@ EOF
       <span class="hljs-bullet">-</span> <span class="hljs-string">${DOCKER_VOLUME_DIRECTORY:-.}/volumes/milvus:/var/lib/milvus</span>
       <span class="hljs-bullet">-</span> <span class="hljs-string">./user.yaml:/milvus/configs/user.yaml</span>
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>Terapkan perubahan tersebut. Karena konfigurasi layanan telah berubah, Compose akan membuat ulang kontainer <code translate="no">milvus-standalone</code> dan mempertahankan data di dalam volume yang dipasang.</p>
+<li><p>Terapkan perubahan tersebut. Karena konfigurasi layanan telah berubah, Compose akan membuat ulang kontainer <code translate="no">milvus-standalone</code> dan mempertahankan data di volume yang dipasang.</p>
 <pre><code translate="no" class="language-shell">sudo docker compose up -d
 <button class="copy-code-btn"></button></code></pre></li>
 </ol>
@@ -180,13 +180,13 @@ EOF
         ></path>
       </svg>
     </button></h2><p>Untuk penyebaran Milvus 2.6.x standalone, ikuti panduan <a href="/docs/id/upgrade_milvus_standalone-docker.md">"Memperbarui Milvus Standalone dengan Docker Compose</a>". Cadangkan metadata dan data persisten, pertahankan dependensi dan konfigurasi yang ada, serta validasi jalur pembaruan dari sumber ke tujuan yang tercantum dalam dokumentasi sebelum mengubah gambar Milvus. Jangan mengganti berkas Compose dari deployment lama dengan konfigurasi instalasi baru di atas.</p>
-<p><strong>Batasan Antrian Pesan</strong>: Saat melakukan peningkatan ke Milvus v3.0.7, Anda harus mempertahankan pilihan antrian pesan saat ini. Beralih antara sistem antrian pesan yang berbeda selama proses peningkatan tidak didukung. Dukungan untuk mengganti sistem antrian pesan akan tersedia di versi mendatang.</p>
+<p><strong>Batasan antrian pesan</strong>: Saat melakukan peningkatan ke Milvus v3.0.8, Anda harus mempertahankan pilihan antrian pesan saat ini. Beralih antara sistem antrian pesan yang berbeda selama proses peningkatan tidak didukung. Dukungan untuk mengganti sistem antrian pesan akan tersedia di versi mendatang.</p>
 <p>Milvus 2.6.x dan yang lebih baru secara default menggunakan Woodpecker, sedangkan deployment 2.5.x secara default menggunakan <strong>RocksMQ</strong>. Jika deployment yang Anda perbarui masih menggunakan RocksMQ, tetapkan sistem antrian pesan tersebut di ` <code translate="no">user.yaml</code> ` sebelum mengubah gambar Milvus, sehingga instance yang telah diperbarui tetap menggunakan antrian pesan yang ada alih-alih memulai dengan default baru:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-comment"># user.yaml — keep RocksMQ across the upgrade</span>
 <span class="hljs-attr">mq:</span>
   <span class="hljs-attr">type:</span> <span class="hljs-string">rocksmq</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Setelah instance yang telah ditingkatkan berjalan pada v3.0.7, Anda dapat beralih dari RocksMQ ke Woodpecker menggunakan fitur <a href="/docs/id/switch-mq-type.md">"Switch Message Queue</a>", yang tersedia di Milvus 3.0 dan versi selanjutnya.</p>
+<p>Setelah instance yang telah ditingkatkan berjalan pada v3.0.8, Anda dapat beralih dari RocksMQ ke Woodpecker menggunakan fitur <a href="/docs/id/switch-mq-type.md">"Switch Message Queue</a>", yang tersedia di Milvus 3.0 dan versi selanjutnya.</p>
 <h2 id="Optional-dependencies" class="common-anchor-header">Ketergantungan opsional<button data-href="#Optional-dependencies" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -248,7 +248,7 @@ EOF
 </ul></li>
 <li><p>Jelajahi <a href="/docs/id/milvus-webui.md">Milvus WebUI</a>, antarmuka web intuitif untuk pemantauan dan pengelolaan Milvus.</p></li>
 <li><p>Jelajahi <a href="/docs/id/milvus_backup_overview.md">Milvus Backup</a>, alat sumber terbuka untuk pencadangan data Milvus.</p></li>
-<li><p>Jelajahi <a href="/docs/id/birdwatcher_overview.md">Birdwatcher</a>, alat sumber terbuka untuk debugging Milvus dan pembaruan konfigurasi dinamis.</p></li>
+<li><p>Jelajahi <a href="/docs/id/birdwatcher_overview.md">Birdwatcher</a>, alat sumber terbuka untuk men-debug Milvus dan pembaruan konfigurasi dinamis.</p></li>
 <li><p>Jelajahi <a href="https://github.com/zilliztech/attu">Attu</a>, alat GUI sumber terbuka untuk pengelolaan Milvus yang intuitif.</p></li>
 <li><p><a href="/docs/id/monitor.md">Pantau Milvus dengan Prometheus</a>.</p></li>
 </ul>

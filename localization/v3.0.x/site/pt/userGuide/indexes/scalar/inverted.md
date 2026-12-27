@@ -2,8 +2,9 @@
 id: inverted.md
 title: INVERTIDO
 summary: >-
-  Utilize índices INVERTIDOS para a filtragem por valor em campos escalares,
-  matrizes e caminhos JSON tipados.
+  Utilize INVERTED para a filtragem escalar em campos escalares, matrizes e
+  caminhos JSON tipados. Verifique os filtros suportados, o consumo de memória e
+  a criação de índices.
 ---
 <h1 id="INVERTED" class="common-anchor-header">INVERTIDO<button data-href="#INVERTED" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -20,7 +21,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">INVERTED</code> associa os valores do campo às entidades que os contêm, para acelerar a filtragem escalar.</p>
+    </button></h1><p><code translate="no">INVERTED</code> é um índice escalar de uso geral que mapeia cada valor distinto de um campo para as entidades que o contêm. Em vez de analisar todas as entidades durante a filtragem escalar, procura os IDs das entidades correspondentes diretamente a partir destes mapeamentos de valor para entidade.</p>
+<p>Utilize « <code translate="no">INVERTED</code> » para acelerar a filtragem em campos escalares comuns, campos de alta cardinalidade com muitos valores distintos, elementos « <code translate="no">ARRAY</code> » e percursos « <code translate="no">JSON</code> » tipados. Esta página aborda os alvos e filtros suportados, considerações relativas à memória e a criação do índice.</p>
 <h2 id="Overview" class="common-anchor-header">Visão geral<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -37,12 +39,12 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p><a id="When-to-use-INVERTED-indexes"></a></p>
-<p>Utilize « <code translate="no">INVERTED</code> » para filtros de igualdade, pertença e intervalo em campos compatíveis ou percursos JSON, tais como <code translate="no">category == &quot;electronics&quot;</code>.</p>
+<p>Utilize o ` <code translate="no">INVERTED</code> ` para filtros de igualdade, pertença e intervalo em campos compatíveis ou percursos JSON, tais como ` <code translate="no">category == &quot;electronics&quot;</code>`.</p>
 <p><a id="Supported-data-types"></a>
 <a id="Queries-accelerated-by-INVERTED"></a>
 <a id="Supported-filters"></a>
 <a id="Filter-acceleration"></a></p>
-<h3 id="Index-targets-and-filters" class="common-anchor-header">Alvos de índice e filtros<button data-href="#Index-targets-and-filters" class="anchor-icon" translate="no">
+<h3 id="Index-targets-and-filters" class="common-anchor-header">Alvos e filtros de índice<button data-href="#Index-targets-and-filters" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -57,10 +59,10 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>A tabela seguinte associa os alvos de índice suportados pelo « <code translate="no">INVERTED</code> » aos filtros que o índice pode ajudar a avaliar:</p>
+    </button></h3><p>A tabela seguinte associa os alvos de índice suportados pelo ` <code translate="no">INVERTED</code> ` aos filtros que o índice pode ajudar a avaliar:</p>
 <table>
 <thead>
-<tr><th>Alvo de índice</th><th>Filtros que podem utilizar o índice</th></tr>
+<tr><th>Alvo do índice</th><th>Filtros que podem utilizar o índice</th></tr>
 </thead>
 <tbody>
 <tr><td><code translate="no">BOOL</code> campo</td><td>Igualdade (<code translate="no">==</code>, <code translate="no">!=</code>) e pertença (<code translate="no">in</code>, <code translate="no">not in</code>).</td></tr>
@@ -76,7 +78,7 @@ summary: >-
 </blockquote>
 </div>
 <p>Os filtros simples de sufixo (<code translate="no">LIKE &quot;%abc&quot;</code>) e de subcadeia (<code translate="no">LIKE &quot;%abc%&quot;</code>) utilizam um caminho de varredura, embora padrões LIKE mais complexos possam utilizar este índice. Os filtros Regex não utilizam a pesquisa direta de padrões INVERTED. Estas regras aplicam-se após <a href="/docs/pt/pattern-matching.md#Accelerate-pattern-matching-with-indexes">as simplificações do planeamento da consulta</a>.</p>
-<p>Um índice escalar <code translate="no">INVERTED</code> não permite <code translate="no">TEXT_MATCH</code> ou <code translate="no">PHRASE_MATCH</code> baseados em tokens; consulte <a href="/docs/pt/keyword-match.md">«Correspondência de Texto</a>».</p>
+<p>Um índice escalar <code translate="no">INVERTED</code> não permite <code translate="no">TEXT_MATCH</code> ou <code translate="no">PHRASE_MATCH</code> baseados em tokens; consulte <a href="/docs/pt/keyword-match.md">Correspondência de Texto</a>.</p>
 <div class="alert note">
 <blockquote>
 <p>Trata-se de capacidades do índice, não de limites às expressões de filtro válidas. Consulte <a href="/docs/pt/scalar_index.md#Filter-execution">Índice escalar</a> para restrições de pesquisa partilhada. Para testes de <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code> e NULL (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), consulte <a href="/docs/pt/basic-operators.md">Operadores básicos</a>.</p>

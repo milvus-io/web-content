@@ -170,10 +170,11 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
 <span class="hljs-comment"># Register the file once, then reference it from any analyzer that needs it.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;en_synonyms&quot;</span>,
-    path=<span class="hljs-string">&quot;file/synonyms.txt&quot;</span>,     <span class="hljs-comment"># full S3 object key, including rootPath</span>
+    path=<span class="hljs-string">&quot;file/file_resource/synonyms.txt&quot;</span>,     <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
-
-analyzer_params = {
+<button class="copy-code-btn"></button></code></pre>
+<p>The registration path must be a complete object key under the default <code translate="no">file_resource</code> subdirectory of your configured <code translate="no">rootPath</code>, and the file must not exceed the 64 MiB registration cap (<code translate="no">common.fileResource.maxFileSize</code>). Reference the registered resource from <code translate="no">synonyms_file</code>:</p>
+<pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
     <span class="hljs-string">&quot;filter&quot;</span>: [{
         <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;synonym&quot;</span>,

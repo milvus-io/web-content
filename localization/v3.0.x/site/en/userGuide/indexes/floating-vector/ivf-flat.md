@@ -189,6 +189,7 @@ res = MilvusClient.search(
      <td><p>Larger <code translate="no">nlist</code> values improve recall by creating more refined clusters but increase index building time. Optimize based on dataset size and available resources. In most cases, we recommend you set a value within this range: [32, 4096].</p></td>
    </tr>
 </table>
+<p>By default, IVF_FLAT trains the k-means clustering that creates the <code translate="no">nlist</code> partitions using <strong>SuperKMeans</strong>, an optimized k-means implementation (<code translate="no">use_super_kmeans</code> defaults to <code translate="no">true</code>). When the vector dimension is below 32, index building automatically falls back to standard k-means clustering. To disable SuperKMeans, set <code translate="no">use_super_kmeans</code> to <code translate="no">false</code> in the index-building <code translate="no">params</code>.</p>
 <h3 id="Index-specific-search-params" class="common-anchor-header">Index-specific search params<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

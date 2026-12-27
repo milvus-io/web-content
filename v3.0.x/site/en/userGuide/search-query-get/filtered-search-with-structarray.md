@@ -1069,7 +1069,7 @@ Use scalar subfields in StructArray predicates. Vector subfields are not scalar 
 | Vector subfields | Not supported as `$[...]` scalar predicate inputs. Use vector subfields through vector search instead. |
 
 
-For unsupported cases such as JSON paths, text match functions, Geometry functions, Timestamptz expressions, and generic function calls, and for the array container functions and null predicates that `$[...]` supports starting in Milvus 3.0.6, see [StructArray Operators](struct-array-operators.md).
+For unsupported cases such as JSON paths, Geometry functions, Timestamptz expressions, and generic function calls, and for the array container functions and null predicates that `$[...]` supports starting in Milvus 3.0.6, see [StructArray Operators](struct-array-operators.md). In Milvus 3.0.8 and later, text match functions are supported on a scalar `VARCHAR` subfield with the analyzer flags set; see [Text matching on VARCHAR subfields](struct-array-operators.md#Text-matching-on-VARCHAR-subfields--Milvus-308).
 
 
 ## Common mistakes

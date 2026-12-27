@@ -2,7 +2,7 @@
 id: jieba-tokenizer.md
 title: Jieba
 summary: >-
-  Der „jieba“-Tokenizer verarbeitet chinesischen Text, indem er ihn in einzelne
+  Der Jieba-Tokenizer verarbeitet chinesischen Text, indem er ihn in einzelne
   Wörter zerlegt.
 ---
 <h1 id="Jieba" class="common-anchor-header">Jieba<button data-href="#Jieba" class="anchor-icon" translate="no">
@@ -301,30 +301,36 @@ analyzerParams=<span class="hljs-string">&#x27;{
    </tr>
    <tr>
      <td><p><code translate="no">type</code></p></td>
-     <td><p>Der Typ des Tokenizers. Dieser ist fest auf „ <code translate="no">"jieba"</code> “ festgelegt.</p></td>
+     <td><p>Der Typ des Tokenizers. Dieser ist fest auf „ <code translate="no">"jieba"</code> “ gesetzt.</p></td>
      <td><p><code translate="no">"jieba"</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">dict</code></p></td>
-     <td><p>Eine Liste von Wörterbüchern, die der Analysator als Vokabularquelle lädt. Integrierte Optionen:</p><ul><li><p><code translate="no">"_default_"</code>: Lädt das integrierte Wörterbuch für vereinfachtes Chinesisch der Engine. Einzelheiten finden Sie in der Datei <a href="https://github.com/messense/jieba-rs/blob/v0.6.8/src/data/dict.txt">„dict.txt</a>“.</p></li><li><p><code translate="no">"_extend_default_"</code>: Lädt den gesamten Inhalt von „ <code translate="no">"_default_"</code> “ sowie eine zusätzliche Ergänzung für traditionelles Chinesisch. Einzelheiten finden Sie in der <a href="https://github.com/milvus-io/milvus/blob/v2.5.11/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/data/jieba/dict.txt.big">Datei „dict.txt.big</a>“.</p><p>Sie können das integrierte Wörterbuch auch mit einer beliebigen Anzahl benutzerdefinierter Wörterbücher kombinieren. Beispiel: <code translate="no">["_default_", "结巴分词器"]</code>.</p></li></ul></td>
+     <td><p>Eine Liste von Wörterbüchern, die der Analysator als Vokabularquelle lädt. Integrierte Optionen:</p><ul><li><p><code translate="no">"_default_"</code>: Lädt das in der Engine integrierte Wörterbuch für vereinfachtes Chinesisch. Einzelheiten finden Sie in der Datei <a href="https://github.com/messense/jieba-rs/blob/v0.6.8/src/data/dict.txt">„dict.txt</a>“.</p></li><li><p><code translate="no">"_extend_default_"</code>: Lädt den gesamten Inhalt von „ <code translate="no">"_default_"</code> “ sowie eine zusätzliche Ergänzung für traditionelles Chinesisch. Weitere Informationen finden Sie in der <a href="https://github.com/milvus-io/milvus/blob/v2.5.11/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/data/jieba/dict.txt.big">Datei „dict.txt.big</a>“.</p><p>Sie können das integrierte Wörterbuch auch mit einer beliebigen Anzahl benutzerdefinierter Wörterbücher kombinieren. Beispiel: <code translate="no">["_default_", "结巴分词器"]</code>.</p></li></ul></td>
      <td><p><code translate="no">["_default_"]</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mode</code></p></td>
-     <td><p>Der Segmentierungsmodus. Mögliche Werte:</p><ul><li><p><code translate="no">"exact"</code>: Versucht, den Satz so präzise wie möglich zu segmentieren, was diesen Modus ideal für die Textanalyse macht.</p></li><li><p><code translate="no">"search"</code>: Baut auf dem Exaktmodus auf, indem lange Wörter weiter zerlegt werden, um die Wiederauffindbarkeit zu verbessern; eignet sich daher für die Tokenisierung in Suchmaschinen.</p><p>Weitere Informationen finden Sie im <a href="https://github.com/fxsjy/jieba">Jieba-GitHub-Projekt</a>.</p></li></ul></td>
+     <td><p>Der Segmentierungsmodus. Mögliche Werte:</p><ul><li><p><code translate="no">"exact"</code>: Versucht, den Satz so präzise wie möglich zu segmentieren, was es ideal für die Textanalyse macht.</p></li><li><p><code translate="no">"search"</code>: Baut auf dem Exaktmodus auf, indem lange Wörter weiter zerlegt werden, um die Wiederauffindbarkeit zu verbessern; eignet sich daher für die Tokenisierung in Suchmaschinen.</p><p>Weitere Informationen finden Sie im <a href="https://github.com/fxsjy/jieba">Jieba-GitHub-Projekt</a>.</p></li></ul></td>
      <td><p><code translate="no">"search"</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">hmm</code></p></td>
-     <td><p>Ein boolescher Schalter, der angibt, ob das Hidden-Markov-Modell (HMM) für die probabilistische Segmentierung von Wörtern aktiviert werden soll, die nicht im Wörterbuch enthalten sind.</p></td>
+     <td><p>Ein boolesches Flag, das angibt, ob das Hidden-Markov-Modell (HMM) für die probabilistische Segmentierung von Wörtern aktiviert werden soll, die nicht im Wörterbuch enthalten sind.</p></td>
      <td><p><code translate="no">true</code></p></td>
    </tr>
+   <tr>
+     <td><p><code translate="no">position_mode</code></p></td>
+     <td><p>Verfügbar ab Milvus 3.0.8. Wie Token-Positionen gezählt werden, was sich auf den Phrasen- und Proximity-Abgleich auswirkt. Mögliche Werte:</p><ul><li><p><code translate="no">"char"</code>: Bei „Positions“ werden Unicode-Zeichen gezählt; jedes Token erstreckt sich über so viele Positionen, wie es Zeichen enthält.</p></li><li><p><code translate="no">"token"</code>: Bei der Positionszählung werden ausgegebene Token gezählt; jedes Token belegt eine Position. Erfordert, dass „ <code translate="no">mode</code> “ auf „ <code translate="no">"exact"</code> “ gesetzt ist: Der Suchmodus gibt überlappende Token aus und kann keine tokenbasierten Positionen ausdrücken, sodass die Kombination von „ <code translate="no">"token"</code> “ mit „ <code translate="no">"search"</code> “ bei der Schemavalidierung fehlschlägt.</p></li></ul></td>
+     <td><p><code translate="no">"char"</code></p></td>
+   </tr>
 </table>
-<p>Um ein großes benutzerdefiniertes Vokabular aus einer externen Datei zu laden, anstatt es über ` <code translate="no">dict</code>` einzubinden, lesen Sie den Abschnitt <a href="/docs/de/jieba-tokenizer.md#Custom-configuration-with-a-dictionary-file">„Benutzerdefinierte Konfiguration mit einer Wörterbuchdatei“</a> weiter unten.</p>
-<p>Nachdem Sie „ <code translate="no">analyzer_params</code> “ definiert haben, können Sie diese bei der Definition eines Sammlungsschemas auf ein Feld vom Typ „ <code translate="no">VARCHAR</code> “ anwenden. Dadurch kann Milvus den Text in diesem Feld mit dem angegebenen Analysator verarbeiten, um eine effiziente Tokenisierung und Filterung zu gewährleisten. Weitere Informationen finden Sie unter <a href="/docs/de/analyzer-overview.md#Example-use">„Anwendungsbeispiel</a>“.</p>
+<p>Im Modus „ <code translate="no">&quot;char&quot;</code> “ (Standard) entspricht die Position jedes Tokens seinem Zeichen-Offset in der Eingabe; im Modus „ <code translate="no">&quot;token&quot;</code> “ sind die Positionen fortlaufende Token-Indizes. Die Analyzer-Einstellungen werden beim Anlegen des Feldes festgelegt; wählen Sie daher den Modus aus, bevor Sie Daten einlesen.</p>
+<p>Um ein großes benutzerdefiniertes Vokabular aus einer externen Datei zu laden, anstatt es über „ <code translate="no">dict</code> “ einzubinden, lesen Sie den Abschnitt <a href="/docs/de/jieba-tokenizer.md#Custom-configuration-with-a-dictionary-file">„Benutzerdefinierte Konfiguration mit einer Wörterbuchdatei“</a> weiter unten.</p>
+<p>Nachdem Sie „ <code translate="no">analyzer_params</code> “ definiert haben, können Sie diese bei der Definition eines Sammlungsschemas auf ein „ <code translate="no">VARCHAR</code> “-Feld anwenden. Dadurch kann Milvus den Text in diesem Feld mit dem angegebenen Analysator verarbeiten, um eine effiziente Tokenisierung und Filterung zu gewährleisten. Weitere Informationen finden Sie unter <a href="/docs/de/analyzer-overview.md#Example-use">„Anwendungsbeispiel</a>“.</p>
 <!-- This section is published to both Cloud manuals, so the heading stays product-neutral. -->
 ### Benutzerdefinierte Konfiguration mit einer Wörterbuchdatei
-<p>Bei umfangreichen benutzerdefinierten Vokabularen – Fachglossaren, Produktterminologie oder Listen mit Eigennamen – speichern Sie die Wörter in einer Datei und registrieren Sie die Datei als Remote-Dateiressource. Verweisen Sie anschließend über den Parameter „ <code translate="no">extra_dict_file</code> “ vom Tokenizer aus darauf. Der Analysator lädt diese Wörter zusätzlich zum integrierten Wörterbuch in sein Vokabular.</p>
+<p>Bei umfangreichen benutzerdefinierten Vokabularen – Fachglossaren, Produktterminologie oder Listen mit Eigennamen – speichern Sie die Wörter in einer Datei und registrieren Sie die Datei als Remote-Dateiressource. Verweisen Sie dann über den Parameter „ <code translate="no">extra_dict_file</code> “ vom Tokenizer aus darauf. Der Analysator lädt diese Wörter zusätzlich zum integrierten Wörterbuch in sein Vokabular.</p>
 <p>Die Datei ist einfacher UTF-8-Text mit einem Begriff pro Zeile. Zum Beispiel:</p>
 <pre><code translate="no" class="language-plaintext">结巴分词器
 向量数据库
@@ -350,7 +356,7 @@ client = MilvusClient(
 <span class="hljs-comment"># Register the uploaded file under a name you&#x27;ll reference from analyzer configs.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;zh_terms&quot;</span>,
-    path=<span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>,    <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>,    <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.client.ConnectConfig;
@@ -365,7 +371,7 @@ client.add_file_resource(
 
 client.addFileResource(AddFileResourceReq.builder()
         .name(<span class="hljs-string">&quot;zh_terms&quot;</span>)
-        .path(<span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>)
+        .path(<span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>)
         .build());
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
@@ -386,7 +392,7 @@ client, err := milvusclient.New(ctx, &amp;milvusclient.ClientConfig{
     <span class="hljs-comment">// handle error</span>
 }
 
-err = client.AddFileResource(ctx, milvusclient.NewAddFileResourceOption(<span class="hljs-string">&quot;zh_terms&quot;</span>, <span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>))
+err = client.AddFileResource(ctx, milvusclient.NewAddFileResourceOption(<span class="hljs-string">&quot;zh_terms&quot;</span>, <span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>))
 <span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
     fmt.Println(err.Error())
     <span class="hljs-comment">// handle error</span>
@@ -399,7 +405,7 @@ err = client.AddFileResource(ctx, milvusclient.NewAddFileResourceOption(<span cl
 
 client.<span class="hljs-title function_ invoke__">add_file_resource</span>(AddFileResourceRequest::<span class="hljs-title function_ invoke__">builder</span>()
     .<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;zh_terms&quot;</span>)
-    .<span class="hljs-title function_ invoke__">path</span>(<span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>)
+    .<span class="hljs-title function_ invoke__">path</span>(<span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>)
     .<span class="hljs-title function_ invoke__">build</span>()?).<span class="hljs-keyword">await</span>?;
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;milvus/MilvusClientV2.h&quot;</span></span>
@@ -415,7 +421,7 @@ milvus::ConnectParam connect_param{<span class="hljs-string">&quot;http://localh
 
 milvus::AddFileResourceRequest add_file_request;
 add_file_request.<span class="hljs-built_in">WithName</span>(<span class="hljs-string">&quot;zh_terms&quot;</span>);
-add_file_request.<span class="hljs-built_in">WithPath</span>(<span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>);
+add_file_request.<span class="hljs-built_in">WithPath</span>(<span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>);
 status = client-&gt;<span class="hljs-built_in">AddFileResource</span>(add_file_request);
 <span class="hljs-keyword">if</span> (!status.<span class="hljs-built_in">IsOk</span>()) {
     std::cout &lt;&lt; status.<span class="hljs-built_in">Message</span>() &lt;&lt; std::endl;
@@ -430,7 +436,7 @@ status = client-&gt;<span class="hljs-built_in">AddFileResource</span>(add_file_
 
 <span class="hljs-keyword">await</span> client.<span class="hljs-title function_">addFileResource</span>({
   <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;zh_terms&quot;</span>,
-  <span class="hljs-attr">path</span>: <span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>,
+  <span class="hljs-attr">path</span>: <span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>,
 });
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-csharp"><span class="hljs-keyword">using</span> Milvus.Client.V2;
@@ -447,7 +453,7 @@ status = client-&gt;<span class="hljs-built_in">AddFileResource</span>(add_file_
 <span class="hljs-keyword">await</span> client.AddFileResourceAsync(<span class="hljs-keyword">new</span> AddFileResourceReq
 {
     Name = <span class="hljs-string">&quot;zh_terms&quot;</span>,
-    Path = <span class="hljs-string">&quot;file/zh_terms.txt&quot;</span> <span class="hljs-comment">// full S3 object key, including the rootPath prefix</span>
+    Path = <span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span> <span class="hljs-comment">// complete object key: rootPath prefix + default file_resource directory</span>
 });
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
@@ -457,9 +463,10 @@ curl --request POST \
   --header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
   --data-raw <span class="hljs-string">&#x27;{
     &quot;name&quot;: &quot;zh_terms&quot;,
-    &quot;path&quot;: &quot;file/zh_terms.txt&quot;
+    &quot;path&quot;: &quot;file/file_resource/zh_terms.txt&quot;
   }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
+<p>Der Registrierungspfad muss ein vollständiger Objektschlüssel im Standardunterverzeichnis „ <code translate="no">file_resource</code> “ Ihres konfigurierten „ <code translate="no">rootPath</code> “ sein, und die Datei darf die Registrierungsgrenze von 64 MiB nicht überschreiten (<code translate="no">common.fileResource.maxFileSize</code>). Die vollständigen Präfixregeln, Größenbeschränkungen und das alternative Formular „ <code translate="no">&quot;type&quot;: &quot;local&quot;</code> “ finden Sie unter <a href="/docs/de/manage-file-resources.md">„Dateiressourcen verwalten</a>“.</p>
 <p>Verweisen Sie im Tokenizer über „ <code translate="no">extra_dict_file</code> “ auf die registrierte Ressource:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -662,7 +669,7 @@ status = client-&gt;<span class="hljs-built_in">RunAnalyzer</span>(request, resp
    </tr>
    <tr>
      <td><p><code translate="no">file_name</code></p></td>
-     <td><p>Der Dateinamensteil des Objekt-Speicherpfads der registrierten Ressource (z. B. <code translate="no">"zh_terms.txt"</code>, wenn die Ressource unter <code translate="no">path="file/zh_terms.txt"</code> registriert wurde).</p></td>
+     <td><p>Der Dateinamensteil des Objekt-Speicherpfads der registrierten Ressource (z. B. <code translate="no">"zh_terms.txt"</code>, wenn die Ressource unter <code translate="no">path="file/file_resource/zh_terms.txt"</code> registriert wurde).</p></td>
    </tr>
 </table>
 <p>Über <code translate="no">extra_dict_file</code> hinzugefügte Wörter werden mit dem integrierten Wörterbuch zusammengeführt, sodass der Segmentierungsalgorithmus von jieba sie zusammen mit bestehenden Einträgen berücksichtigt. Ob ein bestimmter Begriff als eigenständiges Token erscheint, hängt von der wahrscheinlichkeitsgewichteten DAG-Auswahl von jieba ab – ein langer benutzerdefinierter Begriff wie <code translate="no">向量数据库</code> kann dennoch in <code translate="no">向量</code> + <code translate="no">数据库</code> aufgeteilt werden, wenn diese kürzeren Einträge im integrierten Wörterbuch häufiger vorkommen.</p>
@@ -681,7 +688,7 @@ status = client-&gt;<span class="hljs-built_in">RunAnalyzer</span>(request, resp
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Bevor Sie die Konfiguration des Analysators auf Ihr Sammlungsschema anwenden, überprüfen Sie dessen Verhalten mithilfe der Methode „ <code translate="no">run_analyzer</code> “.</p>
+    </button></h2><p>Bevor Sie die Konfiguration des Analysators auf Ihr Erfassungsschema anwenden, überprüfen Sie dessen Verhalten mithilfe der Methode „ <code translate="no">run_analyzer</code> “.</p>
 <h3 id="Analyzer-configuration" class="common-anchor-header">Analysator-Konfiguration<button data-href="#Analyzer-configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

@@ -150,11 +150,11 @@ bash standalone_embed.sh delete
         ></path>
       </svg>
     </button></h2><ul>
-<li><strong>Обновление с версии 2.5.x до 2.6.x:</strong> <strong>Ограничения</strong>, связанные <strong>с очередями сообщений</strong>: При обновлении до Milvus v3.0.7 необходимо сохранить текущий выбор системы очередей сообщений. Переключение между различными системами очередей сообщений во время обновления не поддерживается. Поддержка смены систем очередей сообщений будет доступна в будущих версиях.
+<li><strong>Обновление с версии 2.5.x до 2.6.x:</strong> <strong>Ограничения</strong>, связанные <strong>с очередями сообщений</strong>: при обновлении до Milvus v3.0.8 необходимо сохранить текущий выбор системы очередей сообщений. Переключение между различными системами очередей сообщений во время обновления не поддерживается. Поддержка смены системы очередей сообщений будет доступна в будущих версиях.
 Поскольку в версии 2.6.x по умолчанию для автономного режима используется Woodpecker, <strong>перед</strong> обновлением зафиксируйте значение <code translate="no">mq.type: rocksmq</code> в файле <code translate="no">user.yaml</code>, если вы хотите сохранить RocksMQ.</li>
 <li>Чтобы изменить очередь сообщений для запущенного экземпляра, см. раздел <a href="/docs/ru/switch-rocksmq-woodpecker.md">«Переход с RocksMQ на Woodpecker</a>».</li>
 </ul>
-<h2 id="Whats-next" class="common-anchor-header">Что дальше<button data-href="#Whats-next" class="anchor-icon" translate="no">
+<h2 id="Whats-next" class="common-anchor-header">Что будет дальше<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

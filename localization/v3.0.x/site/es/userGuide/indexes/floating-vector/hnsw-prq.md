@@ -6,12 +6,11 @@ summary: >-
   cuantificación residual de productos (PRQ), lo que ofrece un método avanzado
   de indexación vectorial que permite ajustar con precisión el equilibrio entre
   el tamaño del índice y la precisión. La PRQ va más allá de la cuantificación
-  de productos (PQ) tradicional al introducir una etapa de cuantificación
-  residual (RQ) para capturar información adicional, lo que se traduce en una
-  mayor precisión o en índices más compactos en comparación con los métodos
-  basados exclusivamente en la PQ. Sin embargo, los pasos adicionales pueden
-  suponer una mayor carga computacional durante la creación del índice y la
-  búsqueda.
+  de productos (PQ) tradicional al introducir un paso de cuantificación residual
+  (RQ) para capturar información adicional, lo que da como resultado una mayor
+  precisión o índices más compactos en comparación con los métodos basados
+  exclusivamente en la PQ. Sin embargo, los pasos adicionales pueden suponer una
+  mayor carga computacional durante la creación de índices y las búsquedas.
 ---
 <h1 id="HNSWPRQ" class="common-anchor-header">HNSW_PRQ<button data-href="#HNSWPRQ" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -28,7 +27,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><strong>HNSW_PRQ</strong> aprovecha los grafos jerárquicos navegables de «mundo pequeño» (HNSW) junto con la cuantificación residual de productos (PRQ), ofreciendo un método avanzado de indexación vectorial que permite ajustar con precisión el equilibrio entre el tamaño del índice y la precisión. La PRQ va más allá de la cuantificación de productos (PQ) tradicional al introducir un paso de cuantificación residual (RQ) para capturar información adicional, lo que da como resultado una mayor precisión o índices más compactos en comparación con los métodos basados exclusivamente en la PQ. Sin embargo, los pasos adicionales pueden suponer una mayor carga computacional durante la creación del índice y la búsqueda.</p>
+    </button></h1><p><strong>HNSW_PRQ</strong> aprovecha los grafos jerárquicos navegables de «mundo pequeño» (HNSW) junto con la cuantificación residual de productos (PRQ), ofreciendo un método avanzado de indexación vectorial que permite ajustar con precisión el equilibrio entre el tamaño del índice y la precisión. La PRQ va más allá de la cuantificación de productos (PQ) tradicional al introducir un paso de cuantificación residual (RQ) para capturar información adicional, lo que da como resultado una mayor precisión o índices más compactos en comparación con los métodos basados exclusivamente en la PQ. Sin embargo, los pasos adicionales pueden suponer una mayor carga computacional durante la creación de índices y las búsquedas.</p>
 <h2 id="Overview" class="common-anchor-header">Descripción general<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -77,7 +76,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>PRQ es un enfoque de compresión vectorial en varias etapas que combina dos técnicas complementarias: PQ y RQ. Al dividir primero un vector de alta dimensión en subvectores más pequeños (mediante PQ) y, a continuación, cuantificar cualquier diferencia restante (mediante RQ), PRQ logra una representación compacta y, al mismo tiempo, precisa de los datos originales.</p>
+    </button></h3><p>PRQ es un enfoque de compresión vectorial en varias etapas que combina dos técnicas complementarias: PQ y RQ. Al dividir primero un vector de alta dimensión en subvectores más pequeños (mediante PQ) y, a continuación, cuantificar cualquier diferencia restante (mediante RQ), PRQ logra una representación compacta pero precisa de los datos originales.</p>
 <p>La siguiente figura muestra cómo funciona.</p>
 <p><span class="img-wrapper">
   
@@ -86,7 +85,7 @@ summary: >-
   
  </span></p>
 <ol>
-<li><p><strong>Cuantización de productos (PQ)</strong></p>
+<li><p><strong>Cuantificación de productos (PQ)</strong></p>
 <p>En esta fase, el vector original se divide en subvectores más pequeños, y cada subvector se asigna a su centroide más cercano en un libro de códigos aprendido. Esta asignación reduce significativamente el tamaño de los datos, pero introduce cierto error de redondeo, ya que cada subvector se aproxima mediante un único centroide. Para más detalles, consulta <a href="/docs/es/ivf-pq.md#PQ">IVF_PQ</a>.</p></li>
 <li><p><strong>Cuantización residual (RQ)</strong></p>
 <p>Tras la etapa de PQ, la RQ cuantifica el residuo —la diferencia entre el vector original y su aproximación basada en la PQ— utilizando libros de códigos adicionales. Dado que este residuo suele ser mucho más pequeño, puede codificarse con mayor precisión sin que ello suponga un gran aumento del espacio de almacenamiento.</p>
@@ -117,7 +116,7 @@ summary: >-
 <li><p><strong>(Opcional) Refinamiento de resultados:</strong> Los resultados iniciales de los candidatos pueden refinarse para obtener una mayor precisión, basándose en los siguientes parámetros:</p>
 <ul>
 <li><p><code translate="no">refine</code>: Controla si se activa este paso de refinamiento. Cuando se establece en « <code translate="no">true</code> », el sistema vuelve a calcular las distancias utilizando representaciones de mayor precisión o sin comprimir.</p></li>
-<li><p><code translate="no">refine_type</code>: Especifica el nivel de precisión de los datos utilizados durante el refinamiento (p. ej., SQ6, SQ8, BF16). Una opción de mayor precisión, como « <code translate="no">FP32</code> », puede ofrecer resultados más precisos, pero requiere más memoria. Esta precisión debe superar la del conjunto de datos comprimido original en un valor de « <code translate="no">sq_type</code> ».</p></li>
+<li><p><code translate="no">refine_type</code>: Especifica el nivel de precisión de los datos utilizados durante el refinamiento (p. ej., SQ6, SQ8, BF16). Una opción de mayor precisión, como « <code translate="no">FP32</code> », puede ofrecer resultados más precisos, pero requiere más memoria. Esta precisión debe superar la del conjunto de datos comprimidos original en un valor de « <code translate="no">sq_type</code> ».</p></li>
 <li><p><code translate="no">refine_k</code>: Actúa como factor de ampliación. Por ejemplo, si el «top <em>k»</em> es 100 y « <code translate="no">refine_k</code> » es 2, el sistema vuelve a clasificar los 200 mejores candidatos y devuelve los 100 mejores, mejorando así la precisión general.</p></li>
 </ul></li>
 </ol>
@@ -137,7 +136,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Para crear un índice « <code translate="no">HNSW_PRQ</code> » en un campo vectorial en Milvus, utilice el método « <code translate="no">add_index()</code> », especificando « <code translate="no">index_type</code> », « <code translate="no">metric_type</code> » y los parámetros adicionales para el índice.</p>
+    </button></h2><p>Para crear un índice de « <code translate="no">HNSW_PRQ</code> » en un campo vectorial en Milvus, utiliza el método « <code translate="no">add_index()</code> », especificando « <code translate="no">index_type</code> », « <code translate="no">metric_type</code> » y los parámetros adicionales para el índice.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 <span class="hljs-comment"># Prepare index building params</span>
@@ -161,7 +160,7 @@ index_params.add_index(
 <button class="copy-code-btn"></button></code></pre>
 <p>En esta configuración:</p>
 <ul>
-<li><p><code translate="no">index_type</code>: El tipo de índice que se va a crear. En este ejemplo, establece el valor en « <code translate="no">HNSW_PQ</code> ».</p></li>
+<li><p><code translate="no">index_type</code>: El tipo de índice que se va a crear. En este ejemplo, establece el valor en « <code translate="no">HNSW_PRQ</code> ».</p></li>
 <li><p><code translate="no">metric_type</code>: El método utilizado para calcular la distancia entre vectores. Los valores admitidos incluyen <code translate="no">COSINE</code>, <code translate="no">L2</code> y <code translate="no">IP</code>. Para obtener más detalles, consulte <a href="/docs/es/metric.md">Tipos</a> de <a href="/docs/es/metric.md">métricas</a>.</p></li>
 <li><p><code translate="no">params</code>: Opciones de configuración adicionales para la creación del índice. Para obtener más información, consulte <a href="/docs/es/hnsw-prq.md#Index-building-params">«Parámetros de creación</a> de <a href="/docs/es/hnsw-prq.md#Index-building-params">índices</a>».</p></li>
 </ul>
@@ -199,7 +198,7 @@ res = MilvusClient.search(
 <button class="copy-code-btn"></button></code></pre>
 <p>En esta configuración:</p>
 <ul>
-<li><code translate="no">params</code>: Opciones de configuración adicionales para la búsqueda en el índice. Para obtener más información, consulta <a href="/docs/es/hnsw-prq.md#Index-specific-search-params">«Parámetros de búsqueda específicos del índice</a>».</li>
+<li><code translate="no">params</code>: Opciones de configuración adicionales para la búsqueda en el índice. Para más detalles, consulta <a href="/docs/es/hnsw-prq.md#Index-specific-search-params">«Parámetros de búsqueda específicos del índice</a>».</li>
 </ul>
 <h2 id="Index-params" class="common-anchor-header">Parámetros del índice<button data-href="#Index-params" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -216,7 +215,7 @@ res = MilvusClient.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Esta sección ofrece una descripción general de los parámetros utilizados para crear un índice y realizar búsquedas en él.</p>
+    </button></h2><p>Esta sección ofrece una visión general de los parámetros utilizados para crear un índice y realizar búsquedas en él.</p>
 <h3 id="Index-building-params" class="common-anchor-header">Parámetros de creación de índices<button data-href="#Index-building-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -262,7 +261,7 @@ Para cada nuevo elemento se evalúa un conjunto más amplio de candidatos, pero 
      <td><p><strong>Tipo</strong>: Entero
  <strong>Rango</strong>: [1, <em>int_max</em>]</p>
 <p><strong>Valor por defecto</strong>: <code translate="no">360</code></p></td>
-     <td><p>Un valor más alto de « <code translate="no">efConstruction</code> » suele dar lugar a un <strong>índice más preciso</strong>, ya que se exploran más conexiones potenciales. Sin embargo, esto también conlleva <strong>un tiempo de indexación más largo y un mayor uso de memoria</strong> durante la construcción.
+     <td><p>Un valor más alto de « <code translate="no">efConstruction</code> » suele dar lugar a un <strong>índice más preciso</strong>, ya que se exploran más conexiones potenciales. Sin embargo, esto también conlleva <strong>un mayor tiempo de indexación y un mayor uso de memoria</strong> durante la construcción.
 Considera aumentar « <code translate="no">efConstruction</code> » para mejorar la precisión, especialmente en situaciones en las que el tiempo de indexación no sea tan crítico.</p>
 <p>Considera la posibilidad de reducir el valor de ` <code translate="no">efConstruction</code> ` para acelerar la construcción del índice cuando las limitaciones de recursos sean un problema.</p>
 <p>En la mayoría de los casos, recomendamos establecer un valor dentro de este rango: [50, 500].</p></td>
@@ -275,14 +274,14 @@ Considera aumentar « <code translate="no">efConstruction</code> » para mejorar
  <strong>Rango</strong>: [1, 65536]</p>
 <p><strong>Valor por defecto</strong>: Ninguno</p></td>
      <td><p>Un valor más alto de « <code translate="no">m</code> » puede mejorar la precisión, pero también aumenta la complejidad computacional y el uso de memoria.
-« <code translate="no">m</code> » debe ser un divisor de la dimensión del vector (<em>D</em>) para garantizar una descomposición adecuada. Un valor que se suele recomendar es <em>m = D/2</em>.</p>
+« <code translate="no">m</code> » debe ser un divisor de la dimensión del vector (<em>D</em>) para garantizar una descomposición adecuada. Un valor comúnmente recomendado es <em>m = D/2</em>.</p>
 <p>En la mayoría de los casos, recomendamos establecer un valor dentro de este rango: [D/8, D].</p></td>
    </tr>
    <tr>
      <td></td>
      <td><p><code translate="no">nbits</code></p></td>
      <td><p>El número de bits utilizados para representar el índice del centroide de cada subvector en la forma comprimida. Determina directamente el tamaño de cada libro de códigos.
- Cada libro de códigos contendrá<sup>2n bits de índices</sup> de centroides. Por ejemplo, si se establece « <code translate="no">nbits</code> » en 8, cada subvector estará representado por un índice de centroide de 8 bits. Esto permite<sup>2⁸</sup> (256) centroides posibles en el libro de códigos para ese subvector.</p></td>
+ Cada libro de códigos contendrá<sup>2n bits de índices</sup> de centroides. Por ejemplo, si <code translate="no">nbits</code> se establece en 8, cada subvector estará representado por un índice de centroide de 8 bits. Esto permite<sup>2⁸</sup> (256) centroides posibles en el libro de códigos para ese subvector.</p></td>
      <td><p><strong>Tipo</strong>: Entero
  <strong>Rango</strong>: [1, 24]</p>
 <p><strong>Valor por defecto</strong>: <code translate="no">8</code></p></td>
@@ -305,13 +304,13 @@ En la mayoría de los casos, recomendamos establecer un valor dentro de este ran
      <td><p><strong>Tipo</strong>: Booleano
  <strong>Rango</strong>: [<code translate="no">true</code>, <code translate="no">false</code>]</p>
 <p><strong>Valor por defecto</strong>: <code translate="no">false</code></p></td>
-     <td><p>Establezca el valor en <code translate="no">true</code> si es esencial una alta precisión y puede tolerar tiempos de búsqueda ligeramente más lentos. Utilice <code translate="no">false</code> si la velocidad es una prioridad y es aceptable un ligero compromiso en la precisión.</p></td>
+     <td><p>Establezca el valor en <code translate="no">true</code> si es esencial una alta precisión y puede tolerar tiempos de búsqueda ligeramente más lentos. Utilice <code translate="no">false</code> si la velocidad es una prioridad y es aceptable un pequeño compromiso en cuanto a la precisión.</p></td>
    </tr>
    <tr>
      <td></td>
      <td><p><code translate="no">refine_type</code></p></td>
      <td><p>Determina la precisión de los datos utilizados durante el proceso de refinamiento.
-Esta precisión debe ser superior a la de los vectores comprimidos (tal y como se establece mediante los parámetros <code translate="no">m</code> y <code translate="no">nbits</code> ).</p></td>
+Esta precisión debe ser mayor que la de los vectores comprimidos (tal y como se establece mediante los parámetros <code translate="no">m</code> y <code translate="no">nbits</code> ).</p></td>
      <td><p><strong>Tipo</strong>: Cadena
  <strong>Rango</strong>: [ <code translate="no">SQ6</code>, <code translate="no">SQ8</code>, <code translate="no">BF16</code>, <code translate="no">FP16</code>, <code translate="no">FP32</code> ]</p>
 <p><strong>Valor por defecto</strong>: Ninguno</p></td>
@@ -351,8 +350,8 @@ Esta precisión debe ser superior a la de los vectores comprimidos (tal y como s
  <strong>Rango</strong>: [1, <em>int_max</em>]</p>
 <p><strong>Valor por defecto</strong>: <em>límite</em> (TopK vecinos más cercanos a devolver)</p></td>
      <td><p>Un valor mayor de « <code translate="no">ef</code> » suele traducirse en <strong>una mayor precisión de búsqueda</strong>, ya que se tienen en cuenta más vecinos potenciales. Sin embargo, esto también <strong>aumenta el tiempo de búsqueda</strong>.
- Considera la posibilidad de aumentar « <code translate="no">ef</code> » cuando sea fundamental lograr un alto nivel de recuperación y la velocidad de búsqueda no sea una prioridad.</p>
-<p>Considera la posibilidad de reducir <code translate="no">ef</code> para dar prioridad a búsquedas más rápidas, especialmente en situaciones en las que sea aceptable una ligera reducción de la precisión.</p>
+ Considera aumentar « <code translate="no">ef</code> » cuando sea fundamental lograr un alto nivel de recuperación y la velocidad de búsqueda no sea una prioridad.</p>
+<p>Considera la posibilidad de reducir el « <code translate="no">ef</code> » para dar prioridad a búsquedas más rápidas, especialmente en situaciones en las que sea aceptable una ligera reducción de la precisión.</p>
 <p>En la mayoría de los casos, recomendamos establecer un valor dentro de este rango: [K, 10K].</p></td>
    </tr>
    <tr>

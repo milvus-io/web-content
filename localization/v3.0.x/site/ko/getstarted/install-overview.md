@@ -36,9 +36,9 @@ title: Milvus 배포 옵션 개요
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/docs/milvus_lite.md">Milvus Lite는</a> 애플리케이션에 임포트할 수 있는 Python 라이브러리입니다. Milvus의 경량 버전으로서, Jupyter Notebook에서 신속하게 프로토타입을 제작하거나 리소스가 제한된 스마트 기기에서 실행하는 데 이상적입니다. Milvus Lite는 다른 Milvus 배포 방식과 동일한 API를 지원합니다. Milvus Lite와 상호작용하는 클라이언트 측 코드는 다른 배포 모드의 Milvus 인스턴스에서도 작동할 수 있습니다.</p>
+    </button></h2><p><a href="https://milvus.io/docs/milvus_lite.md">Milvus Lite는</a> 애플리케이션에 임포트할 수 있는 Python 라이브러리입니다. Milvus의 경량 버전으로서, Jupyter Notebook에서 신속한 프로토타이핑을 수행하거나 리소스가 제한된 스마트 기기에서 실행하는 데 이상적입니다. Milvus Lite는 다른 Milvus 배포 방식과 동일한 API를 지원합니다. Milvus Lite와 상호작용하는 클라이언트 측 코드는 다른 배포 모드의 Milvus 인스턴스에서도 작동할 수 있습니다.</p>
 <p>로컬 예제의 경우 Python 3.10 이상을 사용하고, 선택적 Lite 종속성을 명시적으로 설치하십시오. Windows에서는 pip가 ` <code translate="no">milvus-lite</code> ` 추가 항목을 건너뛰므로, 패키지 이름을 명시적으로 지정해야 합니다:</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.4&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.5&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p><code translate="no">MilvusClient(&quot;./demo.db&quot;)</code> 를 사용하여 로컬 스토리지를 열 수 있습니다. Milvus Lite 3.x는 이 경로에 디렉터리를 생성하며, 기존 Milvus Lite 2.x 데이터베이스 파일은 내보내기 및 마이그레이션이 필요합니다. 플랫폼 요구 사항은 <a href="/docs/ko/milvus_lite.md">‘Milvus Lite 실행’을</a>, 삽입 및 검색에 대한 전체 예제는 <a href="/docs/ko/quickstart.md">‘빠른 시작’을</a> 참조하십시오.</p>
 <h2 id="Milvus-Standalone" class="common-anchor-header">Milvus Standalone<button data-href="#Milvus-Standalone" class="anchor-icon" translate="no">
@@ -90,8 +90,8 @@ title: Milvus 배포 옵션 개요
       </svg>
     </button></h2><p>배포 모드의 선택은 일반적으로 애플리케이션의 개발 단계에 따라 달라집니다:</p>
 <ul>
-<li><p><strong>빠른 프로토타이핑을 위한 경우</strong></p>
-<p>노트북에서 Milvus Lite를 사용하여 임베딩, RAG 청크 분할 전략 및 검색 동작을 테스트하십시오. 공유 서버가 필요하거나 측정된 메모리 및 쿼리 부하가 로컬 환경을 초과할 경우 Milvus Standalone으로 전환하십시오. 클라이언트 API는 유사하지만, 기능 차이를 확인하고 저장된 데이터는 별도로 마이그레이션해야 합니다.</p></li>
+<li><p><strong>신속한 프로토타이핑을 위한 경우</strong></p>
+<p>노트북에서 Milvus Lite를 사용하여 임베딩, RAG 청크링 전략 및 검색 동작을 테스트하십시오. 공유 서버가 필요하거나 측정된 메모리 및 쿼리 부하가 로컬 환경을 초과할 경우 Milvus Standalone으로 전환하십시오. 클라이언트 API는 유사하지만, 기능 차이를 확인하고 저장된 데이터는 별도로 마이그레이션해야 합니다.</p></li>
 <li><p><strong>소규모 프로덕션 배포</strong></p>
 <p>단일 서버로 워크로드 및 가용성 요구 사항을 충족할 수 있고, Kubernetes 없이 운영하기를 원할 경우 Milvus Standalone을 사용하십시오. 벡터 차원, 스칼라 필드, 인덱스 설정 및 복제본 수를 바탕으로 메모리 용량을 추정한 다음, 예상 쿼리 동시 처리량과 쓰기 속도를 벤치마킹하십시오. 벡터 개수만으로는 용량을 확정할 수 없습니다.</p></li>
 <li><p><strong>대규모 프로덕션 배포</strong></p>
@@ -135,11 +135,11 @@ title: Milvus 배포 옵션 개요
 </thead>
 <tbody>
 <tr><td>SDK / 클라이언트 라이브러리</td><td>Python (로컬 PyMilvus 어댑터)</td><td>Python<br/>Go<br/>Java<br/>Node.js<br/>C#<br/>RESTful</td><td>Python<br/>Java<br/>Go<br/>Node.js<br/>C#<br/>RESTful</td></tr>
-<tr><td>데이터 유형</td><td>밀집 벡터<br/>희소 벡터<br/>부울<br/>정수<br/>부동 소수점<br/>VarChar<br/>배열<br/>JSON</td><td>밀집 벡터<br/>희소 벡터<br/>이진 벡터<br/>부울<br/>정수<br/>부동 소수점<br/>VarChar<br/>배열<br/>JSON</td><td>밀집 벡터<br/>희소 벡터<br/>이진 벡터<br/>부울<br/>정수<br/>부동 소수점<br/>VarChar<br/>배열<br/>JSON</td></tr>
+<tr><td>데이터 유형</td><td>밀집 벡터<br/>희소 벡터<br/>부울<br/>정수<br/>부동 소수점<br/>VarChar<br/>배열<br/>JSON</td><td>밀집 벡터<br/>스파스 벡터<br/>이진 벡터<br/>부울<br/>정수<br/>부동 소수점<br/>VarChar<br/>배열<br/>JSON</td><td>밀집 벡터<br/>희소 벡터<br/>이진 벡터<br/>부울<br/>정수<br/>부동 소수점<br/>VarChar<br/>배열<br/>JSON</td></tr>
 <tr><td>검색 기능</td><td>벡터 검색(ANN 검색)<br/>메타데이터 필터링<br/>범위 검색<br/>스칼라 쿼리<br/>기본 키로 엔티티 가져오기<br/>하이브리드 검색</td><td>벡터 검색 (ANN 검색)<br/>메타데이터 필터링<br/>범위 검색<br/>스칼라 쿼리<br/>기본 키를 통한 엔티티 가져오기<br/>하이브리드 검색</td><td>벡터 검색 (ANN 검색)<br/>메타데이터 필터링<br/>범위 검색<br/>스칼라 쿼리<br/>기본 키를 통한 엔티티 가져오기<br/>하이브리드 검색</td></tr>
 <tr><td>CRUD 작업</td><td>✔️</td><td>✔️</td><td>✔️</td></tr>
 <tr><td>고급 데이터 관리</td><td>데이터베이스<br/>파티션<br/>별칭<br/>접근 제어 없음</td><td>액세스 제어<br/>파티션<br/>파티션 키</td><td>액세스 제어<br/>파티션<br/>파티션 키<br/>물리적 리소스 그룹화</td></tr>
-<tr><td>일관성 수준</td><td>해당 없음: 단일 로컬 프로세스가 모든 요청을 처리함; <code translate="no">consistency_level</code> 는 허용되지만 효과가 없음</td><td>강력한<br/>제한된 유효기간<br/>세션<br/>최종</td><td>강력한<br/>유한한 유효기간<br/>세션<br/>최종</td></tr>
+<tr><td>일관성 수준</td><td>해당 없음: 단일 로컬 프로세스가 모든 요청을 처리함; <code translate="no">consistency_level</code> 는 허용되지만 효과가 없음</td><td>강력한<br/>제한된 유효기간<br/>세션<br/>최종</td><td>강력한<br/>, 제한된 유효기간<br/>, 세션<br/>, 최종</td></tr>
 <tr><td>메시지 큐</td><td>해당 없음</td><td>Woodpecker (임베디드)</td><td>Woodpecker (서비스)</td></tr>
 </tbody>
 </table>

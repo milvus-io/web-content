@@ -4,7 +4,7 @@ related_key: configure
 group: system_configuration.md
 summary: 'Узнайте, как настроить localStorage для Milvus.'
 ---
-<h1 id="localStorage-related-Configurations" class="common-anchor-header">Конфигурации, связанные с localStorage<button data-href="#localStorage-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="localStorage-related-Configurations" class="common-anchor-header">Настройки, связанные с localStorage<button data-href="#localStorage-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -44,9 +44,11 @@ summary: 'Узнайте, как настроить localStorage для Milvus.'
   <tbody>
     <tr>
       <td>
-        <li>Локальный путь к месту хранения векторных данных во время поиска или запроса, чтобы избежать повторного обращения к службе MinIO или S3.</li>      
-        <li>Внимание: Изменение этого параметра после использования Milvus в течение некоторого времени повлияет на доступ к старым данным.</li>      
-        <li>Рекомендуется изменять этот параметр перед первым запуском Milvus.</li>      </td>
+        <li>Локальный путь к месту хранения векторных данных во время поиска или запроса, чтобы избежать повторяющегося доступа к сервису MinIO или S3.</li>      
+        <li>Должен быть указан абсолютный путь в файловой системе. Milvus отказывается запускаться, если это значение является относительным или пустым.</li>      
+        <li>Миграция данных, записанных с использованием относительного пути в более старых версиях, не поддерживается.</li>      
+        <li>Внимание: изменение этого параметра после некоторого времени использования Milvus повлияет на ваш доступ к старым данным.</li>      
+        <li>Рекомендуется изменить этот параметр перед первым запуском Milvus.</li>      </td>
       <td>/var/lib/milvus/data/</td>
     </tr>
   </tbody>

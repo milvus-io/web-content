@@ -39,7 +39,7 @@ En la versión actual, todos los parámetros solo surten efecto tras haber sido 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Para facilitar el mantenimiento, Milvus clasifica sus configuraciones en secciones en función de sus componentes, dependencias y uso general.</p>
+    </button></h2><p>Para facilitar el mantenimiento, Milvus clasifica sus configuraciones en 32 secciones en función de sus componentes, dependencias y uso general.</p>
 <h3 id="etcd" class="common-anchor-header"><code translate="no">etcd</code><button data-href="#etcd" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -123,7 +123,7 @@ En la versión actual, todos los parámetros solo surten efecto tras haber sido 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Configuración relacionada con MinIO/S3/GCS o cualquier otro servicio compatible con la API de S3, que se encarga de la persistencia de datos para Milvus.</p>
+    </button></h3><p>Configuración relacionada con MinIO/S3/GCS o cualquier otro servicio compatible con la API de S3, que se encarga de la persistencia de los datos de Milvus.</p>
 <p>En la siguiente descripción, nos referimos al servicio de almacenamiento como MinIO/S3 por simplicidad.</p>
 <p>Consulte <a href="/docs/es/configure_minio.md">las configuraciones relacionadas con MinIO</a> para obtener una descripción detallada de cada parámetro de esta sección.</p>
 <h3 id="mq" class="common-anchor-header"><code translate="no">mq</code><button data-href="#mq" class="anchor-icon" translate="no">
@@ -141,15 +141,32 @@ En la versión actual, todos los parámetros solo surten efecto tras haber sido 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Milvus admite cuatro MQ: rocksmq (basado en RockDB), Pulsar, Kafka y Woodpecker.</p>
-<p>Puede cambiar su sistema de mensajes configurando el campo `mq.type`.</p>
-<p>Si no se configura el campo «mq.type» con el valor predeterminado, hay una nota sobre cómo habilitar la prioridad en caso de que se configuren varios sistemas de mensajería en este archivo.</p>
+    </button></h3><p>Milvus admite cuatro colas de mensajes (MQ): rocksmq (basada en RocksDB), Pulsar, Kafka y Woodpecker.</p>
+<p>Puede cambiar la cola de mensajes configurando el campo mq.type.</p>
+<p>Si no se configura el campo mq.type, se aplica el siguiente orden de prioridad cuando hay varias MQ configuradas en este archivo:</p>
 <ol>
-<li><p>Modo autónomo (local): rocksmq (por defecto) &gt; Pulsar &gt; Kafka</p></li>
-<li><p>Modo de clúster: Pulsar (por defecto) &gt; Kafka (rocksmq no es compatible en modo de clúster)</p></li>
-<li><p>Woodpecker se puede utilizar tanto en modo autónomo como en modo clúster configurando «mq.type» como «woodpecker».</p></li>
+<li><p>modo autónomo (local): rocksmq (por defecto) &gt; Pulsar &gt; Kafka &gt; Woodpecker</p></li>
+<li><p>modo clúster: Pulsar (predeterminado) &gt; Kafka (rocksmq no es compatible con el modo clúster) &gt; Woodpecker</p></li>
 </ol>
-<p>Consulte <a href="/docs/es/configure_mq.md">las configuraciones relacionadas con mq</a> para obtener una descripción detallada de cada parámetro de esta sección.</p>
+<p>Nota: Estas prioridades de MQ son compatibles con las instancias existentes. Para las nuevas instancias, se recomienda utilizar explícitamente Woodpecker para lograr un mejor rendimiento, simplicidad operativa y rentabilidad.</p>
+<p>Consulte <a href="/docs/es/configure_mq.md">«Configuraciones relacionadas con MQ»</a> para obtener una descripción detallada de cada parámetro de esta sección.</p>
+<h3 id="woodpecker" class="common-anchor-header"><code translate="no">woodpecker</code><button data-href="#woodpecker" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Configuración relacionada con Woodpecker, utilizada para gestionar los registros de Milvus de operaciones de mutación recientes, el registro de transmisión de salida y proporcionar lectura y escritura secuenciales de registros incrustados.</p>
+<p>Consulte <a href="/docs/es/configure_woodpecker.md">las configuraciones relacionadas con Woodpecker</a> para obtener una descripción detallada de cada parámetro de esta sección.</p>
 <h3 id="pulsar" class="common-anchor-header"><code translate="no">pulsar</code><button data-href="#pulsar" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -165,7 +182,7 @@ En la versión actual, todos los parámetros solo surten efecto tras haber sido 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Configuración relacionada con Pulsar, utilizada para gestionar los registros de Milvus de operaciones de mutación recientes, el registro de streaming de salida y proporcionar servicios de publicación y suscripción de registros.</p>
+    </button></h3><p>Configuración relacionada con Pulsar, utilizada para gestionar los registros de Milvus de operaciones de mutación recientes, el registro de transmisión de salida y proporcionar servicios de publicación-suscripción de registros.</p>
 <p>Consulte <a href="/docs/es/configure_pulsar.md">las configuraciones relacionadas con Pulsar</a> para obtener una descripción detallada de cada parámetro de esta sección.</p>
 <h3 id="rocksmq" class="common-anchor-header"><code translate="no">rocksmq</code><button data-href="#rocksmq" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -200,8 +217,33 @@ tlsCaCert:  # file or directory path to CA certificate(s) for verifying the brok
 
 tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_ssl_cert(), if any
 </code></pre>
+<p>productor:</p>
+<pre><code translate="no">message:
+
+  max:
+
+    bytes: 10485760 # Maximum size of a Kafka producer message in bytes. Requires a restart to take effect.
+</code></pre>
 <p>tiempo de espera de lectura: 10</p>
+<p>tamaño máximo de la cola en kbytes: 100000</p>
 <p>Consulte <a href="/docs/es/configure_rocksmq.md">las configuraciones relacionadas con RocksMQ</a> para obtener una descripción detallada de cada parámetro de esta sección.</p>
+<h3 id="mixCoord" class="common-anchor-header"><code translate="no">mixCoord</code><button data-href="#mixCoord" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Configuración relacionada con mixCoord</p>
+<p>Consulte <a href="/docs/es/configure_mixcoord.md">las configuraciones relacionadas con mixCoord</a> para obtener una descripción detallada de cada parámetro de esta sección.</p>
 <h3 id="rootCoord" class="common-anchor-header"><code translate="no">rootCoord</code><button data-href="#rootCoord" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -234,7 +276,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Configuración relacionada con proxy, utilizada para validar las solicitudes de los clientes y filtrar los resultados devueltos.</p>
+    </button></h3><p>Configuración relacionada con proxy, utilizada para validar las solicitudes de los clientes y reducir los resultados devueltos.</p>
 <p>Consulte <a href="/docs/es/configure_proxy.md">las configuraciones relacionadas con proxy</a> para obtener una descripción detallada de cada parámetro de esta sección.</p>
 <h3 id="queryCoord" class="common-anchor-header"><code translate="no">queryCoord</code><button data-href="#queryCoord" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -399,7 +441,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Configure el TLS externo.</p>
+    </button></h3><p>Configuración de TLS externo.</p>
 <p>Consulte <a href="/docs/es/configure_tls.md">las configuraciones relacionadas con TLS</a> para obtener una descripción detallada de cada parámetro de esta sección.</p>
 <h3 id="internaltls" class="common-anchor-header"><code translate="no">internaltls</code><button data-href="#internaltls" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -449,8 +491,8 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>QuotaConfig: configuraciones de las cuotas y límites de Milvus.</p>
-<p>De forma predeterminada, activamos:</p>
+    </button></h3><p>QuotaConfig: configuraciones de cuotas y límites de Milvus.</p>
+<p>De forma predeterminada, habilitamos:</p>
 <ol>
 <li><p>protección TT;</p></li>
 <li><p>protección de memoria;</p></li>
@@ -459,7 +501,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
 <p>Puedes activar:</p>
 <ol>
 <li><p>la limitación del rendimiento de DML;</p></li>
-<li><p>Limitación de qps/rps para DDL y DQL;</p></li>
+<li><p>Limitación de qps/rps de DDL y DQL;</p></li>
 <li><p>Protección de la longitud de la cola y la latencia de DQL;</p></li>
 <li><p>Protección de la tasa de resultados de DQL;</p></li>
 </ol>
@@ -480,7 +522,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Consulte <a href="/docs/es/configure_trace.md">las configuraciones relacionadas con el rastreo</a> para obtener una descripción detallada de cada parámetro de esta sección.</p>
+    </button></h3><p>Consulte <a href="/docs/es/configure_trace.md">las configuraciones relacionadas con el seguimiento</a> para obtener una descripción detallada de cada parámetro de esta sección.</p>
 <h3 id="gpu" class="common-anchor-header"><code translate="no">gpu</code><button data-href="#gpu" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -499,9 +541,9 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
     </button></h3><p>#Al utilizar la indexación por GPU, Milvus utilizará un grupo de memoria para evitar la asignación y desasignación frecuentes de memoria.</p>
 <p>#Aquí puede establecer el tamaño de la memoria ocupada por el grupo de memoria, con la unidad en MB.</p>
 <p>#Ten en cuenta que existe la posibilidad de que Milvus se bloquee cuando la demanda real de memoria supere el valor establecido por maxMemSize.</p>
-<p>#Si tanto `initMemSize` como `MaxMemSize` se establecen en cero,</p>
+<p>#Si tanto initMemSize como MaxMemSize se establecen en cero,</p>
 <p>#Milvus inicializará automáticamente la mitad de la memoria disponible de la GPU,</p>
-<p>#mientras que maxMemSize ocupará toda la memoria disponible de la GPU.</p>
+<p>#y maxMemSize ocupará toda la memoria de la GPU disponible.</p>
 <p>Consulta <a href="/docs/es/configure_gpu.md">las configuraciones relacionadas con la GPU</a> para obtener una descripción detallada de cada parámetro de esta sección.</p>
 <h3 id="streamingNode" class="common-anchor-header"><code translate="no">streamingNode</code><button data-href="#streamingNode" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -519,7 +561,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
         ></path>
       </svg>
     </button></h3><p>Cualquier configuración relacionada con el servidor del nodo de streaming.</p>
-<p>Consulte <a href="/docs/es/configure_streamingnode.md">las configuraciones relacionadas con streamingNode</a> para obtener una descripción detallada de cada parámetro de esta sección.</p>
+<p>Consulte <a href="/docs/es/configure_streamingnode.md">las configuraciones relacionadas con el nodo de streaming</a> para obtener una descripción detallada de cada parámetro de esta sección.</p>
 <h3 id="streaming" class="common-anchor-header"><code translate="no">streaming</code><button data-href="#streaming" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -536,7 +578,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
         ></path>
       </svg>
     </button></h3><p>Cualquier configuración relacionada con el servicio de streaming.</p>
-<p>Consulte <a href="/docs/es/configure_streaming.md">las configuraciones relacionadas con streaming</a> para obtener una descripción detallada de cada parámetro de esta sección.</p>
+<p>Consulte <a href="/docs/es/configure_streaming.md">las configuraciones relacionadas con el streaming</a> para obtener una descripción detallada de cada parámetro de esta sección.</p>
 <h3 id="knowhere" class="common-anchor-header"><code translate="no">knowhere</code><button data-href="#knowhere" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -552,5 +594,48 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Cualquier configuración relacionada con el motor de búsqueda vectorial knowhere</p>
+    </button></h3><p>Cualquier configuración relacionada con el motor de búsqueda vectorial Knowhere</p>
 <p>Consulte <a href="/docs/es/configure_knowhere.md">«Configuraciones relacionadas con Knowhere</a> » para obtener una descripción detallada de cada parámetro de esta sección.</p>
+<h3 id="credential" class="common-anchor-header"><code translate="no">credential</code><button data-href="#credential" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Configuraciones de credenciales; admite apikey, AKSK y credenciales de GCP</p>
+<p>Ejemplos:</p>
+<p>credencial:</p>
+<p>nombre_de_tu_credencial_apikey:</p>
+<p>apikey:  # Tu credencial de clave API</p>
+<p>nombre_de_tu_credencial_AKSK:</p>
+<p>id_de_clave_de_acceso:</p>
+<p>clave_de_acceso_secreta:</p>
+<p>nombre_de_tu_credencial_gcp:</p>
+<p>credential_json:</p>
+<p>Consulta <a href="/docs/es/configure_credential.md">las configuraciones relacionadas con las credenciales</a> para obtener una descripción detallada de cada parámetro de esta sección.</p>
+<h3 id="function" class="common-anchor-header"><code translate="no">function</code><button data-href="#function" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Cualquier configuración relacionada con las funciones</p>
+<p>Consulte <a href="/docs/es/configure_function.md">las configuraciones relacionadas con las funciones</a> para obtener una descripción detallada de cada parámetro de esta sección.</p>

@@ -56,9 +56,9 @@ title: Быстрый старт с Attu — веб-интерфейсом Milvu
 <ul>
 <li>Работающий сервер Milvus, к которому имеют доступ как Attu, так и ваша среда Python. В этом руководстве используется автономная версия Milvus, доступная по адресу <code translate="no">http://localhost:19530</code>, а не локальный файл Milvus Lite <code translate="no">.db</code>.</li>
 <li>Версия Attu, совместимая с вашим сервером. Attu 3.0 поддерживает Milvus 2.6.0 и более поздние версии, включая Milvus 3.x; для более старых серверов воспользуйтесь <a href="https://github.com/zilliztech/attu#compatibility">таблицей совместимости</a>.</li>
-<li>Среда Python с версией PyMilvus, совместимой с вашим сервером. См. разделы <a href="/docs/ru/install-pymilvus.md">«Установка Python SDK для Milvus</a> » и <a href="/docs/ru/release_notes.md">«Примечания к выпуску</a>». Для версии SDK, используемой в данной ветке документации, установите дополнительный модуль model и зависимость progress-bar:</li>
+<li>Среда Python с версией PyMilvus, совместимой с вашим сервером. См. разделы <a href="/docs/ru/install-pymilvus.md">«Установка Python SDK для Milvus</a> » и <a href="/docs/ru/release_notes.md">«Примечания к выпуску</a>». Для версии SDK, используемой в этой ветке документации, установите дополнительный модуль model и зависимость progress-bar:</li>
 </ul>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.4&quot;</span> tqdm
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.5&quot;</span> tqdm
 <button class="copy-code-btn"></button></code></pre>
 <p>На этапах подготовки данных также используются <code translate="no">wget</code> и <code translate="no">unzip</code>. Функция embedding загружает свою модель при первом использовании, поэтому обеспечьте сетевой доступ к хосту модели или заранее подготовьте кэш модели. Скриншоты иллюстрируют рабочий процесс; метки и макеты могут отличаться в разных версиях Attu.</p>
 <h2 id="2-Install-Desktop-Application" class="common-anchor-header">2. Установка настольного приложения<button data-href="#2-Install-Desktop-Application" class="anchor-icon" translate="no">
@@ -76,7 +76,7 @@ title: Быстрый старт с Attu — веб-интерфейсом Milvu
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Загрузите настольную версию Attu на <a href="https://github.com/zilliztech/attu/releases">странице релизов Attu на GitHub</a>. Выберите версию, соответствующую вашей операционной системе, и следуйте инструкциям по установке.</p>
+    </button></h2><p>Загрузите настольную версию Attu, перейдя на <a href="https://github.com/zilliztech/attu/releases">страницу релизов Attu на GitHub</a>. Выберите версию, соответствующую вашей операционной системе, и следуйте инструкциям по установке.</p>
 <h3 id="Note-for-macOS-M-series-chip" class="common-anchor-header">Примечание для macOS (чипы серии M):<button data-href="#Note-for-macOS-M-series-chip" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -126,7 +126,7 @@ title: Быстрый старт с Attu — веб-интерфейсом Milvu
 <li>Нажмите «Подключиться», чтобы получить доступ к вашей базе данных.</li>
 </ol>
 <blockquote>
-<p>Вы также можете подключиться к полностью управляемому Milvus в <a href="https://zilliz.com/cloud">Zilliz Cloud</a>. Просто установите значения « <code translate="no">Milvus Address</code> » и « <code translate="no">token</code> » в соответствии с <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#cluster-details">публичным конечным пунктом и ключом API</a> вашего экземпляра Zilliz Cloud.</p>
+<p>Вы также можете подключиться к полностью управляемому Milvus в <a href="https://zilliz.com/cloud">Zilliz Cloud</a>. Просто установите значения полей « <code translate="no">Milvus Address</code> » и « <code translate="no">token</code> » в соответствии с <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#cluster-details">публичным конечным пунктом и ключом API</a> вашего экземпляра Zilliz Cloud.</p>
 </blockquote>
 <p align="center">
   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/attu_login_page.png" alt="Attu Login Page" width="80%">
@@ -162,7 +162,7 @@ title: Быстрый старт с Attu — веб-интерфейсом Milvu
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>В качестве примера текста мы используем страницы часто задаваемых вопросов (FAQ) из фиксированного <a href="https://github.com/milvus-io/milvus-docs/releases/download/v2.4.6-preview/milvus_docs_2.4.x_en.zip">архива документации Milvus версии 2.4.x</a>. Этот архив представляет собой набор данных для поиска, а не версию сервера или SDK, предназначенную для установки.</p>
+    </button></h3><p>В качестве примера текста мы используем страницы часто задаваемых вопросов (FAQ) из фиксированного <a href="https://github.com/milvus-io/milvus-docs/releases/download/v2.4.6-preview/milvus_docs_2.4.x_en.zip">архива документации Milvus версии 2.4.x</a>. Этот архив представляет собой набор данных для извлечения, а не версию сервера или SDK, предназначенную для установки.</p>
 <h4 id="Download-and-Extract-Data" class="common-anchor-header">Загрузка и извлечение данных:</h4><pre><code translate="no" class="language-bash">wget https://github.com/milvus-io/milvus-docs/releases/download/v2.4.6-preview/milvus_docs_2.4.x_en.zip
 unzip -q milvus_docs_2.4.x_en.zip -d milvus_docs
 <button class="copy-code-btn"></button></code></pre>
@@ -224,7 +224,7 @@ embedding_dim = <span class="hljs-built_in">len</span>(test_embedding)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Подключите Python к тому же конечному пункту Milvus и той же базе данных, которые вы выбрали в Attu. Если включена аутентификация, настройте соответствующие учетные данные в обоих клиентах. Создайте коллекцию:</p>
+    </button></h3><p>Подключите Python к той же конечной точке Milvus и базе данных, которые вы выбрали в Attu. Если включена аутентификация, настройте соответствующие учетные данные в обоих клиентах. Создайте коллекцию:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 <span class="hljs-comment"># Connect to Milvus Standalone</span>
@@ -288,7 +288,7 @@ client.insert(collection_name=collection_name, data=data)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>В Attu обновите список коллекций и откройте « <code translate="no">attu_tutorial</code> ». Схема быстрой настройки включает первичный ключ « <code translate="no">id</code> » и поле « <code translate="no">vector</code> », размерность которого — « <code translate="no">embedding_dim</code> », с метрикой « <code translate="no">Inner Product (IP)</code> ». Значения « <code translate="no">text</code> » хранятся в динамическом поле. См. разделы <a href="/docs/ru/create-collection.md">«Создание коллекции»</a> и <a href="/docs/ru/enable-dynamic-field.md">«Динамическое поле»</a> для ознакомления с вариантами явной схемы. Количество сущностей зависит от извлечённого образца текста, поэтому ориентируйтесь на количество вставленных вами строк, а не на число, указанное на скриншотах.</p>
+    </button></h3><p>В Attu обновите список коллекций и откройте « <code translate="no">attu_tutorial</code> ». Схема быстрой настройки включает первичный ключ « <code translate="no">id</code> » и поле « <code translate="no">vector</code> », размерность которого — « <code translate="no">embedding_dim</code> », с метрикой « <code translate="no">Inner Product (IP)</code> ». Значения « <code translate="no">text</code> » хранятся в динамическом поле. См. разделы <a href="/docs/ru/create-collection.md">«Создание коллекции»</a> и <a href="/docs/ru/enable-dynamic-field.md">«Динамическое поле»</a> для ознакомления с вариантами явной схемы. Количество сущностей зависит от извлеченного образца текста, поэтому используйте количество вставленных строк, а не число, указанное на скриншотах.</p>
 <p>Кроме того, можно просматривать вставленные данные, включая ID, векторные вложения и динамические поля, в которых хранятся метаданные, такие как текстовое содержимое. Интерфейс поддерживает фильтрацию и запросы на основе заданных условий или динамических полей.</p>
 <p align="center">
   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/attu_after_data_insertion_1.png" alt="Schema View" width="45%" />
@@ -353,13 +353,13 @@ client.insert(collection_name=collection_name, data=data)
     </button></h3><p>Нажмите кнопку <strong>«Исследовать»</strong> на панели результатов, чтобы визуализировать взаимосвязи между вектором запроса и результатами поиска в <strong>структуре, напоминающей граф знаний</strong>.</p>
 <ul>
 <li><strong>Центральный узел</strong> представляет вектор запроса.</li>
-<li><strong>Связанные узлы</strong> представляют результаты поиска; при нажатии на них отобразится подробная информация о соответствующем узле.</li>
+<li><strong>Связанные с ним узлы</strong> представляют результаты поиска; при нажатии на них отобразится подробная информация о соответствующем узле.</li>
 </ul>
 <p align="center">
   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/attu_searched_graph.png" alt="Knowledge Graph Visualization" width="80%">
 </p>
 <hr>
-<h3 id="53-Expand-the-Graph" class="common-anchor-header">5.3 <strong>Расширение графа</strong><button data-href="#53-Expand-the-Graph" class="anchor-icon" translate="no">
+<h3 id="53-Expand-the-Graph" class="common-anchor-header">5.3 <strong>Разверните граф</strong><button data-href="#53-Expand-the-Graph" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -374,8 +374,8 @@ client.insert(collection_name=collection_name, data=data)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Дважды щелкните любой узел результата, чтобы развернуть его связи. Это действие раскрывает дополнительные взаимосвязи между выбранным узлом и другими точками данных в коллекции, создавая <strong>более обширный, взаимосвязанный граф знаний</strong>.</p>
-<p>Этот расширенный вид позволяет более глубоко изучить взаимосвязи между точками данных на основе векторного сходства.</p>
+    </button></h3><p>Дважды щелкните по любому узлу результата, чтобы развернуть его связи. Это действие раскрывает дополнительные взаимосвязи между выбранным узлом и другими точками данных в коллекции, создавая <strong>более обширный, взаимосвязанный граф знаний</strong>.</p>
+<p>Этот расширенный вид позволяет глубже изучить взаимосвязи между точками данных на основе векторного сходства.</p>
 <p align="center">
   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/attu_expanded_searched_graph.png" alt="Expanded Knowledge Graph" width="80%">
 </p>

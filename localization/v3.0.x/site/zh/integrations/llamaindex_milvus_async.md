@@ -51,7 +51,7 @@ summary: >-
 <div class="alert note">
 <p>如果您使用的是 Google Colab，为了启用刚安装的依赖项，可能需要<strong>重启运行时</strong>（点击屏幕顶部的“Runtime”菜单，然后从下拉菜单中选择“Restart session”）。</p>
 </div>
-<p>我们将使用 OpenAI 的模型。您应将<a href="https://platform.openai.com/docs/quickstart">API 密钥</a> <code translate="no">OPENAI_API_KEY</code> 设置为环境变量。</p>
+<p>我们将使用 OpenAI 的模型。请将<a href="https://platform.openai.com/docs/quickstart">API 密钥</a> <code translate="no">OPENAI_API_KEY</code> 设置为环境变量。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> os
 
 os.environ[<span class="hljs-string">&quot;OPENAI_API_KEY&quot;</span>] = <span class="hljs-string">&quot;sk-***********&quot;</span>
@@ -76,10 +76,10 @@ nest_asyncio.apply()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>你可以使用以下命令下载示例数据：</p>
+    </button></h3><p>你可以通过以下命令下载示例数据：</p>
 <pre><code translate="no" class="language-bash">$ <span class="hljs-built_in">mkdir</span> -p <span class="hljs-string">&#x27;data/&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Build-RAG-with-Asynchronous-Processing" class="common-anchor-header">构建支持异步处理的 RAG<button data-href="#Build-RAG-with-Asynchronous-Processing" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -111,12 +111,12 @@ DIM = <span class="hljs-number">768</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
 <ul>
-<li>如果您拥有海量数据，可以在<a href="https://milvus.io/docs/quickstart.md">Docker 或 Kubernetes</a> 上搭建高性能的 Milvus 服务器。在此配置中，请使用服务器 URI（例如<code translate="no">http://localhost:19530</code> ）作为您的<code translate="no">uri</code> 。</li>
+<li>如果您拥有海量数据，可以在<a href="https://milvus.io/docs/quickstart.md">Docker 或 Kubernetes</a> 上搭建高性能的 Milvus 服务器。在此配置中，请将服务器 URI（例如<code translate="no">http://localhost:19530</code> ）作为您的<code translate="no">uri</code> 。</li>
 <li>若要使用<a href="https://zilliz.com/cloud">Zilliz Cloud</a>（Milvus 的全托管云服务），请调整<code translate="no">uri</code> 和<code translate="no">token</code> ，使其与 Zilliz Cloud 中的<a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">公共端点和 API 密钥</a>相对应。</li>
-<li>对于复杂系统（例如网络通信），与同步处理相比，异步处理可以提升性能。因此，我们认为 Milvus-Lite 不适合使用异步接口，因为其应用场景并不适合。</li>
+<li>对于复杂系统（如网络通信），与同步处理相比，异步处理可以提升性能。因此，我们认为 Milvus-Lite 不适合使用异步接口，因为其应用场景并不适合。</li>
 </ul>
 </div>
-<p>定义一个初始化函数，以便我们能够再次使用它来重建 Milvus 集合。</p>
+<p>定义一个初始化函数，以便我们能够再次使用它来重建 Milvus Collection。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">init_vector_store</span>():
     <span class="hljs-keyword">return</span> MilvusVectorStore(
         uri=URI,
@@ -147,7 +147,7 @@ documents = SimpleDirectoryReader(
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no">Document ID: 41a6f99c-489f-49ff-9821-14e2561140eb
 </code></pre>
-<p>在本地实例化一个 Hugging Face Embeddings 模型。使用本地模型可以避免在异步插入数据时触及 API 速率限制的风险，因为并发 API 请求会迅速累积，从而耗尽您在公共 API 中的配额。不过，如果您拥有较高的速率限制，也可以选择使用远程模型服务。</p>
+<p>在本地实例化一个 Hugging Face Embeddings 模型。使用本地模型可避免在异步插入数据时触及 API 速率限制的风险，因为并发 API 请求会迅速累积，从而耗尽您在公共 API 中的配额。不过，如果您拥有较高的速率限制，也可以选择使用远程模型服务。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_index.embeddings.huggingface <span class="hljs-keyword">import</span> HuggingFaceEmbedding
 
 

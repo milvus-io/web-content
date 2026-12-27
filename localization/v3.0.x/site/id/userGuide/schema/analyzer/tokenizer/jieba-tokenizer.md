@@ -188,7 +188,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Untuk detail mengenai parameter, lihat <a href="/docs/id/jieba-tokenizer.md#Custom-configuration">Konfigurasi khusus</a>.</p>
+<p>Untuk detail mengenai parameter, lihat <a href="/docs/id/jieba-tokenizer.md#Custom-configuration">Konfigurasi Kustom</a>.</p>
 <h3 id="Custom-configuration" class="common-anchor-header">Konfigurasi Kustom<button data-href="#Custom-configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -301,7 +301,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
    </tr>
    <tr>
      <td><p><code translate="no">type</code></p></td>
-     <td><p>Jenis tokenizer. Nilai ini ditetapkan secara tetap ke ` <code translate="no">"jieba"</code>`.</p></td>
+     <td><p>Jenis tokenizer. Nilai ini ditetapkan secara tetap pad <code translate="no">"jieba"</code>.</p></td>
      <td><p><code translate="no">"jieba"</code></p></td>
    </tr>
    <tr>
@@ -311,17 +311,23 @@ analyzerParams=<span class="hljs-string">&#x27;{
    </tr>
    <tr>
      <td><p><code translate="no">mode</code></p></td>
-     <td><p>Mode segmentasi. Nilai yang mungkin:</p><ul><li><p><code translate="no">"exact"</code>: Mencoba memotong kalimat dengan cara yang paling akurat, sehingga ideal untuk analisis teks.</p></li><li><p><code translate="no">"search"</code>: Mengembangkan mode tepat dengan memecah kata-kata panjang lebih lanjut untuk meningkatkan tingkat pengenalan, sehingga cocok untuk tokenisasi mesin pencari.</p><p>Untuk informasi lebih lanjut, lihat <a href="https://github.com/fxsjy/jieba">Proyek Jieba</a> di <a href="https://github.com/fxsjy/jieba">GitHub</a>.</p></li></ul></td>
+     <td><p>Mode segmentasi. Nilai yang mungkin:</p><ul><li><p><code translate="no">"exact"</code>: Mencoba memisahkan kalimat dengan cara yang paling akurat, sehingga ideal untuk analisis teks.</p></li><li><p><code translate="no">"search"</code>: Mengembangkan mode "exact" dengan memecah kata-kata panjang lebih lanjut untuk meningkatkan tingkat pengenalan, sehingga cocok untuk tokenisasi mesin pencari.</p><p>Untuk informasi lebih lanjut, lihat <a href="https://github.com/fxsjy/jieba">Proyek Jieba</a> di <a href="https://github.com/fxsjy/jieba">GitHub</a>.</p></li></ul></td>
      <td><p><code translate="no">"search"</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">hmm</code></p></td>
-     <td><p>Sebuah bendera boolean yang menunjukkan apakah Model Markov Tersembunyi (HMM) akan diaktifkan untuk segmentasi probabilistik kata-kata yang tidak ditemukan dalam kamus.</p></td>
+     <td><p>Sebuah bendera boolean yang menunjukkan apakah akan mengaktifkan Model Markov Tersembunyi (HMM) untuk segmentasi probabilistik kata-kata yang tidak ditemukan dalam kamus.</p></td>
      <td><p><code translate="no">true</code></p></td>
    </tr>
+   <tr>
+     <td><p><code translate="no">position_mode</code></p></td>
+     <td><p>Tersedia mulai Milvus 3.0.8. Cara penghitungan posisi token, yang memengaruhi pencocokan frasa dan kedekatan. Nilai yang mungkin:</p><ul><li><p><code translate="no">"char"</code>: Posisi menghitung karakter Unicode; setiap token mencakup posisi sebanyak jumlah karakter yang dimilikinya.</p></li><li><p><code translate="no">"token"</code>: Posisi menghitung token yang dihasilkan; setiap token menempati satu posisi. Memerluk <code translate="no">mode</code> untuk diatur ke <code translate="no">"exact"</code>: mode pencarian menghasilkan token yang tumpang tindih dan tidak dapat mengekspresikan posisi berbasis token, sehingga penggabungan <code translate="no">"token"</code> dengan <code translate="no">"search"</code> akan gagal pada validasi skema.</p></li></ul></td>
+     <td><p><code translate="no">"char"</code></p></td>
+   </tr>
 </table>
+<p>Dalam mode <code translate="no">&quot;char&quot;</code> (default), posisi setiap token adalah offset karakternya dalam input; dalam mode <code translate="no">&quot;token&quot;</code>, posisi adalah indeks token berurutan. Pengaturan penganalisis ditetapkan saat bidang dibuat, jadi pilih mode sebelum Anda memasukkan data.</p>
 <p>Untuk memuat kosakata khusus berukuran besar dari berkas eksternal alih-alih menyertakannya secara langsung melalui ` <code translate="no">dict</code>`, lihat <a href="/docs/id/jieba-tokenizer.md#Custom-configuration-with-a-dictionary-file">Konfigurasi khusus dengan berkas kamus</a> di bawah ini.</p>
-<p>Setelah mendefinisikan ` <code translate="no">analyzer_params</code>`, Anda dapat menerapkannya ke bidang ` <code translate="no">VARCHAR</code> ` saat mendefinisikan skema koleksi. Hal ini memungkinkan Milvus memproses teks di bidang tersebut menggunakan penganalisis yang ditentukan untuk tokenisasi dan penyaringan yang efisien. Untuk detailnya, lihat <a href="/docs/id/analyzer-overview.md#Example-use">Contoh penggunaan</a>.</p>
+<p>Setelah mendefinisikan ` <code translate="no">analyzer_params</code>`, Anda dapat menerapkannya ke bidang ` <code translate="no">VARCHAR</code> ` saat mendefinisikan skema koleksi. Hal ini memungkinkan Milvus memproses teks dalam bidang tersebut menggunakan penganalisis yang ditentukan untuk tokenisasi dan penyaringan yang efisien. Untuk detailnya, lihat <a href="/docs/id/analyzer-overview.md#Example-use">Contoh penggunaan</a>.</p>
 <!-- This section is published to both Cloud manuals, so the heading stays product-neutral. -->
 ### Konfigurasi khusus dengan berkas kamus
 <p>Untuk kosakata khusus yang besar — glosarium domain, terminologi produk, atau daftar kata benda khusus — simpan kata-kata tersebut dalam sebuah berkas dan daftarkan berkas tersebut sebagai sumber daya berkas jarak jauh, lalu rujuk dari tokenizer melalui parameter ` <code translate="no">extra_dict_file</code> `. Penganalisis akan memuat kata-kata ini ke dalam kosakatanya di atas kamus bawaan.</p>
@@ -329,7 +335,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
 <pre><code translate="no" class="language-plaintext">结巴分词器
 向量数据库
 <button class="copy-code-btn"></button></code></pre>
-<p>Unggah berkas tersebut ke penyimpanan objek yang telah dikonfigurasi untuk digunakan oleh kluster Milvus Anda, lalu daftarkan berkas tersebut:</p>
+<p>Unggah berkas tersebut ke penyimpanan objek yang dikonfigurasi untuk digunakan oleh kluster Milvus Anda, lalu daftarkan berkas tersebut:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -350,7 +356,7 @@ client = MilvusClient(
 <span class="hljs-comment"># Register the uploaded file under a name you&#x27;ll reference from analyzer configs.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;zh_terms&quot;</span>,
-    path=<span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>,    <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>,    <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.client.ConnectConfig;
@@ -365,7 +371,7 @@ client.add_file_resource(
 
 client.addFileResource(AddFileResourceReq.builder()
         .name(<span class="hljs-string">&quot;zh_terms&quot;</span>)
-        .path(<span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>)
+        .path(<span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>)
         .build());
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
@@ -386,7 +392,7 @@ client, err := milvusclient.New(ctx, &amp;milvusclient.ClientConfig{
     <span class="hljs-comment">// handle error</span>
 }
 
-err = client.AddFileResource(ctx, milvusclient.NewAddFileResourceOption(<span class="hljs-string">&quot;zh_terms&quot;</span>, <span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>))
+err = client.AddFileResource(ctx, milvusclient.NewAddFileResourceOption(<span class="hljs-string">&quot;zh_terms&quot;</span>, <span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>))
 <span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
     fmt.Println(err.Error())
     <span class="hljs-comment">// handle error</span>
@@ -399,7 +405,7 @@ err = client.AddFileResource(ctx, milvusclient.NewAddFileResourceOption(<span cl
 
 client.<span class="hljs-title function_ invoke__">add_file_resource</span>(AddFileResourceRequest::<span class="hljs-title function_ invoke__">builder</span>()
     .<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;zh_terms&quot;</span>)
-    .<span class="hljs-title function_ invoke__">path</span>(<span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>)
+    .<span class="hljs-title function_ invoke__">path</span>(<span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>)
     .<span class="hljs-title function_ invoke__">build</span>()?).<span class="hljs-keyword">await</span>?;
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;milvus/MilvusClientV2.h&quot;</span></span>
@@ -415,7 +421,7 @@ milvus::ConnectParam connect_param{<span class="hljs-string">&quot;http://localh
 
 milvus::AddFileResourceRequest add_file_request;
 add_file_request.<span class="hljs-built_in">WithName</span>(<span class="hljs-string">&quot;zh_terms&quot;</span>);
-add_file_request.<span class="hljs-built_in">WithPath</span>(<span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>);
+add_file_request.<span class="hljs-built_in">WithPath</span>(<span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>);
 status = client-&gt;<span class="hljs-built_in">AddFileResource</span>(add_file_request);
 <span class="hljs-keyword">if</span> (!status.<span class="hljs-built_in">IsOk</span>()) {
     std::cout &lt;&lt; status.<span class="hljs-built_in">Message</span>() &lt;&lt; std::endl;
@@ -430,7 +436,7 @@ status = client-&gt;<span class="hljs-built_in">AddFileResource</span>(add_file_
 
 <span class="hljs-keyword">await</span> client.<span class="hljs-title function_">addFileResource</span>({
   <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;zh_terms&quot;</span>,
-  <span class="hljs-attr">path</span>: <span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>,
+  <span class="hljs-attr">path</span>: <span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>,
 });
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-csharp"><span class="hljs-keyword">using</span> Milvus.Client.V2;
@@ -447,7 +453,7 @@ status = client-&gt;<span class="hljs-built_in">AddFileResource</span>(add_file_
 <span class="hljs-keyword">await</span> client.AddFileResourceAsync(<span class="hljs-keyword">new</span> AddFileResourceReq
 {
     Name = <span class="hljs-string">&quot;zh_terms&quot;</span>,
-    Path = <span class="hljs-string">&quot;file/zh_terms.txt&quot;</span> <span class="hljs-comment">// full S3 object key, including the rootPath prefix</span>
+    Path = <span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span> <span class="hljs-comment">// complete object key: rootPath prefix + default file_resource directory</span>
 });
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
@@ -457,10 +463,11 @@ curl --request POST \
   --header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
   --data-raw <span class="hljs-string">&#x27;{
     &quot;name&quot;: &quot;zh_terms&quot;,
-    &quot;path&quot;: &quot;file/zh_terms.txt&quot;
+    &quot;path&quot;: &quot;file/file_resource/zh_terms.txt&quot;
   }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Akses sumber daya yang terdaftar di tokenizer melalui <code translate="no">extra_dict_file</code>:</p>
+<p>Jalur pendaftaran harus berupa kunci objek lengkap di bawah subdirektori default <code translate="no">file_resource</code> pada <code translate="no">rootPath</code> yang telah Anda konfigurasikan, dan ukuran berkas tidak boleh melebihi batas pendaftaran 64 MiB (<code translate="no">common.fileResource.maxFileSize</code>). Untuk aturan awalan lengkap, batas ukuran, dan bentuk alternatif <code translate="no">&quot;type&quot;: &quot;local&quot;</code>, lihat <a href="/docs/id/manage-file-resources.md">Kelola Sumber Daya Berkas</a>.</p>
+<p>Rujuk sumber daya yang terdaftar di tokenizer melalui ` <code translate="no">extra_dict_file</code>`:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -662,7 +669,7 @@ status = client-&gt;<span class="hljs-built_in">RunAnalyzer</span>(request, resp
    </tr>
    <tr>
      <td><p><code translate="no">file_name</code></p></td>
-     <td><p>Bagian nama berkas dari jalur penyimpanan objek sumber daya yang terdaftar (misalnya, <code translate="no">"zh_terms.txt"</code> jika sumber daya tersebut didaftarkan melalui <code translate="no">path="file/zh_terms.txt"</code>).</p></td>
+     <td><p>Bagian nama berkas dari jalur penyimpanan objek sumber daya yang terdaftar (misalnya, <code translate="no">"zh_terms.txt"</code> jika sumber daya tersebut didaftarkan melalui <code translate="no">path="file/file_resource/zh_terms.txt"</code>).</p></td>
    </tr>
 </table>
 <p>Kata-kata yang ditambahkan melalui <code translate="no">extra_dict_file</code> digabungkan dengan kamus bawaan, sehingga algoritma segmentasi jieba melihatnya bersama entri yang sudah ada. Apakah istilah tertentu muncul sebagai token mandiri bergantung pada pemilihan DAG yang dibobotkan berdasarkan probabilitas oleh jieba — istilah khusus yang panjang seperti <code translate="no">向量数据库</code> mungkin masih dipisahkan menjadi <code translate="no">向量</code> + <code translate="no">数据库</code> jika entri yang lebih pendek tersebut memiliki frekuensi lebih tinggi dalam kamus bawaan.</p>

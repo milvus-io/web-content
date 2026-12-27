@@ -3,8 +3,8 @@ id: prepare-source-data.md
 order: 0
 title: Préparation des données source
 summary: >-
-  Cette page aborde un point que vous devez prendre en compte avant de commencer
-  à insérer des données en masse dans votre collection.
+  Cette page aborde un point que vous devriez prendre en compte avant de
+  commencer à insérer des données en masse dans votre collection.
 ---
 <h1 id="Prepare-Source-Data" class="common-anchor-header">Préparation des données source<button data-href="#Prepare-Source-Data" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -37,7 +37,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>La collection cible nécessite un mappage des données source vers son schéma. Le diagramme ci-dessous illustre comment les données source valides sont mappées au schéma d'une collection cible.</p>
+    </button></h2><p>La collection cible nécessite un mappage des données source vers son schéma. Le diagramme ci-dessous illustre comment les données source valides sont mappées au schéma d’une collection cible.</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/map-data-to-schema.png" alt="Map data to schema" class="doc-image" id="map-data-to-schema" /> 
@@ -241,10 +241,43 @@ schema.verify()
 <li><p>Un élément Struct ne peut pas être nul en soi, par exemple <code translate="no">[null, {...}]</code>. Une valeur StructArray entière ne peut être nulle que si le champ StructArray est nullable. Avant Milvus 3.0.6, chaque élément Struct devait fournir tous ses sous-champs.</p></li>
 <li><p>Les clés ou les éléments enfants Parquet qui ne sont pas des sous-champs de la collection, y compris les sous-champs supprimés, sont ignorés.</p></li>
 <li><p>À partir de Milvus 3.0.6, une clé manquante ou une valeur « <code translate="no">null</code> » pour un sous-champ dont l’élément est nullable est importée comme une valeur nulle pour cet élément Struct ; ainsi, les fichiers créés avant l’ajout d’un sous-champ sont importés sans celui-ci. Un « <code translate="no">null</code> » (valeur nulle) à tout autre endroit entraîne l’échec de l’importation. Pour un sous-champ de type tableau, « <code translate="no">null</code> » correspond à un tableau interne nul, et « <code translate="no">null</code> » à l’intérieur du tableau interne correspond à une valeur interne nulle lorsque le sous-champ le permet.</p></li>
-<li><p>À partir de Milvus 3.0.6, l’importation à partir d’un fichier binlog (par exemple lors d’une restauration de sauvegarde) et l’importation à partir d’une source de snapshot sont rejetées pour les collections comportant des sous-champs dont les éléments peuvent être nuls ou des sous-champs de type tableau scalaire.</p></li>
+<li><p>À partir de Milvus 3.0.8, l’importation de journaux binaires (restauration à partir d’une sauvegarde) accepte les collections comportant des sous-champs dont les éléments peuvent être nuls, des sous-champs de type tableau scalaire, ainsi que des sous-champs ajoutés ou supprimés. Voir <a href="#Backup-restore-sources">Sources de restauration de sauvegarde</a>.</p></li>
 </ul>
 <p>pymilvus <a href="#Set-up-BulkWriter">BulkWriter</a> prend en charge les formes StructArray ci-dessus dans tous les formats pris en charge, y compris les sous-champs dont les éléments peuvent être nuls et les valeurs StructArray pouvant être nulles. Utilisez les mêmes formes de lignes dans les appels ` <code translate="no">add_row()</code> ` de l’éditeur.</p>
-<p>Pour les limites liées au schéma, consultez la section <a href="/docs/fr/structarray-limits.md#Import-and-storage-limits">Limites de StructArray</a>.</p>
+<h3 id="Backup-restore-sources" class="common-anchor-header">Sources de restauration de sauvegarde<button data-href="#Backup-restore-sources" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>L’importation via le journal binaire (binlog) copie les données à partir de segments stockés au lieu de lire des fichiers de lignes ; elle suit donc des règles différentes de celles des formats de fichiers mentionnés ci-dessus. À partir de Milvus 3.0.8, l’importation via le journal binaire accepte les collections comportant des sous-champs dont les éléments peuvent être nuls, des sous-champs de type tableau scalaire, ainsi que des sous-champs ajoutés ou supprimés.</p>
+<table>
+<thead>
+<tr><th>Source</th><th>Sous-champs pouvant contenir des éléments nuls et sous-champs de tableaux scalaires</th><th>Sous-champs ajoutés ou supprimés</th><th>Suppressions dans les données source</th></tr>
+</thead>
+<tbody>
+<tr><td>Restauration via le binlog des segments Storage V1</td><td>Prise en charge depuis la version 3.0.8. Les segments V1 ne peuvent pas stocker ces sous-champs, mais une sauvegarde V1 héritée peut être restaurée dans une collection cible qui les contient.</td><td>Prise en charge depuis la version 3.0.8, sous réserve des conditions ci-dessous</td><td>Les enregistrements de suppression stockés avec la sauvegarde sont reproduits ; les suppressions les plus récentes (qui n’ont pas encore été fusionnées dans les fichiers de données sauvegardés) ne le sont pas, de sorte que certaines entités supprimées peuvent réapparaître</td></tr>
+<tr><td>Restauration à partir du journal binaire des segments de stockage V2</td><td>Prise en charge à partir de la version 3.0.8</td><td>Prise en charge à partir de la version 3.0.8, sous réserve des conditions suivantes</td><td>Les enregistrements de suppression stockés avec la sauvegarde sont reproduits ; les suppressions les plus récentes (qui n’ont pas encore été fusionnées dans les fichiers de données sauvegardés) ne le sont pas, ce qui peut entraîner la réapparition de certaines entités supprimées</td></tr>
+</tbody>
+</table>
+<p>Les conditions suivantes s’appliquent lorsque vous restaurez une telle collection :</p>
+<ul>
+<li><p><strong>Recréez la cible avec les identifiants de champ de la source.</strong> Les deux sources identifient les colonnes par l’identifiant de champ physique stocké avec les données, jamais par le nom du champ. Les outils de sauvegarde conservent les identifiants de champ d’origine lorsqu’ils recréent la collection ; sinon, rejouez la même séquence de modifications de schéma sur un schéma initial identique.</p></li>
+<li><p><strong>Vérifiez ce qui est contrôlé avant la lecture.</strong> La restauration à partir du journal binaire (binlog) ne compare pas les schémas avec la cible : pour les sauvegardes Storage V1, la vérification des colonnes manquantes s’effectue en amont, tandis que pour les segments Storage V2, la vérification en amont ne porte que sur les champs vectoriels, et l’absence d’une colonne scalaire obligatoire se traduit par un échec de lecture.</p></li>
+<li><p><strong>Attendez-vous à des remplissages par des valeurs null pour les sous-champs ajoutés.</strong> Les segments écrits avant l’ajout d’un sous-champ ne stockent pas sa colonne. Lorsque le sous-champ manquant est de type « élément nullable », l’importation reconstruit chaque élément Struct en utilisant le nombre d’éléments d’un sous-champ frère stocké et remplit ce nombre de valeurs null — pour un sous-champ de type tableau imbriqué, ce nombre de tableaux internes null. Un champ StructArray pouvant prendre la valeur null dont tous les sous-champs sont absents d’un segment est restauré avec des valeurs null.</p></li>
+<li><p><strong>Sachez dans quels cas l’importation est rejetée.</strong> L’importation échoue lorsqu’une colonne obligatoire ne dispose d’aucune donnée source : un champ cible qui n’est pas nul, qui n’a pas de valeur par défaut et qui n’est pas un champ dynamique — y compris les champs de sortie de fonction, car les fonctions ne sont pas réexécutées lors d’une restauration ; une colonne vectorielle qui n’est ni nulle ni dont les éléments ne peuvent être nuls ; ou un champ StructArray dont les données stockées ne comportent pas un sous-champ dont les éléments ne peuvent être nuls. Un champ StructArray dont aucun des sous-champs n’est stocké est rejeté lorsque le champ n’est pas nul.</p></li>
+<li><p><strong>Tenez compte des suppressions.</strong> Une restauration de sauvegarde reproduit les enregistrements supprimés inclus dans la sauvegarde, mais pas les suppressions les plus récentes qui n’avaient pas encore été fusionnées dans les fichiers de données sauvegardés ; par conséquent, des lignes supprimées à la source peuvent réapparaître après la restauration. Pour réduire cette fenêtre, compactez la source avant d’effectuer la sauvegarde.</p></li>
+</ul>
+<p>Pour les limites liées au schéma, consultez la section « <a href="/docs/fr/structarray-limits.md#Import-and-storage-limits">Limites de StructArray</a> ».</p>
 <h2 id="Set-up-BulkWriter" class="common-anchor-header">Configurer BulkWriter<button data-href="#Set-up-BulkWriter" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -312,7 +345,7 @@ writer = LocalBulkWriter(
 <button class="copy-code-btn"></button></code></pre>
 <p>Lors de la création d’un <strong>LocalBulkWriter</strong>, configurez les paramètres suivants :</p>
 <ul>
-<li><strong>Python</strong>: référencez le schéma créé dans ` <code translate="no">schema</code>`, définissez ` <code translate="no">local_path</code> ` sur le répertoire de sortie, définissez ` <code translate="no">file_type</code> ` sur le type de fichier de sortie et, si vous le souhaitez, définissez ` <code translate="no">segment_size</code> ` pour segmenter les grands ensembles de données. Pour plus de détails, consultez la section <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/LocalBulkWriter/LocalBulkWriter.md">LocalBulkWriter</a> dans la documentation du SDK.</li>
+<li><strong>Python</strong>: référencez le schéma créé dans ` <code translate="no">schema</code>`, définissez ` <code translate="no">local_path</code> ` sur le répertoire de sortie, définissez ` <code translate="no">file_type</code> ` sur le type de fichier de sortie et, si vous le souhaitez, définissez ` <code translate="no">segment_size</code> ` pour segmenter les grands ensembles de données. Pour plus de détails, consultez la section <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/LocalBulkWriter/LocalBulkWriter.md">LocalBulkWriter</a> dans la documentation de référence du SDK.</li>
 <li><strong>Java</strong>: faites référence au schéma créé dans <code translate="no">CollectionSchema()</code>, définissez le répertoire de sortie dans <code translate="no">withLocalPath()</code>, définissez le type de fichier de sortie dans <code translate="no">withFileType()</code> et, si vous le souhaitez, définissez <code translate="no">withChunkSize()</code> pour segmenter les grands ensembles de données.</li>
 </ul>
 <h3 id="Set-up-RemoteBulkWriter" class="common-anchor-header">Configurer RemoteBulkWriter<button data-href="#Set-up-RemoteBulkWriter" class="anchor-icon" translate="no">

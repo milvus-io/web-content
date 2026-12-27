@@ -265,24 +265,24 @@ my-release-milvus   &lt;none&gt;   my-release.milvus.io   34.111.144.65   80, 44
       </svg>
     </button></h2><p>This guide uses PyMilvus to verify the connection to the Milvus service behind the Layer-7 load balancer we have just created. For detailed steps, <a href="https://milvus.io/docs/v2.3.x/example_code.md">read this</a>.</p>
 <p>Notice that connection parameters vary with the way you choose to manage the certificates in <a href="#prepare-tls-certificates">Prepare TLS certificates</a>.</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> (
-    connections,
-    utility,
-    FieldSchema,
-    CollectionSchema,
-    DataType,
-    Collection,
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
+
+<span class="hljs-comment"># For self-managed certificates, include the certificate path when initializing the client.</span>
+client = MilvusClient(
+    uri=<span class="hljs-string">&quot;https://34.111.144.65:443&quot;</span>,
+    server_pem_path=<span class="hljs-string">&quot;tls.crt&quot;</span>,
+    server_name=<span class="hljs-string">&quot;my-release.milvus.io&quot;</span>,
 )
 
-<span class="hljs-comment"># For self-managed certificates, you need to include the certificate in the parameters used to set up the connection.</span>
-connections.connect(<span class="hljs-string">&quot;default&quot;</span>, host=<span class="hljs-string">&quot;34.111.144.65&quot;</span>, port=<span class="hljs-string">&quot;443&quot;</span>, server_pem_path=<span class="hljs-string">&quot;tls.crt&quot;</span>, secure=<span class="hljs-literal">True</span>, server_name=<span class="hljs-string">&quot;my-release.milvus.io&quot;</span>)
-
-<span class="hljs-comment"># For Google-managed certificates, there is not need to do so.</span>
-connections.connect(<span class="hljs-string">&quot;default&quot;</span>, host=<span class="hljs-string">&quot;34.111.144.65&quot;</span>, port=<span class="hljs-string">&quot;443&quot;</span>, secure=<span class="hljs-literal">True</span>, server_name=<span class="hljs-string">&quot;my-release.milvus.io&quot;</span>)
+<span class="hljs-comment"># For Google-managed certificates, omit server_pem_path.</span>
+client = MilvusClient(
+    uri=<span class="hljs-string">&quot;https://34.111.144.65:443&quot;</span>,
+    server_name=<span class="hljs-string">&quot;my-release.milvus.io&quot;</span>,
+)
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
 <ul>
-<li>The IP address and port number in <strong>host</strong> and <strong>port</strong> should match those listed at the end of <a href="#create-an-ingress-to-generate-a-layer-7-load-balancer">Create an Ingress to generate a Layer-7 Load Balancer</a>.</li>
-<li>If you have set up a DNS record to map domain name to the host IP address, replace the IP address in <strong>host</strong> with the domain name and omit <strong>server_name</strong>.</li>
+<li>The IP address and port number in <strong>uri</strong> should match those listed at the end of <a href="#create-an-ingress-to-generate-a-layer-7-load-balancer">Create an Ingress to generate a Layer-7 Load Balancer</a>.</li>
+<li>If you have set up a DNS record to map your domain name to the host IP address, replace the IP address in <strong>uri</strong> with the domain name and omit <strong>server_name</strong>.</li>
 </ul>
 </div>

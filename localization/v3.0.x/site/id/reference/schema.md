@@ -47,7 +47,7 @@ summary: >-
   
  </span></p>
 <p>Desain model data sistem pencarian melibatkan analisis kebutuhan bisnis dan abstraksi informasi ke dalam model data yang diekspresikan melalui skema. Misalnya, pencarian teks harus “diindeks” dengan mengubah string literal menjadi vektor melalui “embedding” dan mengaktifkan pencarian vektor. Selain persyaratan esensial ini, penyimpanan properti lain seperti cap waktu publikasi dan nama penulis mungkin diperlukan. Metadata ini memungkinkan pencarian semantik disempurnakan melalui penyaringan, sehingga hanya menampilkan teks yang diterbitkan setelah tanggal tertentu atau oleh penulis tertentu. Anda juga dapat mengambil skalar-skalar ini bersama teks utama untuk menampilkan hasil pencarian di aplikasi. Masing-masing harus diberi pengenal unik untuk mengatur potongan-potongan teks ini, yang diekspresikan sebagai bilangan bulat atau string. Elemen-elemen ini sangat penting untuk mewujudkan logika pencarian yang canggih.</p>
-<p>Lihat Panduan <a href="/docs/id/schema-hands-on.md">Praktis Desain Skema</a> untuk mengetahui cara membuat skema yang dirancang dengan baik.</p>
+<p>Lihat <a href="/docs/id/schema-hands-on.md">Praktik Desain Skema</a> untuk mengetahui cara membuat skema yang dirancang dengan baik.</p>
 <h2 id="Create-Schema" class="common-anchor-header">Membuat Skema<button data-href="#Create-Schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -83,7 +83,7 @@ CreateCollectionReq.<span class="hljs-type">CollectionSchema</span> <span class=
 
 <span class="hljs-keyword">const</span> schema = []
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
+<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
 
 schema := entity.NewSchema()
 <button class="copy-code-btn"></button></code></pre>
@@ -178,7 +178,7 @@ schema.addField(AddFieldReq.builder()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Bidang vektor mendukung berbagai representasi vektor yang jarang (sparse) dan padat (dense). Di Milvus, Anda dapat menambahkan empat bidang vektor ke dalam sebuah koleksi. Potongan kode berikut menunjukkan cara menambahkan bidang vektor.</p>
+    </button></h2><p>Bidang vektor mendukung berbagai jenis embedding vektor yang jarang (sparse) dan padat (dense). Di Milvus, Anda dapat menambahkan empat bidang vektor ke dalam sebuah koleksi. Potongan kode berikut menunjukkan cara menambahkan bidang vektor.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -230,15 +230,15 @@ schema.addField(AddFieldReq.builder()
 <li><p><code translate="no">FLOAT16_VECTOR</code></p>
 <p>Bidang vektor jenis ini menyimpan daftar bilangan floating-point presisi setengah 16-bit dan biasanya diterapkan pada skenario pembelajaran mendalam atau komputasi berbasis GPU yang memiliki keterbatasan memori atau bandwidth.</p></li>
 <li><p><code translate="no">BFLOAT16_VECTOR</code></p>
-<p>Bidang vektor jenis ini berisi daftar bilangan floating-point 16-bit yang memiliki presisi lebih rendah tetapi rentang eksponen yang sama dengan Float32. Jenis data ini umumnya digunakan dalam skenario deep learning, karena dapat mengurangi penggunaan memori tanpa secara signifikan memengaruhi akurasi.</p></li>
+<p>Vektor jenis ini berisi daftar bilangan floating-point 16-bit yang memiliki presisi lebih rendah tetapi rentang eksponen yang sama dengan Float32. Jenis data ini umumnya digunakan dalam skenario deep learning, karena dapat mengurangi penggunaan memori tanpa secara signifikan memengaruhi akurasi.</p></li>
 <li><p><code translate="no">INT8_VECTOR</code></p>
 <p>Vektor jenis ini menyimpan vektor yang terdiri dari bilangan bulat bertanda 8-bit (int8), dengan setiap komponen berkisar antara –128 hingga 127. Dirancang khusus untuk arsitektur deep learning terkuantisasi—seperti ResNet dan EfficientNet—jenis ini secara substansial memperkecil ukuran model dan meningkatkan kecepatan inferensi, sambil hanya menimbulkan kehilangan presisi yang minimal. <strong>Catatan</strong>: Jenis vektor ini hanya didukung untuk indeks HNSW.</p></li>
 <li><p><code translate="no">BINARY_VECTOR</code></p>
-<p>Bidang vektor jenis ini menyimpan daftar angka 0 dan 1. Angka-angka tersebut berfungsi sebagai fitur ringkas untuk merepresentasikan data dalam skenario pemrosesan gambar dan pencarian informasi.</p></li>
+<p>Bidang vektor jenis ini menyimpan daftar angka 0 dan 1. Bidang vektor ini berfungsi sebagai fitur ringkas untuk merepresentasikan data dalam skenario pemrosesan gambar dan pencarian informasi.</p></li>
 <li><p><code translate="no">SPARSE_FLOAT_VECTOR</code></p>
-<p>Bidang vektor jenis ini menyimpan daftar angka bukan nol dan nomor urutnya untuk merepresentasikan embedding vektor yang jarang.</p></li>
+<p>Bidang vektor jenis ini menyimpan daftar angka non-nol dan nomor urutnya untuk merepresentasikan embedding vektor yang jarang.</p></li>
 </ul>
-<h2 id="Add-Scalar-Fields" class="common-anchor-header">Menambahkan Bidang Skalar<button data-href="#Add-Scalar-Fields" class="anchor-icon" translate="no">
+<h2 id="Add-Scalar-Fields" class="common-anchor-header">Tambahkan Bidang Skalar<button data-href="#Add-Scalar-Fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

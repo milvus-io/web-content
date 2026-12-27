@@ -3,8 +3,8 @@ id: schema.md
 title: Explicación del esquema
 summary: >-
   Un esquema define la estructura de datos de una colección. Antes de crear una
-  colección, debes diseñar su esquema. Esta página te ayuda a comprender el
-  esquema de una colección y a diseñar tú mismo un esquema de ejemplo.
+  colección, es necesario diseñar su esquema. Esta página te ayuda a comprender
+  el esquema de una colección y a diseñar tú mismo un esquema de ejemplo.
 ---
 <h1 id="Schema-Explained" class="common-anchor-header">Explicación del esquema<button data-href="#Schema-Explained" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -21,7 +21,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Un esquema define la estructura de datos de una colección. Antes de crear una colección, debes diseñar su esquema. Esta página te ayuda a comprender el esquema de una colección y a diseñar tú mismo un esquema de ejemplo.</p>
+    </button></h1><p>Un esquema define la estructura de datos de una colección. Antes de crear una colección, es necesario diseñar su esquema. Esta página te ayuda a comprender el esquema de una colección y a diseñar un esquema de ejemplo por tu cuenta.</p>
 <h2 id="Overview" class="common-anchor-header">Descripción general<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -38,7 +38,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>En Milvus, el esquema de una colección equivale a una tabla en una base de datos relacional, que define cómo Milvus organiza los datos de la colección.</p>
-<p>Un esquema bien diseñado es esencial, ya que abstrae el modelo de datos y determina si se pueden alcanzar los objetivos empresariales mediante una búsqueda. Además, dado que cada fila de datos insertada en la colección debe seguir el esquema, esto ayuda a mantener la coherencia de los datos y su calidad a largo plazo. Desde un punto de vista técnico, un esquema bien definido permite un almacenamiento de datos por columnas bien organizado y una estructura de índices más clara, lo que mejora el rendimiento de la búsqueda.</p>
+<p>Un esquema bien diseñado es esencial, ya que abstrae el modelo de datos y determina si se pueden alcanzar los objetivos empresariales mediante una búsqueda. Además, dado que cada fila de datos insertada en la colección debe seguir el esquema, esto ayuda a mantener la coherencia de los datos y su calidad a largo plazo. Desde un punto de vista técnico, un esquema bien definido permite un almacenamiento de datos en columnas bien organizado y una estructura de índices más clara, lo que mejora el rendimiento de la búsqueda.</p>
 <p>Un esquema de colección tiene una clave primaria, al menos un campo vectorial y varios campos escalares. El siguiente diagrama ilustra cómo asignar un artículo a una lista de campos del esquema.</p>
 <p><span class="img-wrapper">
   
@@ -46,7 +46,7 @@ summary: >-
    <span>Anatomía del diseño de esquemas</span>
   
  </span></p>
-<p>El diseño del modelo de datos de un sistema de búsqueda implica analizar las necesidades empresariales y abstraer la información en un modelo de datos expresado mediante un esquema. Por ejemplo, la búsqueda de un fragmento de texto debe «indexarse» convirtiendo la cadena literal en un vector mediante «incrustación» y habilitando la búsqueda vectorial. Más allá de este requisito esencial, puede ser necesario almacenar otras propiedades, como la fecha y hora de publicación y el autor. Estos metadatos permiten refinar las búsquedas semánticas mediante filtros, devolviendo únicamente los textos publicados después de una fecha específica o por un autor concreto. También puedes recuperar estos valores escalares junto con el texto principal para mostrar el resultado de la búsqueda en la aplicación. A cada uno se le debe asignar un identificador único para organizar estos fragmentos de texto, expresado como un número entero o una cadena de caracteres. Estos elementos son esenciales para lograr una lógica de búsqueda sofisticada.</p>
+<p>El diseño del modelo de datos de un sistema de búsqueda implica analizar las necesidades empresariales y abstraer la información en un modelo de datos expresado mediante un esquema. Por ejemplo, la búsqueda de un fragmento de texto debe «indexarse» convirtiendo la cadena literal en un vector mediante «incrustación» y habilitando la búsqueda vectorial. Más allá de este requisito esencial, puede ser necesario almacenar otras propiedades, como la fecha y hora de publicación y el autor. Estos metadatos permiten refinar las búsquedas semánticas mediante filtros, devolviendo únicamente los textos publicados después de una fecha específica o por un autor concreto. También puedes recuperar estos valores escalares junto con el texto principal para mostrar el resultado de la búsqueda en la aplicación. A cada uno se le debe asignar un identificador único —expresado como un número entero o una cadena de caracteres— para organizar estos fragmentos de texto. Estos elementos son esenciales para lograr una lógica de búsqueda sofisticada.</p>
 <p>Consulta la guía <a href="/docs/es/schema-hands-on.md">práctica de diseño de esquemas</a> para descubrir cómo crear un esquema bien diseñado.</p>
 <h2 id="Create-Schema" class="common-anchor-header">Crear un esquema<button data-href="#Create-Schema" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -83,7 +83,7 @@ CreateCollectionReq.<span class="hljs-type">CollectionSchema</span> <span class=
 
 <span class="hljs-keyword">const</span> schema = []
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
+<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
 
 schema := entity.NewSchema()
 <button class="copy-code-btn"></button></code></pre>
@@ -91,7 +91,7 @@ schema := entity.NewSchema()
     &quot;fields&quot;: []
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Add-Primary-Field" class="common-anchor-header">Añadir un campo primario<button data-href="#Add-Primary-Field" class="anchor-icon" translate="no">
+<h2 id="Add-Primary-Field" class="common-anchor-header">Añadir campo primario<button data-href="#Add-Primary-Field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -225,7 +225,7 @@ schema.addField(AddFieldReq.builder()
     ]
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>El parámetro ` <code translate="no">dim</code> ` de los fragmentos de código anteriores indica la dimensionalidad de las representaciones vectoriales que se almacenarán en el campo vectorial. El valor ` <code translate="no">FLOAT_VECTOR</code> ` indica que el campo vectorial contiene una lista de números de coma flotante de 32 bits, que suelen utilizarse para representar antilogaritmos. Además, Milvus también admite los siguientes tipos de representaciones vectoriales:</p>
+<p>El parámetro ` <code translate="no">dim</code> ` de los fragmentos de código anteriores indica la dimensionalidad de las representaciones vectoriales que se almacenarán en el campo vectorial. El valor ` <code translate="no">FLOAT_VECTOR</code> ` indica que el campo vectorial contiene una lista de números de coma flotante de 32 bits, que suelen utilizarse para representar antilogaritosmos. Además, Milvus también admite los siguientes tipos de representaciones vectoriales:</p>
 <ul>
 <li><p><code translate="no">FLOAT16_VECTOR</code></p>
 <p>Un campo vectorial de este tipo contiene una lista de números de coma flotante de media precisión de 16 bits y suele aplicarse a escenarios de aprendizaje profundo o de computación basada en GPU con restricciones de memoria o de ancho de banda.</p></li>
@@ -234,7 +234,7 @@ schema.addField(AddFieldReq.builder()
 <li><p><code translate="no">INT8_VECTOR</code></p>
 <p>Un campo vectorial de este tipo almacena vectores compuestos por enteros con signo de 8 bits (int8), con cada componente en el rango de –128 a 127. Diseñado específicamente para arquitecturas de aprendizaje profundo cuantificadas —como ResNet y EfficientNet—, reduce sustancialmente el tamaño del modelo y aumenta la velocidad de inferencia, todo ello con una pérdida de precisión mínima. <strong>Nota</strong>: Este tipo de vector solo es compatible con los índices HNSW.</p></li>
 <li><p><code translate="no">BINARY_VECTOR</code></p>
-<p>Un campo vectorial de este tipo contiene una lista de ceros y unos. Sirven como características compactas para representar datos en escenarios de procesamiento de imágenes y recuperación de información.</p></li>
+<p>Un campo vectorial de este tipo contiene una lista de ceros y unos. Estos sirven como características compactas para representar datos en escenarios de procesamiento de imágenes y recuperación de información.</p></li>
 <li><p><code translate="no">SPARSE_FLOAT_VECTOR</code></p>
 <p>Un campo vectorial de este tipo contiene una lista de números distintos de cero y sus números de secuencia para representar incrustaciones vectoriales dispersas.</p></li>
 </ul>
@@ -253,7 +253,7 @@ schema.addField(AddFieldReq.builder()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>En los casos más habituales, puedes utilizar campos escalares para almacenar los metadatos de las incrustaciones vectoriales guardadas en Milvus y realizar búsquedas mediante redes neuronales artificiales (ANN) con filtrado de metadatos para mejorar la precisión de los resultados de búsqueda. Milvus admite varios tipos de campos escalares, entre ellos <strong>VARCHAR</strong>, <strong>Booleano</strong>, <strong>Int</strong>, <strong>Float</strong> y <strong>Double</strong>.</p>
+    </button></h2><p>En los casos más habituales, puedes utilizar campos escalares para almacenar los metadatos de las incrustaciones vectoriales guardadas en Milvus y realizar búsquedas con redes neuronales artificiales (ANN) mediante el filtrado de metadatos para mejorar la precisión de los resultados de búsqueda. Milvus admite varios tipos de campos escalares, entre ellos <strong>VARCHAR</strong>, <strong>Boolean</strong>, <strong>Int</strong>, <strong>Float</strong> y <strong>Double</strong>.</p>
 <h3 id="Add-VARCHAR-Fields" class="common-anchor-header">Añadir campos VARCHAR<button data-href="#Add-VARCHAR-Fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

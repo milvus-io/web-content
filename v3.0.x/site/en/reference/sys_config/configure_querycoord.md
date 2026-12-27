@@ -77,7 +77,7 @@ Related configuration of queryCoord, used to manage topology and load balancing 
   <tbody>
     <tr>
       <td>        auto balancer used for segments on queryNodes      </td>
-      <td>ScoreBasedBalancer</td>
+      <td>ChannelLevelScoreBalancer</td>
     </tr>
   </tbody>
 </table>
@@ -257,7 +257,7 @@ Related configuration of queryCoord, used to manage topology and load balancing 
   <tbody>
     <tr>
       <td>
-        <li>the channel count weight used when balancing channels among queryNodes, </li>      
+        <li>the channel count weight used when balancing channels among queryNodes,</li>      
         <li>		A higher value reduces the likelihood of assigning channels from the same collection to the same QueryNode. Set to 1 to disable this feature.</li>      </td>
       <td>10</td>
     </tr>
@@ -373,6 +373,24 @@ Related configuration of queryCoord, used to manage topology and load balancing 
 </table>
 
 
+## `queryCoord.autoBalanceInterval`
+
+<table id="queryCoord.autoBalanceInterval">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        the interval for triggerauto balance      </td>
+      <td>3000</td>
+    </tr>
+  </tbody>
+</table>
+
+
 ## `queryCoord.channelTaskTimeout`
 
 <table id="queryCoord.channelTaskTimeout">
@@ -384,8 +402,8 @@ Related configuration of queryCoord, used to manage topology and load balancing 
   </thead>
   <tbody>
     <tr>
-      <td>        1 minute      </td>
-      <td>60000</td>
+      <td>        2 minutes      </td>
+      <td>120000</td>
     </tr>
   </tbody>
 </table>
@@ -402,8 +420,8 @@ Related configuration of queryCoord, used to manage topology and load balancing 
   </thead>
   <tbody>
     <tr>
-      <td>        2 minute      </td>
-      <td>120000</td>
+      <td>        5 minutes      </td>
+      <td>300000</td>
     </tr>
   </tbody>
 </table>
@@ -458,6 +476,24 @@ Related configuration of queryCoord, used to manage topology and load balancing 
     <tr>
       <td>        the lag value for querycoord report warning when last heatbeat is too old, in milliseconds      </td>
       <td>5000</td>
+    </tr>
+  </tbody>
+</table>
+
+
+## `queryCoord.enableDataDistributionDelta`
+
+<table id="queryCoord.enableDataDistributionDelta">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        whether querycoord requests delta data distribution reports from querynodes      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -625,6 +661,24 @@ Related configuration of queryCoord, used to manage topology and load balancing 
 </table>
 
 
+## `queryCoord.stoppingBalanceAssignPolicy`
+
+<table id="queryCoord.stoppingBalanceAssignPolicy">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        assign policy for stopping balance, options: RoundRobin, RowCount, ScoreBased      </td>
+      <td>ScoreBased</td>
+    </tr>
+  </tbody>
+</table>
+
+
 ## `queryCoord.channelExclusiveNodeFactor`
 
 <table id="queryCoord.channelExclusiveNodeFactor">
@@ -636,8 +690,8 @@ Related configuration of queryCoord, used to manage topology and load balancing 
   </thead>
   <tbody>
     <tr>
-      <td>        the least node number for enable channel's exclusive mode      </td>
-      <td>4</td>
+      <td>        minimum RW QueryNode count per channel required to enable channel exclusive mode      </td>
+      <td>3</td>
     </tr>
   </tbody>
 </table>
@@ -661,24 +715,6 @@ Related configuration of queryCoord, used to manage topology and load balancing 
 </table>
 
 
-## `queryCoord.checkExecutedFlagInterval`
-
-<table id="queryCoord.checkExecutedFlagInterval">
-  <thead>
-    <tr>
-      <th class="width80">Description</th>
-      <th class="width20">Default Value</th> 
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        the interval of check executed flag to force to pull dist      </td>
-      <td>100</td>
-    </tr>
-  </tbody>
-</table>
-
-
 ## `queryCoord.updateCollectionLoadStatusInterval`
 
 <table id="queryCoord.updateCollectionLoadStatusInterval">
@@ -692,6 +728,135 @@ Related configuration of queryCoord, used to manage topology and load balancing 
     <tr>
       <td>        5m, max interval of updating collection loaded status for check health      </td>
       <td>5</td>
+    </tr>
+  </tbody>
+</table>
+
+
+## `queryCoord.channelTaskCapFraction`
+
+<table id="queryCoord.channelTaskCapFraction">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        fraction of total task execution capacity reserved for channel tasks per node (0.0-1.0)      </td>
+      <td>0.3</td>
+    </tr>
+  </tbody>
+</table>
+
+
+## `queryCoord.resourceExhaustionPenaltyDuration`
+
+<table id="queryCoord.resourceExhaustionPenaltyDuration">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>Duration (in seconds) that a query node remains marked as resource exhausted after reaching resource limits.</li>      
+        <li>During this period, the node won't receive new tasks to loading resource.</li>      
+        <li>Set to 0 to disable the penalty period.</li>      </td>
+      <td>30</td>
+    </tr>
+  </tbody>
+</table>
+
+
+## `queryCoord.resourceExhaustionCleanupInterval`
+
+<table id="queryCoord.resourceExhaustionCleanupInterval">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Interval (in seconds) for cleaning up expired resource exhaustion marks on query nodes.      </td>
+      <td>10</td>
+    </tr>
+  </tbody>
+</table>
+
+
+## `queryCoord.autoscale.precheckEnabled`
+
+<table id="queryCoord.autoscale.precheckEnabled">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Whether QueryCoord performs load resource precheck before committing load configuration changes and publishes demand counters after successful broadcasts. With tiered eviction enabled, only demand estimation is performed; capacity checks are skipped.      </td>
+      <td>false</td>
+    </tr>
+  </tbody>
+</table>
+
+
+## `queryCoord.autoscale.enabled`
+
+<table id="queryCoord.autoscale.enabled">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Whether QueryCoord load resource precheck can use autoscale upper bounds to admit a load request when current QueryNode capacity is insufficient. This is effective only when precheckEnabled is true and tiered eviction is disabled.      </td>
+      <td>false</td>
+    </tr>
+  </tbody>
+</table>
+
+
+## `queryCoord.autoscale.maxMemoryLimit`
+
+<table id="queryCoord.autoscale.maxMemoryLimit">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Maximum global QueryNode memory capacity after autoscale, unit: GiB (1 GiB = 1024^3 bytes). 0 means autoscale cannot add memory capacity.      </td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+
+
+## `queryCoord.autoscale.maxDiskLimit`
+
+<table id="queryCoord.autoscale.maxDiskLimit">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Maximum sum of Worker QueryNode LOCAL_STORAGE_SIZE after autoscale, unit: GiB (1 GiB = 1024^3 bytes). 0 means autoscale cannot add disk capacity.      </td>
+      <td>0</td>
     </tr>
   </tbody>
 </table>

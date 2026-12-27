@@ -187,7 +187,7 @@ os.environ[<span class="hljs-string">&quot;OPENAI_API_KEY&quot;</span>] = <span 
 MILVUS_URI = <span class="hljs-string">&quot;example.db&quot;</span>
 MILVUS_TOKEN = <span class="hljs-string">&quot;&quot;</span>
 
-<span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType, Collection
+<span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType
 <span class="hljs-keyword">from</span> dspy.retrieve.milvus_rm <span class="hljs-keyword">import</span> openai_embedding_function
 
 client = MilvusClient(uri=MILVUS_URI, token=MILVUS_TOKEN)

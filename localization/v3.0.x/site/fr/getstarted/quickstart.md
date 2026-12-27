@@ -20,7 +20,7 @@ title: Guide de démarrage rapide
       </svg>
     </button></h1><p><a href="https://colab.research.google.com/github/milvus-io/bootcamp/blob/master/tutorials/quickstart/quickstart.ipynb" target="_parent"><img translate="no" src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
 <a href="https://github.com/milvus-io/bootcamp/blob/master/tutorials/quickstart/quickstart.ipynb" target="_blank"><img translate="no" src="https://img.shields.io/badge/View%20on%20GitHub-555555?style=flat&logo=github&logoColor=white" alt="GitHub Repository"/></a></p>
-<p>Les vecteurs, format de sortie des modèles de réseaux neuronaux, permettent de coder efficacement l’information et jouent un rôle central dans les applications d’IA telles que les bases de connaissances, la recherche sémantique, la génération augmentée par la recherche (RAG), etc.</p>
+<p>Les vecteurs, format de données de sortie des modèles de réseaux neuronaux, permettent de coder efficacement l’information et jouent un rôle central dans les applications d’IA telles que les bases de connaissances, la recherche sémantique, la génération augmentée par la recherche (RAG), etc.</p>
 <p>Milvus est une base de données vectorielle open source qui convient aux applications d’IA de toutes tailles, qu’il s’agisse d’exécuter un chatbot de démonstration dans un notebook Jupyter ou de développer un moteur de recherche à l’échelle du Web desservant des milliards d’utilisateurs. Dans ce guide, nous vous expliquerons comment installer Milvus localement en quelques minutes et utiliser la bibliothèque cliente Python pour générer, stocker et rechercher des vecteurs.</p>
 <h2 id="Install-Milvus" class="common-anchor-header">Installer Milvus<button data-href="#Install-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -37,7 +37,7 @@ title: Guide de démarrage rapide
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Choisissez l’une des deux approches suivantes : utilisez Milvus Lite pour un exemple local, ou connectez-vous à un serveur Milvus que vous avez déjà déployé. Les deux approches utilisent les exemples de collecte et de requête présentés ci-dessous.</p>
+    </button></h2><p>Choisissez l’une des deux options suivantes : utilisez Milvus Lite pour un exemple local, ou connectez-vous à un serveur Milvus que vous avez déjà déployé. Les deux options utilisent les exemples de collecte et de requête présentés ci-dessous.</p>
 <h3 id="Use-a-local-database" class="common-anchor-header">Utiliser une base de données locale<button data-href="#Use-a-local-database" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -54,13 +54,13 @@ title: Guide de démarrage rapide
         ></path>
       </svg>
     </button></h3><p>Ce guide utilise Milvus Lite, une dépendance facultative du SDK Python PyMilvus qui s’exécute localement. Pour un déploiement sur serveur, consultez les sections <a href="/docs/fr/install_standalone-docker.md">Docker</a> ou <a href="/docs/fr/install_cluster-milvusoperator.md">Kubernetes</a>.</p>
-<p>Utilisez Python 3.10 ou une version ultérieure sous macOS, Linux ou Windows, avec les paquets binaires « wheels » disponibles pour les dépendances de Milvus Lite, telles que <code translate="no">faiss-cpu</code> et <code translate="no">pyarrow</code>. Les exemples utilisent PyMilvus 3.0.4 et Milvus Lite 3.2.2. Installez explicitement les deux paquets :</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.4&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
+<p>Utilisez Python 3.10 ou une version ultérieure sous macOS, Linux ou Windows, avec les paquets binaires « wheels » disponibles pour les dépendances de Milvus Lite, telles que <code translate="no">faiss-cpu</code> et <code translate="no">pyarrow</code>. Les exemples utilisent PyMilvus 3.0.5 et Milvus Lite 3.2.2. Installez explicitement les deux paquets :</p>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.5&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Sous Windows, pip ignore le fichier « <code translate="no">milvus-lite</code> » supplémentaire de PyMilvus 3.0.4 ; la commande ci-dessus spécifie explicitement « <code translate="no">milvus-lite</code> », ce qui permet d’utiliser le chemin d’accès local dans ce cas également. Pour connaître les conditions d’installation du SDK seul, consultez la section « <a href="/docs/fr/install-pymilvus.md">Installer le SDK Python de Milvus</a> ».</p>
+<p>Sous Windows, pip ignore le fichier « <code translate="no">milvus-lite</code> » supplémentaire de PyMilvus 3.0.5 ; la commande ci-dessus mentionne explicitement « <code translate="no">milvus-lite</code> », ce qui permet d’utiliser le chemin d’accès local dans ce cas également. Pour connaître les conditions d’installation du SDK seul, consultez la section <a href="/docs/fr/install-pymilvus.md">Installer le SDK Python de Milvus</a>.</p>
 <div class="alert note">
 <blockquote>
-<p>Si vous utilisez Google Colab, pour activer les dépendances que vous venez d’installer, vous devrez peut-être <strong>redémarrer le runtime</strong>. (Cliquez sur le menu « Runtime » en haut de l’écran, puis sélectionnez « Redémarrer la session » dans le menu déroulant).</p>
+<p>Si vous utilisez Google Colab, pour activer les dépendances que vous venez d’installer, vous devrez peut-être <strong>redémarrer l’environnement d’exécution</strong>. (Cliquez sur le menu « Runtime » en haut de l’écran, puis sélectionnez « Redémarrer la session » dans le menu déroulant).</p>
 </blockquote>
 </div>
 <h3 id="Use-an-existing-Milvus-server" class="common-anchor-header">Utiliser un serveur Milvus existant<button data-href="#Use-an-existing-Milvus-server" class="anchor-icon" translate="no">
@@ -78,8 +78,8 @@ title: Guide de démarrage rapide
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Si vous avez déjà installé Milvus avec Docker ou Kubernetes, ou si vous disposez d’un point de terminaison Zilliz Cloud, installez uniquement le SDK. PyMilvus 3.0.4 nécessite Python 3.9 ou une version ultérieure ; vous n’avez pas besoin de la dépendance Lite locale pour cette méthode :</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus==3.0.4&quot;</span>
+    </button></h3><p>Si vous avez déjà installé Milvus avec Docker ou Kubernetes, ou si vous disposez d’un point de terminaison Zilliz Cloud, installez uniquement le SDK. PyMilvus 3.0.5 nécessite Python 3.9 ou une version ultérieure ; vous n’avez pas besoin de la dépendance Lite locale pour cette méthode :</p>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus==3.0.5&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Utilisez le bloc de connexion au serveur de la section suivante au lieu d’ouvrir un chemin d’ <code translate="no">.db</code>. Vérifiez que la version du SDK est compatible avec votre serveur ; consultez <a href="/docs/fr/release_notes.md">les notes de mise à jour</a>.</p>
 <h2 id="Set-Up-Vector-Database" class="common-anchor-header">Configurer la base de données vectorielle<button data-href="#Set-Up-Vector-Database" class="anchor-icon" translate="no">
@@ -113,7 +113,7 @@ title: Guide de démarrage rapide
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Pour créer une base de données vectorielle Milvus locale, instanciez un objet ` <code translate="no">MilvusClient</code> ` avec un chemin de stockage, tel que ` <code translate="no">milvus_demo.db</code>`. Milvus Lite 3.x crée un répertoire à cet emplacement, même si son nom se termine par ` <code translate="no">.db</code>`.</p>
+    </button></h3><p>Pour créer une base de données vectorielle Milvus locale, instanciez un objet ` <code translate="no">MilvusClient</code> ` avec un chemin de stockage, tel que ` <code translate="no">milvus_demo.db</code>`. Milvus Lite 3.x crée un répertoire à ce chemin, même si son nom se termine par ` <code translate="no">.db</code>`.</p>
 <p>Si vous disposez d’un fichier de base de données créé par Milvus Lite 2.x, exportez-le avec l’ancienne version avant de procéder à la migration. N’ouvrez pas ce fichier directement avec Milvus Lite 3.x. Voir <a href="/docs/fr/milvus_lite.md#Migrating-data-from-Milvus-Lite">Migration des données depuis Milvus Lite</a>.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
@@ -201,10 +201,10 @@ Vous pouvez également définir formellement le schéma de la collection en suiv
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Commencez par installer la bibliothèque de modèles. Ce package comprend des outils essentiels d’apprentissage automatique (ML) tels que PyTorch. Le téléchargement du package peut prendre un certain temps si PyTorch n’a jamais été installé sur votre environnement local.</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.4&quot;</span>
+    </button></h2><p>Commencez par installer la bibliothèque de modèles. Ce package comprend des outils d’apprentissage automatique (ML) essentiels tels que PyTorch. Le téléchargement du package peut prendre un certain temps si PyTorch n’a jamais été installé sur votre environnement local.</p>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.5&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Générez des vecteurs d’encodage à l’aide du modèle par défaut. Milvus s’attend à ce que les données soient organisées sous la forme d’une liste de dictionnaires, chaque dictionnaire représentant un enregistrement de données, appelé « entité ».</p>
+<p>Générez des vecteurs d’embedding avec le modèle par défaut. Milvus s’attend à ce que les données soient organisées sous la forme d’une liste de dictionnaires, chaque dictionnaire représentant un enregistrement de données, appelé « entité ».</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> model
 
 <span class="hljs-comment"># If connection to https://huggingface.co/ failed, uncomment the following path</span>
@@ -327,7 +327,7 @@ Vector dim: <span class="hljs-number">768</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Nous pouvons désormais effectuer des recherches sémantiques en représentant le texte de la requête sous forme de vecteur, puis en effectuant une recherche par similarité vectorielle sur Milvus.</p>
+    </button></h2><p>Nous pouvons désormais effectuer des recherches sémantiques en représentant le texte de la requête de recherche sous forme de vecteur, puis en effectuant une recherche par similarité vectorielle sur Milvus.</p>
 <h3 id="Vector-search" class="common-anchor-header">Recherche vectorielle<button data-href="#Vector-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -523,7 +523,7 @@ client.drop_collection(collection_name=<span class="hljs-string">&quot;demo_coll
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Une fois l'exemple local terminé, choisissez la prochaine étape :</p>
+    </button></h2><p>Une fois l’exemple local terminé, choisissez la prochaine étape :</p>
 <ul>
 <li>Créez une application avec <a href="/docs/fr/build-rag-with-milvus.md">la génération augmentée par la recherche (RAG)</a>.</li>
 <li>Concevez des champs et des filtres pour vos propres données avec <a href="/docs/fr/schema-hands-on.md">la conception de modèles de données pour la recherche</a>.</li>
@@ -551,4 +551,4 @@ client.drop_collection(collection_name=<span class="hljs-string">&quot;demo_coll
         ></path>
       </svg>
     </button></h2><p>Si vous utilisez des assistants de codage IA tels que Claude Code ou Cursor, vous pouvez installer <a href="https://github.com/zilliztech/milvus-skill">Milvus Skill</a> pour aider vos outils IA à écrire du code Milvus correct.</p>
-<p>Pour découvrir d’autres outils destinés aux agents, notamment les serveurs MCP et les invites sélectionnées, consultez la section « <a href="/docs/fr/milvus_for_agents.md">Milvus pour les agents IA</a> ».</p>
+<p>Pour découvrir d’autres outils destinés aux agents, notamment les serveurs MCP et les invites sélectionnées, consultez la page <a href="/docs/fr/milvus_for_agents.md">Milvus pour les agents IA</a>.</p>

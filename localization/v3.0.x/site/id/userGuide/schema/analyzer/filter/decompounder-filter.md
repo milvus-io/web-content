@@ -161,7 +161,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
    </tr>
    <tr>
      <td><p><code translate="no">word_list</code></p></td>
-     <td><p>Daftar komponen kata yang digunakan untuk memisahkan istilah majemuk. Kamus ini menentukan bagaimana kata majemuk diuraikan menjadi istilah-istilah individual.</p></td>
+     <td><p>Daftar komponen kata yang digunakan untuk memisahkan istilah majemuk. Kamus ini menentukan cara kata majemuk diuraikan menjadi istilah-istilah individual.</p></td>
    </tr>
 </table>
 <p>Filter ` <code translate="no">decompounder</code> ` beroperasi pada istilah yang dihasilkan oleh tokenizer, sehingga harus digunakan bersama dengan tokenizer. Untuk daftar tokenizer yang tersedia di Milvus, lihat halaman <a href="/docs/id/standard-tokenizer.md">`Standard Tokenizer</a> ` dan halaman terkait lainnya.</p>
@@ -181,8 +181,8 @@ analyzerParams=<span class="hljs-string">&#x27;{
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Untuk kamus komponen yang besar — terutama daftar kata dalam bahasa lengkap — simpan komponen-komponen tersebut dalam berkas dan daftarkan berkas tersebut sebagai sumber daya berkas jarak jauh, lalu rujuk berkas tersebut dari filter melalui parameter ` <code translate="no">word_list_file</code> `. Anda dapat menggunakan ` <code translate="no">word_list_file</code> ` secara mandiri atau bersama dengan ` <code translate="no">word_list</code>` yang disematkan; ketika keduanya ditetapkan, filter akan menggabungkan kedua sumber tersebut menjadi satu daftar komponen.</p>
-<p>Berkas tersebut berupa teks UTF‑8 biasa dengan <strong>satu kata komponen per baris</strong>. Contohnya:</p>
+    </button></h3><p>Untuk kamus komponen yang besar — terutama daftar kata dalam bahasa lengkap — simpan komponen-komponen tersebut dalam berkas dan daftarkan berkas tersebut sebagai sumber daya berkas jarak jauh, lalu rujuk berkas tersebut dari filter melalui parameter ` <code translate="no">word_list_file</code> `. Anda dapat menggunakan ` <code translate="no">word_list_file</code> ` secara mandiri atau bersama dengan ` <code translate="no">word_list</code>` yang disisipkan; ketika keduanya ditetapkan, filter akan menggabungkan kedua sumber tersebut menjadi satu daftar komponen.</p>
+<p>Berkas tersebut berupa teks UTF‑8 biasa dengan <strong>satu kata komponen per baris</strong>. Contoh:</p>
 <pre><code translate="no" class="language-plaintext">dampf
 schiff
 fahrt
@@ -190,7 +190,7 @@ brot
 backen
 automat
 <button class="copy-code-btn"></button></code></pre>
-<p>Unggah berkas tersebut ke penyimpanan objek yang dikonfigurasi untuk digunakan oleh kluster Milvus Anda, lalu daftarkan berkas tersebut:</p>
+<p>Unggah berkas tersebut ke penyimpanan objek yang dikonfigurasi untuk digunakan oleh kluster Milvus Anda, lalu daftarkan:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>)
@@ -198,10 +198,11 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
 <span class="hljs-comment"># Register the uploaded file under a name you&#x27;ll reference from analyzer configs.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;de_components&quot;</span>,
-    path=<span class="hljs-string">&quot;file/decompounder.txt&quot;</span>,    <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/decompounder.txt&quot;</span>,    <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>Referensikan sumber daya yang telah terdaftar dalam filter melalui ` <code translate="no">word_list_file</code>`:</p>
+<p>Jalur pendaftaran harus berupa kunci objek lengkap di bawah subdirektori default <code translate="no">file_resource</code> dari <code translate="no">rootPath</code> yang telah Anda konfigurasikan, dan ukuran berkas tidak boleh melebihi batas pendaftaran 64 MiB (<code translate="no">common.fileResource.maxFileSize</code>). Untuk aturan awalan lengkap dan bentuk alternatif <code translate="no">&quot;type&quot;: &quot;local&quot;</code>, lihat <a href="/docs/id/manage-file-resources.md">Kelola Sumber Daya Berkas</a>.</p>
+<p>Rujuk sumber daya yang terdaftar dalam filter melalui ` <code translate="no">word_list_file</code>`:</p>
 <pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
     <span class="hljs-string">&quot;filter&quot;</span>: [{
@@ -230,7 +231,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">file_name</code></p></td>
-     <td><p>Bagian nama berkas dari jalur penyimpanan objek sumber daya yang terdaftar (misalnya, <code translate="no">"decompounder.txt"</code> jika sumber daya tersebut didaftarkan melalui <code translate="no">path="file/decompounder.txt"</code>).</p></td>
+     <td><p>Bagian nama berkas dari jalur penyimpanan objek sumber daya yang terdaftar (misalnya, <code translate="no">"decompounder.txt"</code> jika sumber daya tersebut didaftarkan melalui <code translate="no">path="file/file_resource/decompounder.txt"</code>).</p></td>
    </tr>
 </table>
 <h2 id="Examples" class="common-anchor-header">Contoh<button data-href="#Examples" class="anchor-icon" translate="no">

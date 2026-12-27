@@ -258,7 +258,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在建立集合後，您可以修改集合層級的屬性。</p>
+    </button></h2><p>建立集合後，您可以修改集合層級的屬性。</p>
 <h3 id="Supported-properties" class="common-anchor-header">支援的屬性<button data-href="#Supported-properties" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -281,11 +281,11 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">collection.ttl.seconds</code></p></td>
-     <td><p>若需在特定期間後刪除集合中的資料，請考慮以秒為單位設定其有效期限 (TTL)。一旦 TTL 到期，Milvus 將從該集合中刪除所有實體。 </p><p>此刪除操作為非同步進行，這表示在刪除完成之前，仍可進行搜尋與查詢。</p><p>詳情請參閱「<a href="/docs/zh-hant/set-collection-ttl.md">設定集合 TTL</a>」。</p></td>
+     <td><p>若需在特定期間後刪除集合中的資料，請考慮以秒為單位設定其有效期限 (TTL)。一旦 TTL 到期，Milvus 將從該集合中刪除所有實體。 </p><p>此刪除作業為非同步進行，這表示在刪除完成之前，仍可進行搜尋與查詢。</p><p>詳情請參閱「<a href="/docs/zh-hant/set-collection-ttl.md">設定集合 TTL</a>」。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">ttl_field</code></p></td>
-     <td><p><code translate="no">TIMESTAMPTZ</code> 欄位的名稱，用於儲存每個實體的絕對過期時間戳記（實體層級 TTL）。當實際時間達到此欄位所儲存的值時，該實體即過期；若欄位值為 `<code translate="no">NULL</code> `，則表示該實體永不過期。此設定與 `<code translate="no">collection.ttl.seconds</code>` 互斥。</p><p>詳細資訊請參閱「<a href="/docs/zh-hant/set-collection-ttl.md">設定實體層級 TTL</a>」。</p></td>
+     <td><p><code translate="no">TIMESTAMPTZ</code> 欄位的名稱，用於儲存每個實體的絕對過期時間戳記（實體層級 TTL）。當實際時間達到此欄位所儲存的值時，該實體即過期；若欄位值為 `<code translate="no">NULL</code> `，則表示該實體永不過期。此設定與 `<code translate="no">collection.ttl.seconds</code>` 互斥。</p><p>詳情請參閱「<a href="/docs/zh-hant/set-collection-ttl.md">設定實體層級 TTL</a>」。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mmap.enabled</code></p></td>
@@ -293,23 +293,31 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">partitionkey.isolation</code></p></td>
-     <td><p>啟用「分區鍵隔離」後，Milvus 會根據分區鍵值將實體分組，並為每個群組建立獨立的索引。 收到搜尋請求時，Milvus 會根據篩選條件中指定的分區金鑰值定位索引，並將搜尋範圍限制在該索引所包含的實體內，從而避免在搜尋過程中掃描無關的實體，並大幅提升搜尋效能。</p><p>詳細資訊請參閱「<a href="/docs/zh-hant/use-partition-key.md#Use-Partition-Key-Isolation">使用分區鍵隔離</a>」。</p></td>
+     <td><p>啟用「分區鍵隔離」後，Milvus 會根據分區鍵值將實體分組，並為每個群組建立獨立的索引。 收到搜尋請求時，Milvus 會根據篩選條件中指定的分區鍵值定位索引，並將搜尋範圍限制在該索引所包含的實體內，從而避免在搜尋過程中掃描無關的實體，並大幅提升搜尋效能。</p><p>詳細資訊請參閱「<a href="/docs/zh-hant/use-partition-key.md#Use-Partition-Key-Isolation">使用分區鍵隔離</a>」。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">dynamicfield.enabled</code></p></td>
-     <td><p>為未啟用動態欄位的集合啟用動態欄位功能。啟用後，您即可插入包含原始資料結構中未定義欄位的實體。詳情請參閱「<a href="/docs/zh-hant/enable-dynamic-field.md">動態欄位</a>」。</p></td>
+     <td><p>為未啟用動態欄位的集合啟用此功能。啟用後，您即可插入包含原始資料結構中未定義欄位的實體。詳細資訊請參閱「<a href="/docs/zh-hant/enable-dynamic-field.md">動態欄位</a>」。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">allow_insert_auto_id</code></p></td>
-     <td><p>當集合已啟用 AutoID 時，是否允許該集合接受使用者提供的主鍵值。</p><ul><li><p>當設定為<strong>「true」</strong>時：插入、更新或插入（upsert）以及批次匯入操作會使用使用者提供的主鍵（若存在）；否則，主鍵值將自動產生。</p></li><li><p>設定為<strong>「false」</strong>時：系統會拒絕或忽略使用者提供的主鍵值，並始終自動產生主鍵值。預設值為<strong>「false」</strong>。</p></li></ul></td>
+     <td><p>當集合已啟用 AutoID 時，是否允許該集合接受使用者提供的主鍵值。</p><ul><li><p>當設定為<strong>「true」</strong>時：插入、更新或插入（upsert）以及批次匯入操作會使用使用者提供的主鍵（若存在）；否則，主鍵值將自動產生。</p></li><li><p>當設定為<strong>「false」</strong>時：系統會拒絕或忽略使用者提供的主鍵值，並始終自動產生主鍵值。預設值為<strong>「false」</strong>。</p></li></ul></td>
    </tr>
    <tr>
      <td><p><code translate="no">timezone</code></p></td>
-     <td><p>指定此集合在處理時間敏感操作（尤其是<code translate="no">TIMESTAMPTZ</code> 欄位）時的預設時區。時間戳記在內部以UTC儲存，Milvus會根據此設定轉換值以供顯示和比較。若已設定，集合時區將覆寫資料庫的預設時區；查詢的時區參數可暫時覆寫兩者。 該值必須為有效的<a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">IANA 時區識別碼</a>（例如<strong>Asia/Shanghai</strong>、<strong>America/Chicago</strong> 或<strong>UTC</strong>）。有關如何使用<code translate="no">TIMESTAMPTZ</code> 欄位的詳細資訊，請參閱<a href="/docs/zh-hant/timestamptz-field.md">TIMESTAMPTZ 欄位</a>。</p></td>
+     <td><p>指定此集合在處理與時間相關的操作（尤其是<code translate="no">TIMESTAMPTZ</code> 欄位）時的預設時區。時間戳記在內部以UTC儲存，Milvus會根據此設定轉換值以供顯示和比較。若已設定，集合時區將覆寫資料庫的預設時區；查詢的時區參數可暫時覆寫兩者。 該值必須為有效的<a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">IANA 時區識別碼</a>（例如<strong>Asia/Shanghai</strong>、<strong>America/Chicago</strong> 或<strong>UTC</strong>）。有關如何使用<code translate="no">TIMESTAMPTZ</code> 欄位的詳細資訊，請參閱<a href="/docs/zh-hant/timestamptz-field.md">TIMESTAMPTZ 欄位</a>。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">consistency_level</code></p></td>
-     <td><p>變更集合的一致性層級。新層級將套用至此後針對此集合進行且未自行指定一致性層級的搜尋與查詢；但每項請求的設定仍具有優先權。值必須為<strong>「Strong」</strong>、「<strong>Session</strong>」、<strong>「Bounded」</strong>（預設）或<strong>「Eventually」</strong>之一。變更此屬性無需釋放集合。 詳情請參閱《<a href="/docs/zh-hant/tune_consistency.md">一致性層級</a>》。</p></td>
+     <td><p>變更集合的一致性層級。新層級將套用至此後針對此集合進行且未自行指定一致性層級的搜尋與查詢；但每項請求的設定仍具有優先權。值必須為<strong>「Strong」</strong>、「<strong>Session</strong>」、<strong>「Bounded」</strong>（預設）或<strong>「Eventually」</strong>之一。變更此屬性無需釋放集合。 詳細資訊請參閱「<a href="/docs/zh-hant/tune_consistency.md">一致性層級</a>」。</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">collection.replica.number</code></p></td>
+     <td><p>該集合的副本數量。當您載入集合時，Milvus 會將此值用作預設副本數；若在已載入的集合上變更此數值，系統會直接調整現有副本的規模，無需釋放並重新載入該集合。詳情請參閱《<a href="/docs/zh-hant/resource_group.md">管理資源群組</a>》。</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">collection.resource_groups</code></p></td>
+     <td><p>託管該集合複本的資源群組，格式為不包含空格的逗號分隔字串（例如：<strong>rg1,rg2</strong>）。Milvus 會將複本載入至這些資源群組中；若在已載入的集合上變更此屬性，系統會直接將複本重新分配至指定的資源群組中。 詳細資訊請參閱《<a href="/docs/zh-hant/resource_group.md">管理資源群組</a>》。</p></td>
    </tr>
 </table>
 <h3 id="Example-1-Set-collection-level-TTL" class="common-anchor-header">範例 1：設定集合層級的 TTL<button data-href="#Example-1-Set-collection-level-TTL" class="anchor-icon" translate="no">
@@ -944,7 +952,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>您可以透過<code translate="no">timezone</code> 屬性為您的集合設定預設時區。這將決定集合內所有操作（包括資料插入、查詢及結果呈現）中，與時間相關的資料如何被解讀與顯示。</p>
+    </button></h3><p>您可以透過<code translate="no">timezone</code> 屬性為您的集合設定預設時區。這將決定該集合內所有操作（包括資料插入、查詢及結果呈現）中，與時間相關的資料如何被解讀與顯示。</p>
 <p><code translate="no">timezone</code> 的值必須為有效的<a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">IANA 時區識別碼</a>，例如<code translate="no">Asia/Shanghai</code> 、<code translate="no">America/Chicago</code> 或<code translate="no">UTC</code> 。若使用無效或非標準的值，在修改集合屬性時將會引發錯誤。</p>
 <p>以下範例展示如何將集合時區設定為<strong>Asia/Shanghai</strong>：</p>
 <div class="multipleCode">
@@ -1031,7 +1039,7 @@ curl --request POST \
     }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-8-Alter-the-consistency-level" class="common-anchor-header">範例 8：變更一致性層級<button data-href="#Example-8-Alter-the-consistency-level" class="anchor-icon" translate="no">
+<h3 id="Example-8-Alter-the-consistency-level" class="common-anchor-header">範例 8：變更一致性等級<button data-href="#Example-8-Alter-the-consistency-level" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

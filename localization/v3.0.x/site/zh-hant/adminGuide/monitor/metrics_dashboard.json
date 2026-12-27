@@ -1,1 +1,1 @@
-{"codeList":[],"headingContent":"Milvus Metrics Dashboard","anchorList":[{"label":"Milvus 指標儀表板","href":"Milvus-Metrics-Dashboard","type":1,"isActive":false}]}
+{"codeList":["sum(rate(milvus_wal_insert_bytes_total[5m]) or rate(milvus_wal_insert_bytes[5m]))\n"],"headingContent":"Milvus Metrics Dashboard","anchorList":[{"label":"Milvus 指標儀表板","href":"Milvus-Metrics-Dashboard","type":1,"isActive":false},{"label":"滾動升級期間的 WAL DML 計數器","href":"WAL-DML-counters-during-a-rolling-upgrade","type":2,"isActive":false}]}

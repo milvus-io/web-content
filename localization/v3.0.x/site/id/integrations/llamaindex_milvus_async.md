@@ -31,7 +31,7 @@ summary: >-
 <a href="https://github.com/milvus-io/bootcamp/blob/master/integration/llamaindex/llamaindex_milvus_async.ipynb" target="_blank">
 <img translate="no" src="https://img.shields.io/badge/View%20on%20GitHub-555555?style=flat&logo=github&logoColor=white" alt="GitHub Repository"/>
 </a></p>
-<p>Tutorial ini menunjukkan cara menggunakan <a href="https://www.llamaindex.ai/">LlamaIndex</a> bersama <a href="https://milvus.io/">Milvus</a> untuk membangun pipeline pemrosesan dokumen asinkron untuk RAG. LlamaIndex menyediakan cara untuk memproses dokumen dan menyimpannya dalam basis data vektor seperti Milvus. Dengan memanfaatkan API asinkron LlamaIndex dan pustaka klien Python Milvus, kita dapat meningkatkan throughput pipa untuk memproses dan mengindeks data dalam volume besar secara efisien.</p>
+<p>Tutorial ini menunjukkan cara menggunakan <a href="https://www.llamaindex.ai/">LlamaIndex</a> bersama <a href="https://milvus.io/">Milvus</a> untuk membangun pipa pemrosesan dokumen asinkron untuk RAG. LlamaIndex menyediakan cara untuk memproses dokumen dan menyimpannya dalam basis data vektor seperti Milvus. Dengan memanfaatkan API asinkron LlamaIndex dan pustaka klien Python Milvus, kita dapat meningkatkan throughput pipa tersebut untuk memproses dan mengindeks data dalam volume besar secara efisien.</p>
 <p>Dalam tutorial ini, pertama-tama kita akan memperkenalkan penggunaan metode asinkron untuk membangun RAG dengan LlamaIndex dan Milvus dari tingkat tinggi, kemudian memperkenalkan penggunaan metode tingkat rendah serta perbandingan kinerja antara sinkron dan asinkron.</p>
 <h2 id="Before-you-begin" class="common-anchor-header">Sebelum memulai<button data-href="#Before-you-begin" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -48,7 +48,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Potongan kode di halaman ini memerlukan dependensi pymilvus dan llamaindex. Anda dapat menginstalnya menggunakan perintah berikut:</p>
+    </button></h2><p>Potongan kode pada halaman ini memerlukan dependensi pymilvus dan llamaindex. Anda dapat menginstalnya menggunakan perintah berikut:</p>
 <pre><code translate="no" class="language-bash">$ pip install -U pymilvus llama-index-vector-stores-milvus llama-index nest-asyncio
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
@@ -81,8 +81,8 @@ nest_asyncio.apply()
       </svg>
     </button></h3><p>Anda dapat mengunduh data contoh dengan perintah berikut:</p>
 <pre><code translate="no" class="language-bash">$ <span class="hljs-built_in">mkdir</span> -p <span class="hljs-string">&#x27;data/&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Build-RAG-with-Asynchronous-Processing" class="common-anchor-header">Membangun RAG dengan Pemrosesan Asinkron<button data-href="#Build-RAG-with-Asynchronous-Processing" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -114,8 +114,8 @@ DIM = <span class="hljs-number">768</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
 <ul>
-<li>Jika Anda memiliki data berskala besar, Anda dapat menyiapkan server Milvus yang berkinerja tinggi di <a href="https://milvus.io/docs/quickstart.md">Docker atau Kubernetes</a>. Dalam pengaturan ini, gunakan URI server, misalnya<code translate="no">http://localhost:19530</code>, sebagai <code translate="no">uri</code>.</li>
-<li>Jika Anda ingin menggunakan <a href="https://zilliz.com/cloud">Zilliz Cloud</a>, layanan cloud yang sepenuhnya dikelola untuk Milvus, sesuaikan ` <code translate="no">uri</code> ` dan ` <code translate="no">token</code>`, yang sesuai dengan <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">Public Endpoint dan API Key</a> di Zilliz Cloud.</li>
+<li>Jika Anda memiliki data berskala besar, Anda dapat menyiapkan server Milvus yang berkinerja tinggi di <a href="https://milvus.io/docs/quickstart.md">Docker atau Kubernetes</a>. Dalam pengaturan ini, harap gunakan URI server, misalnya<code translate="no">http://localhost:19530</code>, sebagai <code translate="no">uri</code> Anda.</li>
+<li>Jika Anda ingin menggunakan <a href="https://zilliz.com/cloud">Zilliz Cloud</a>, layanan cloud yang sepenuhnya dikelola untuk Milvus, sesuaikan nilai ` <code translate="no">uri</code> ` dan ` <code translate="no">token</code>`, yang sesuai dengan <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">Public Endpoint dan API Key</a> di Zilliz Cloud.</li>
 <li>Dalam kasus sistem yang kompleks (seperti komunikasi jaringan), pemrosesan asinkron dapat meningkatkan kinerja dibandingkan dengan sinkronisasi. Oleh karena itu, kami berpendapat bahwa Milvus-Lite tidak cocok untuk menggunakan antarmuka asinkron karena skenario penggunaannya tidak sesuai.</li>
 </ul>
 </div>

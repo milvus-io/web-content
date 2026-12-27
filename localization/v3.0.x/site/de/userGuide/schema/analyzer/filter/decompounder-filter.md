@@ -3,8 +3,8 @@ id: decompounder-filter.md
 title: Zerleger
 summary: >-
   Verwenden Sie den „Decompounder“-Filter, um zusammengesetzte Wörter mithilfe
-  eines integrierten Wörterbuchs oder einer registrierten Dateiressource
-  aufzuteilen.
+  eines integrierten Wörterbuchs oder einer registrierten Dateiressource zu
+  trennen.
 ---
 <h1 id="Decompounder" class="common-anchor-header">Zerleger<button data-href="#Decompounder" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -22,7 +22,7 @@ summary: >-
         ></path>
       </svg>
     </button></h1><p>Der Filter „ <code translate="no">decompounder</code> “ zerlegt zusammengesetzte Wörter anhand eines angegebenen Wörterbuchs in einzelne Bestandteile, wodurch die Suche nach Teilen von zusammengesetzten Begriffen erleichtert wird. Dieser Filter ist besonders nützlich für Sprachen, in denen häufig zusammengesetzte Wörter verwendet werden, wie beispielsweise Deutsch.</p>
-<p>Das Komponentenwörterbuch kann inline über den Parameter „ <code translate="no">word_list</code> “ übergeben oder über den Parameter „ <code translate="no">word_list_file</code> “ aus einer <a href="/docs/de/manage-file-resources.md">registrierten Dateiressource</a> geladen werden.</p>
+<p>Das Komponentenwörterbuch kann inline über den Parameter „ <code translate="no">word_list</code> “ angegeben oder über den Parameter „ <code translate="no">word_list_file</code> “ aus einer <a href="/docs/de/manage-file-resources.md">registrierten Dateiressource</a> geladen werden.</p>
 <h2 id="Configuration" class="common-anchor-header">Konfiguration<button data-href="#Configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -182,7 +182,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Bei umfangreichen Komponentenwörterbüchern – insbesondere bei Wortlisten für ganze Sprachen – speichern Sie die Komponenten in einer Datei und registrieren Sie die Datei als Remote-Dateiressource; verweisen Sie dann im Filter über den Parameter „ <code translate="no">word_list_file</code> “ darauf. Sie können „ <code translate="no">word_list_file</code> “ allein oder zusammen mit dem Inline-Parameter „ <code translate="no">word_list</code> “ verwenden; wenn beide gesetzt sind, führt der Filter die beiden Quellen zu einer einzigen Komponentenliste zusammen.</p>
+    </button></h3><p>Bei umfangreichen Komponentwörterbüchern – insbesondere bei Wortlisten für ganze Sprachen – speichern Sie die Komponenten in einer Datei und registrieren Sie die Datei als Remote-Dateiressource; verweisen Sie dann im Filter über den Parameter „ <code translate="no">word_list_file</code> “ darauf. Sie können „ <code translate="no">word_list_file</code> “ allein oder zusammen mit dem Inline-Parameter „ <code translate="no">word_list</code> “ verwenden; wenn beide gesetzt sind, führt der Filter die beiden Quellen zu einer einzigen Komponentenliste zusammen.</p>
 <p>Die Datei besteht aus einfachem UTF-8-Text mit <strong>einem Komponentenwort pro Zeile</strong>. Beispiel:</p>
 <pre><code translate="no" class="language-plaintext">dampf
 schiff
@@ -199,10 +199,11 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
 <span class="hljs-comment"># Register the uploaded file under a name you&#x27;ll reference from analyzer configs.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;de_components&quot;</span>,
-    path=<span class="hljs-string">&quot;file/decompounder.txt&quot;</span>,    <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/decompounder.txt&quot;</span>,    <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>Verweisen Sie im Filter über ` <code translate="no">word_list_file</code>` auf die registrierte Ressource:</p>
+<p>Der Registrierungspfad muss ein vollständiger Objektschlüssel unter dem Standardunterverzeichnis „ <code translate="no">file_resource</code> “ Ihres konfigurierten „ <code translate="no">rootPath</code> “ sein, und die Datei darf die Registrierungsgrenze von 64 MiB (<code translate="no">common.fileResource.maxFileSize</code>) nicht überschreiten. Die vollständigen Präfixregeln und die alternative Form „ <code translate="no">&quot;type&quot;: &quot;local&quot;</code> “ finden Sie unter <a href="/docs/de/manage-file-resources.md">„Dateiressourcen verwalten</a>“.</p>
+<p>Verweisen Sie im Filter über „ <code translate="no">word_list_file</code> “ auf die registrierte Ressource:</p>
 <pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
     <span class="hljs-string">&quot;filter&quot;</span>: [{
@@ -223,15 +224,15 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">type</code></p></td>
-     <td><p>Der Ressourcentyp. Verwenden Sie „ <code translate="no">"remote"</code> “ für eine Datei, die über „ <code translate="no">add_file_resource</code> “ registriert wurde. Informationen zur Variante „ <code translate="no">"local"</code> “, die in selbst gehosteten Bereitstellungen verwendet wird, finden Sie unter <a href="/docs/de/manage-file-resources.md">„Dateiressourcen verwalten</a>“.</p></td>
+     <td><p>Der Ressourcentyp. Verwenden Sie „ <code translate="no">"remote"</code> “ für eine über „ <code translate="no">add_file_resource</code> “ registrierte Datei. Informationen zur Variante „ <code translate="no">"local"</code> “, die in selbst gehosteten Bereitstellungen verwendet wird, finden Sie unter <a href="/docs/de/manage-file-resources.md">„Dateiressourcen verwalten</a>“.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">resource_name</code></p></td>
-     <td><p>Der Name, der bei der Registrierung der Datei bei <code translate="no">add_file_resource</code> verwendet wurde.</p></td>
+     <td><p>Der Name, der bei der Registrierung der Datei unter <code translate="no">add_file_resource</code> verwendet wurde.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">file_name</code></p></td>
-     <td><p>Der Dateinamensteil des Objekt-Speicherpfads der registrierten Ressource (z. B. <code translate="no">"decompounder.txt"</code>, wenn die Ressource unter <code translate="no">path="file/decompounder.txt"</code> registriert wurde).</p></td>
+     <td><p>Der Dateinamensteil des Objekt-Speicherpfads der registrierten Ressource (z. B. <code translate="no">"decompounder.txt"</code>, wenn die Ressource unter <code translate="no">path="file/file_resource/decompounder.txt"</code> registriert wurde).</p></td>
    </tr>
 </table>
 <h2 id="Examples" class="common-anchor-header">Beispiele<button data-href="#Examples" class="anchor-icon" translate="no">

@@ -64,9 +64,43 @@ Milvus supports two file resource types with different management responsibiliti
 
 The rest of this page walks through both types, starting with the more common remote type.
 
+## Allowed directories and size limits
+
+Milvus 3.0.8 introduces admission boundaries that apply to **newly created** resources and analyzer dictionaries:
+
+<table>
+   <tr>
+     <th><p><strong>What you are placing</strong></p></th>
+     <th><p><strong>Where it must live by default</strong></p></th>
+     <th><p><strong>Configured by</strong></p></th>
+   </tr>
+   <tr>
+     <td><p>Remote file resources (registered objects)</p></td>
+     <td><p>Object keys starting with <code>&lt;minio.rootPath&gt;/file_resource/</code> — e.g. <code>file/file_resource/chinese_terms.txt</code></p></td>
+     <td><p><code>common.fileResource.allowedPath</code> (complete object-key prefix; empty uses the storage root plus <code>file_resource</code>; restart required)</p></td>
+   </tr>
+   <tr>
+     <td><p>File resources on local-disk deployments</p></td>
+     <td><p>Absolute paths under <code>&lt;localStorage.path&gt;/file_resource</code> (default <code>/var/lib/milvus/data/file_resource</code>)</p></td>
+     <td><p><code>common.fileResource.allowedPath</code> (absolute directory; local request paths may be relative to it)</p></td>
+   </tr>
+   <tr>
+     <td><p>Local analyzer dictionaries (<code>"type": "local"</code>)</p></td>
+     <td><p>Paths under <code>&lt;localStorage.path&gt;/analyzer</code> (default <code>/var/lib/milvus/data/analyzer</code>)</p></td>
+     <td><p><code>function.analyzer.local_resource_path</code> (absolute directory; relative dictionary paths are joined to it; restart required)</p></td>
+   </tr>
+</table>
+
+Size limits, both defaulting to **64 MiB**:
+
+- Registered file resources: `common.fileResource.maxFileSize` (default `64m`). Milvus reads the object during `add_file_resource` and rejects larger files.
+- Analyzer dictionaries: `function.analyzer.max_dict_size` (default `67108864` bytes), applied when a new or changed analyzer loads its dictionary.
+
+Compatibility rules: **existing registrations and existing schemas are not rechecked.** Resources registered before the boundary existed keep working, and dictionary paths resolved at schema-creation time are persisted, so schemas created earlier are not retargeted if you later change the base directories. Changes to `common.fileResource.allowedPath`, `function.analyzer.local_resource_path`, and `function.analyzer.max_dict_size` require a restart.
+
 ## Prerequisites
 
-- For **Remote** file resources, your Milvus deployment must be configured with an object store. Most deployments already are — check the `minio:` section of your `milvus.yaml` (or the equivalent Helm chart values). Note the `bucketName` and `rootPath` values; you will need them when registering file resources.
+- For **Remote** file resources, your Milvus deployment must be configured with an object store. Most deployments already are — check the `minio:` section of your `milvus.yaml` (or the equivalent Helm chart values). Note the `bucketName` and `rootPath` values; you will need them when registering file resources. New registrations must place the object under the allowed object-key prefix — by default, the storage root plus `file_resource/` (see [Allowed directories and size limits](#allowed-directories-and-size-limits)).
 
 - For **Local** file resources, you must be able to place files on every Milvus pod / container at the same absolute path. How you do that depends on your deployment (bind mount, ConfigMap-backed volume, init container, etc.).
 
@@ -86,9 +120,12 @@ minio:
   rootPath: file
 ```
 
-Uploading a file named `chinese_terms.txt` with `rootPath` as the prefix places the object at `s3://milvus-bucket/file/chinese_terms.txt`.
+Uploading a file named `chinese_terms.txt` under the default `file_resource` subdirectory places the object at `s3://milvus-bucket/file/file_resource/chinese_terms.txt`.
 
-The `path` argument you will pass to `add_file_resource` in Step 2 is the **full object key, including the rootPath prefix** — for the example above, `path="file/chinese_terms.txt"`. A path without the prefix (for example, just `"chinese_terms.txt"`) is rejected with the error `file resource path not exist`.
+The `path` argument you will pass to `add_file_resource` in Step 2 is the **complete object key, including the rootPath prefix and the `file_resource` directory** — for the example above, `path="file/file_resource/chinese_terms.txt"`. Nested subdirectories under the prefix are allowed, for example `file/file_resource/dicts/chinese_terms.txt`. Two failures to expect:
+
+- A key outside the allowed prefix (for example, just `"file/chinese_terms.txt"` or `"chinese_terms.txt"`) is rejected with the error `file resource path is outside the configured directory`.
+- A key under the prefix whose object does not exist is rejected with `file resource path not exist` — upload the file first, then retry.
 
 ### Step 2. Register the file with `add_file_resource`
 
@@ -99,13 +136,13 @@ client = MilvusClient(uri="http://localhost:19530")
 
 client.add_file_resource(
     name="chinese_terms",                # short, unique name you'll reference later
-    path="file/chinese_terms.txt",       # full S3 object key, including the rootPath prefix
+    path="file/file_resource/chinese_terms.txt",  # complete object key: rootPath prefix + file_resource directory
 )
 ```
 
-`add_file_resource` validates synchronously: the call returns only after Milvus has confirmed that the object exists at `path` in the configured object store. If the object is missing, the call raises `MilvusException(code=65535, "file resource path not exist")` — upload the file first, then retry.
+`add_file_resource` validates synchronously: the call returns only after Milvus has confirmed that the object exists at `path` in the configured object store **and** that its size does not exceed the limit (Milvus reads the object at registration time; the default cap is 64 MiB via `common.fileResource.maxFileSize`). If the object is missing, the call raises `MilvusException(code=65535, "file resource path not exist")`; if it is too large, the call fails with a `size ... exceeds common.fileResource.maxFileSize` error — shrink the file or raise the limit before retrying.
 
-The call is idempotent. Calling `add_file_resource` twice with the same `name` and `path` does not create duplicates.
+The call is idempotent for an unchanged registration: calling `add_file_resource` twice with the same `name` and `path` does not create duplicates, and an unchanged registration is not rechecked. Registering the same `name` with a different `path` fails with `file resource <name> already exists` — remove the resource first if you need to point the name at another file.
 
 ### Step 3. Reference the file resource from an analyzer
 
@@ -129,7 +166,7 @@ The parameter names are `resource_name` and `file_name` — not `name` and `file
 resources = client.list_file_resources()
 for r in resources:
     print(r.name, r.path)
-# chinese_terms file/chinese_terms.txt
+# chinese_terms file/file_resource/chinese_terms.txt
 ```
 
 `list_file_resources()` returns a list of `FileResourceInfo` objects, each with `.name` and `.path` attributes. The empty cluster returns `[]`. There is no per-resource `get`; `list_file_resources` is the only read API.
@@ -146,14 +183,18 @@ Before removing a file resource, drop or alter any collections whose analyzer co
 
 ## Use a local file resource
 
-A **local** file resource points directly at a path on the local filesystem of each Milvus component. There is no `add_file_resource` call — Milvus does not track local resources. You place the file at the same absolute path on every relevant pod or container yourself, then reference it by path:
+A **local** file resource points directly at a path on the local filesystem of each Milvus component. There is no `add_file_resource` call — Milvus does not track local resources. You place the file at the same path on every relevant pod or container yourself, then reference it by path:
 
 ```python
 {
     "type": "local",
-    "path": "/var/lib/milvus/dicts/chinese_terms.txt",
+    "path": "/var/lib/milvus/data/analyzer/chinese_terms.txt",
 }
 ```
+
+Local dictionary paths are resolved against the analyzer dictionary directory — `function.analyzer.local_resource_path`, default `<localStorage.path>/analyzer` (i.e. `/var/lib/milvus/data/analyzer`). A **relative** `path` is joined to that directory, and the resolved absolute path is persisted with the schema, so later changes to the base directory do not retarget schemas that already exist. An **absolute** path must fall under that directory; paths outside it are rejected, as are paths containing a symbolic link (`file path is outside the configured directory or contains a symbolic link`). The file itself must be a regular file, and its size is capped by `function.analyzer.max_dict_size` (default 64 MiB) when a new or changed analyzer loads it.
+
+Note the directory distinction: local analyzer dictionaries live under `<localStorage.path>/analyzer`, while the `<localStorage.path>/file_resource` directory described in [Allowed directories and size limits](#allowed-directories-and-size-limits) applies to resources managed through `add_file_resource` on local-disk deployments.
 
 Local file resources are only valid in deployments where you control the filesystems of DataNodes, QueryNodes, and StreamingNodes — typically self-hosted Milvus on bare-metal or on a Kubernetes cluster where you can add a volume mount. The file must exist at exactly the same absolute path on every component; otherwise some nodes fail when loading the analyzer.
 

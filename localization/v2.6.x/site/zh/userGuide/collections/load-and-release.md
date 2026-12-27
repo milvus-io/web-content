@@ -1,9 +1,9 @@
 ---
 id: load-and-release.md
-title: 加载和释放
-summary: 加载集合是在集合中进行相似性搜索和查询的前提。本页主要介绍加载和释放 Collections 的步骤。
+title: 加载与释放
+summary: 加载Collection是进行相似性搜索和在Collection中执行查询的前提条件。本页重点介绍加载和释放Collection的操作步骤。
 ---
-<h1 id="Load--Release" class="common-anchor-header">加载和释放<button data-href="#Load--Release" class="anchor-icon" translate="no">
+<h1 id="Load--Release" class="common-anchor-header">加载与释放<button data-href="#Load--Release" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -18,8 +18,8 @@ summary: 加载集合是在集合中进行相似性搜索和查询的前提。�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>加载集合是在集合中进行相似性搜索和查询的前提。本页主要介绍加载和释放 Collections 的步骤。</p>
-<h2 id="Load-Collection" class="common-anchor-header">加载 Collections<button data-href="#Load-Collection" class="anchor-icon" translate="no">
+    </button></h1><p>加载Collection是进行Collection内相似性搜索和查询的前提条件。本页重点介绍加载和释放Collection的操作流程。</p>
+<h2 id="Load-Collection" class="common-anchor-header">加载 Collection<button data-href="#Load-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -34,10 +34,21 @@ summary: 加载集合是在集合中进行相似性搜索和查询的前提。�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>加载 Collections 时，Milvus 会将索引文件和所有字段的原始数据加载到内存中，以便快速响应搜索和查询。在载入 Collections 后插入的实体会自动编入索引并载入。</p>
-<p>以下代码片段演示了如何加载 Collections。</p>
+    </button></h2><p>当您加载 Collection 时，Milvus 会将索引文件和所有字段的原始数据加载到内存中，以便快速响应搜索和查询。Collection 加载后插入的实体会自动被索引并加载。</p>
+<div class="alert note">
+<blockquote>
+<p>重启后，如果元数据和底层数据保持完整，Milvus Standalone 和 Milvus Cluster 会自动重新加载先前已加载的 Collections。对于这些 Collections，您可以跳过再次调用<code translate="no">load_collection()</code> 。在重启前已释放的 Collections 将保持未加载状态，直到您显式地重新加载它们。</p>
+<p>在Collection重新加载期间，搜索和查询功能可能会暂时不可用。请在恢复搜索和查询之前，使用 `<code translate="no">get_load_state()</code> ` 确认该Collection已处于“<code translate="no">Loaded</code> ”状态。</p>
+</blockquote>
+</div>
+<p>以下代码片段演示了如何加载Collection。</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(
@@ -214,13 +225,18 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus 可以只加载搜索和查询所涉及的字段，从而减少内存使用并提高搜索性能。</p>
+    </button></h2><p>Milvus 仅能加载与搜索和查询相关的字段，从而减少内存占用并提升搜索性能。</p>
 <div class="alert note">
-<p>部分 Collections 加载目前处于测试阶段，不建议在生产中使用。</p>
+<p>部分Collection加载功能目前处于测试阶段，不建议在生产环境中使用。</p>
 </div>
-<p>以下代码片段假定您创建了一个名为<strong>my_collection</strong> 的 Collection，且 Collection 中有两个名为<strong>my_id</strong>和<strong>my_vector 的</strong>字段。</p>
+<p>以下代码片段假设您已创建了一个名为<strong>my_collection 的</strong> Collection，且该 Collection 中包含两个名为<strong>my_id</strong>和<strong>my_vector</strong>的字段。</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python">client.load_collection(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,
 <span class="highlighted-wrapper-line">    load_fields=[<span class="hljs-string">&quot;my_id&quot;</span>, <span class="hljs-string">&quot;my_vector&quot;</span>] <span class="hljs-comment"># Load only the specified fields</span></span>
@@ -291,10 +307,10 @@ fmt.Println(state)
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># REST</span>
 Not support yet
 <button class="copy-code-btn"></button></code></pre>
-<p>如果您选择加载特定字段，值得注意的是，只有<code translate="no">load_fields</code> 中包含的字段才能用作搜索和查询中的过滤器和输出字段。您应始终在<code translate="no">load_fields</code> 中包含主字段和至少一个向量字段的名称。</p>
-<p>您还可以使用<code translate="no">skip_load_dynamic_field</code> 来确定是否加载动态字段。动态字段是一个保留的 JSON 字段，名为<strong>$meta</strong>，以键值对的形式保存所有非 Schema 定义的字段及其值。加载动态字段时，字段中的所有键都会被加载，并可用于过滤和输出。如果动态字段中的所有键都不参与元数据过滤和输出，请将<code translate="no">skip_load_dynamic_field</code> 设置为<code translate="no">True</code> 。</p>
-<p>要在 Collections 加载后加载更多字段，需要先释放 Collections，以避免因索引更改而提示可能的错误。</p>
-<h2 id="Release-Collection" class="common-anchor-header">释放 Collections<button data-href="#Release-Collection" class="anchor-icon" translate="no">
+<p>如果您选择加载特定字段，请注意：只有包含在 `<code translate="no">load_fields</code> ` 中的字段才能在搜索和查询中用作过滤条件和输出字段。您应始终在 `<code translate="no">load_fields</code>` 中包含主字段的名称以及至少一个向量字段。</p>
+<p>您还可以使用<code translate="no">skip_load_dynamic_field</code> 来确定是否加载 Dynamic Field。 Dynamic Field 是一个名为<strong>$meta</strong>的保留 JSON 字段，它以键值对的形式保存所有未在 Schema 中定义的字段及其值。加载 Dynamic Field 时，该字段中的所有键都会被加载，并可用于过滤和输出。如果 Dynamic Field 中的所有键均不参与元数据过滤和输出，请将<code translate="no">skip_load_dynamic_field</code> 设置为<code translate="no">True</code> 。</p>
+<p>若要在Collection加载完成后加载更多字段，需先释放该Collection，以避免因索引变更而引发的潜在错误。</p>
+<h2 id="Release-Collection" class="common-anchor-header">Release Collection<button data-href="#Release-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -309,10 +325,15 @@ Not support yet
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>搜索和查询是内存密集型操作。为节约成本，建议释放当前不使用的 Collection。</p>
-<p>下面的代码片段演示了如何释放一个 Collection。</p>
+    </button></h2><p>搜索和查询是内存密集型操作。为节省资源，建议释放当前未使用的 Collections。</p>
+<p>以下代码片段演示了如何释放Collection。</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># 8. Release the collection</span>
 client.release_collection(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>

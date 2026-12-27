@@ -2,9 +2,9 @@
 id: configure_log.md
 related_key: configure
 group: system_configuration.md
-summary: Scoprite come configurare il log per Milvus.
+summary: Scopri come configurare il log per Milvus.
 ---
-<h1 id="log-related-Configurations" class="common-anchor-header">Configurazioni relative al log<button data-href="#log-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="log-related-Configurations" class="common-anchor-header">Configurazioni relative ai log<button data-href="#log-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,7 +19,7 @@ summary: Scoprite come configurare il log per Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Configura l'output del registro di sistema.</p>
+    </button></h1><p>Configura l'output del log di sistema.</p>
 <h2 id="loglevel" class="common-anchor-header"><code translate="no">log.level</code><button data-href="#loglevel" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -45,8 +45,8 @@ summary: Scoprite come configurare il log per Milvus.
   <tbody>
     <tr>
       <td>
-        <li>Livello di log di Milvus. Opzioni: debug, info, warn, error, panic e fatal. </li>      
-        <li>Si consiglia di usare il livello debug negli ambienti di test e sviluppo e il livello info negli ambienti di produzione.</li>      </td>
+        <li>Livello di log di Milvus. Opzioni: trace, debug, info, warn, error, panic e fatal.</li>      
+        <li>Si consiglia di utilizzare il livello "debug" negli ambienti di test e sviluppo e il livello "info" nell'ambiente di produzione.</li>      </td>
       <td>info</td>
     </tr>
   </tbody>
@@ -76,10 +76,10 @@ summary: Scoprite come configurare il log per Milvus.
   <tbody>
     <tr>
       <td>
-        <li>Percorso principale dei file di log.</li>      
-        <li>Il valore predefinito è vuoto e indica l'uscita dei file di log su standard output (stdout) e standard error (stderr).</li>      
-        <li>Se questo parametro è impostato su un percorso locale valido, Milvus scrive e memorizza i file di log in questo percorso.</li>      
-        <li>Impostare questo parametro come il percorso per il quale si ha il permesso di scrivere.</li>      </td>
+        <li>Percorso radice dei file di log.</li>      
+        <li>Il valore predefinito è vuoto, il che indica che i file di log devono essere inviati all'output standard (stdout) e all'errore standard (stderr).</li>      
+        <li>Se questo parametro è impostato su un percorso locale valido, Milvus scrive e memorizza i file di log in tale percorso.</li>      
+        <li>Impostare questo parametro come il percorso per il quale si dispone dei permessi di scrittura.</li>      </td>
       <td></td>
     </tr>
   </tbody>
@@ -108,7 +108,7 @@ summary: Scoprite come configurare il log per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        La dimensione massima di un file di log, unità: MB.      </td>
+      <td>        Dimensione massima di un file di log, unità: MB.      </td>
       <td>300</td>
     </tr>
   </tbody>
@@ -137,7 +137,7 @@ summary: Scoprite come configurare il log per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Il tempo massimo di conservazione prima che un file di registro venga cancellato automaticamente, unità: giorno. Il valore minimo è 1.  </td>
+      <td>        Il tempo massimo di conservazione prima che un file di log venga automaticamente cancellato, unità: giorno. Il valore minimo è 1.      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -166,7 +166,7 @@ summary: Scoprite come configurare il log per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Numero massimo di file di registro di cui eseguire il backup, unità: giorno. Il valore minimo è 1.  </td>
+      <td>        Numero massimo di file di log di cui eseguire il backup, unità: giorno. Il valore minimo è 1.      </td>
       <td>20</td>
     </tr>
   </tbody>
@@ -195,7 +195,7 @@ summary: Scoprite come configurare il log per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Formato del log Milvus. Opzioni: testo e JSON    </td>
+      <td>        Formato dei log di Milvus. Opzioni: testo e JSON      </td>
       <td>testo</td>
     </tr>
   </tbody>
@@ -224,8 +224,8 @@ summary: Scoprite come configurare il log per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Stdout abilitato o meno    </td>
-      <td>vero</td>
+      <td>        Abilitare o meno lo stdout      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>

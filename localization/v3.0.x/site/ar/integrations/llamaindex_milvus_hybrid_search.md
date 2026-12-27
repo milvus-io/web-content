@@ -3,10 +3,10 @@ id: llamaindex_milvus_hybrid_search.md
 title: RAG باستخدام البحث الهجين مع Milvus وLlamaIndex
 related_key: LlamaIndex
 summary: >-
-  يوضح هذا الدفتر كيفية استخدام Milvus للبحث الهجين في خطوط أنابيب RAG
-  [LlamaIndex] (https://www.llamaindex.ai/). سنبدأ بالبحث الهجين الافتراضي
-  الموصى به (البحث الهجين الدلالي + BM25) ثم نستكشف طرق التضمين المتناثرة
-  البديلة الأخرى وتخصيص أداة إعادة الترتيب الهجين.
+  يوضح هذا الدفتر كيفية استخدام Milvus لإجراء البحث الهجين في مسارات RAG الخاصة
+  بـ [LlamaIndex](https://www.llamaindex.ai/). سنبدأ بالبحث الهجين الافتراضي
+  الموصى به (الدلالي + BM25)، ثم نستكشف طرقًا بديلة أخرى للتضمين المتفرق وتخصيص
+  أداة إعادة الترتيب الهجينة.
 ---
 <p><a href="https://colab.research.google.com/github/milvus-io/bootcamp/blob/master/integration/llamaindex/llamaindex_milvus_hybrid_search.ipynb" target="_parent">
 <img translate="no" src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/>
@@ -29,9 +29,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>يستفيد البحث الهجين من نقاط القوة في كلٍ من الاسترجاع الدلالي ومطابقة الكلمات المفتاحية لتقديم نتائج أكثر دقة وذات صلة بالسياق. من خلال الجمع بين مزايا البحث الدلالي ومطابقة الكلمات الرئيسية، يكون البحث الهجين فعالاً بشكل خاص في مهام استرجاع المعلومات المعقدة.</p>
-<p>يوضح هذا الدفتر كيفية استخدام Milvus للبحث الهجين في خطوط أنابيب <a href="https://www.llamaindex.ai/">LlamaIndex</a> RAG. سنبدأ بالبحث الهجين الافتراضي الموصى به (البحث الهجين الدلالي + BM25) ثم نستكشف طرق التضمين المتناثرة البديلة الأخرى وتخصيص أداة إعادة الترتيب الهجين.</p>
-<h2 id="Prerequisites" class="common-anchor-header">المتطلبات الأساسية<button data-href="#Prerequisites" class="anchor-icon" translate="no">
+    </button></h1><p>يستفيد البحث الهجين من نقاط القوة في كل من الاسترجاع الدلالي ومطابقة الكلمات المفتاحية لتقديم نتائج أكثر دقة وذات صلة بالسياق. ومن خلال الجمع بين مزايا البحث الدلالي ومطابقة الكلمات المفتاحية، يُعد البحث الهجين فعالاً بشكل خاص في مهام استرجاع المعلومات المعقدة.</p>
+<p>يوضح هذا الدفتر كيفية استخدام Milvus للبحث الهجين في مسارات RAG <a href="https://www.llamaindex.ai/">في LlamaIndex</a>. سنبدأ بالبحث الهجين الافتراضي الموصى به (الدلالي + BM25)، ثم نستكشف طرقًا بديلة أخرى للتضمين المتفرق وتخصيص أداة إعادة الترتيب الهجينة.</p>
+<h2 id="Prerequisites" class="common-anchor-header">المتطلبات<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -47,33 +47,33 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p><strong>تثبيت التبعيات</strong></p>
-<p>قبل البدء، تأكد من تثبيت التبعيات التالية:</p>
+<p>قبل البدء، تأكد من تثبيت المكونات التالية:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">pip install llama-index-vector-stores-milvus</span>
 <span class="hljs-meta prompt_">$ </span><span class="language-bash">pip install llama-index-embeddings-openai</span>
 <span class="hljs-meta prompt_">$ </span><span class="language-bash">pip install llama-index-llms-openai</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>إذا كنت تستخدم Google Colab، فقد تحتاج إلى <strong>إعادة تشغيل وقت التشغيل</strong> (انتقل إلى قائمة "وقت التشغيل" في أعلى الواجهة، وحدد "إعادة تشغيل الجلسة" من القائمة المنسدلة).</p>
+<p>إذا كنت تستخدم Google Colab، فقد تحتاج إلى <strong>إعادة تشغيل بيئة التشغيل</strong> (انتقل إلى قائمة «Runtime» في الجزء العلوي من الواجهة، واختر «Restart session» من القائمة المنسدلة).</p>
 </div>
 <p><strong>إعداد الحسابات</strong></p>
-<p>يستخدم هذا البرنامج التعليمي OpenAI لتضمين النص وتوليد الإجابات. تحتاج إلى إعداد <a href="https://platform.openai.com/api-keys">مفتاح OpenAI API</a>.</p>
+<p>يستخدم هذا البرنامج التعليمي OpenAI لتضمين النصوص وتوليد الإجابات. تحتاج إلى إعداد <a href="https://platform.openai.com/api-keys">مفتاح واجهة برمجة تطبيقات OpenAI</a>.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> openai
 
 openai.api_key = <span class="hljs-string">&quot;sk-&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>لاستخدام مخزن ناقلات Milvus، حدد خادم Milvus الخاص بك <code translate="no">URI</code> (واختيارياً مع <code translate="no">TOKEN</code>). لبدء تشغيل خادم Milvus، يمكنك إعداد خادم Milvus باتباع <a href="https://milvus.io/docs/install-overview.md">دليل تثبيت Milvus</a> أو ببساطة تجربة <a href="https://docs.zilliz.com/docs/register-with-zilliz-cloud">Zilliz Cloud</a> مجانًا.</p>
+<p>لاستخدام مخزن المتجهات Milvus، حدد عنوان خادم Milvus الخاص بك <code translate="no">URI</code> (ويمكنك اختيارياً إضافة <code translate="no">TOKEN</code>). لبدء تشغيل خادم Milvus، يمكنك إعداد خادم Milvus باتباع <a href="https://milvus.io/docs/install-overview.md">دليل تثبيت Milvus</a> أو ببساطة تجربة <a href="https://docs.zilliz.com/docs/register-with-zilliz-cloud">Zilliz Cloud</a> مجاناً.</p>
 <blockquote>
-<p>البحث في النص الكامل مدعوم حاليًا في Milvus Standalone وMilvus Distributed وZilliz Cloud، ولكن ليس بعد في Milvus Lite (من المخطط تنفيذه في المستقبل). تواصل مع support@zilliz.com لمزيد من المعلومات.</p>
+<p>يتم دعم البحث عن النص الكامل حاليًا في Milvus Standalone وMilvus Distributed وZilliz Cloud، ولكنه غير متوفر بعد في Milvus Lite (من المقرر تنفيذه مستقبلًا). تواصل مع support@zilliz.com للحصول على مزيد من المعلومات.</p>
 </blockquote>
 <pre><code translate="no" class="language-python">URI = <span class="hljs-string">&quot;http://localhost:19530&quot;</span>
 <span class="hljs-comment"># TOKEN = &quot;&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>تحميل بيانات الأمثلة</strong></p>
-<p>قم بتشغيل الأوامر التالية لتحميل نماذج المستندات في دليل "data/paul_graham":</p>
+<p><strong>تحميل بيانات نموذجية</strong></p>
+<p>قم بتشغيل الأوامر التالية لتنزيل مستندات نموذجية إلى الدليل «data/paul_graham»:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">mkdir</span> -p <span class="hljs-string">&#x27;data/paul_graham/&#x27;</span></span>
-<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham/paul_graham_essay.txt&#x27;</span></span>
+<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham/paul_graham_essay.txt&#x27;</span></span>
 <button class="copy-code-btn"></button></code></pre>
-<p>ثم استخدم <code translate="no">SimpleDirectoryReaderLoad</code> لتحميل مقال "ما عملت عليه" لبول غراهام:</p>
+<p>ثم استخدم <code translate="no">SimpleDirectoryReaderLoad</code> لتحميل مقال «What I Worked On» للكاتب بول جراهام:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_index.core <span class="hljs-keyword">import</span> SimpleDirectoryReader
 
 documents = SimpleDirectoryReader(<span class="hljs-string">&quot;./data/paul_graham/&quot;</span>).load_data()
@@ -90,7 +90,7 @@ write then, and probably still are: short stories. My stories were
 awful. They had hardly any plot, just characters with strong feelings,
 which I ...
 </code></pre>
-<h2 id="Hybrid-Search-with-BM25" class="common-anchor-header">البحث الهجين مع BM25<button data-href="#Hybrid-Search-with-BM25" class="anchor-icon" translate="no">
+<h2 id="Hybrid-Search-with-BM25" class="common-anchor-header">البحث الهجين باستخدام BM25<button data-href="#Hybrid-Search-with-BM25" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -105,11 +105,11 @@ which I ...
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يوضح هذا القسم كيفية إجراء بحث هجين باستخدام BM25. للبدء، سنقوم بتهيئة <code translate="no">MilvusVectorStore</code> وإنشاء فهرس لمثال المستندات. يستخدم التكوين الافتراضي:</p>
+    </button></h2><p>يوضح هذا القسم كيفية إجراء بحث هجين باستخدام BM25. للبدء، سنقوم بتهيئة <code translate="no">MilvusVectorStore</code> وإنشاء فهرس للمستندات النموذجية. يستخدم التكوين الافتراضي:</p>
 <ul>
-<li>التضمينات الكثيفة من نموذج التضمين الافتراضي (OpenAI's <code translate="no">text-embedding-ada-002</code>)</li>
-<li>BM25 للبحث في النص الكامل إذا كان تمكين_sparse صحيحًا</li>
-<li>RRFRFRanker مع k=60 لدمج النتائج إذا تم تمكين البحث المختلط</li>
+<li>التضمينات الكثيفة من نموذج التضمين الافتراضي ( <code translate="no">text-embedding-ada-002</code> من OpenAI)</li>
+<li>BM25 للبحث عن النص الكامل إذا كانت قيمة enable_sparse هي True</li>
+<li>RRFRanker مع k=60 لدمج النتائج في حالة تمكين البحث الهجين</li>
 </ul>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Create an index over the documnts</span>
 <span class="hljs-keyword">from</span> llama_index.vector_stores.milvus <span class="hljs-keyword">import</span> MilvusVectorStore
@@ -130,24 +130,24 @@ index = VectorStoreIndex.from_documents(documents, storage_context=storage_conte
 Sparse embedding function is not provided, using default.
 Default sparse embedding function: BM25BuiltInFunction(input_field_names='text', output_field_names='sparse_embedding').
 </code></pre>
-<p>فيما يلي مزيد من المعلومات حول وسيطات تكوين الحقول الكثيفة والمتناثرة في <code translate="no">MilvusVectorStore</code>:</p>
+<p>فيما يلي مزيد من المعلومات حول الوسيطات الخاصة بتكوين الحقول الكثيفة والمتفرقة في <code translate="no">MilvusVectorStore</code>:</p>
 <p><strong>الحقل الكثيف</strong></p>
 <ul>
-<li><code translate="no">enable_dense (bool)</code>: علامة منطقية لتمكين أو تعطيل التضمين الكثيف. الإعداد الافتراضي إلى صواب.</li>
+<li><code translate="no">enable_dense (bool)</code>: علامة منطقية لتمكين أو تعطيل التضمين الكثيف. القيمة الافتراضية هي True.</li>
 <li><code translate="no">dim (int, optional)</code>: بُعد متجهات التضمين للمجموعة.</li>
-<li><code translate="no">embedding_field (str, optional)</code>: :: اسم حقل التضمين الكثيف للمجموعة، افتراضيًا إلى DEFAULT_EMBEDDING_KEY.</li>
-<li><code translate="no">index_config (dict, optional)</code>: التكوين المستخدم لبناء فهرس التضمين الكثيف. الإعداد الافتراضي إلى لا شيء.</li>
-<li><code translate="no">search_config (dict, optional)</code>: التكوين المستخدم للبحث في فهرس ميلفوس الكثيف. لاحظ أن هذا يجب أن يكون متوافقًا مع نوع الفهرس المحدد بواسطة <code translate="no">index_config</code>. الإعداد الافتراضي إلى لا شيء.</li>
-<li><code translate="no">similarity_metric (str, optional)</code>: مقياس التشابه المستخدم للتضمين الكثيف، يدعم حاليًا IP وCOSINE و L2.</li>
+<li><code translate="no">embedding_field (str, optional)</code>: اسم حقل التضمين الكثيف للمجموعة، والقيمة الافتراضية هي DEFAULT_EMBEDDING_KEY.</li>
+<li><code translate="no">index_config (dict, optional)</code>: التكوين المستخدم لإنشاء فهرس التضمين الكثيف. القيمة الافتراضية هي None.</li>
+<li><code translate="no">search_config (dict, optional)</code>: التكوين المستخدم للبحث في فهرس Milvus الكثيف. لاحظ أن هذا يجب أن يكون متوافقًا مع نوع الفهرس المحدد بواسطة <code translate="no">index_config</code>. القيمة الافتراضية هي None.</li>
+<li><code translate="no">similarity_metric (str, optional)</code>: مقياس التشابه الذي سيتم استخدامه للتضمين الكثيف، ويدعم حاليًا IP و COSINE و L2.</li>
 </ul>
-<p><strong>حقل متناثر</strong></p>
+<p><strong>الحقل المتفرق</strong></p>
 <ul>
-<li><code translate="no">enable_sparse (bool)</code>: علامة منطقية لتمكين أو تعطيل التضمين المتناثر. الإعداد الافتراضي إلى خطأ.</li>
-<li><code translate="no">sparse_embedding_field (str)</code>: اسم حقل التضمين المتناثر، افتراضيًا إلى DEFAULT_SPARSE_EMBEDDING_KEY.</li>
-<li><code translate="no">sparse_embedding_function (Union[BaseSparseEmbeddingFunction, BaseMilvusBuiltInFunction], optional)</code>: إذا كان enable_sparse صحيحًا، فيجب توفير هذا الكائن لتحويل النص إلى تضمين متناثر. إذا كان لا يوجد، فسيتم استخدام دالة التضمين المتناثر الافتراضية (BM25BuiltInFunction)، أو استخدام BGEM3SparseEmbedding في حالة عدم وجود دالة (BGEM3SparseEmbedding) نظرًا لوجود مجموعة موجودة بدون دوال مدمجة.</li>
-<li><code translate="no">sparse_index_config (dict, optional)</code>: التكوين المستخدم لبناء فهرس التضمين المتناثر. الإعداد الافتراضي إلى لا شيء.</li>
+<li><code translate="no">enable_sparse (bool)</code>: علامة منطقية لتمكين أو تعطيل التضمين المتفرق. القيمة الافتراضية هي False.</li>
+<li><code translate="no">sparse_embedding_field (str)</code>: اسم حقل التضمين المتفرق، والقيمة الافتراضية هي DEFAULT_SPARSE_EMBEDDING_KEY.</li>
+<li><code translate="no">sparse_embedding_function (Union[BaseSparseEmbeddingFunction, BaseMilvusBuiltInFunction], optional)</code>: إذا كانت قيمة enable_sparse هي True، فيجب توفير هذا الكائن لتحويل النص إلى تضمين متفرق. إذا كانت القيمة None، فسيتم استخدام دالة التضمين المتفرق الافتراضية (BM25BuiltInFunction)، أو استخدام BGEM3SparseEmbedding في حالة وجود مجموعة حالية بدون دوال مدمجة.</li>
+<li><code translate="no">sparse_index_config (dict, optional)</code>: التكوين المستخدم لإنشاء فهرس التضمين المتفرق. القيمة الافتراضية هي None.</li>
 </ul>
-<p>لتمكين البحث الهجين أثناء مرحلة الاستعلام، اضبط <code translate="no">vector_store_query_mode</code> على "هجين". سيؤدي ذلك إلى دمج نتائج البحث وإعادة ترتيبها من كل من البحث الدلالي والبحث بالنص الكامل. دعنا نختبر باستخدام نموذج استعلام: "ما الذي تعلمه المؤلف في Viaweb؟</p>
+<p>لتمكين البحث الهجين خلال مرحلة الاستعلام، اضبط <code translate="no">vector_store_query_mode</code> على "hybrid". سيؤدي ذلك إلى دمج نتائج البحث من كل من البحث الدلالي والبحث النصي الكامل وإعادة ترتيبها. دعونا نجرب ذلك باستخدام استعلام نموذجي: "ماذا تعلم المؤلف في Viaweb؟":</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> textwrap
 
 query_engine = index.as_query_engine(
@@ -174,9 +174,9 @@ rate as the ultimate test of a startup at Viaweb.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>تلعب المحللات دورًا حيويًا في البحث في النص الكامل من خلال تقسيم الجمل إلى رموز وإجراء معالجة معجمية، مثل الجذعية وإزالة كلمات التوقف. وهي عادةً ما تكون خاصة باللغة. لمزيد من التفاصيل، راجع <a href="https://milvus.io/docs/analyzer-overview.md#Analyzer-Overview">دليل محلل ميلفوس</a>.</p>
-<p>يدعم ميلفوس نوعين من المحللات: <strong>المحللات المدمجة</strong> <strong>والمحللات المخصصة</strong>. بشكل افتراضي، إذا تم تعيين <code translate="no">enable_sparse</code> إلى صواب، فإن <code translate="no">MilvusVectorStore</code> يستخدم <code translate="no">BM25BuiltInFunction</code> مع التكوينات الافتراضية، ويستخدم المحلل المدمج القياسي الذي يقوم بترميز النص بناءً على علامات الترقيم.</p>
-<p>لاستخدام محلل مختلف أو تخصيص المحلل الموجود، يمكنك توفير قيم للوسيطة <code translate="no">analyzer_params</code> عند إنشاء <code translate="no">BM25BuiltInFunction</code>. ثم قم بتعيين هذه الدالة على أنها <code translate="no">sparse_embedding_function</code> في <code translate="no">MilvusVectorStore</code>.</p>
+    </button></h3><p>تلعب أدوات التحليل دورًا حيويًا في البحث عن النص الكامل من خلال تقسيم الجمل إلى رموز وإجراء المعالجة المعجمية، مثل استخلاص الجذور وإزالة الكلمات الممنوعة. وعادةً ما تكون هذه الأدوات خاصة بلغة معينة. لمزيد من التفاصيل، راجع <a href="https://milvus.io/docs/analyzer-overview.md#Analyzer-Overview">دليل محلل Milvus</a>.</p>
+<p>يدعم Milvus نوعين من المحللات: <strong>المحللات المدمجة</strong> <strong>والمحللات المخصصة</strong>. بشكل افتراضي، إذا تم تعيين <code translate="no">enable_sparse</code> على True، فإن <code translate="no">MilvusVectorStore</code> يستخدم <code translate="no">BM25BuiltInFunction</code> مع التكوينات الافتراضية، مستخدمًا المحلل المدمج القياسي الذي يقسم النص إلى وحدات بناءً على علامات الترقيم.</p>
+<p>لاستخدام محلل مختلف أو تخصيص المحلل الحالي، يمكنك توفير قيم لحجة <code translate="no">analyzer_params</code> عند إنشاء <code translate="no">BM25BuiltInFunction</code>. بعد ذلك، قم بتعيين هذه الدالة كـ <code translate="no">sparse_embedding_function</code> في <code translate="no">MilvusVectorStore</code>.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_index.vector_stores.milvus.utils <span class="hljs-keyword">import</span> BM25BuiltInFunction
 
 bm25_function = BM25BuiltInFunction(
@@ -202,7 +202,7 @@ vector_store = MilvusVectorStore(
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no">2025-04-17 03:38:48,085 [DEBUG][_create_connection]: Created new connection using: 61afd81600cb46ee89f887f16bcbfe55 (async_milvus_client.py:547)
 </code></pre>
-<h2 id="Hybrid-Search-with-Other-Sparse-Embedding" class="common-anchor-header">البحث الهجين مع التضمين المتناثر الآخر<button data-href="#Hybrid-Search-with-Other-Sparse-Embedding" class="anchor-icon" translate="no">
+<h2 id="Hybrid-Search-with-Other-Sparse-Embedding" class="common-anchor-header">البحث الهجين باستخدام طرق تضمين متفرقة أخرى<button data-href="#Hybrid-Search-with-Other-Sparse-Embedding" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -217,11 +217,11 @@ vector_store = MilvusVectorStore(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>إلى جانب الجمع بين البحث الدلالي مع BM25، يدعم ميلفوس أيضًا البحث الهجين باستخدام دالة تضمين متفرقة مثل <a href="https://arxiv.org/abs/2402.03216">BGE-M3</a>. يستخدم المثال التالي المثال المدمج <code translate="no">BGEM3SparseEmbeddingFunction</code> لإنشاء تضمينات متفرقة.</p>
-<p>أولاً، نحتاج إلى تثبيت الحزمة <code translate="no">FlagEmbedding</code>:</p>
+    </button></h2><p>بالإضافة إلى دمج البحث الدلالي مع BM25، يدعم Milvus أيضًا البحث الهجين باستخدام دالة التضمين المتفرق مثل <a href="https://arxiv.org/abs/2402.03216">BGE-M3</a>. يستخدم المثال التالي دالة <code translate="no">BGEM3SparseEmbeddingFunction</code> المدمجة لتوليد التضمينات المتفرقة.</p>
+<p>أولاً، نحتاج إلى تثبيت حزمة <code translate="no">FlagEmbedding</code>:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">pip install -q FlagEmbedding</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>ثم دعونا ننشئ مخزن المتجهات والفهرس باستخدام نموذج OpenAI الافتراضي لتضمين دنسن و BGE-M3 المدمج للتضمين المتناثر:</p>
+<p>ثم لنقم بإنشاء مخزن المتجهات والفهرس باستخدام نموذج OpenAI الافتراضي للتضمين الكثيف و BGE-M3 المدمج للتضمين المتفرق:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_index.vector_stores.milvus.utils <span class="hljs-keyword">import</span> BGEM3SparseEmbeddingFunction
 
 vector_store = MilvusVectorStore(
@@ -240,7 +240,7 @@ index = VectorStoreIndex.from_documents(documents, storage_context=storage_conte
 2025-04-17 03:39:02,074 [DEBUG][_create_connection]: Created new connection using: ff4886e2f8da44e08304b748d9ac9b51 (async_milvus_client.py:547)
 Chunks: 100%|██████████| 1/1 [00:00&lt;00:00,  1.07it/s]
 </code></pre>
-<p>الآن دعونا نجري استعلام بحث هجين مع نموذج سؤال:</p>
+<p>الآن دعونا نجري استعلام بحث هجين باستخدام سؤال نموذجي:</p>
 <pre><code translate="no" class="language-python">query_engine = index.as_query_engine(
     vector_store_query_mode=<span class="hljs-string">&quot;hybrid&quot;</span>, similarity_top_k=<span class="hljs-number">5</span>
 )
@@ -254,7 +254,7 @@ The author learned about retail, the importance of user feedback, the value of g
 startup, the significance of pricing strategy, the benefits of working on things that weren't
 prestigious, and the challenges and rewards of running a startup.
 </code></pre>
-<h3 id="Customize-Sparse-Embedding-Function" class="common-anchor-header">تخصيص وظيفة التضمين المتناثر<button data-href="#Customize-Sparse-Embedding-Function" class="anchor-icon" translate="no">
+<h3 id="Customize-Sparse-Embedding-Function" class="common-anchor-header">تخصيص وظيفة التضمين المتفرق<button data-href="#Customize-Sparse-Embedding-Function" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -269,12 +269,12 @@ prestigious, and the challenges and rewards of running a startup.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>يمكنك أيضًا تخصيص دالة التضمين المتناثر طالما أنها ترث من <code translate="no">BaseSparseEmbeddingFunction</code> ، بما في ذلك الطرق التالية:</p>
+    </button></h3><p>يمكنك أيضًا تخصيص دالة التضمين المتفرق طالما أنها ترث من <code translate="no">BaseSparseEmbeddingFunction</code> ، بما في ذلك الطرق التالية:</p>
 <ul>
-<li><code translate="no">encode_queries</code>: تقوم هذه الطريقة بتحويل النصوص إلى قائمة تضمينات متناثرة للاستعلامات.</li>
+<li><code translate="no">encode_queries</code>: تقوم هذه الطريقة بتحويل النصوص إلى قائمة من التضمينات المتفرقة للاستعلامات.</li>
 <li><code translate="no">encode_documents</code>: تقوم هذه الطريقة بتحويل النص إلى قائمة من التضمينات المتفرقة للمستندات.</li>
 </ul>
-<p>يجب أن يتبع ناتج كل طريقة تنسيق التضمين المتناثر، وهو عبارة عن قائمة من القواميس. يجب أن يحتوي كل قاموس على مفتاح (عدد صحيح) يمثل البُعد، وقيمة مقابلة (قيمة عائمة) تمثل مقدار التضمين في هذا البُعد (على سبيل المثال، {1: 0.5، 2: 0.3}).</p>
+<p>يجب أن تتبع مخرجات كل طريقة تنسيق التضمين المتفرق، وهو عبارة عن قائمة من القواميس. يجب أن يحتوي كل قاموس على مفتاح (عدد صحيح) يمثل البعد، وقيمة مقابلة (عدد عائم) تمثل مقدار التضمين في ذلك البعد (على سبيل المثال، {1: 0.5, 2: 0.3}).</p>
 <p>على سبيل المثال، إليك تطبيق دالة تضمين متفرقة مخصصة باستخدام BGE-M3:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> FlagEmbedding <span class="hljs-keyword">import</span> BGEM3FlagModel
 <span class="hljs-keyword">from</span> typing <span class="hljs-keyword">import</span> <span class="hljs-type">List</span>
@@ -309,7 +309,7 @@ prestigious, and the challenges and rewards of running a startup.
             result[<span class="hljs-built_in">int</span>(k)] = raw_output[k]
         <span class="hljs-keyword">return</span> result
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Customize-hybrid-reranker" class="common-anchor-header">تخصيص معيد ترتيب هجين<button data-href="#Customize-hybrid-reranker" class="anchor-icon" translate="no">
+<h2 id="Customize-hybrid-reranker" class="common-anchor-header">تخصيص أداة إعادة الترتيب الهجينة<button data-href="#Customize-hybrid-reranker" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -324,17 +324,22 @@ prestigious, and the challenges and rewards of running a startup.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يدعم ميلفوس نوعين من <a href="https://milvus.io/docs/weighted-ranker.md">استراتيجيات إعادة الترتيب</a>: اندماج الرتب المتبادلة (RRF) والتسجيل الموزون. المصنف الافتراضي في البحث الهجين <code translate="no">MilvusVectorStore</code> هو RRF مع k=60. لتخصيص أداة التصنيف الهجين، قم بتعديل المعلمات التالية:</p>
+    </button></h2><p>يدعم Milvus نوعين من <a href="https://milvus.io/docs/weighted-ranker.md">استراتيجيات إعادة الترتيب</a>: دمج الترتيب التبادلي (RRF) والتقييم المرجح. أداة الترتيب الافتراضية في البحث الهجين <code translate="no">MilvusVectorStore</code> هي RRF مع k=60. لتخصيص أداة الترتيب الهجينة، قم بتعديل المعلمات التالية:</p>
 <ul>
-<li><code translate="no">hybrid_ranker (str)</code>: تحديد نوع مصنف التصنيف المستخدم في استعلامات البحث المختلط. يدعم حاليًا فقط ["RRFRanker"، "RRFRanker"، "WeightedRanker"]. الافتراضي إلى "RRFRFRanker".</li>
-<li><code translate="no">hybrid_ranker_params (dict, optional)</code>: معلمات التكوين لمصنّف البحث الهجين. تعتمد بنية هذا القاموس على مصنف التصنيف المحدد المستخدم:<ul>
-<li>بالنسبة إلى "RRFRFRanker"، يجب أن يتضمن:<ul>
-<li>"k" (int): معلمة تُستخدم في دمج الرتب المتبادل (RRF). تُستخدم هذه القيمة لحساب درجات الترتيب كجزء من خوارزمية RRF، والتي تجمع بين استراتيجيات ترتيب متعددة في درجة واحدة لتحسين ملاءمة البحث. القيمة الافتراضية هي 60 إذا لم يتم تحديدها.</li>
+<li><code translate="no">hybrid_ranker (str)</code>: يحدد نوع أداة إعادة الترتيب المستخدمة في استعلامات البحث الهجين. لا يدعم حاليًا سوى ["RRFRanker"، “WeightedRanker”]. القيمة الافتراضية هي "RRFRanker".</li>
+<li><code translate="no">hybrid_ranker_params (dict, optional)</code>: معلمات تكوين أداة الترتيب الهجينة. تعتمد بنية هذا القاموس على أداة الترتيب المحددة المستخدمة:
+<ul>
+<li>بالنسبة لـ "RRFRanker"، يجب أن يتضمن:
+<ul>
+<li>“k” (عدد صحيح): معلمة تُستخدم في دمج الترتيب التبادلي (RRF). تُستخدم هذه القيمة لحساب درجات الترتيب كجزء من خوارزمية RRF، التي تجمع بين استراتيجيات ترتيب متعددة في درجة واحدة لتحسين ملاءمة البحث. القيمة الافتراضية هي 60 إذا لم يتم تحديدها.</li>
 </ul></li>
-<li>بالنسبة لـ "WeightedRanker"، فإنه يتوقع<ul>
-<li>"الأوزان" (قائمة عائمة): قائمة بأوزان اثنين بالضبط:<ol>
-<li>الوزن لمكون التضمين الكثيف.</li>
-<li>الوزن لمكون التضمين المتناثر. تُستخدم هذه الأوزان لموازنة أهمية المكونات الكثيفة والمتناثرة للتضمينات في عملية الاسترجاع الهجين. الأوزان الافتراضية هي [1.0، 1.0] إذا لم يتم تحديدها.</li>
+<li>بالنسبة لـ "WeightedRanker"، يتوقع ما يلي:
+<ul>
+<li>“weights” (قائمة من الأرقام العائمة): قائمة تتكون من وزنين بالضبط:
+<ol>
+<li>الوزن الخاص بمكون التضمين الكثيف.</li>
+<li>الوزن الخاص بمكون التضمين المتفرق.
+تُستخدم هذه الأوزان لموازنة أهمية مكونات التضمين الكثيفة والمتفرقة في عملية الاسترجاع الهجينة. الأوزان الافتراضية هي [1.0, 1.0] إذا لم يتم تحديدها.</li>
 </ol></li>
 </ul></li>
 </ul></li>

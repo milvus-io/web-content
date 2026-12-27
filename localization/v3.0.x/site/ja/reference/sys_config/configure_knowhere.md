@@ -2,9 +2,9 @@
 id: configure_knowhere.md
 related_key: configure
 group: system_configuration.md
-summary: Milvus用のknowhereの設定方法について説明します。
+summary: Milvus用にKnowhereを設定する方法について学びましょう。
 ---
-<h1 id="knowhere-related-Configurations" class="common-anchor-header">knowhere 関連設定<button data-href="#knowhere-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="knowhere-related-Configurations" class="common-anchor-header">knowhere に関連する設定<button data-href="#knowhere-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,7 +19,7 @@ summary: Milvus用のknowhereの設定方法について説明します。
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>knowhere ベクター検索エンジンに関連するすべての設定</p>
+    </button></h1><p>knowhereベクトル検索エンジンに関連するあらゆる設定</p>
 <h2 id="knowhereenable" class="common-anchor-header"><code translate="no">knowhere.enable</code><button data-href="#knowhereenable" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -44,8 +44,124 @@ summary: Milvus用のknowhereの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        この設定を有効にすると、以下に定義するインデックス・パラメータが自動的にインデックス・パラメータとして入力されます。      </td>
+      <td>        この設定を有効にすると、以下に定義されたインデックスパラメータが、ユーザーによる入力なしに自動的にインデックスパラメータとして設定されます。      </td>
       <td>true</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="knowhereAISAQbuildmaxdegree" class="common-anchor-header"><code translate="no">knowhere.AISAQ.build.max_degree</code><button data-href="#knowhereAISAQbuildmaxdegree" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="knowhere.AISAQ.build.max_degree">
+  <thead>
+    <tr>
+      <th class="width80">説明</th>
+      <th class="width20">デフォルト値</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Vamana グラフの最大次数      </td>
+      <td>56</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="knowhereAISAQbuildpqcodebudgetgbratio" class="common-anchor-header"><code translate="no">knowhere.AISAQ.build.pq_code_budget_gb_ratio</code><button data-href="#knowhereAISAQbuildpqcodebudgetgbratio" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="knowhere.AISAQ.build.pq_code_budget_gb_ratio">
+  <thead>
+    <tr>
+      <th class="width80">説明</th>
+      <th class="width20">デフォルト値</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        PQコードのサイズ制限（生データと比較して）      </td>
+      <td>0.125</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="knowhereAISAQbuildsearchlistsize" class="common-anchor-header"><code translate="no">knowhere.AISAQ.build.search_list_size</code><button data-href="#knowhereAISAQbuildsearchlistsize" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="knowhere.AISAQ.build.search_list_size">
+  <thead>
+    <tr>
+      <th class="width80">説明</th>
+      <th class="width20">デフォルト値</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        グラフ構築時の候補リストのサイズ      </td>
+      <td>100</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="knowhereAISAQsearchbeamwidthratio" class="common-anchor-header"><code translate="no">knowhere.AISAQ.search.beam_width_ratio</code><button data-href="#knowhereAISAQsearchbeamwidthratio" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="knowhere.AISAQ.search.beam_width_ratio">
+  <thead>
+    <tr>
+      <th class="width80">説明</th>
+      <th class="width20">デフォルト値</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        検索の反復ごとの最大IOリクエスト数とCPU数の比率      </td>
+      <td>4</td>
     </tr>
   </tbody>
 </table>
@@ -102,7 +218,7 @@ summary: Milvus用のknowhereの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        PQコードのサイズ制限（生データとの比較）      </td>
+      <td>        PQコードのサイズ制限（生データと比較して）      </td>
       <td>0.125</td>
     </tr>
   </tbody>
@@ -131,7 +247,7 @@ summary: Milvus用のknowhereの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        キャッシュされたノード数と生データの比率      </td>
+      <td>        生データに対するキャッシュされたノード数の比率      </td>
       <td>0.1</td>
     </tr>
   </tbody>
@@ -189,7 +305,7 @@ summary: Milvus用のknowhereの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        検索反復あたりの最大IOリクエスト数とCPU数の比率      </td>
+      <td>        検索の反復ごとの最大IOリクエスト数とCPU数の比率      </td>
       <td>4</td>
     </tr>
   </tbody>

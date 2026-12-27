@@ -135,17 +135,17 @@ summary: 使用 MinHash LSH 索引来加快大型文本数据集上的近似重�
 <p><span class="img-wrapper">
   
    <img translate="no" src="/docs/v3.0.x/assets/lsh-workflow-1.png" alt="Lsh Workflow 1" class="doc-image" id="lsh-workflow-1" /> 
-   <span>LSH 工作流 1</span>
+   <span>LSH 工作流程 1</span>
   
  </span></p>
-<p>首先，LSH 将 128 维签名划分为 32 个频带，每个频带包含 4 个连续值：</p>
+<p>首先，LSH 将 128 维签名划分为 32 个频带，每个频带包含 4 个连续的值：</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="/docs/v3.0.x/assets/lsh-workflow-2.png" alt="Lsh Workflow 2" class="doc-image" id="lsh-workflow-2" /> 
    <span>LSH 工作流 2</span>
   
  </span></p>
-<p>然后，使用哈希函数将每个频带哈希到不同的桶中。共享同一桶的文档对被选为相似性候选项。在下例中，文档 A 和文档 B 因其哈希结果在<strong>频带 0</strong> 中发生碰撞，故被选为相似性候选项：</p>
+<p>然后，使用哈希函数将每个频带哈希到不同的桶中。共享同一桶的文档对被选为相似性候选。在下面的示例中，文档 A 和文档 B 被选为相似性候选，因为它们在<strong>频带 0</strong> 中的哈希结果发生了碰撞：</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="/docs/v3.0.x/assets/lsh-workflow-3.png" alt="Lsh Workflow 3" class="doc-image" id="lsh-workflow-3" /> 
@@ -170,7 +170,7 @@ summary: 使用 MinHash LSH 索引来加快大型文本数据集上的近似重�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>MinHash 签名使用固定长度的二进制向量来近似表示集合之间的 Jaccard 相似度。然而，由于这些签名无法保留原始集合，因此无法直接应用<code translate="no">JACCARD</code> 、<code translate="no">L2</code> 或<code translate="no">COSINE</code> 等标准度量来比较它们。</p>
+    </button></h3><p>MinHash 签名使用固定长度的二进制向量来近似表示集合之间的 Jaccard 相似度。然而，由于这些签名无法保留原始集合，因此无法直接应用<code translate="no">JACCARD</code> 、<code translate="no">L2</code> 或<code translate="no">COSINE</code> 等标准度量指标来比较它们。</p>
 <p>为解决这一问题，Milvus 引入了一种名为<code translate="no">MHJACCARD</code> 的专用度量类型，该类型专为比较 MinHash 签名而设计。</p>
 <p>在 Milvus 中使用 MinHash 时：</p>
 <ul>
@@ -225,7 +225,7 @@ summary: 使用 MinHash LSH 索引来加快大型文本数据集上的近似重�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在 Milvus 中使用 MinHash LSH 之前，必须先生成<strong>MinHash 签名</strong>。这些紧凑的二进制签名可近似表示集合之间的雅卡德相似度，是 Milvus 中基于<code translate="no">MHJACCARD</code> 的搜索所必需的。</p>
+    </button></h2><p>在 Milvus 中使用 MinHash LSH 之前，必须先生成<strong>MinHash 签名</strong>。这些紧凑的二进制签名可近似表示集合之间的雅卡德相似度，且是 Milvus 中基于<code translate="no">MHJACCARD</code> 的搜索所必需的。</p>
 <div class="alert note">
 <p>您可以通过以下两种方式为<code translate="no">MINHASH_LSH</code> 索引准备MinHash签名：</p>
 <ul>
@@ -288,7 +288,7 @@ summary: 使用 MinHash LSH 索引来加快大型文本数据集上的近似重�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>我们将生成 256 维的 MinHash 签名，每个哈希值以 64 位整数表示。这符合<code translate="no">MINHASH_LSH</code> 预期的向量格式。</p>
+    </button></h3><p>我们将生成 256 维的 MinHash 签名，每个哈希值以 64 位整数表示。这符合<code translate="no">MINHASH_LSH</code> 所期望的向量格式。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> datasketch <span class="hljs-keyword">import</span> MinHash
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -457,7 +457,7 @@ MilvusClientV2 client = <span class="hljs-keyword">new</span>(<span class="hljs-
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
 <span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Define-collection-schema" class="common-anchor-header">定义Collection Schema<button data-href="#Define-collection-schema" class="anchor-icon" translate="no">
+<h3 id="Define-collection-schema" class="common-anchor-header">定义Collection模式<button data-href="#Define-collection-schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1410,16 +1410,28 @@ curl --request POST \
      <td><p>对于大型数据集（&gt;100万个集合），使用<code translate="no">false</code> 以减少内存占用。对于需要最大搜索速度的小型数据集，使用<code translate="no">true</code> 。</p></td>
    </tr>
    <tr>
+     <td><p><code translate="no">mh_lsh_shared_bloom_filter</code></p></td>
+     <td><p>所有 LSH 频段是否共享一个布鲁姆过滤器（<code translate="no">true</code> ），而不是每个频段使用一个布鲁姆过滤器（<code translate="no">false</code> ）。共享一个过滤器可按频段数量的比例减少布鲁姆过滤器占用的内存。在加载索引时生效。</p></td>
+     <td><p>true, false<p><strong>默认值</strong>：<code translate="no">false</code></p></td>
+     <td><p>对于包含多个波段的大型数据集，请设置为<code translate="no">true</code> 以减少布隆过滤器占用的内存。对于小型数据集，请保留默认值<code translate="no">false</code> 以降低查找开销。</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">mh_lsh_aligned_block_size</code></p></td>
+     <td><p>用于在写入索引文件时组织LSH波段数据的块大小（以字节为单位）。决定索引在磁盘上的数据格式。</p></td>
+     <td><p>[4096,<em>int_max</em>]<p><strong>默认值</strong>：<code translate="no">4096</code></p></td>
+     <td><p>保留默认值<code translate="no">4096</code> ，该设置将索引文件对齐到 4 KB 的存储页大小。较大的值可能会减少部分页读取，但会导致索引文件变大。</p></td>
+   </tr>
+   <tr>
      <td><p><code translate="no">with_raw_data</code></p></td>
-     <td><p>是否将原始 MinHash 签名与 LSH 码一起存储，以便进行细化。</p></td>
-     <td><p>true、false</p></td>
-     <td><p>当需要高精度且存储成本可接受时，请使用<code translate="no">true</code> 。使用<code translate="no">false</code> 可在略微降低精度的同时，最大限度地减少存储开销。</p></td>
+     <td><p>是否在LSH码旁存储原始MinHash签名以供细化。</p></td>
+     <td><p>true, false</p></td>
+     <td><p>当需要高精度且存储成本可接受时，使用<code translate="no">true</code> 。使用<code translate="no">false</code> 可在略微降低精度的同时，最大限度地减少存储开销。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_bloom_false_positive_prob</code></p></td>
      <td><p>用于 LSH 桶优化的布隆过滤器的误报概率。</p></td>
-     <td><p>[0.001, 0.1]</p></td>
-     <td><p>若需在内存占用与精度之间取得平衡，请使用<code translate="no">0.01</code> 。较低的值（<code translate="no">0.001</code> ）可降低误报率，但会增加内存占用。较高的值（<code translate="no">0.05</code> ）可节省内存，但可能会降低精度。</p></td>
+     <td><p>[0.0, 1.0]<p><strong>默认值</strong>：<code translate="no">0.01</code></p></td>
+     <td><p>使用<code translate="no">0.01</code> 可在内存占用和精度之间取得平衡。较低的值（<code translate="no">0.001</code> ）可减少误报，但会增加内存占用。较高的值（<code translate="no">0.05</code> ）可节省内存，但可能会降低精度。</p></td>
    </tr>
 </table>
 <h3 id="Index-specific-search-params" class="common-anchor-header">索引特定搜索参数<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
@@ -1449,18 +1461,18 @@ curl --request POST \
      <td><p><code translate="no">mh_search_with_jaccard</code></p></td>
      <td><p>是否对候选结果执行精确的雅卡德相似度计算以进行结果细化。</p></td>
      <td><p>true、false</p></td>
-     <td><p>对于需要高精度的应用（例如去重），请使用<code translate="no">true</code> 。如果可以接受轻微的精度损失，请使用<code translate="no">false</code> 以获得更快的近似搜索。</p></td>
+     <td><p>对于需要高精度的应用（例如去重），请使用<code translate="no">true</code> 。当可以接受轻微的精度损失时，请使用<code translate="no">false</code> 以获得更快的近似搜索。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">refine_k</code></p></td>
      <td><p>在进行雅卡德精化之前要检索的候选结果数量。仅当<code translate="no">mh_search_with_jaccard</code> 为<code translate="no">true</code> 时才有效。</p></td>
-     <td><p>[<em>top_k</em>,<em>top_k &amp;ast; 10</em>]</p></td>
-     <td><p>建议设置为目标<em>top_k</em>值的 2-5 倍，以实现召回率与性能之间的良好平衡。数值越高，召回率越高，但计算成本也会增加。</p></td>
+     <td><p>[1,<em>int_max</em>]<p><strong>默认值</strong>：<code translate="no">1</code></p></td>
+     <td><p>建议设置为目标<em>top_k</em>值的 2-5 倍，以实现召回率与性能的良好平衡。数值越高，召回率越高，但计算开销也会增加。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_batch_search</code></p></td>
      <td><p>是否启用批量优化以支持多个同时查询。</p></td>
      <td><p>true, false</p></td>
-     <td><p>在同时执行多个查询时使用<code translate="no">true</code> 以获得更好的吞吐量。在单查询场景下使用<code translate="no">false</code> 以减少内存开销。</p></td>
+     <td><p>在同时执行多个查询时，使用<code translate="no">true</code> 以获得更高的吞吐量。在单查询场景下，使用<code translate="no">false</code> 以减少内存开销。</p></td>
    </tr>
 </table>

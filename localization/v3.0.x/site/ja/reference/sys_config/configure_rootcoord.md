@@ -2,9 +2,9 @@
 id: configure_rootcoord.md
 related_key: configure
 group: system_configuration.md
-summary: MilvusのrootCoordの設定方法について説明します。
+summary: Milvus用のrootCoordの設定方法について学びましょう。
 ---
-<h1 id="rootCoord-related-Configurations" class="common-anchor-header">rootCoord 関連コンフィギュレーション<button data-href="#rootCoord-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="rootCoord-related-Configurations" class="common-anchor-header">rootCoord に関連する設定<button data-href="#rootCoord-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,7 +19,7 @@ summary: MilvusのrootCoordの設定方法について説明します。
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>データ定義言語(DDL)およびデータ制御言語(DCL)リクエストの処理に使用されるrootCoordの関連コンフィギュレーション。</p>
+    </button></h1><p>データ定義言語（DDL）およびデータ制御言語（DCL）のリクエストを処理するために使用される、rootCoordに関連する設定</p>
 <h2 id="rootCoorddmlChannelNum" class="common-anchor-header"><code translate="no">rootCoord.dmlChannelNum</code><button data-href="#rootCoorddmlChannelNum" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -44,7 +44,7 @@ summary: MilvusのrootCoordの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        ルート・コードの起動時に作成する DML-Channels の数。      </td>
+      <td>        root coord の起動時に作成する DML チャネルの数。      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -74,9 +74,9 @@ summary: MilvusのrootCoordの設定方法について説明します。
   <tbody>
     <tr>
       <td>
-        <li>各コレクションの最大パーティション数。</li>      
-        <li>このパラメータが 0 または 1 に設定されている場合、新しいパーティションは作成できない。</li>      
-        <li>範囲[0, INT64MAX］</li>      </td>
+        <li>各コレクション内のパーティションの最大数。</li>      
+        <li>このパラメータが 0 または 1 に設定されている場合、新しいパーティションは作成できません。</li>      
+        <li>範囲: [0, INT64MAX]</li>      </td>
       <td>1024</td>
     </tr>
   </tbody>
@@ -106,8 +106,8 @@ summary: MilvusのrootCoordの設定方法について説明します。
   <tbody>
     <tr>
       <td>
-        <li>インデックス作成に必要なセグメントの最小行数。</li>      
-        <li>このパラメータより小さいサイズのセグメントはインデックスが作成されず、総当たりで検索されます。</li>      </td>
+        <li>インデックスの作成に必要なセグメントの最小行数。</li>      
+        <li>このパラメータよりもサイズが小さいセグメントはインデックス化されず、総当たり検索が行われます。</li>      </td>
       <td>1024</td>
     </tr>
   </tbody>
@@ -165,7 +165,7 @@ summary: MilvusのrootCoordの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        partitionNumberとshardNumberの積の和の上限値      </td>
+      <td>        partitionNumber と shardNumber の積の合計の上限      </td>
       <td>65536</td>
     </tr>
   </tbody>
@@ -194,7 +194,7 @@ summary: MilvusのrootCoordの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        秒。グレースフル・ストップなしでノードを強制停止する。      </td>
+      <td>        秒。グレースフルストップを行わずにノードを強制停止する。      </td>
       <td>5</td>
     </tr>
   </tbody>
@@ -223,7 +223,7 @@ summary: MilvusのrootCoordの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        rootCoordのTCP/IPアドレス。指定されていない場合は、最初のユニキャスト可能なアドレスを使用する。      </td>
+      <td>        rootCoordのTCP/IPアドレス。指定がない場合は、最初のユニキャスト可能なアドレスを使用する      </td>
       <td></td>
     </tr>
   </tbody>
@@ -253,7 +253,7 @@ summary: MilvusのrootCoordの設定方法について説明します。
   <tbody>
     <tr>
       <td>        rootCoordのTCPポート      </td>
-      <td>53100</td>
+      <td>22125</td>
     </tr>
   </tbody>
 </table>
@@ -281,7 +281,7 @@ summary: MilvusのrootCoordの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        rootCoordが送信できる各RPCリクエストの最大サイズ、単位：バイト      </td>
+      <td>        rootCoord が送信できる各 RPC リクエストの最大サイズ。単位：バイト      </td>
       <td>536870912</td>
     </tr>
   </tbody>
@@ -310,7 +310,7 @@ summary: MilvusのrootCoordの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        rootCoordが受信できる各RPCリクエストの最大サイズ、単位：バイト      </td>
+      <td>        rootCoord が受信できる各 RPC リクエストの最大サイズ。単位：バイト。      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -339,7 +339,7 @@ summary: MilvusのrootCoordの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        rootCoord上のクライアントが送信できる各RPCリクエストの最大サイズ、単位：バイト      </td>
+      <td>        rootCoord 上のクライアントが送信できる各 RPC リクエストの最大サイズ。単位：バイト。      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -368,7 +368,7 @@ summary: MilvusのrootCoordの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        rootCoord上のクライアントが受信できる各RPCリクエストの最大サイズ、単位：バイト      </td>
+      <td>        rootCoord 上のクライアントが受信できる各 RPC リクエストの最大サイズ。単位：バイト。      </td>
       <td>536870912</td>
     </tr>
   </tbody>

@@ -127,32 +127,32 @@ standard (default)    k8s.io/minikube-hostpath     Delete           Immediate   
 <p><strong>대신 독립형(스탠드얼론) 배포를 원하시나요?</strong></p>
 <p>개발이나 테스트를 위해 Milvus를 독립형 모드(단일 노드)로 배포하려는 경우 다음 명령어를 사용하십시오:</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> cluster.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> standalone.messageQueue=woodpecker \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>참고</strong>: 독립 실행형 모드에서는 Woodpecker를 기본 메시지 큐로 사용하며, Streaming Node 구성 요소를 활성화합니다. 독립 실행형 배포에서는 Woodpecker가 Milvus 포드에 <strong>내장되어</strong> 실행되며, 전용 Woodpecker <strong>서비스</strong> (별도의 포드)는 <strong>분산/클러스터</strong> 배포에서만 사용됩니다. 자세한 내용은 <a href="/docs/ko/architecture_overview.md">아키텍처 개요</a> 및 <a href="/docs/ko/woodpecker.md">Woodpecker를</a> 참조하십시오.</p>
+<p><strong>참고</strong>: 독립 실행형 모드에서는 Woodpecker를 기본 메시지 큐로 사용하며 Streaming Node 구성 요소를 활성화합니다. 독립 실행형 배포에서는 Woodpecker가 Milvus 포드에 <strong>내장된</strong> 형태로 실행되며, 전용 Woodpecker <strong>서비스</strong> (별도의 포드)는 <strong>분산/클러스터</strong> 배포에서만 사용됩니다. 자세한 내용은 <a href="/docs/ko/architecture_overview.md">아키텍처 개요</a> 및 <a href="/docs/ko/woodpecker.md">Woodpecker를</a> 참조하십시오.</p>
 </div>
 <p><strong>Milvus 클러스터 배포:</strong></p>
 <div class="alert note">
-<p>Woodpecker 서비스 모드의 경우, Milvus 3.0.3 이상과 Woodpecker v0.1.46 이상을 함께 사용하는 것을 권장합니다.</p>
+<p>서비스 모드의 경우, ` <code translate="no">woodpecker.image.tag</code> `을 <a href="/docs/ko/woodpecker.md#Milvus-and-Woodpecker-versions">사용 중인 Milvus 릴리스에 권장되는 Woodpecker 서버 이미지로</a> 설정하십시오.</p>
 </div>
-<p>다음 명령어는 Woodpecker를 권장 메시지 큐로 사용하여 v3.0.7에 최적화된 설정으로 Milvus 클러스터를 배포합니다:</p>
+<p>다음 명령어는 Woodpecker를 권장 메시지 큐로 사용하여 v3.0.8에 최적화된 설정으로 Milvus 클러스터를 배포합니다:</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">true</span> \
-  --<span class="hljs-built_in">set</span> woodpecker.image.tag=v0.1.49 \
+  --<span class="hljs-built_in">set</span> woodpecker.image.tag=v0.1.50 \
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> streaming.woodpecker.embedded=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> indexNode.enabled=<span class="hljs-literal">false</span>
 <button class="copy-code-btn"></button></code></pre>
 <p><strong>이 명령어의 기능:</strong></p>
 <ul>
-<li><strong>Pulsar</strong> (<code translate="no">pulsarv3.enabled=false</code>)를 비활성화하고 <strong>Woodpecker를</strong> 메시지 큐로 사용합니다(유지보수 부담 경감을 위해 권장됨).</li>
+<li><strong>Pulsar</strong> (<code translate="no">pulsarv3.enabled=false</code>)를 비활성화하고 <strong>Woodpecker를</strong> 메시지 큐로 사용합니다(유지보수 부담 감소를 위해 권장됨).</li>
 <li><strong>Woodpecker를</strong> 스트리밍 노드에 내장하지 않고 <strong>전용 서비스</strong> (별도의 StatefulSet) <strong>로</strong> 실행합니다</li>
 <li>성능 향상을 위해 새로운 <strong>스트리밍 노드</strong> (Streaming <strong>Node</strong> ) 구성 요소를 활성화합니다</li>
 <li>기존 <strong>인덱스 노드를</strong> 비활성화합니다(이 기능은 이제 데이터 노드에서 처리됨).</li>
@@ -198,7 +198,7 @@ standard (default)    k8s.io/minikube-hostpath     Delete           Immediate   
     </button></h3><p>팟 상태를 확인하여 배포가 성공적으로 완료되었는지 확인하십시오:</p>
 <pre><code translate="no" class="language-bash">kubectl get pods
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>모든 파드가 “Running” 상태를 표시할 때까지 기다리십시오.</strong> v3.0.7 구성의 경우 다음과 유사한 파드가 표시되어야 합니다:</p>
+<p><strong>모든 파드가 “Running” 상태를 표시할 때까지 기다리십시오.</strong> v3.0.8 구성의 경우 다음과 유사한 파드가 표시되어야 합니다:</p>
 <pre><code translate="no">NAME                                             READY  STATUS   RESTARTS  AGE
 my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><span class="hljs-operator">-</span>etcd<span class="hljs-number">-0</span>                                <span class="hljs-number">1</span><span class="hljs-operator">/</span><span class="hljs-number">1</span>    <span class="hljs-keyword">Running</span>   <span class="hljs-number">0</span>        <span class="hljs-number">3</span>m23s
 my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><span class="hljs-operator">-</span>etcd<span class="hljs-number">-1</span>                                <span class="hljs-number">1</span><span class="hljs-operator">/</span><span class="hljs-number">1</span>    <span class="hljs-keyword">Running</span>   <span class="hljs-number">0</span>        <span class="hljs-number">3</span>m23s
@@ -496,7 +496,7 @@ Forwarding from 0.0.0.0:27018 -&gt; 9091
 <li>메타데이터: <a href="/docs/ko/deploy_etcd.md">etcd</a></li>
 </ul>
 <div class="alert note">
-<p>Storage V3는 기본적으로 비활성화되어 있습니다. Storage V3에 의존하는 기능을 사용하기 전에 활성화하십시오. 요구 사항 및 호환성 고려 사항에 대해서는 <a href="/docs/ko/storage-v3.md">Storage V3를</a> 참조하십시오.</p>
+<p>Storage V3는 기본적으로 비활성화되어 있습니다. Storage V3에 의존하는 기능을 사용하기 전에 활성화해야 합니다. 요구 사항 및 호환성 관련 사항은 <a href="/docs/ko/storage-v3.md">Storage V3를</a> 참조하십시오.</p>
 </div>
 <h2 id="Whats-next" class="common-anchor-header">다음 단계<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"

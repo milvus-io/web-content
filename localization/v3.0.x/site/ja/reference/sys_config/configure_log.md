@@ -2,9 +2,9 @@
 id: configure_log.md
 related_key: configure
 group: system_configuration.md
-summary: Milvusのログの設定方法について説明します。
+summary: Milvusのログ設定方法について学びましょう。
 ---
-<h1 id="log-related-Configurations" class="common-anchor-header">ログ関連設定<button data-href="#log-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="log-related-Configurations" class="common-anchor-header">ログ関連の設定<button data-href="#log-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -45,8 +45,8 @@ summary: Milvusのログの設定方法について説明します。
   <tbody>
     <tr>
       <td>
-        <li>milvusログレベル。オプション: debug、info、warn、error、panic、fatal。 </li>      
-        <li>テストおよび開発環境ではdebugレベルを使用し、本番環境ではinfoレベルを使用することを推奨します。</li>      </td>
+        <li>Milvusのログレベル。オプション: trace、debug、info、warn、error、panic、fatal。</li>      
+        <li>テストおよび開発環境では debug レベルを、本番環境では info レベルを使用することを推奨します。</li>      </td>
       <td>info</td>
     </tr>
   </tbody>
@@ -76,10 +76,10 @@ summary: Milvusのログの設定方法について説明します。
   <tbody>
     <tr>
       <td>
-        <li>ログ・ファイルのルート・パス。</li>      
-        <li>デフォルト値は空で、ログファイルを標準出力(stdout)と標準エラー(stderr)に出力することを示します。</li>      
-        <li>このパラメータに有効なローカルパスが設定されている場合、Milvusはこのパスにログファイルを書き込み、保存します。</li>      
-        <li>このパラメータには、書き込み権限があるパスを設定します。</li>      </td>
+        <li>ログファイルのルートパス。</li>      
+        <li>デフォルト値は空に設定されており、ログファイルを標準出力 (stdout) および標準エラー出力 (stderr) に出力することを示しています。</li>      
+        <li>このパラメータが有効なローカルパスに設定されている場合、Milvus はこのパスにログファイルを書き込んで保存します。</li>      
+        <li>書き込み権限のあるパスをこのパラメータに設定してください。</li>      </td>
       <td></td>
     </tr>
   </tbody>
@@ -108,7 +108,7 @@ summary: Milvusのログの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        ログファイルの最大サイズ、単位：単位: MB      </td>
+      <td>        ログファイルの最大サイズ。単位は MB です。      </td>
       <td>300</td>
     </tr>
   </tbody>
@@ -137,7 +137,7 @@ summary: Milvusのログの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        ログファイルが自動的にクリアされるまでの最大保持時間。最小値は1。      </td>
+      <td>        ログファイルが自動的に消去されるまでの最大保存期間。単位：日。最小値は 1 です。      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -166,7 +166,7 @@ summary: Milvusのログの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        バックアップするログファイルの最大数（単位：日）。最小値は 1 です。      </td>
+      <td>        バックアップするログファイルの最大数。単位：日。最小値は 1 です。      </td>
       <td>20</td>
     </tr>
   </tbody>
@@ -195,8 +195,8 @@ summary: Milvusのログの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        Milvusログフォーマット。オプション：テキストとJSON      </td>
-      <td>テキスト</td>
+      <td>        Milvusのログ形式。オプション：textおよびJSON      </td>
+      <td>text</td>
     </tr>
   </tbody>
 </table>
@@ -224,8 +224,8 @@ summary: Milvusのログの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        Stdoutを有効にするかどうか      </td>
-      <td>真</td>
+      <td>        標準出力（Stdout）を有効にするかどうか      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>

@@ -2,8 +2,8 @@
 id: stop-filter.md
 title: Stopp
 summary: >-
-  Verwenden Sie den Stoppwortfilter, um während der Analyse konfigurierte
-  Stoppwörter aus dem tokenisierten Text zu entfernen.
+  Verwenden Sie den Stoppwortfilter, um konfigurierte Stoppwörter während der
+  Analyse aus dem tokenisierten Text zu entfernen.
 ---
 <h1 id="Stop" class="common-anchor-header">Stopp<button data-href="#Stop" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -157,7 +157,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
    </tr>
    <tr>
      <td><p><code translate="no">stop_words</code></p></td>
-     <td><p>Eine Liste von Wörtern, die bei der Tokenisierung entfernt werden sollen. Standardmäßig verwendet der Filter das integrierte Wörterbuch „ <code translate="no">_english_</code> “. Sie können dieses auf drei Arten überschreiben oder erweitern:</p><ul><li><p><strong>Integrierte Wörterbücher</strong> – Geben Sie einen dieser Sprachaliase an, um ein vordefiniertes Wörterbuch zu verwenden:</p><p><code translate="no">"_arabic_"</code>, <code translate="no">"_english_"</code>, <code translate="no">"_danish_"</code>, <code translate="no">"_dutch_"</code>, <code translate="no">"_finnish_"</code>, <code translate="no">"_french_"</code>, <code translate="no">"_german_"</code>, <code translate="no">"_hungarian_"</code>, <code translate="no">"_italian_"</code>, <code translate="no">"_norwegian_"</code>, <code translate="no">"_portuguese_"</code>, <code translate="no">"_russian_"</code>, <code translate="no">"_spanish_"</code>, <code translate="no">"_swedish_"</code>, <code translate="no">"_thai_"</code></p></li><li><p><strong>Benutzerdefinierte Liste</strong> – übergeben Sie ein Array mit Ihren eigenen Begriffen, z. B. <code translate="no">["foo", "bar", "baz"]</code>.</p></li><li><p><strong>Gemischte Liste</strong> – kombinieren Sie Aliase und benutzerdefinierte Begriffe, z. B. <code translate="no">["of", "to", "_english_"]</code>.</p><p>Einzelheiten zum genauen Inhalt der einzelnen vordefinierten Wörterbücher finden Sie unter <a href="https://github.com/milvus-io/milvus/blob/master/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words.rs">„stop_words</a>“. Um das arabische oder thailändische Wörterbuch einzusehen, lesen Sie die <a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/arabic.txt">Liste der arabischen Stoppwörter</a> bzw. <a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/thai.txt">die Liste der thailändischen Stoppwörter</a>.</p></li></ul></td>
+     <td><p>Eine Liste von Wörtern, die bei der Tokenisierung entfernt werden sollen. Standardmäßig verwendet der Filter das integrierte „ <code translate="no">_english_</code> “-Wörterbuch. Sie können dieses auf drei Arten überschreiben oder erweitern:</p><ul><li><p><strong>Integrierte Wörterbücher</strong> – Geben Sie einen dieser Sprachaliase an, um ein vordefiniertes Wörterbuch zu verwenden:</p><p><code translate="no">"_arabic_"</code>, <code translate="no">"_english_"</code>, <code translate="no">"_danish_"</code>, <code translate="no">"_dutch_"</code>, <code translate="no">"_finnish_"</code>, <code translate="no">"_french_"</code>, <code translate="no">"_german_"</code>, <code translate="no">"_hungarian_"</code>, <code translate="no">"_italian_"</code>, <code translate="no">"_norwegian_"</code>, <code translate="no">"_portuguese_"</code>, <code translate="no">"_russian_"</code>, <code translate="no">"_spanish_"</code>, <code translate="no">"_swedish_"</code>, <code translate="no">"_thai_"</code></p></li><li><p><strong>Benutzerdefinierte Liste</strong> – übergeben Sie ein Array mit Ihren eigenen Begriffen, z. B. <code translate="no">["foo", "bar", "baz"]</code>.</p></li><li><p><strong>Gemischte Liste</strong> – kombinieren Sie Aliase und benutzerdefinierte Begriffe, z. B. <code translate="no">["of", "to", "_english_"]</code>.</p><p>Einzelheiten zum genauen Inhalt der einzelnen vordefinierten Wörterbücher finden Sie unter <a href="https://github.com/milvus-io/milvus/blob/master/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words.rs">„stop_words</a>“. Um das arabische oder thailändische Wörterbuch einzusehen, lesen Sie die <a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/arabic.txt">arabische Stoppwortliste</a> oder <a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/thai.txt">die thailändische Stoppwortliste</a>.</p></li></ul></td>
    </tr>
 </table>
 <p>Der Filter „ <code translate="no">stop</code> “ wirkt auf die vom Tokenizer generierten Terme ein und muss daher in Kombination mit einem Tokenizer verwendet werden. Eine Liste der in Milvus verfügbaren Tokenizer finden Sie unter <a href="/docs/de/standard-tokenizer.md">„Standard-Tokenizer“</a> und den zugehörigen Seiten.</p>
@@ -177,7 +177,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Bei umfangreichen benutzerdefinierten Stoppwortlisten – sprachspezifische Listen, Fachvokabulare oder Listen, die Sie für mehrere Sammlungen gemeinsam nutzen möchten – speichern Sie die Wörter in einer Datei und registrieren Sie die Datei als Remote-Dateiressource; verweisen Sie dann im Filter über den Parameter „ <code translate="no">stop_words_file</code> “ darauf. Sie können „ <code translate="no">stop_words_file</code> “ allein oder zusammen mit dem Inline-Parameter „ <code translate="no">stop_words</code> “ verwenden; wenn beide gesetzt sind, führt der Filter die beiden Quellen zu einer einzigen Stoppwortliste zusammen.</p>
+    </button></h3><p>Bei umfangreichen benutzerdefinierten Stoppwortlisten – sprachspezifischen Listen, Fachvokabularen oder Listen, die Sie für mehrere Sammlungen gemeinsam nutzen möchten – speichern Sie die Wörter in einer Datei und registrieren Sie die Datei als Remote-Dateiressource; verweisen Sie dann im Filter über den Parameter „ <code translate="no">stop_words_file</code> “ darauf. Sie können „ <code translate="no">stop_words_file</code> “ allein oder zusammen mit dem Inline-Parameter „ <code translate="no">stop_words</code> “ verwenden; wenn beide gesetzt sind, führt der Filter die beiden Quellen zu einer einzigen Stoppwortliste zusammen.</p>
 <p>Die Datei besteht aus einfachem UTF-8-Text mit <strong>einem Stoppwort pro Zeile</strong>. Beispiel:</p>
 <pre><code translate="no" class="language-plaintext">the
 of
@@ -191,10 +191,11 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
 <span class="hljs-comment"># Register the uploaded file under a name you&#x27;ll reference from analyzer configs.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;en_stop_words&quot;</span>,
-    path=<span class="hljs-string">&quot;file/stop_words.txt&quot;</span>,    <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/stop_words.txt&quot;</span>,    <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>Verweisen Sie im Filter über ` <code translate="no">stop_words_file</code>` auf die registrierte Ressource:</p>
+<p>Der Registrierungspfad muss ein vollständiger Objektschlüssel unter dem Standardunterverzeichnis „ <code translate="no">file_resource</code> “ Ihres konfigurierten „ <code translate="no">rootPath</code> “ sein, und die Datei darf die Registrierungsgrenze von 64 MiB (<code translate="no">common.fileResource.maxFileSize</code>) nicht überschreiten. Die vollständigen Präfixregeln und die alternative Form „ <code translate="no">&quot;type&quot;: &quot;local&quot;</code> “ finden Sie unter <a href="/docs/de/manage-file-resources.md">„Dateiressourcen verwalten</a>“.</p>
+<p>Verweisen Sie im Filter über „ <code translate="no">stop_words_file</code> “ auf die registrierte Ressource:</p>
 <pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
     <span class="hljs-string">&quot;filter&quot;</span>: [{
@@ -215,15 +216,15 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">type</code></p></td>
-     <td><p>Der Ressourcentyp. Verwenden Sie „ <code translate="no">"remote"</code> “ für eine Datei, die über „ <code translate="no">add_file_resource</code> “ registriert wurde. Informationen zur Variante „ <code translate="no">"local"</code> “, die in selbst gehosteten Bereitstellungen verwendet wird, finden Sie unter <a href="/docs/de/manage-file-resources.md">„Dateiressourcen verwalten</a>“.</p></td>
+     <td><p>Der Ressourcentyp. Verwenden Sie „ <code translate="no">"remote"</code> “ für eine über „ <code translate="no">add_file_resource</code> “ registrierte Datei. Informationen zur Variante „ <code translate="no">"local"</code> “, die in selbst gehosteten Bereitstellungen verwendet wird, finden Sie unter <a href="/docs/de/manage-file-resources.md">„Dateiressourcen verwalten</a>“.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">resource_name</code></p></td>
-     <td><p>Der Name, der bei der Registrierung der Datei bei <code translate="no">add_file_resource</code> verwendet wurde.</p></td>
+     <td><p>Der Name, der bei der Registrierung der Datei unter <code translate="no">add_file_resource</code> verwendet wurde.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">file_name</code></p></td>
-     <td><p>Der Dateinamensteil des Objekt-Speicherpfads der registrierten Ressource (z. B. <code translate="no">"stop_words.txt"</code>, wenn die Ressource unter <code translate="no">path="file/stop_words.txt"</code> registriert wurde).</p></td>
+     <td><p>Der Dateinamensteil des Objekt-Speicherpfads der registrierten Ressource (z. B. <code translate="no">"stop_words.txt"</code>, wenn die Ressource unter <code translate="no">path="file/file_resource/stop_words.txt"</code> registriert wurde).</p></td>
    </tr>
 </table>
 <h2 id="Examples" class="common-anchor-header">Beispiele<button data-href="#Examples" class="anchor-icon" translate="no">

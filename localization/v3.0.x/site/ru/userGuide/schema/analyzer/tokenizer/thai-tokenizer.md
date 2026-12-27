@@ -22,7 +22,7 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Токенизатор <code translate="no">thai</code> разбивает текст на тайском языке на словесные токены, не ориентируясь на пробелы. Используйте этот токенизатор, если вам нужно создать настраиваемый конвейер анализаторов для текста на тайском языке или смешанного текста на тайском и английском языках.</p>
+    </button></h1><p>Токенизатор <code translate="no">thai</code> разбивает текст на тайском языке на словесные токены, не опираясь на пробелы. Используйте этот токенизатор, если вам нужно создать настраиваемый конвейер анализаторов для текста на тайском языке или смешанного текста на тайском и английском языках.</p>
 <h2 id="Configuration" class="common-anchor-header">Настройка<button data-href="#Configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -39,7 +39,7 @@ beta: Milvus 3.0.0+
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>Для текста на тайском языке в большинстве случаев следует использовать встроенный <a href="/docs/ru/thai-analyzer.md"><code translate="no">thai</code></a> анализатор. Встроенный анализатор включает этот токенизатор, а также преобразование в нижний регистр, нормализацию десятичных цифр и удаление тайских стоп-слов. Используйте токенизатор <code translate="no">thai</code> напрямую только в том случае, если вам необходимо создать пользовательский конвейер анализаторов.</p>
+<p>Для текста на тайском языке в большинстве случаев следует использовать встроенный <a href="/docs/ru/thai-analyzer.md"><code translate="no">thai</code></a> анализатор. Встроенный анализатор включает в себя этот токенизатор, а также преобразование в нижний регистр, нормализацию десятичных цифр и удаление тайских стоп-слов. Используйте токенизатор <code translate="no">thai</code> напрямую только в том случае, если вам необходимо создать пользовательский конвейер анализаторов.</p>
 </div>
 <p>Чтобы настроить анализатор с использованием токенизатора <code translate="no">thai</code>, установите для параметра ` <code translate="no">tokenizer</code> ` значение ` <code translate="no">thai</code> ` в файле ` <code translate="no">analyzer_params</code>`.</p>
 <div class="multipleCode">
@@ -83,8 +83,81 @@ analyzerParams=<span class="hljs-string">&#x27;{
   &quot;tokenizer&quot;: &quot;thai&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>У токенизатора <code translate="no">thai</code> нет настраиваемых параметров.</p>
-<p>Токенизатор может работать с одним или несколькими фильтрами. Например, в приведённой ниже конфигурации используется токенизатор <code translate="no">thai</code> с <a href="/docs/ru/lowercase-filter.md"><code translate="no">lowercase</code></a> и <a href="/docs/ru/decimaldigit-filter.md"><code translate="no">decimaldigit</code></a> :</p>
+<p>Начиная с версии Milvus 3.0.8, токенизатор <code translate="no">thai</code> принимает опциональный параметр <code translate="no">position_mode</code> в виде объекта <code translate="no">tokenizer</code>. Возможные значения:</p>
+<ul>
+<li><code translate="no">&quot;char&quot;</code> (по умолчанию): При подсчёте позиций токенов учитываются символы Unicode, включая пробелы и знаки препинания, которые токенизатор пропускает в своём выводе. Таким образом, сопоставление фраз и близости ведётся так, как если бы пропущенные символы занимали свои позиции в тексте.</li>
+<li><code translate="no">&quot;token&quot;</code>: При определении позиций токенов учитываются только выведенные словесные токены. Пропущенные пробелы и знаки препинания не формируют токены и не занимают позиций.</li>
+</ul>
+<p>Любое другое значение приводит к сбою проверки схемы.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+    }
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+analyzerParams.put(<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;String, Object&gt;() {{
+    put(<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;thai&quot;</span>);
+    put(<span class="hljs-string">&quot;position_mode&quot;</span>, <span class="hljs-string">&quot;token&quot;</span>);
+}});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+        <span class="hljs-string">&quot;type&quot;</span>:          <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+    },
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = serde_json::json!({
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>
+    }
+});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {
+    {<span class="hljs-string">&quot;tokenizer&quot;</span>, {
+        {<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;thai&quot;</span>},
+        {<span class="hljs-string">&quot;position_mode&quot;</span>, <span class="hljs-string">&quot;token&quot;</span>},
+    }}
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+    },
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp">Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; analyzerParams = <span class="hljs-keyword">new</span>()
+{
+    [<span class="hljs-string">&quot;tokenizer&quot;</span>] = <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt;
+    {
+        [<span class="hljs-string">&quot;type&quot;</span>] = <span class="hljs-string">&quot;thai&quot;</span>,
+        [<span class="hljs-string">&quot;position_mode&quot;</span>] = <span class="hljs-string">&quot;token&quot;</span>
+    }
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
+analyzerParams=<span class="hljs-string">&#x27;{
+  &quot;tokenizer&quot;: {
+    &quot;type&quot;: &quot;thai&quot;,
+    &quot;position_mode&quot;: &quot;token&quot;
+  }
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Токенизатор может работать с одним или несколькими фильтрами. Например, в следующей конфигурации используется токенизатор « <code translate="no">thai</code> » с параметром <a href="/docs/ru/lowercase-filter.md"><code translate="no">lowercase</code></a> и <a href="/docs/ru/decimaldigit-filter.md"><code translate="no">decimaldigit</code></a> :</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -139,16 +212,16 @@ analyzerParams=<span class="hljs-string">&#x27;{
   ]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Этот настраиваемый конвейер не эквивалентен встроенному анализатору « <code translate="no">thai</code> », поскольку он не включает встроенный словарь стоп-слов <code translate="no">_thai_</code>. Для использования полного набора предопределенных конвейеров перейдите по ссылке <code translate="no">{&quot;type&quot;: &quot;thai&quot;}</code>.</p>
+<p>Этот настраиваемый конвейер не эквивалентен встроенному анализатору <code translate="no">thai</code>, поскольку он не включает встроенный словарь стоп-слов <code translate="no">_thai_</code>. Для использования полного набора предопределенных конвейеров воспользуйтесь <code translate="no">{&quot;type&quot;: &quot;thai&quot;}</code>.</p>
 <p>Токенизатор работает следующим образом:</p>
 <ul>
 <li><strong>Сегментация тайского языка</strong>: разбивает тайский текст на лексические единицы, не опираясь на пробелы.</li>
 <li><strong>Фильтрация пробелов и знаков препинания</strong>: отфильтровывает сегменты, состоящие только из пробелов и знаков препинания. Это отличается от <a href="/docs/ru/icu-tokenizer.md"><code translate="no">icu</code></a> токенизер, который может сохранять знаки препинания и пробелы в качестве токенов.</li>
 <li><strong>Текст со смешанными алфавитами</strong>: выдает лексемы в латинском алфавите в тексте, содержащем как тайский, так и английский языки.</li>
 <li><strong>Токенизатор только</strong>: не преобразует токены в нижний регистр, не нормализует цифры Unicode и не удаляет стоп-слова. Для выполнения этих шагов добавьте фильтры или используйте встроенный <a href="/docs/ru/thai-analyzer.md"><code translate="no">thai</code></a> анализатор для выполнения этих шагов.</li>
-<li><strong>Семантика позиций</strong>: использует позиции токенов на основе символов, включая пропущенные пробелы и знаки препинания, что обеспечивает согласованность поведения сопоставления фраз и близости с другими токенизаторами для нелатинских алфавитов.</li>
+<li><strong>Семантика позиций</strong>: использует позиции токенов на основе символов, которые по умолчанию включают пропущенные пробелы и знаки препинания, что обеспечивает согласованность поведения сопоставления фраз и близости с другими токенизаторами для нелатинских алфавитов. Установите значение параметра « <code translate="no">position_mode</code> » в « <code translate="no">&quot;token&quot;</code> », чтобы вместо этого считать токены слов; см. <a href="#Configuration">раздел «Конфигурация</a>».</li>
 </ul>
-<p>После определения « <code translate="no">analyzer_params</code> » вы можете применить анализатор к полю « <code translate="no">VARCHAR</code> » при определении схемы коллекции. Подробности см. в разделе <a href="/docs/ru/analyzer-overview.md#Example-use">«Пример использования</a>».</p>
+<p>После определения параметра « <code translate="no">analyzer_params</code> » вы можете применить анализатор к полю « <code translate="no">VARCHAR</code> » при определении схемы коллекции. Подробности см. в разделе <a href="/docs/ru/analyzer-overview.md#Example-use">«Пример использования</a>».</p>
 <h2 id="Examples" class="common-anchor-header">Примеры<button data-href="#Examples" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

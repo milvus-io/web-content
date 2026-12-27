@@ -195,6 +195,42 @@ wait_for_state(standby_url, job_id, <span class="hljs-string">&quot;Completed&qu
       </svg>
     </button></h2><p>After the job reaches <code translate="no">Completed</code>, the imported entities are visible on both clusters. Load and query the collection on the primary cluster, then run the same query on the standby cluster without manually loading the collection there and confirm that the imported entities are present on both clusters.</p>
 <p>The standby cluster is read-only while it remains a standby. Do not submit imports, commits, or other DDL or DCL operations directly to the standby cluster. Perform these operations on the primary cluster and let CDC replication apply them to the standby cluster.</p>
+<h2 id="Snapshot-sourced-imports-and-the-CDC-time-boundary" class="common-anchor-header">Snapshot-sourced imports and the CDC time boundary<button data-href="#Snapshot-sourced-imports-and-the-CDC-time-boundary" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>When you seed a CDC-replicating cluster by <a href="/docs/manage-snapshots.md">importing from a snapshot</a> instead of Parquet files, an extra boundary problem appears: a snapshot bundle is frozen right after the source cluster flushes, but the bundle can hold rows written <em>after</em> the flush position where CDC replication was anchored. Importing the whole bundle while CDC replays from that position duplicates the snapshot tail on the standby cluster.</p>
+<p>For snapshot-sourced imports, pass the <code translate="no">snapshot_pch_end_ts</code> option to cut the bundle at the source flush point. The option is available in Milvus 3.0.8 and in the 3.0.5 hotfix release:</p>
+<pre><code translate="no" class="language-python">resp = bulk_import(
+    url=primary_url,
+    collection_name=collection_name,
+    files=[[<span class="hljs-string">&quot;snapshots/demo_collection/metadata.json&quot;</span>]],  <span class="hljs-comment"># exact snapshot metadata path</span>
+    options={
+        <span class="hljs-string">&quot;backup&quot;</span>: <span class="hljs-string">&quot;true&quot;</span>,
+        <span class="hljs-string">&quot;source_type&quot;</span>: <span class="hljs-string">&quot;snapshot&quot;</span>,
+<span class="highlighted-wrapper-line">        <span class="hljs-string">&quot;snapshot_pch_end_ts&quot;</span>: <span class="hljs-string">&#x27;{&quot;by-dev-rootcoord-dml_0&quot;:&quot;4611686018427387904&quot;}&#x27;</span>,</span>
+    },
+)
+<button class="copy-code-btn"></button></code></pre>
+<p>The value is a JSON object that maps each write channel of the source collections to the timestamp of that channel’s flushed data, for example <code translate="no">{&quot;by-dev-rootcoord-dml_0&quot;:&quot;4611686018427387904&quot;}</code>. Behavior:</p>
+<ul>
+<li>The bound is <strong>inclusive</strong>: rows whose timestamps equal the bound are imported, and because they match the CDC deduplication rule (<code translate="no">TimeTick &lt;= checkpoint</code>), they are not replayed. Rows past the bound are dropped from the import and left to CDC replay.</li>
+<li>Each source file is read up to the smaller of its channel’s bound and the job’s <code translate="no">end_ts</code> range. Deletes past the bound are also left to CDC replay instead of being applied early.</li>
+<li>Every write channel that appears in the snapshot data must be named in the map. A job whose map omits a channel that the snapshot uses fails during expansion, which prevents silently importing an uncut channel.</li>
+<li>The option is only valid together with <code translate="no">source_type=snapshot</code>; any other import job that carries it is rejected. The value must be a JSON object mapping channel names to timestamps, at most 64 KiB, with each channel named at most once. Malformed values, an empty map, and channel names that do not belong to the snapshot data are rejected.</li>
+</ul>
+<p>Derive both the map and the CDC replication checkpoint from the same <code translate="no">FlushAll</code> call on the source cluster: a FlushAll flushes each write channel at its own position and reports those positions in its response, so using them as bounds keeps the import exactly aligned with the checkpoint. A bound below the checkpoint silently loses rows in the gap between the two; a bound above it duplicates the overlap. Quiesce import jobs on the source cluster while the snapshot is taken and until its cut is fixed, as described in the snapshot import flow.</p>
 <h2 id="FAQ" class="common-anchor-header">FAQ<button data-href="#FAQ" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -274,3 +310,19 @@ wait_for_state(standby_url, job_id, <span class="hljs-string">&quot;Completed&qu
         ></path>
       </svg>
     </button></h3><p>In a replicating cluster, only 2PC imports with <code translate="no">auto_commit=false</code> are accepted. Set <code translate="no">options={&quot;auto_commit&quot;: &quot;false&quot;}</code> on the import request.</p>
+<h3 id="Where-do-I-get-the-timestamps-for-snapshotpchendts" class="common-anchor-header">Where do I get the timestamps for <code translate="no">snapshot_pch_end_ts</code>?<button data-href="#Where-do-I-get-the-timestamps-for-snapshotpchendts" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>From the same source-cluster <code translate="no">FlushAll</code> call that anchors CDC replication. FlushAll flushes each write channel at its own position and reports the per-channel positions in its response; use those values as the inclusive bounds and resume replication from the checkpoint derived from the same response. In the <code translate="no">FlushAll</code> response, the per-channel positions are the flush timestamps of the messages in <code translate="no">flush_all_msgs</code>, a map of physical channel to flushed message; the legacy <code translate="no">flush_all_ts</code> field reports the maximum position across channels.</p>

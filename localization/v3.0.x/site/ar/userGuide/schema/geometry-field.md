@@ -23,12 +23,12 @@ beta: Milvus 2.6.4+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>عند إنشاء تطبيقات مثل نظم المعلومات الجغرافية (GIS) أو أدوات رسم الخرائط أو الخدمات القائمة على الموقع، غالبًا ما تحتاج إلى تخزين البيانات الهندسية والاستعلام عنها. يحل نوع البيانات " <code translate="no">GEOMETRY</code> " في Milvus هذه المشكلة من خلال توفير طريقة أصلية لتخزين البيانات الهندسية المرنة والاستعلام عنها.</p>
+    </button></h1><p>عند إنشاء تطبيقات مثل أنظمة المعلومات الجغرافية (GIS) أو أدوات رسم الخرائط أو الخدمات القائمة على الموقع، غالبًا ما تحتاج إلى تخزين البيانات الهندسية والاستعلام عنها. يحل نوع البيانات " <code translate="no">GEOMETRY</code> " في Milvus هذه المشكلة من خلال توفير طريقة أصلية لتخزين البيانات الهندسية المرنة والاستعلام عنها.</p>
 <p>استخدم حقل GEOMETRY عندما تحتاج إلى الجمع بين تشابه المتجهات والقيود المكانية، على سبيل المثال:</p>
 <ul>
 <li><p>الخدمة القائمة على الموقع (LBS): «البحث عن نقاط الاهتمام (POI) المشابهة <strong>داخل</strong> هذا الحي»</p></li>
 <li><p>البحث متعدد الوسائط: «استرجاع الصور المشابهة <strong>في نطاق 1 كيلومتر</strong> من هذه النقطة»</p></li>
-<li><p>الخرائط واللوجستيات: «الأصول <strong>الموجودة داخل</strong> منطقة ما» أو «المسارات <strong>التي تتقاطع مع</strong> مسار ما»</p></li>
+<li><p>الخرائط واللوجستيات: «الأصول <strong>الموجودة داخل</strong> منطقة ما» أو «المسارات <strong>التي تتقاطع مع</strong> مسار معين»</p></li>
 </ul>
 <div class="alert note">
 <p>لاستخدام حقل GEOMETRY، قم بترقية SDK الخاص بك إلى أحدث إصدار.</p>
@@ -1349,7 +1349,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>لا، لا يمكن إدراج البيانات الهندسية في حقل ديناميكي. قبل إدراج البيانات الهندسية، تأكد من أن حقل <code translate="no">GEOMETRY</code> قد تم تعريفه صراحةً في مخطط مجموعتك.</p>
+    </button></h3><p>لا، لا يمكن إدراج البيانات الهندسية في حقل ديناميكي. قبل إدراج البيانات الهندسية، تأكد من تعريف حقل <code translate="no">GEOMETRY</code> بشكل صريح في مخطط مجموعتك.</p>
 <h3 id="Does-the-GEOMETRY-field-support-the-mmap-feature" class="common-anchor-header">هل يدعم حقل GEOMETRY ميزة mmap؟<button data-href="#Does-the-GEOMETRY-field-support-the-mmap-feature" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1365,8 +1365,8 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>نعم، يدعم حقل <code translate="no">GEOMETRY</code> ميزة mmap. لمزيد من المعلومات، راجع <a href="https://zilliverse.feishu.cn/wiki/P3wrwSMNNihy8Vkf9p6cTsWYnTb">استخدام mmap</a>.</p>
-<h3 id="Can-I-define-the-GEOMETRY-field-as-nullable-or-set-a-default-value" class="common-anchor-header">هل يمكنني تعريف حقل GEOMETRY على أنه قابل للفراغ أو تعيين قيمة افتراضية له؟<button data-href="#Can-I-define-the-GEOMETRY-field-as-nullable-or-set-a-default-value" class="anchor-icon" translate="no">
+    </button></h3><p>نعم، يدعم حقل <code translate="no">GEOMETRY</code> ميزة mmap. لمزيد من المعلومات، راجع <a href="/docs/ar/mmap.md">استخدام mmap</a>.</p>
+<h3 id="Can-I-define-the-GEOMETRY-field-as-nullable-or-set-a-default-value" class="common-anchor-header">هل يمكنني تعريف حقل GEOMETRY على أنه قابل للقيمة الفارغة أو تعيين قيمة افتراضية له؟<button data-href="#Can-I-define-the-GEOMETRY-field-as-nullable-or-set-a-default-value" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

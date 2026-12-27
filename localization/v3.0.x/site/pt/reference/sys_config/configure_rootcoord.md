@@ -4,7 +4,7 @@ related_key: configure
 group: system_configuration.md
 summary: Saiba como configurar o rootCoord para o Milvus.
 ---
-<h1 id="rootCoord-related-Configurations" class="common-anchor-header">Configurações relacionadas com rootCoord<button data-href="#rootCoord-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="rootCoord-related-Configurations" class="common-anchor-header">Configurações relacionadas com o rootCoord<button data-href="#rootCoord-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,7 +19,7 @@ summary: Saiba como configurar o rootCoord para o Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Configuração relacionada de rootCoord, utilizada para tratar os pedidos de linguagem de definição de dados (DDL) e de linguagem de controlo de dados (DCL)</p>
+    </button></h1><p>Configurações relacionadas com o rootCoord, utilizadas para tratar pedidos da linguagem de definição de dados (DDL) e da linguagem de controlo de dados (DCL)</p>
 <h2 id="rootCoorddmlChannelNum" class="common-anchor-header"><code translate="no">rootCoord.dmlChannelNum</code><button data-href="#rootCoorddmlChannelNum" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -39,12 +39,12 @@ summary: Saiba como configurar o rootCoord para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        O número de canais DML a criar no arranque da coordenada raiz.      </td>
+      <td>        O número de canais DML a criar no arranque do rootCoord.      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -68,15 +68,15 @@ summary: Saiba como configurar o rootCoord para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
         <li>O número máximo de partições em cada coleção.</li>      
-        <li>Não podem ser criadas novas partições se este parâmetro for definido como 0 ou 1.</li>      
-        <li>Gama: [0, INT64MAX]</li>      </td>
+        <li>Não é possível criar novas partições se este parâmetro estiver definido como 0 ou 1.</li>      
+        <li>Intervalo: [0, INT64MAX]</li>      </td>
       <td>1024</td>
     </tr>
   </tbody>
@@ -107,7 +107,7 @@ summary: Saiba como configurar o rootCoord para o Milvus.
     <tr>
       <td>
         <li>O número mínimo de linhas de um segmento necessário para criar um índice.</li>      
-        <li>Os segmentos com um tamanho inferior a este parâmetro não serão indexados e serão pesquisados com força bruta.</li>      </td>
+        <li>Os segmentos com tamanho inferior ao definido por este parâmetro não serão indexados e serão pesquisados por força bruta.</li>      </td>
       <td>1024</td>
     </tr>
   </tbody>
@@ -131,12 +131,12 @@ summary: Saiba como configurar o rootCoord para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Número máximo de bases de dados     </td>
+      <td>        Número máximo de tabelas na base de dados      </td>
       <td>64</td>
     </tr>
   </tbody>
@@ -160,12 +160,12 @@ summary: Saiba como configurar o rootCoord para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Limite superior para a soma do produto de partitionNumber e shardNumber      </td>
+      <td>        limite superior para a soma do produto de partitionNumber e shardNumber      </td>
       <td>65536</td>
     </tr>
   </tbody>
@@ -189,12 +189,12 @@ summary: Saiba como configurar o rootCoord para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        segundos. forçar paragem do nó sem paragem graciosa      </td>
+      <td>        segundos. Força a paragem do nó sem paragem gradual      </td>
       <td>5</td>
     </tr>
   </tbody>
@@ -218,12 +218,12 @@ summary: Saiba como configurar o rootCoord para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Endereço TCP/IP do rootCoord. Se não for especificado, utilizar o primeiro endereço não transmissível      </td>
+      <td>        Endereço TCP/IP do rootCoord. Se não for especificado, utilize o primeiro endereço unicastável      </td>
       <td></td>
     </tr>
   </tbody>
@@ -247,13 +247,13 @@ summary: Saiba como configurar o rootCoord para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>        Porta TCP do rootCoord      </td>
-      <td>53100</td>
+      <td>22125</td>
     </tr>
   </tbody>
 </table>
@@ -276,12 +276,12 @@ summary: Saiba como configurar o rootCoord para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        O tamanho máximo de cada pedido RPC que o rootCoord pode enviar, unidade: byte    </td>
+      <td>        O tamanho máximo de cada pedido RPC que o rootCoord pode enviar, unidade: byte      </td>
       <td>536870912</td>
     </tr>
   </tbody>
@@ -305,12 +305,12 @@ summary: Saiba como configurar o rootCoord para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        O tamanho máximo de cada pedido RPC que o rootCoord pode receber, unidade: byte    </td>
+      <td>        O tamanho máximo de cada pedido RPC que o rootCoord pode receber, unidade: byte      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -334,12 +334,12 @@ summary: Saiba como configurar o rootCoord para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        O tamanho máximo de cada pedido RPC que os clientes no rootCoord podem enviar, unidade: byte    </td>
+      <td>        O tamanho máximo de cada pedido RPC que os clientes no rootCoord podem enviar, unidade: byte      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -363,12 +363,12 @@ summary: Saiba como configurar o rootCoord para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        O tamanho máximo de cada pedido RPC que os clientes em rootCoord podem receber, unidade: byte    </td>
+      <td>        O tamanho máximo de cada pedido RPC que os clientes no rootCoord podem receber, unidade: byte      </td>
       <td>536870912</td>
     </tr>
   </tbody>

@@ -4,7 +4,7 @@ related_key: configure
 group: system_configuration.md
 summary: 'Erfahren Sie, wie Sie localStorage für Milvus konfigurieren.'
 ---
-<h1 id="localStorage-related-Configurations" class="common-anchor-header">localStorage-bezogene Konfigurationen<button data-href="#localStorage-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="localStorage-related-Configurations" class="common-anchor-header">Konfigurationen im Zusammenhang mit localStorage<button data-href="#localStorage-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -44,9 +44,11 @@ summary: 'Erfahren Sie, wie Sie localStorage für Milvus konfigurieren.'
   <tbody>
     <tr>
       <td>
-        <li>Lokaler Pfad zu dem Ort, an dem die Vektordaten während einer Suche oder einer Abfrage gespeichert werden, um einen wiederholten Zugriff auf den MinIO- oder S3-Dienst zu vermeiden.</li>      
-        <li>Vorsicht! Wenn Sie diesen Parameter ändern, nachdem Sie Milvus eine Zeit lang verwendet haben, hat dies Auswirkungen auf Ihren Zugriff auf alte Daten.</li>      
-        <li>Es wird empfohlen, diesen Parameter zu ändern, bevor Sie Milvus zum ersten Mal starten.</li>      </td>
+        <li>Lokaler Pfad, unter dem Vektordaten während einer Suche oder Abfrage gespeichert werden, um wiederholte Zugriffe auf den MinIO- oder S3-Dienst zu vermeiden.</li>      
+        <li>Muss ein absoluter Dateisystempfad sein. Milvus weigert sich zu starten, wenn dieser Wert relativ oder leer ist.</li>      
+        <li>Die Migration von Daten, die in älteren Versionen mit einem relativen Pfad geschrieben wurden, wird nicht unterstützt.</li>      
+        <li>Achtung: Das Ändern dieses Parameters nach einer gewissen Nutzungsdauer von Milvus wirkt sich auf Ihren Zugriff auf alte Daten aus.</li>      
+        <li>Es wird empfohlen, diesen Parameter vor dem ersten Start von Milvus zu ändern.</li>      </td>
       <td>/var/lib/milvus/data/</td>
     </tr>
   </tbody>

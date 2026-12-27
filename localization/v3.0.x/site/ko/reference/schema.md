@@ -37,7 +37,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>Milvus에서 컬렉션 스키마는 관계형 데이터베이스의 테이블과 유사하며, Milvus가 컬렉션 내 데이터를 어떻게 구성할지 정의합니다.</p>
-<p>잘 설계된 스키마는 데이터 모델을 추상화하고, 검색을 통해 비즈니스 목표를 달성할 수 있는지 여부를 결정하므로 필수적입니다. 또한, 컬렉션에 삽입되는 모든 데이터 행은 스키마를 따라야 하므로, 데이터의 일관성과 장기적인 품질을 유지하는 데 도움이 됩니다. 기술적인 관점에서 볼 때, 잘 정의된 스키마는 열 데이터가 체계적으로 저장되고 인덱스 구조가 간결해져 검색 성능을 향상시킵니다.</p>
+<p>잘 설계된 스키마는 데이터 모델을 추상화하고, 검색을 통해 비즈니스 목표를 달성할 수 있는지 여부를 결정하므로 필수적입니다. 또한, 컬렉션에 삽입되는 모든 데이터 행은 스키마를 따라야 하므로, 데이터의 일관성과 장기적인 품질을 유지하는 데 도움이 됩니다. 기술적인 관점에서 볼 때, 잘 정의된 스키마는 열 데이터가 체계적으로 저장되고 인덱스 구조가 깔끔해져 검색 성능을 향상시킵니다.</p>
 <p>컬렉션 스키마에는 기본 키, 최소 하나의 벡터 필드, 그리고 여러 스칼라 필드가 포함됩니다. 다음 다이어그램은 기사를 스키마 필드 목록에 매핑하는 방법을 보여줍니다.</p>
 <p><span class="img-wrapper">
   
@@ -45,7 +45,7 @@ summary: >-
    <span>스키마 설계의 구조</span>
   
  </span></p>
-<p>검색 시스템의 데이터 모델 설계는 비즈니스 요구 사항을 분석하고 정보를 스키마로 표현된 데이터 모델로 추상화하는 과정을 포함합니다. 예를 들어, 텍스트를 검색하려면 리터럴 문자열을 “임베딩”을 통해 벡터로 변환하고 벡터 검색을 가능하게 함으로써 “색인”을 생성해야 합니다. 이러한 필수 요건 외에도, 게시 타임스탬프나 저자와 같은 다른 속성을 저장해야 할 수도 있습니다. 이러한 메타데이터를 활용하면 필터링을 통해 의미 기반 검색을 정교화하여, 특정 날짜 이후에 게시된 텍스트나 특정 저자가 작성한 텍스트만 반환할 수 있습니다. 또한 애플리케이션에서 검색 결과를 표시하기 위해 본문 텍스트와 함께 이러한 스칼라 값을 가져올 수도 있습니다. 각 텍스트 조각을 체계적으로 정리하기 위해 정수나 문자열 형태로 표현되는 고유 식별자를 할당해야 합니다. 이러한 요소들은 정교한 검색 논리를 구현하는 데 필수적입니다.</p>
+<p>검색 시스템의 데이터 모델 설계는 비즈니스 요구 사항을 분석하고 정보를 스키마로 표현된 데이터 모델로 추상화하는 과정을 포함합니다. 예를 들어, 텍스트를 검색하려면 리터럴 문자열을 “임베딩”을 통해 벡터로 변환하고 벡터 검색을 가능하게 함으로써 “색인”을 생성해야 합니다. 이러한 필수 요건 외에도, 게시 타임스탬프나 저자와 같은 다른 속성을 저장해야 할 수도 있습니다. 이러한 메타데이터를 활용하면 필터링을 통해 의미 기반 검색을 세분화하여, 특정 날짜 이후에 게시된 텍스트나 특정 저자가 작성한 텍스트만 반환할 수 있습니다. 또한 애플리케이션에서 검색 결과를 표시하기 위해 본문 텍스트와 함께 이러한 스칼라 값을 가져올 수도 있습니다. 이러한 텍스트 조각을 체계적으로 정리하기 위해 각 항목에는 정수나 문자열로 표현되는 고유 식별자가 할당되어야 합니다. 이러한 요소들은 정교한 검색 논리를 구현하는 데 필수적입니다.</p>
 <p>잘 설계된 스키마를 만드는 방법은 <a href="/docs/ko/schema-hands-on.md">‘스키마 설계 실습’을</a> 참조하십시오.</p>
 <h2 id="Create-Schema" class="common-anchor-header">스키마 생성<button data-href="#Create-Schema" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -82,7 +82,7 @@ CreateCollectionReq.<span class="hljs-type">CollectionSchema</span> <span class=
 
 <span class="hljs-keyword">const</span> schema = []
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
+<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
 
 schema := entity.NewSchema()
 <button class="copy-code-btn"></button></code></pre>
@@ -90,7 +90,7 @@ schema := entity.NewSchema()
     &quot;fields&quot;: []
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Add-Primary-Field" class="common-anchor-header">기본 필드 추가<button data-href="#Add-Primary-Field" class="anchor-icon" translate="no">
+<h2 id="Add-Primary-Field" class="common-anchor-header">주 키 필드 추가<button data-href="#Add-Primary-Field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -161,7 +161,7 @@ schema.addField(AddFieldReq.builder()
 <div class="alert note">
 <p>수동으로 기본 키를 설정하는 것이 유리한 경우가 아니라면, 모든 경우에 <code translate="no">autoId</code> 을 사용하는 것이 좋습니다.</p>
 </div>
-<p>자세한 내용은 <a href="/docs/ko/primary-field.md">‘주 필드 및 AutoId</a>’를 참조하십시오.</p>
+<p>자세한 내용은 <a href="/docs/ko/primary-field.md">‘기본 필드 및 AutoId</a>’를 참조하십시오.</p>
 <h2 id="Add-Vector-Fields" class="common-anchor-header">벡터 필드 추가<button data-href="#Add-Vector-Fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

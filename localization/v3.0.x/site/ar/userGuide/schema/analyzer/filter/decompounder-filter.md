@@ -2,7 +2,7 @@
 id: decompounder-filter.md
 title: أداة تفكيك الكلمات المركبة
 summary: >-
-  استخدم مرشح «فك التراكيب» لتقسيم الكلمات المركبة باستخدام قاموس مدمج أو مورد
+  استخدم مرشح «فك التراكيب» لتقسيم الكلمات المركبة باستخدام قاموس مضمن أو مورد
   ملف مسجل.
 ---
 <h1 id="Decompounder" class="common-anchor-header">أداة تفكيك الكلمات المركبة<button data-href="#Decompounder" class="anchor-icon" translate="no">
@@ -53,7 +53,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>يُعد مرشح « <code translate="no">decompounder</code> » مرشحًا مخصصًا في Milvus. لاستخدامه، حدد « <code translate="no">&quot;type&quot;: &quot;decompounder&quot;</code> » في تكوين المرشح، إلى جانب المعلمة « <code translate="no">word_list</code> » التي توفر قاموس مكونات الكلمات المطلوب التعرف عليها.</p>
+    </button></h3><p>يُعد مرشح <code translate="no">decompounder</code> مرشحًا مخصصًا في Milvus. لاستخدامه، حدد <code translate="no">&quot;type&quot;: &quot;decompounder&quot;</code> في تكوين المرشح، جنبًا إلى جنب مع المعلمة <code translate="no">word_list</code> التي توفر قاموس مكونات الكلمات المطلوب التعرف عليها.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -165,7 +165,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
    </tr>
 </table>
 <p>يعمل مرشح " <code translate="no">decompounder</code> " على المصطلحات التي يولدها أداة التقطيع (tokenizer)، لذا يجب استخدامه بالاقتران مع أداة التقطيع. للاطلاع على قائمة أدوات التقطيع المتاحة في Milvus، راجع <a href="/docs/ar/standard-tokenizer.md">"Standard Tokenizer</a> " والصفحات المرتبطة بها.</p>
-<p>بعد تعريف « <code translate="no">analyzer_params</code> »، يمكنك تطبيقها على حقل « <code translate="no">VARCHAR</code> » عند تعريف مخطط المجموعة. وهذا يسمح لـ Milvus بمعالجة النص في هذا الحقل باستخدام المحلل المحدد من أجل التقطيع والتصفية بكفاءة. لمزيد من التفاصيل، راجع <a href="/docs/ar/analyzer-overview.md#Example-use">«مثال على الاستخدام</a>».</p>
+<p>بعد تعريف « <code translate="no">analyzer_params</code> »، يمكنك تطبيقها على حقل « <code translate="no">VARCHAR</code> » عند تعريف مخطط المجموعة. وهذا يسمح لـ Milvus بمعالجة النص في هذا الحقل باستخدام أداة التحليل المحددة من أجل التقطيع والتصفية بكفاءة. لمزيد من التفاصيل، راجع <a href="/docs/ar/analyzer-overview.md#Example-use">«مثال على الاستخدام</a>».</p>
 <h3 id="Load-word-components-from-a-file-resource" class="common-anchor-header">تحميل مكونات الكلمات من مورد ملف<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Load-word-components-from-a-file-resource" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -182,7 +182,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
         ></path>
       </svg>
     </button></h3><p>بالنسبة لقواميس المكونات الكبيرة — خاصة قوائم الكلمات للغة كاملة — قم بتخزين المكونات في ملف وتسجيل الملف كمورد ملف بعيد، ثم قم بالإشارة إليه من المرشح عبر المعلمة <code translate="no">word_list_file</code>. يمكنك استخدام <code translate="no">word_list_file</code> بمفرده أو جنبًا إلى جنب مع <code translate="no">word_list</code> المضمن؛ وعند تعيين كليهما، يقوم المرشح بدمج المصدرين في قائمة مكونات واحدة.</p>
-<p>الملف عبارة عن نص عادي بتنسيق UTF‑8 يحتوي على <strong>كلمة مكون واحدة في كل سطر</strong>. على سبيل المثال:</p>
+<p>يكون الملف نصًا عاديًا بتنسيق UTF‑8 يحتوي على <strong>كلمة مكون واحدة في كل سطر</strong>. على سبيل المثال:</p>
 <pre><code translate="no" class="language-plaintext">dampf
 schiff
 fahrt
@@ -198,10 +198,11 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
 <span class="hljs-comment"># Register the uploaded file under a name you&#x27;ll reference from analyzer configs.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;de_components&quot;</span>,
-    path=<span class="hljs-string">&quot;file/decompounder.txt&quot;</span>,    <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/decompounder.txt&quot;</span>,    <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>أشر إلى المورد المسجل في المرشح عبر <code translate="no">word_list_file</code>:</p>
+<p>يجب أن يكون مسار التسجيل مفتاح كائن كامل ضمن الدليل الفرعي الافتراضي <code translate="no">file_resource</code> الخاص بـ <code translate="no">rootPath</code> الذي تم تكوينه، ويجب ألا يتجاوز حجم الملف الحد الأقصى للتسجيل البالغ 64 ميغابايت (<code translate="no">common.fileResource.maxFileSize</code>). للاطلاع على قواعد البادئة الكاملة والنموذج البديل <code translate="no">&quot;type&quot;: &quot;local&quot;</code> ، راجع <a href="/docs/ar/manage-file-resources.md">إدارة موارد الملفات</a>.</p>
+<p>قم بالإشارة إلى المورد المسجل في المرشح عبر <code translate="no">word_list_file</code>:</p>
 <pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
     <span class="hljs-string">&quot;filter&quot;</span>: [{
@@ -214,7 +215,7 @@ client.add_file_resource(
     }],
 }
 <button class="copy-code-btn"></button></code></pre>
-<p>يقبل المعلمة <code translate="no">word_list_file</code> كائنًا يحتوي على الحقول التالية:</p>
+<p>تقبل المعلمة <code translate="no">word_list_file</code> كائنًا يحتوي على الحقول التالية:</p>
 <table>
    <tr>
      <th><p><strong>الحقل</strong></p></th>
@@ -222,7 +223,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">type</code></p></td>
-     <td><p>نوع المورد. استخدم <code translate="no">"remote"</code> لملف مسجل عبر <code translate="no">add_file_resource</code>. بالنسبة لمتغير <code translate="no">"local"</code> المستخدم في عمليات النشر ذاتية الاستضافة، راجع <a href="/docs/ar/manage-file-resources.md">إدارة موارد الملفات</a>.</p></td>
+     <td><p>نوع المورد. استخدم <code translate="no">"remote"</code> لملف مسجل عبر <code translate="no">add_file_resource</code>. للاطلاع على البديل <code translate="no">"local"</code> المستخدم في عمليات النشر ذاتية الاستضافة، راجع " <a href="/docs/ar/manage-file-resources.md">إدارة موارد الملفات</a>".</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">resource_name</code></p></td>
@@ -230,7 +231,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">file_name</code></p></td>
-     <td><p>جزء اسم الملف من مسار مخزن الكائنات للمورد المسجل (على سبيل المثال، <code translate="no">"decompounder.txt"</code> إذا تم تسجيل المورد عبر <code translate="no">path="file/decompounder.txt"</code>).</p></td>
+     <td><p>جزء اسم الملف من مسار مخزن الكائنات للمورد المسجل (على سبيل المثال، <code translate="no">"decompounder.txt"</code> إذا تم تسجيل المورد عبر <code translate="no">path="file/file_resource/decompounder.txt"</code>).</p></td>
    </tr>
 </table>
 <h2 id="Examples" class="common-anchor-header">أمثلة<button data-href="#Examples" class="anchor-icon" translate="no">

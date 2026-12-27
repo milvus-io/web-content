@@ -1,11 +1,12 @@
 ---
 id: contextual_retrieval_with_milvus.md
 summary: >-
-  文脈検索は、現在のRAG（Retrieval-Augmented
-  Generation）ソリューションで生じている、チャンクの意味的分離の問題に対処するために、Anthropicによって提案された先進的な検索手法である。現在の実用的なRAGパラダイムでは、文書はいくつかのチャンクに分割され、ベクトルデータベースを使ってクエリを検索し、最も関連性の高いチャンクを取り出す。そしてLLMは、検索されたチャンクを使ってクエリに応答する。しかし、このチャンキング処理によって文脈情報が失われ、検索者が関連性を判断することが難しくなる。
-title: Milvusによる文脈検索
+  コンテクスト検索（Contextal
+  Retrieval）は、現在の検索拡張生成（RAG）ソリューションで生じるチャンクの意味的孤立という問題に対処するために、Anthropic社が提案した高度な検索手法である。
+  現在の実用的なRAGパラダイムでは、文書はいくつかのチャンクに分割され、ベクトルデータベースを用いてクエリを検索し、最も関連性の高いチャンクが抽出されます。その後、LLMがこれらの抽出されたチャンクを用いてクエリに応答します。しかし、このチャンク化の過程で文脈情報が失われる可能性があり、リトリーバーが関連性を判断することが困難になる場合があります。
+title: Milvus によるコンテキスト検索
 ---
-<h1 id="Contextual-Retrieval-with-Milvus" class="common-anchor-header">Milvusによる文脈検索<button data-href="#Contextual-Retrieval-with-Milvus" class="anchor-icon" translate="no">
+<h1 id="Contextual-Retrieval-with-Milvus" class="common-anchor-header">Milvus によるコンテキスト検索<button data-href="#Contextual-Retrieval-with-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -22,16 +23,19 @@ title: Milvusによる文脈検索
       </svg>
     </button></h1><p><a href="https://colab.research.google.com/github/milvus-io/bootcamp/blob/master/tutorials/quickstart/contextual_retrieval_with_milvus.ipynb" target="_parent"><img translate="no" src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
 <a href="https://github.com/milvus-io/bootcamp/blob/master/tutorials/quickstart/contextual_retrieval_with_milvus.ipynb" target="_blank"><img translate="no" src="https://img.shields.io/badge/View%20on%20GitHub-555555?style=flat&logo=github&logoColor=white" alt="GitHub Repository"/></a></p>
-<p>
+<p><span class="img-wrapper">
   
-   <span class="img-wrapper"> <img translate="no" src="https://raw.githubusercontent.com/milvus-io/bootcamp/refs/heads/master/pics/contextual_retrieval_with_milvus.png" alt="image" class="doc-image" id="image" />
-   </span> <span class="img-wrapper"> <span>Image</span> </span><a href="https://www.anthropic.com/news/contextual-retrieval">Contextual Retrievalは</a>、現在のRAG（Retrieval-Augmented Generation）ソリューションで生じているチャンクの意味的分離の問題に対処するため、Anthropicによって提案された高度な検索手法である。現在の実用的なRAGパラダイムでは、文書はいくつかのチャンクに分割され、ベクトルデータベースを使ってクエリを検索し、最も関連性の高いチャンクを取り出す。そしてLLMは、検索されたチャンクを使ってクエリに応答する。しかし、このチャンキング処理によって文脈情報が失われ、検索者が関連性を判断することが難しくなる。</p>
-<p>コンテキスト検索は、埋め込みやインデックス付けの前に各文書チャンクに関連するコンテキストを追加することで、従来の検索システムを改善し、検索精度を高め、検索エラーを減らす。ハイブリッド検索やリランキングのような技術と組み合わせることで、特に大規模な知識ベースに対して、RAG（Retrieval-Augmented Generation）システムを強化する。さらに、プロンプト・キャッシングと組み合わせることで、待ち時間と運用コストを大幅に削減し、コンテキスト化されたチャンクのコストは100万ドキュメント・トークンあたり約1.02ドルと、費用対効果の高いソリューションを提供します。これにより、大規模な知識ベースを扱うためのスケーラブルで効率的なアプローチとなります。Anthropicのソリューションは、2つの洞察に満ちた側面を示しています：</p>
+   <img translate="no" src="https://raw.githubusercontent.com/milvus-io/bootcamp/refs/heads/master/pics/contextual_retrieval_with_milvus.png" alt="image" class="doc-image" id="image" /> 
+   <span>画像</span>
+  
+
+ </span><a href="https://www.anthropic.com/news/contextual-retrieval">コンテクスト検索（Contextual Retrieval</a>）は、現在の検索拡張生成（RAG）ソリューションで生じるチャンクの意味的孤立という問題に対処するために、Anthropic社が提案した高度な検索手法です。 現在の実用的なRAGパラダイムでは、文書はいくつかのチャンクに分割され、ベクトルデータベースを用いてクエリを検索し、最も関連性の高いチャンクが抽出されます。その後、LLMがこれらの抽出されたチャンクを用いてクエリに応答します。しかし、このチャンク化の過程で文脈情報が失われる可能性があり、リトリーバーが関連性を判断しにくくなる場合があります。</p>
+<p>「コンテクスト・リトリーバル」は、エンベディングやインデックス作成の前に各ドキュメントチャンクに関連する文脈情報を付加することで、従来のリトリーバルシステムを改善し、精度を向上させ、検索エラーを低減します。ハイブリッド検索や再ランク付けといった技術と組み合わせることで、特に大規模なナレッジベースにおいて、検索拡張生成（RAG）システムの性能を向上させます。 さらに、プロンプトキャッシュと組み合わせることで、コスト効率に優れたソリューションを提供し、レイテンシと運用コストを大幅に削減します。文脈情報を付加したチャンクのコストは、文書トークン100万件あたり約1.02ドルです。これにより、大規模な知識ベースを扱うためのスケーラブルかつ効率的なアプローチとなります。Anthropicのソリューションには、2つの示唆に富む側面があります：</p>
 <ul>
-<li><code translate="no">Document Enhancement</code>:クエリの書き換えは現代の情報検索において重要な技術であり、クエリをより有益なものにするために補助的な情報を使用することが多い。同様に、RAGでより良いパフォーマンスを達成するために、インデックスを作成する前にLLMで文書を前処理（例えば、データソースのクリーニング、失われた情報の補完、要約など）することで、関連する文書を検索する可能性を大幅に向上させることができる。言い換えれば、この前処理ステップは、関連性の観点から文書をクエリに近づけるのに役立つ。</li>
-<li><code translate="no">Low-Cost Processing by Caching Long Context</code>:LLMを使って文書を処理する際の共通の懸念は、コストである。KVCacheは、同じ先行コンテキストに対する中間結果の再利用を可能にする一般的なソリューションである。ほとんどのホスト型LLMベンダーはこの機能をユーザーに透過的に提供していますが、Anthropicはユーザーにキャッシュ処理をコントロールさせます。キャッシュヒットが発生した場合、ほとんどの計算を保存することができます（これは、長いコンテキストが同じまま、各クエリの命令が変更される場合に一般的です）。詳細は<a href="https://www.anthropic.com/news/prompt-caching">こちらを</a>ご覧ください。</li>
+<li><code translate="no">Document Enhancement</code>：クエリの書き換えは、現代の情報検索において極めて重要な技術であり、多くの場合、補助情報を用いてクエリをより情報豊富なものにします。 同様に、RAGでより良いパフォーマンスを実現するためには、インデックス作成前にLLMを用いて文書を前処理（データソースのクリーニング、欠落情報の補完、要約など）を行うことで、関連性の高い文書を検索できる可能性を大幅に高めることができます。言い換えれば、この前処理ステップは、関連性の観点から文書とクエリの適合度を高めるのに役立ちます。</li>
+<li><code translate="no">Low-Cost Processing by Caching Long Context</code>: LLMを使用して文書を処理する際の一般的な懸念の一つは、コストです。KVCacheは、同じ先行コンテキストに対して中間結果を再利用できるようにする、広く利用されているソリューションです。ほとんどのホスト型LLMベンダーはこの機能をユーザーに対して透過的に提供していますが、Anthropicではユーザーがキャッシュ処理を制御できるようになっています。 キャッシュヒットが発生すると、ほとんどの計算を省略できます（これは、長いコンテキストが同じままで、各クエリの指示のみが変更される場合に一般的です）。詳細については、<a href="https://www.anthropic.com/news/prompt-caching">こちら</a>をクリックしてください。</li>
 </ul>
-<p>このノートブックでは、LLMを使ったMilvusを使った文脈検索の方法を紹介し、密-疎ハイブリッド検索とリランカーを組み合わせて、徐々に強力な検索システムを構築する。データと実験設定は<a href="https://github.com/anthropics/anthropic-cookbook/blob/main/skills/contextual-embeddings/guide.ipynb">文脈検索に基づいて</a>います。</p>
+<p>このノートブックでは、MilvusとLLMを用いたコンテキスト検索の実装方法を解説します。密・疎ハイブリッド検索と再ランク付けアルゴリズムを組み合わせることで、段階的に高性能な検索システムを構築します。データおよび実験環境は、<a href="https://github.com/anthropics/claude-cookbooks/blob/main/capabilities/contextual-embeddings/guide.ipynb">コンテキスト検索</a>に基づいています。</p>
 <h2 id="Preparation" class="common-anchor-header">準備<button data-href="#Preparation" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -67,9 +71,9 @@ title: Milvusによる文脈検索
 <span class="hljs-meta prompt_">$ </span><span class="language-bash">pip install anthropic</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Google Colabを使用している場合、インストールしたばかりの依存関係を有効にするために、<strong>ランタイムを再起動</strong>する必要があるかもしれない（画面上部の "Runtime "メニューをクリックし、ドロップダウンメニューから "Restart session "を選択）。</p>
+<p>Google Colab を使用している場合、インストールしたばかりの依存関係を有効にするには、<strong>ランタイムを再起動する必要がある</strong>場合があります（画面上部の「Runtime」メニューをクリックし、ドロップダウンメニューから「Restart session」を選択してください）。</p>
 </div>
-<p>コードを実行するには、Cohere、Voyage、Anthropic の API キーが必要です。</p>
+<p>コードを実行するには、Cohere、Voyage、AnthropicのAPIキーが必要です。</p>
 <h2 id="Download-Data" class="common-anchor-header">データのダウンロード<button data-href="#Download-Data" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -85,11 +89,11 @@ title: Milvusによる文脈検索
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>以下のコマンドで、Anthropic<a href="https://github.com/anthropics/anthropic-cookbook/blob/main/skills/contextual-embeddings/guide.ipynb">デモで</a>使用したサンプルデータをダウンロードできます。</p>
-<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://raw.githubusercontent.com/anthropics/anthropic-cookbook/refs/heads/main/skills/contextual-embeddings/data/codebase_chunks.json</span>
-<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://raw.githubusercontent.com/anthropics/anthropic-cookbook/refs/heads/main/skills/contextual-embeddings/data/evaluation_set.jsonl</span>
+    </button></h2><p>次のコマンドを実行すると、Anthropicのオリジナル<a href="https://github.com/anthropics/claude-cookbooks/blob/main/capabilities/contextual-embeddings/guide.ipynb">デモ</a>で使用されているサンプルデータがダウンロードされます。</p>
+<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://raw.githubusercontent.com/anthropics/claude-cookbooks/refs/heads/main/capabilities/contextual-embeddings/data/codebase_chunks.json</span>
+<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://raw.githubusercontent.com/anthropics/claude-cookbooks/refs/heads/main/capabilities/contextual-embeddings/data/evaluation_set.jsonl</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Define-Retriever" class="common-anchor-header">レトリバーの定義<button data-href="#Define-Retriever" class="anchor-icon" translate="no">
+<h2 id="Define-Retriever" class="common-anchor-header">リトリーバーの定義<button data-href="#Define-Retriever" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -104,7 +108,7 @@ title: Milvusによる文脈検索
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>このクラスはフレキシブルに設計されており、ニーズに応じて様々な検索モードを選択することができます。初期化メソッドにオプションを指定することで、文脈検索、ハイブリッド検索（密な検索手法と疎な検索手法を組み合わせたもの）、リランカーのどれを使うかを決定し、結果を強化することができます。</p>
+    </button></h2><p>このクラスは柔軟性に富んでおり、ニーズに応じてさまざまな検索モードを選択できます。初期化メソッドでオプションを指定することで、コンテキスト検索、ハイブリッド検索（密検索と疎検索を組み合わせた方法）、または検索結果の精度を高めるための再ランク付け機能のいずれを使用するかを決定できます。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.model.dense <span class="hljs-keyword">import</span> VoyageEmbeddingFunction
 <span class="hljs-keyword">from</span> pymilvus.model.hybrid <span class="hljs-keyword">import</span> BGEM3EmbeddingFunction
 <span class="hljs-keyword">from</span> pymilvus.model.reranker <span class="hljs-keyword">import</span> CohereRerankFunction
@@ -448,7 +452,7 @@ title: Milvusによる文脈検索
     <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Total Score: <span class="hljs-subst">{results[<span class="hljs-string">&#x27;average_score&#x27;</span>]}</span>&quot;</span>)
     <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Total queries: <span class="hljs-subst">{results[<span class="hljs-string">&#x27;total_queries&#x27;</span>]}</span>&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
-<p>次の実験では、これらのモデルを初期化する必要がある。PyMilvusのモデルライブラリを使えば、簡単に他のモデルに切り替えることができます。</p>
+<p>次に、以下の実験に向けてこれらのモデルを初期化する必要があります。PyMilvusモデルライブラリを使用すれば、他のモデルへ簡単に切り替えることができます。</p>
 <pre><code translate="no" class="language-python">dense_ef = VoyageEmbeddingFunction(api_key=<span class="hljs-string">&quot;your-voyage-api-key&quot;</span>, model_name=<span class="hljs-string">&quot;voyage-2&quot;</span>)
 sparse_ef = BGEM3EmbeddingFunction()
 cohere_rf = CohereRerankFunction(api_key=<span class="hljs-string">&quot;your-cohere-api-key&quot;</span>)
@@ -459,7 +463,7 @@ cohere_rf = CohereRerankFunction(api_key=<span class="hljs-string">&quot;your-co
 <span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(path, <span class="hljs-string">&quot;r&quot;</span>) <span class="hljs-keyword">as</span> f:
     dataset = json.load(f)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Experiment-I-Standard-Retrieval" class="common-anchor-header">実験I：標準検索<button data-href="#Experiment-I-Standard-Retrieval" class="anchor-icon" translate="no">
+<h2 id="Experiment-I-Standard-Retrieval" class="common-anchor-header">実験 I: 標準リトリーブ<button data-href="#Experiment-I-Standard-Retrieval" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -474,7 +478,7 @@ cohere_rf = CohereRerankFunction(api_key=<span class="hljs-string">&quot;your-co
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>標準的な検索では、関連文書を検索するために密な埋め込みのみを使用します。この実験では、Pass@5を使用してオリジナルレポの結果を再現します。</p>
+    </button></h2><p>標準検索では、関連するドキュメントを検索するために密な埋め込みのみを使用します。この実験では、Pass@5 を使用して、元のリポジトリの結果を再現します。</p>
 <pre><code translate="no" class="language-python">standard_retriever = MilvusContextualRetriever(
     uri=<span class="hljs-string">&quot;standard.db&quot;</span>, collection_name=<span class="hljs-string">&quot;standard&quot;</span>, dense_embedding_function=dense_ef
 )
@@ -501,7 +505,7 @@ Pass@5: 80.92%
 Total Score: 0.8091877880184332
 Total queries: 248
 </code></pre>
-<h2 id="Experiment-II-Hybrid-Retrieval" class="common-anchor-header">実験II：ハイブリッド検索<button data-href="#Experiment-II-Hybrid-Retrieval" class="anchor-icon" translate="no">
+<h2 id="Experiment-II-Hybrid-Retrieval" class="common-anchor-header">実験 II：ハイブリッド検索<button data-href="#Experiment-II-Hybrid-Retrieval" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -516,7 +520,7 @@ Total queries: 248
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Voyage埋め込みで有望な結果が得られたので、次は強力なスパース埋め込みを生成するBGE-M3モデルを使ったハイブリッド検索の実行に移ります。密検索と疎検索の結果は、RRF（Reciprocal Rank Fusion）法を用いて結合され、ハイブリッド検索結果となる。</p>
+    </button></h2><p>Voyage埋め込みで有望な結果が得られたため、次は強力なスパース埋め込みを生成するBGE-M3モデルを用いたハイブリッド検索を行います。高密度検索とスパース検索の結果を、相互ランク融合（RRF）手法を用いて組み合わせ、ハイブリッドな結果を生成します。</p>
 <pre><code translate="no" class="language-python">hybrid_retriever = MilvusContextualRetriever(
     uri=<span class="hljs-string">&quot;hybrid.db&quot;</span>,
     collection_name=<span class="hljs-string">&quot;hybrid&quot;</span>,
@@ -547,7 +551,7 @@ Pass@5: 84.69%
 Total Score: 0.8469182027649771
 Total queries: 248
 </code></pre>
-<h2 id="Experiment-III-Contextual-Retrieval" class="common-anchor-header">実験III：文脈検索<button data-href="#Experiment-III-Contextual-Retrieval" class="anchor-icon" translate="no">
+<h2 id="Experiment-III-Contextual-Retrieval" class="common-anchor-header">実験 III：コンテキスト検索<button data-href="#Experiment-III-Contextual-Retrieval" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -562,7 +566,7 @@ Total queries: 248
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>ハイブリッド検索は改善を示すが、文脈検索法を適用することで、結果はさらに向上する。これを実現するために、Anthropicの言語モデルを使い、各チャンクに文書全体の文脈を付加する。</p>
+    </button></h2><p>ハイブリッド検索では改善が見られますが、コンテキスト検索手法を適用することで、結果をさらに向上させることができます。これを実現するために、Anthropicの言語モデルを使用して、各チャンクに対して文書全体のコンテキストを先頭に付加します。</p>
 <pre><code translate="no" class="language-python">anthropic_client = anthropic.Anthropic(
     api_key=<span class="hljs-string">&quot;your-anthropic-api-key&quot;</span>,
 )
@@ -600,7 +604,7 @@ Pass@5: 87.14%
 Total Score: 0.8713517665130568
 Total queries: 248 
 </code></pre>
-<h2 id="Experiment-IV-Contextual-Retrieval-with-Reranker" class="common-anchor-header">実験IV：再ランカーによる文脈検索<button data-href="#Experiment-IV-Contextual-Retrieval-with-Reranker" class="anchor-icon" translate="no">
+<h2 id="Experiment-IV-Contextual-Retrieval-with-Reranker" class="common-anchor-header">実験 IV：リランカーを用いたコンテキスト検索<button data-href="#Experiment-IV-Contextual-Retrieval-with-Reranker" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -615,7 +619,7 @@ Total queries: 248
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Cohereのリランカーを追加することで、結果をさらに改善することができる。リランカーを持つ新しいRetrieverを別に初期化することなく、既存のRetrieverをリランカーを使うように設定するだけで、性能を向上させることができる。</p>
+    </button></h2><p>Cohereのリランカーを追加することで、結果をさらに改善できます。リランカーを備えた新しいリトリーバーを別途初期化することなく、既存のリトリーバーをリランカーを使用するように設定するだけで、パフォーマンスを向上させることができます。</p>
 <pre><code translate="no" class="language-python">contextual_retriever.use_reranker = <span class="hljs-literal">True</span>
 contextual_retriever.rerank_function = cohere_rf
 <button class="copy-code-btn"></button></code></pre>
@@ -626,4 +630,4 @@ Pass@5: 90.91%
 Total Score: 0.9090821812596005
 Total queries: 248
 </code></pre>
-<p>我々は、検索性能を向上させるいくつかの方法を示した。シナリオに合わせたよりアドホックな設計により、文脈検索は、低コストで文書を前処理する大きな可能性を示し、より優れたRAGシステムにつながる。</p>
+<p>我々は、検索性能を向上させるためのいくつかの手法を実証しました。シナリオに合わせたよりきめ細かな設計を行うことで、コンテキスト検索は低コストで文書を前処理し、より優れたRAGシステムを実現する大きな可能性を秘めています。</p>

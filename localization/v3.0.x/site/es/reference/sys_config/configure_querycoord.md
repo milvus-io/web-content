@@ -2,7 +2,7 @@
 id: configure_querycoord.md
 related_key: configure
 group: system_configuration.md
-summary: Aprenda a configurar queryCoord para Milvus.
+summary: Descubre cómo configurar queryCoord para Milvus.
 ---
 <h1 id="queryCoord-related-Configurations" class="common-anchor-header">Configuraciones relacionadas con queryCoord<button data-href="#queryCoord-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -19,7 +19,7 @@ summary: Aprenda a configurar queryCoord para Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Configuración relacionada con queryCoord, utilizada para gestionar la topología y el equilibrio de carga para los nodos de consulta, y el traspaso de segmentos en crecimiento a segmentos sellados.</p>
+    </button></h1><p>Configuración relacionada con queryCoord, utilizada para gestionar la topología y el equilibrio de carga de los nodos de consulta, así como el traspaso de segmentos en crecimiento a segmentos sellados.</p>
 <h2 id="queryCoordautoHandoff" class="common-anchor-header"><code translate="no">queryCoord.autoHandoff</code><button data-href="#queryCoordautoHandoff" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -45,9 +45,9 @@ summary: Aprenda a configurar queryCoord para Milvus.
   <tbody>
     <tr>
       <td>
-        <li>Valor de conmutación para controlar si se sustituye automáticamente un segmento en crecimiento por el segmento sellado indexado correspondiente cuando el segmento en crecimiento alcanza el umbral de sellado.</li>      
-        <li>Si este parámetro se establece en false, Milvus simplemente busca los segmentos crecientes con fuerza bruta.</li>      </td>
-      <td>verdadero</td>
+        <li>Valor del conmutador que controla si se sustituye automáticamente un segmento en crecimiento por el segmento sellado indexado correspondiente cuando el segmento en crecimiento alcanza el umbral de sellado.</li>      
+        <li>Si este parámetro se establece en «false», Milvus simplemente busca en los segmentos en crecimiento mediante fuerza bruta.</li>      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -75,8 +75,8 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Valor de conmutación para controlar si se equilibra automáticamente el uso de memoria entre los nodos de consulta distribuyendo las operaciones de carga y liberación de segmentos uniformemente.      </td>
-      <td>verdadero</td>
+      <td>        Valor del conmutador para controlar si se equilibra automáticamente el uso de memoria entre los nodos de consulta distribuyendo de manera uniforme las operaciones de carga y liberación de segmentos.      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -99,12 +99,12 @@ summary: Aprenda a configurar queryCoord para Milvus.
   <thead>
     <tr>
       <th class="width80">Descripción</th>
-      <th class="width20">Valor por defecto</th> 
+      <th class="width20">Valor predeterminado</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Habilitar canal de balance automático      </td>
+      <td>        Habilitar el canal de equilibrio automático      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -133,8 +133,8 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        autobalancer utilizado para segmentos en queryNodes      </td>
-      <td>Equilibrador basado en puntuación</td>
+      <td>        equilibrador automático utilizado para segmentos en queryNodes      </td>
+      <td>ChannelLevelScoreBalancer</td>
     </tr>
   </tbody>
 </table>
@@ -157,13 +157,13 @@ summary: Aprenda a configurar queryCoord para Milvus.
   <thead>
     <tr>
       <th class="width80">Descripción</th>
-      <th class="width20">Valor por defecto</th> 
+      <th class="width20">Valor predeterminado</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        peso utilizado al equilibrar segmentos entre queryNodes      </td>
-      <td>0.1</td>
+      <td>        ponderación utilizada al equilibrar segmentos entre queryNodes      </td>
+      <td>0,1</td>
     </tr>
   </tbody>
 </table>
@@ -191,8 +191,8 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        el valor mínimo para la extensión desequilibrada entre los nodos "from" y "to" al hacer el balance      </td>
-      <td>0.05</td>
+      <td>        valor mínimo para la extensión desequilibrada entre los nodos «from» y «to» al realizar el equilibrio      </td>
+      <td>0,05</td>
     </tr>
   </tbody>
 </table>
@@ -220,8 +220,8 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        el mayor valor para la extensión desequilibrada entre los nodos desde y hacia después de hacer el balance      </td>
-      <td>1.3</td>
+      <td>        El valor máximo de la extensión desequilibrada entre los nodos «from» y «to» tras realizar el equilibrio.      </td>
+      <td>1,3</td>
     </tr>
   </tbody>
 </table>
@@ -249,7 +249,7 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        El umbral de uso de memoria (en porcentaje) en un nodo de consulta para activar el balanceo de segmento sellado.      </td>
+      <td>        El umbral de uso de memoria (en porcentaje) en un nodo de consulta para activar el reequilibrio de segmentos sellados.      </td>
       <td>90</td>
     </tr>
   </tbody>
@@ -278,7 +278,7 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        El intervalo en el que query coord equilibra el uso de memoria entre nodos de consulta.      </td>
+      <td>        El intervalo en el que el coordinador de consultas equilibra el uso de memoria entre los nodos de consulta.      </td>
       <td>60</td>
     </tr>
   </tbody>
@@ -302,12 +302,12 @@ summary: Aprenda a configurar queryCoord para Milvus.
   <thead>
     <tr>
       <th class="width80">Descripción</th>
-      <th class="width20">Valor por defecto</th> 
+      <th class="width20">Valor predeterminado</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        El umbral de diferencia de uso de memoria (en porcentaje) entre dos nodos de consulta cualesquiera para activar el equilibrado de segmento sellado.      </td>
+      <td>        El umbral de diferencia en el uso de memoria (en porcentaje) entre dos nodos de consulta cualesquiera para activar el equilibrio de segmentos sellados.      </td>
       <td>30</td>
     </tr>
   </tbody>
@@ -331,13 +331,13 @@ summary: Aprenda a configurar queryCoord para Milvus.
   <thead>
     <tr>
       <th class="width80">Descripción</th>
-      <th class="width20">Valor por defecto</th> 
+      <th class="width20">Valor predeterminado</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        el peso del recuento de filas utilizado al equilibrar segmentos entre queryNodes      </td>
-      <td>0.4</td>
+      <td>        La ponderación del recuento de filas que se utiliza al equilibrar segmentos entre los nodos de consulta      </td>
+      <td>0,4</td>
     </tr>
   </tbody>
 </table>
@@ -365,8 +365,8 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        el peso del recuento de segmentos utilizado al equilibrar segmentos entre queryNodes      </td>
-      <td>0.4</td>
+      <td>        ponderación del recuento de segmentos utilizada al equilibrar los segmentos entre los queryNodes      </td>
+      <td>0,4</td>
     </tr>
   </tbody>
 </table>
@@ -394,8 +394,8 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        el peso del recuento de segmentos utilizado al equilibrar segmentos entre queryNodes      </td>
-      <td>0.1</td>
+      <td>        ponderación del recuento de segmentos utilizada al equilibrar los segmentos entre los queryNodes      </td>
+      <td>0,1</td>
     </tr>
   </tbody>
 </table>
@@ -424,8 +424,8 @@ summary: Aprenda a configurar queryCoord para Milvus.
   <tbody>
     <tr>
       <td>
-        <li>El peso del recuento de canales utilizado para equilibrar los canales entre los nodos de consulta, </li>      
-        <li>        Un valor más alto reduce la probabilidad de asignar canales de la misma colección al mismo QueryNode. Establézcalo a 1 para desactivar esta función.</li>      </td>
+        <li>ponderación del recuento de canales que se utiliza al equilibrar los canales entre los queryNodes,</li>      
+        <li>        Un valor más alto reduce la probabilidad de asignar canales de la misma colección al mismo nodo de consulta. Establezca el valor en 1 para desactivar esta función.</li>      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -449,12 +449,12 @@ summary: Aprenda a configurar queryCoord para Milvus.
   <thead>
     <tr>
       <th class="width80">Descripción</th>
-      <th class="width20">Valor por defecto</th> 
+      <th class="width20">Valor predeterminado</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        recuento de segmentos basado en el generador de planes pasos máximos      </td>
+      <td>        Número máximo de pasos del generador de planes basado en el recuento de segmentos      </td>
       <td>50</td>
     </tr>
   </tbody>
@@ -483,7 +483,7 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        pasos máximos del generador de planes basado en el recuento de segmentos      </td>
+      <td>        Número máximo de pasos del generador de planes basado en el número de segmentos      </td>
       <td>50</td>
     </tr>
   </tbody>
@@ -512,7 +512,7 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        pasos máximos del generador de planes basado en el recuento de segmentos      </td>
+      <td>        Número máximo de pasos del generador de planes basado en el número de segmentos      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -541,7 +541,7 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        el peso en memoria del recuento creciente de filas de segmentos      </td>
+      <td>        Peso en memoria del aumento del número de filas del segmento      </td>
       <td>4</td>
     </tr>
   </tbody>
@@ -571,7 +571,7 @@ summary: Aprenda a configurar queryCoord para Milvus.
   <tbody>
     <tr>
       <td>        el factor de memoria sobrecargada del delegador      </td>
-      <td>0.1</td>
+      <td>0,1</td>
     </tr>
   </tbody>
 </table>
@@ -599,8 +599,37 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        el umbral del coste de equilibrio, si la diferencia del coste del cluster después de ejecutar el plan de equilibrio es menor que este valor, el plan no se ejecutará      </td>
-      <td>0.001</td>
+      <td>        Umbral del coste de equilibrio: si la diferencia del coste del clúster tras ejecutar el plan de equilibrio es inferior a este valor, el plan no se ejecutará      </td>
+      <td>0,001</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoBalanceInterval" class="common-anchor-header"><code translate="no">queryCoord.autoBalanceInterval</code><button data-href="#queryCoordautoBalanceInterval" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoBalanceInterval">
+  <thead>
+    <tr>
+      <th class="width80">Descripción</th>
+      <th class="width20">Valor por defecto</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Intervalo para el equilibrio automático      </td>
+      <td>3000</td>
     </tr>
   </tbody>
 </table>
@@ -628,8 +657,8 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        1 minuto      </td>
-      <td>60000</td>
+      <td>        2 minutos      </td>
+      <td>120 000</td>
     </tr>
   </tbody>
 </table>
@@ -657,8 +686,8 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        2 minutos      </td>
-      <td>120000</td>
+      <td>        5 minutos      </td>
+      <td>300 000</td>
     </tr>
   </tbody>
 </table>
@@ -686,8 +715,8 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        10s, Sólo están disponibles los QueryNodes que obtuvieron latidos dentro de la duración      </td>
-      <td>10000</td>
+      <td>        10 s; solo están disponibles los QueryNodes que hayan obtenido latidos dentro de ese intervalo de tiempo      </td>
+      <td>10 000</td>
     </tr>
   </tbody>
 </table>
@@ -710,12 +739,12 @@ summary: Aprenda a configurar queryCoord para Milvus.
   <thead>
     <tr>
       <th class="width80">Descripción</th>
-      <th class="width20">Valor por defecto</th> 
+      <th class="width20">Valor predeterminado</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        el tiempo de espera de solicitud para querycoord que obtiene la distribución de datos de querynodes, en milisegundos      </td>
+      <td>        Tiempo de espera de la solicitud para que querycoord recupere la distribución de datos de los queryNodes, en milisegundos      </td>
       <td>5000</td>
     </tr>
   </tbody>
@@ -744,8 +773,37 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        el valor de retraso para el aviso de informe de querycoord cuando el último heatbeat es demasiado antiguo, en milisegundos      </td>
+      <td>        Valor de retardo para que querycoord emita una advertencia cuando el último latido sea demasiado antiguo, en milisegundos      </td>
       <td>5000</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordenableDataDistributionDelta" class="common-anchor-header"><code translate="no">queryCoord.enableDataDistributionDelta</code><button data-href="#queryCoordenableDataDistributionDelta" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.enableDataDistributionDelta">
+  <thead>
+    <tr>
+      <th class="width80">Descripción</th>
+      <th class="width20">Valor por defecto</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        indica si querycoord solicita informes de distribución de datos delta a los querynodes      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -773,7 +831,7 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        3s, el intervalo cuando query coord intenta comprobar la salud del nodo de consulta      </td>
+      <td>        3 s, el intervalo en el que el coordinador de consultas comprueba el estado de los nodos de consulta      </td>
       <td>3000</td>
     </tr>
   </tbody>
@@ -797,12 +855,12 @@ summary: Aprenda a configurar queryCoord para Milvus.
   <thead>
     <tr>
       <th class="width80">Descripción</th>
-      <th class="width20">Valor por defecto</th> 
+      <th class="width20">Valor predeterminado</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        100ms, el tiempo de espera de la comprobación de salud rpc al nodo de consulta      </td>
+      <td>        100 ms, el tiempo de espera de la llamada RPC de comprobación del estado del nodo de consulta      </td>
       <td>2000</td>
     </tr>
   </tbody>
@@ -831,7 +889,7 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        5000ms, tiempo de espera de rpc de querycoord broker      </td>
+      <td>        5000 ms, tiempo de espera de la llamada RPC al broker de QueryCoord      </td>
       <td>5000</td>
     </tr>
   </tbody>
@@ -860,7 +918,7 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        si los tiempos de recuperación de la colección alcanzan el límite durante el estado de carga, liberarlo      </td>
+      <td>        si los tiempos de recuperación de la colección alcanzan el límite durante el estado de carga, liberarla      </td>
       <td>3</td>
     </tr>
   </tbody>
@@ -889,7 +947,7 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        el número de tarea del despachador del observador paralelo      </td>
+      <td>        Número de tareas del distribuidor de observadores en paralelo      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -918,7 +976,7 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        el intervalo de comprobación auto balance config      </td>
+      <td>        intervalo de comprobación de la configuración del equilibrio automático      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -942,12 +1000,12 @@ summary: Aprenda a configurar queryCoord para Milvus.
   <thead>
     <tr>
       <th class="width80">Descripción</th>
-      <th class="width20">Valor por defecto</th> 
+      <th class="width20">Valor predeterminado</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        intervalo (en segundos) de comprobación de la sesión de cluster querynode      </td>
+      <td>        El intervalo (en segundos) de comprobación de la sesión del clúster de Querynode      </td>
       <td>60</td>
     </tr>
   </tbody>
@@ -976,7 +1034,7 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        segundos. forzar parada nodo sin graceful stop    </td>
+      <td>        segundos. Forzar la parada del nodo sin parada gradual      </td>
       <td>5</td>
     </tr>
   </tbody>
@@ -1000,13 +1058,42 @@ summary: Aprenda a configurar queryCoord para Milvus.
   <thead>
     <tr>
       <th class="width80">Descripción</th>
+      <th class="width20">Valor predeterminado</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        si se habilita la parada de balance      </td>
+      <td>true</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordstoppingBalanceAssignPolicy" class="common-anchor-header"><code translate="no">queryCoord.stoppingBalanceAssignPolicy</code><button data-href="#queryCoordstoppingBalanceAssignPolicy" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.stoppingBalanceAssignPolicy">
+  <thead>
+    <tr>
+      <th class="width80">Descripción</th>
       <th class="width20">Valor por defecto</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        si habilitar balance de parada      </td>
-      <td>verdadero</td>
+      <td>        Asignar política para el equilibrio de paradas; opciones: RoundRobin, RowCount, ScoreBased      </td>
+      <td>ScoreBased</td>
     </tr>
   </tbody>
 </table>
@@ -1034,8 +1121,8 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        el número de nodo mínimo para habilitar el modo exclusivo del canal     </td>
-      <td>4</td>
+      <td>        Número mínimo de nudos de consulta RW por canal necesario para habilitar el modo exclusivo de canal      </td>
+      <td>3</td>
     </tr>
   </tbody>
 </table>
@@ -1063,37 +1150,8 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        intervalo del observador de recogida      </td>
+      <td>        El intervalo del observador de recopilación      </td>
       <td>200</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="queryCoordcheckExecutedFlagInterval" class="common-anchor-header"><code translate="no">queryCoord.checkExecutedFlagInterval</code><button data-href="#queryCoordcheckExecutedFlagInterval" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="queryCoord.checkExecutedFlagInterval">
-  <thead>
-    <tr>
-      <th class="width80">Descripción</th>
-      <th class="width20">Valor por defecto</th> 
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        el intervalo de comprobación ejecutado bandera para obligar a tirar dist    </td>
-      <td>100</td>
     </tr>
   </tbody>
 </table>
@@ -1116,13 +1174,219 @@ summary: Aprenda a configurar queryCoord para Milvus.
   <thead>
     <tr>
       <th class="width80">Descripción</th>
+      <th class="width20">Valor predeterminado</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        5 m, intervalo máximo de actualización del estado de carga de la colección para comprobar su estado      </td>
+      <td>5</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordchannelTaskCapFraction" class="common-anchor-header"><code translate="no">queryCoord.channelTaskCapFraction</code><button data-href="#queryCoordchannelTaskCapFraction" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.channelTaskCapFraction">
+  <thead>
+    <tr>
+      <th class="width80">Descripción</th>
       <th class="width20">Valor por defecto</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        5m, intervalo máximo de actualización del estado cargado de la colección para comprobar la salud     </td>
-      <td>5</td>
+      <td>        fracción de la capacidad total de ejecución de tareas reservada para las tareas del canal por nodo (0,0-1,0)      </td>
+      <td>0,3</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordresourceExhaustionPenaltyDuration" class="common-anchor-header"><code translate="no">queryCoord.resourceExhaustionPenaltyDuration</code><button data-href="#queryCoordresourceExhaustionPenaltyDuration" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.resourceExhaustionPenaltyDuration">
+  <thead>
+    <tr>
+      <th class="width80">Descripción</th>
+      <th class="width20">Valor por defecto</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>Duración (en segundos) durante la cual un nodo de consulta permanece marcado como «recurso agotado» tras alcanzar los límites de recursos.</li>      
+        <li>Durante este periodo, el nodo no recibirá nuevas tareas para cargar en el recurso.</li>      
+        <li>Establezca el valor en 0 para desactivar el periodo de penalización.</li>      </td>
+      <td>30</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordresourceExhaustionCleanupInterval" class="common-anchor-header"><code translate="no">queryCoord.resourceExhaustionCleanupInterval</code><button data-href="#queryCoordresourceExhaustionCleanupInterval" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.resourceExhaustionCleanupInterval">
+  <thead>
+    <tr>
+      <th class="width80">Descripción</th>
+      <th class="width20">Valor por defecto</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Intervalo (en segundos) para limpiar las marcas de agotamiento de recursos caducados en los nodos de consulta.      </td>
+      <td>10</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoscaleprecheckEnabled" class="common-anchor-header"><code translate="no">queryCoord.autoscale.precheckEnabled</code><button data-href="#queryCoordautoscaleprecheckEnabled" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoscale.precheckEnabled">
+  <thead>
+    <tr>
+      <th class="width80">Descripción</th>
+      <th class="width20">Valor predeterminado</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Indica si QueryCoord realiza una comprobación previa de los recursos de carga antes de aplicar los cambios en la configuración de carga y publica los contadores de demanda tras las difusiones correctas. Con la expulsión por niveles activada, solo se realiza la estimación de la demanda; se omiten las comprobaciones de capacidad.      </td>
+      <td>false</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoscaleenabled" class="common-anchor-header"><code translate="no">queryCoord.autoscale.enabled</code><button data-href="#queryCoordautoscaleenabled" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoscale.enabled">
+  <thead>
+    <tr>
+      <th class="width80">Descripción</th>
+      <th class="width20">Valor predeterminado</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Indica si la comprobación previa de recursos de carga de QueryCoord puede utilizar los límites superiores del autoescalado para admitir una solicitud de carga cuando la capacidad actual de QueryNode sea insuficiente. Esto solo es efectivo cuando precheckEnabled es true y la expulsión por niveles está desactivada.      </td>
+      <td>false</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoscalemaxMemoryLimit" class="common-anchor-header"><code translate="no">queryCoord.autoscale.maxMemoryLimit</code><button data-href="#queryCoordautoscalemaxMemoryLimit" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoscale.maxMemoryLimit">
+  <thead>
+    <tr>
+      <th class="width80">Descripción</th>
+      <th class="width20">Valor predeterminado</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Capacidad máxima global de memoria de QueryNode tras el autoescalado, unidad: GiB (1 GiB = 1024^3 bytes). 0 significa que el autoescalado no puede añadir capacidad de memoria.      </td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoscalemaxDiskLimit" class="common-anchor-header"><code translate="no">queryCoord.autoscale.maxDiskLimit</code><button data-href="#queryCoordautoscalemaxDiskLimit" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoscale.maxDiskLimit">
+  <thead>
+    <tr>
+      <th class="width80">Descripción</th>
+      <th class="width20">Valor predeterminado</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Suma máxima de LOCAL_STORAGE_SIZE de los Worker QueryNode tras el autoescalado, unidad: GiB (1 GiB = 1024³ bytes). 0 significa que el autoescalado no puede añadir capacidad de disco.      </td>
+      <td>0</td>
     </tr>
   </tbody>
 </table>
@@ -1145,12 +1409,12 @@ summary: Aprenda a configurar queryCoord para Milvus.
   <thead>
     <tr>
       <th class="width80">Descripción</th>
-      <th class="width20">Valor por defecto</th> 
+      <th class="width20">Valor predeterminado</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        la duración del segmento de exclusión de canalización limpia que se utiliza para filtrar datos no válidos, en segundos      </td>
+      <td>        Duración, en segundos, del segmento de exclusión del proceso de limpieza que se utiliza para filtrar datos no válidos.      </td>
       <td>60</td>
     </tr>
   </tbody>
@@ -1237,7 +1501,7 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        El tamaño máximo de cada petición RPC que el queryCoord puede enviar, unidad: byte    </td>
+      <td>        El tamaño máximo de cada solicitud RPC que puede enviar queryCoord, unidad: byte      </td>
       <td>536870912</td>
     </tr>
   </tbody>
@@ -1266,7 +1530,7 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        El tamaño máximo de cada petición RPC que queryCoord puede recibir, unidad: byte    </td>
+      <td>        El tamaño máximo de cada solicitud RPC que puede recibir queryCoord, unidad: byte      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -1295,7 +1559,7 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        El tamaño máximo de cada petición RPC que los clientes en queryCoord pueden enviar, unidad: byte    </td>
+      <td>        El tamaño máximo de cada solicitud RPC que pueden enviar los clientes de queryCoord, unidad: byte      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -1324,7 +1588,7 @@ summary: Aprenda a configurar queryCoord para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        El tamaño máximo de cada petición RPC que los clientes en queryCoord pueden recibir, unidad: byte    </td>
+      <td>        El tamaño máximo de cada solicitud RPC que pueden recibir los clientes en queryCoord, unidad: byte      </td>
       <td>536870912</td>
     </tr>
   </tbody>

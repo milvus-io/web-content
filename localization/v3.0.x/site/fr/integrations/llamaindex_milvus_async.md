@@ -32,7 +32,7 @@ summary: >-
 <a href="https://github.com/milvus-io/bootcamp/blob/master/integration/llamaindex/llamaindex_milvus_async.ipynb" target="_blank">
 <img translate="no" src="https://img.shields.io/badge/View%20on%20GitHub-555555?style=flat&logo=github&logoColor=white" alt="GitHub Repository"/>
 </a></p>
-<p>Ce tutoriel explique comment utiliser <a href="https://www.llamaindex.ai/">LlamaIndex</a> avec <a href="https://milvus.io/">Milvus</a> pour créer un pipeline de traitement asynchrone des documents destiné au RAG. LlamaIndex permet de traiter des documents et de les stocker dans une base de données vectorielle telle que Milvus. En tirant parti de l’API asynchrone de LlamaIndex et de la bibliothèque cliente Python de Milvus, nous pouvons augmenter le débit du pipeline afin de traiter et d’indexer efficacement de grands volumes de données.</p>
+<p>Ce tutoriel montre comment utiliser <a href="https://www.llamaindex.ai/">LlamaIndex</a> avec <a href="https://milvus.io/">Milvus</a> pour créer un pipeline de traitement asynchrone de documents pour le RAG. LlamaIndex permet de traiter des documents et de les stocker dans une base de données vectorielle telle que Milvus. En tirant parti de l’API asynchrone de LlamaIndex et de la bibliothèque cliente Python de Milvus, nous pouvons augmenter le débit du pipeline afin de traiter et d’indexer efficacement de grands volumes de données.</p>
 <p>Dans ce tutoriel, nous présenterons d’abord l’utilisation des méthodes asynchrones pour créer un RAG avec LlamaIndex et Milvus d’un point de vue général, puis nous aborderons l’utilisation des méthodes de bas niveau ainsi que la comparaison des performances entre les approches synchrones et asynchrones.</p>
 <h2 id="Before-you-begin" class="common-anchor-header">Avant de commencer<button data-href="#Before-you-begin" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -82,8 +82,8 @@ nest_asyncio.apply()
       </svg>
     </button></h3><p>Vous pouvez télécharger des exemples de données à l’aide des commandes suivantes :</p>
 <pre><code translate="no" class="language-bash">$ <span class="hljs-built_in">mkdir</span> -p <span class="hljs-string">&#x27;data/&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Build-RAG-with-Asynchronous-Processing" class="common-anchor-header">Créer un système RAG avec traitement asynchrone<button data-href="#Build-RAG-with-Asynchronous-Processing" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -116,7 +116,7 @@ DIM = <span class="hljs-number">768</span>
 <div class="alert note">
 <ul>
 <li>Si vous disposez d’un volume important de données, vous pouvez configurer un serveur Milvus performant sur <a href="https://milvus.io/docs/quickstart.md">Docker ou Kubernetes</a>. Dans cette configuration, veuillez utiliser l’URI du serveur, par exemple<code translate="no">http://localhost:19530</code>, comme <code translate="no">uri</code>.</li>
-<li>Si vous souhaitez utiliser <a href="https://zilliz.com/cloud">Zilliz Cloud</a>, le service cloud entièrement géré pour Milvus, adaptez les paramètres ` <code translate="no">uri</code> ` et ` <code translate="no">token</code>`, qui correspondent respectivement au <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">point de terminaison public et</a> à <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">la clé API</a> dans Zilliz Cloud.</li>
+<li>Si vous souhaitez utiliser <a href="https://zilliz.com/cloud">Zilliz Cloud</a>, le service cloud entièrement géré pour Milvus, modifiez les paramètres ` <code translate="no">uri</code> ` et ` <code translate="no">token</code>`, qui correspondent respectivement au <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">point de terminaison public et</a> à <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">la clé API</a> dans Zilliz Cloud.</li>
 <li>Dans le cas de systèmes complexes (tels que la communication réseau), le traitement asynchrone peut apporter une amélioration des performances par rapport à la synchronisation. Nous estimons donc que Milvus-Lite n’est pas adapté à l’utilisation d’interfaces asynchrones, car les scénarios d’utilisation ne s’y prêtent pas.</li>
 </ul>
 </div>
@@ -293,7 +293,7 @@ Async add for 1000 took 3.22 seconds
 Sync add for 100 took 5.85 seconds
 Sync add for 1000 took 62.91 seconds
 </code></pre>
-<p>Le résultat montre que le processus d’ajout synchrone est bien plus lent que l’ajout asynchrone.</p>
+<p>Les résultats montrent que le processus d’ajout synchrone est nettement plus lent que l’ajout asynchrone.</p>
 <h3 id="Async-search" class="common-anchor-header">Recherche asynchrone<button data-href="#Async-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -316,7 +316,7 @@ inserted_ids = vector_store.add(node_list)
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no">2025-01-24 20:08:57,982 [DEBUG][_create_connection]: Created new connection using: 351dc7ea4fb14d4386cfab02621ab7d1 (async_milvus_client.py:600)
 </code></pre>
-<p>Définissez une fonction de recherche asynchrone. Nous utilisons la fonction ` <code translate="no">aquery()</code> ` de l’instance du magasin de vecteurs Milvus.</p>
+<p>Définissez une fonction de recherche asynchrone. Nous utilisons la fonction ` <code translate="no">aquery()</code> ` de l'instance du magasin de vecteurs Milvus.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">async_search</span>(<span class="hljs-params">num_queries</span>):
     start_time = time.time()
     tasks = []

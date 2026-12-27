@@ -21,7 +21,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Deduplikasi yang efisien dan pencarian kesamaan sangat penting untuk dataset pembelajaran mesin berskala besar, terutama untuk tugas-tugas seperti membersihkan korpus pelatihan untuk Model Bahasa Besar (LLM). Saat menangani jutaan atau miliaran dokumen, pencocokan eksak tradisional menjadi terlalu lambat dan mahal.</p>
+    </button></h1><p>Deduplikasi yang efisien dan pencarian kesamaan sangat penting untuk dataset pembelajaran mesin berskala besar, terutama untuk tugas-tugas seperti membersihkan korpus pelatihan untuk Model Bahasa Besar (LLMs). Saat menangani jutaan atau miliaran dokumen, pencocokan eksak tradisional menjadi terlalu lambat dan mahal.</p>
 <p>Indeks <strong>MINHASH_LSH</strong> di Milvus memungkinkan deduplikasi perkiraan yang cepat, skalabel, dan akurat dengan menggabungkan dua teknik yang kuat:</p>
 <ul>
 <li><p><a href="https://en.wikipedia.org/wiki/MinHash">MinHash</a>: Dengan cepat menghasilkan tanda tangan (atau “sidik jari”) yang ringkas untuk memperkirakan kemiripan dokumen.</p></li>
@@ -60,7 +60,7 @@ summary: >-
       </svg>
     </button></h3><p>Kesamaan Jaccard mengukur tumpang tindih antara dua himpunan A dan B, yang secara formal didefinisikan sebagai:</p>
 <p><span class="katex-display" translate="no"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>J</mi><mo stretchy="false">(</mo><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∣</mi><mi>A</mi><mo>∩</mo><mi>B</mi><mi mathvariant="normal">∣</mi></mrow><mrow><mi mathvariant="normal">∣</mi><mi>A</mi><mo>∪</mo><mi>B</mi><mi mathvariant="normal">∣</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">J(A, B) = \frac{|A \cap B|}{|A \cup B|}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∪</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord">∣</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∩</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord">∣</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
-<p>Nilainya berkisar dari 0 (sama sekali tidak tumpang tindih) hingga 1 (identik).</p>
+<p>Nilainya berkisar dari 0 (sama sekali tidak saling berpotongan) hingga 1 (identik).</p>
 <p>Namun, menghitung kesamaan Jaccard secara tepat antara semua pasangan dokumen dalam kumpulan data berskala besar membutuhkan komputasi yang<strong>mahal—O(n²)</strong> dalam hal waktu dan memori ketika <strong>n</strong> besar. Hal ini membuatnya tidak layak untuk kasus penggunaan seperti pembersihan korpus pelatihan LLM atau analisis dokumen berskala web.</p>
 <h3 id="MinHash-signatures-Approximate-Jaccard-similarity" class="common-anchor-header">Tanda tangan MinHash: Perkiraan kemiripan Jaccard<button data-href="#MinHash-signatures-Approximate-Jaccard-similarity" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -79,7 +79,7 @@ summary: >-
       </svg>
     </button></h3><p><a href="https://en.wikipedia.org/wiki/MinHash">MinHash</a> adalah teknik probabilistik yang menawarkan cara efisien untuk memperkirakan kesamaan Jaccard. Teknik ini bekerja dengan mengubah setiap himpunan menjadi <strong>vektor tanda tangan</strong> yang ringkas, dengan tetap mempertahankan informasi yang cukup untuk memperkirakan kesamaan himpunan secara efisien.</p>
 <p><strong>Ide intinya</strong>:</p>
-<p>Semakin mirip kedua himpunan tersebut, semakin besar kemungkinan tanda tangan MinHash-nya akan cocok pada posisi yang sama. Sifat ini memungkinkan MinHash untuk memperkirakan kesamaan Jaccard antar himpunan.</p>
+<p>Semakin mirip kedua himpunan tersebut, semakin besar kemungkinan tanda tangan MinHash mereka akan cocok pada posisi yang sama. Sifat ini memungkinkan MinHash untuk memperkirakan kemiripan Jaccard antar himpunan.</p>
 <p>Sifat ini memungkinkan MinHash untuk <strong>memperkirakan kesamaan Jaccard</strong> antar himpunan tanpa perlu membandingkan himpunan secara langsung.</p>
 <p>Proses MinHash melibatkan:</p>
 <ol>
@@ -113,7 +113,7 @@ summary: >-
         ></path>
       </svg>
     </button></h3><p>Meskipun tanda tangan MinHash secara signifikan mengurangi biaya komputasi kesamaan Jaccard yang tepat antar dokumen, membandingkan setiap pasangan vektor tanda tangan secara menyeluruh tetap tidak efisien dalam skala besar.</p>
-<p>Untuk mengatasi hal ini, <a href="https://zilliz.com/learn/Local-Sensitivity-Hashing-A-Comprehensive-Guide">LSH</a> digunakan. LSH memungkinkan pencarian kesamaan perkiraan yang cepat dengan memastikan bahwa item yang serupa di-hash ke dalam “bucket” yang sama dengan probabilitas tinggi — sehingga tidak perlu membandingkan setiap pasangan secara langsung.</p>
+<p>Untuk mengatasi hal ini, <a href="https://zilliz.com/learn/Local-Sensitivity-Hashing-A-Comprehensive-Guide">LSH</a> digunakan. LSH memungkinkan pencarian kesamaan aproksimasi yang cepat dengan memastikan bahwa item yang serupa di-hash ke dalam “bucket” yang sama dengan probabilitas tinggi — sehingga tidak perlu membandingkan setiap pasangan secara langsung.</p>
 <p>Prosesnya meliputi:</p>
 <ol>
 <li><p><strong>Segmentasi tanda tangan:</strong></p>
@@ -141,7 +141,7 @@ summary: >-
    <span>Alur Kerja LSH 1</span>
   
  </span></p>
-<p>Pertama, LSH membagi tanda tangan berdimensi 128 menjadi 32 rentang yang masing-masing terdiri dari 4 nilai berturut-turut:</p>
+<p>Pertama, LSH membagi tanda tangan berdimensi 128 tersebut menjadi 32 rentang yang masing-masing terdiri dari 4 nilai berturut-turut:</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="/docs/v3.0.x/assets/lsh-workflow-2.png" alt="Lsh Workflow 2" class="doc-image" id="lsh-workflow-2" /> 
@@ -173,7 +173,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Tanda tangan MinHash mendekati kemiripan Jaccard antar himpunan menggunakan vektor biner berpanjang tetap. Namun, karena tanda tangan ini tidak mempertahankan himpunan aslinya, metrik standar seperti <code translate="no">JACCARD</code>, <code translate="no">L2</code>, atau <code translate="no">COSINE</code> tidak dapat langsung diterapkan untuk membandingkannya.</p>
+    </button></h3><p>Tanda tangan MinHash mendekati kemiripan Jaccard antar himpunan menggunakan vektor biner berpanjang tetap. Namun, karena tanda tangan ini tidak mempertahankan himpunan aslinya, metrik standar seperti <code translate="no">JACCARD</code>, <code translate="no">L2</code>, atau <code translate="no">COSINE</code> tidak dapat diterapkan secara langsung untuk membandingkannya.</p>
 <p>Untuk mengatasi hal ini, Milvus memperkenalkan jenis metrik khusus yang disebut <code translate="no">MHJACCARD</code>, yang dirancang khusus untuk membandingkan tanda tangan MinHash.</p>
 <p>Saat menggunakan MinHash di Milvus:</p>
 <ul>
@@ -182,7 +182,7 @@ summary: >-
 <li><p><code translate="no">metric_type</code> harus disetel ke <code translate="no">MHJACCARD</code></p></li>
 </ul>
 <p>Penggunaan metrik lain akan dianggap tidak valid atau menghasilkan hasil yang salah.</p>
-<p>Untuk informasi lebih lanjut mengenai tipe metrik ini, lihat <a href="/docs/id/metric.md#MHJACCARD">MHJACCARD</a>.</p>
+<p>Untuk informasi lebih lanjut mengenai jenis metrik ini, lihat <a href="/docs/id/metric.md#MHJACCARD">MHJACCARD</a>.</p>
 <h3 id="Deduplication-workflow" class="common-anchor-header">Alur kerja deduplikasi<button data-href="#Deduplication-workflow" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -211,7 +211,7 @@ summary: >-
 <li><p><strong>Pembuatan tanda tangan MinHash</strong>: Hitung tanda tangan MinHash untuk setiap potongan atau catatan.</p></li>
 <li><p><strong>Konversi vektor biner</strong>: Konversi tanda tangan menjadi vektor biner yang kompatibel dengan Milvus.</p></li>
 <li><p><strong>Pencarian sebelum penyisipan</strong>: Gunakan indeks MinHash LSH untuk mencari koleksi target guna menemukan item yang hampir duplikat dari item yang masuk.</p></li>
-<li><p><strong>Sisipkan &amp; simpan</strong>: Sisipkan hanya item unik ke dalam koleksi. Item tersebut menjadi dapat dicari untuk pemeriksaan deduplikasi di masa mendatang.</p></li>
+<li><p><strong>Sisipkan &amp; simpan</strong>: Sisipkan hanya item unik ke dalam koleksi. Item tersebut akan dapat dicari untuk pemeriksaan deduplikasi di masa mendatang.</p></li>
 </ol>
 <h2 id="Prerequisites" class="common-anchor-header">Prasyarat<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -324,7 +324,7 @@ HASH_BIT_WIDTH = <span class="hljs-number">64</span>
 <p>Jika Anda menginginkan <strong>kesamaan Jaccard yang akurat</strong>, Milvus mendukung pencarian terperinci yang menggunakan kumpulan token asli. Untuk mengaktifkannya:</p>
 <ul>
 <li><p>Simpan kumpulan token sebagai bidang terpisah " <code translate="no">VARCHAR</code> "</p></li>
-<li><p>Tentukan <code translate="no">&quot;with_raw_data&quot;: True</code> saat <a href="/docs/id/minhash-lsh.md#Build-index-parameters-and-create-collection">membangun parameter indeks</a></p></li>
+<li><p>Tentukan <code translate="no">&quot;with_raw_data&quot;: True</code> saat <a href="/docs/id/minhash-lsh.md#Build-index-parameters-and-create-collection">membuat parameter indeks</a></p></li>
 <li><p>Dan aktifkan ` <code translate="no">&quot;mh_search_with_jaccard&quot;: True</code> ` saat <a href="/docs/id/minhash-lsh.md#Perform-similarity-search">melakukan pencarian kesamaan</a></p></li>
 </ul>
 <p><strong>Contoh ekstraksi kumpulan token</strong>:</p>
@@ -347,7 +347,7 @@ HASH_BIT_WIDTH = <span class="hljs-number">64</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Setelah vektor MinHash dan kumpulan token asli Anda siap, Anda dapat menyimpannya, mengindeksnya, dan mencarinya menggunakan Milvus dengan <code translate="no">MINHASH_LSH</code>.</p>
+    </button></h2><p>Setelah vektor MinHash dan kumpulan token asli Anda siap, Anda dapat menyimpan, mengindeks, dan mencarinya menggunakan Milvus dengan <code translate="no">MINHASH_LSH</code>.</p>
 <h3 id="Connect-to-your-cluster" class="common-anchor-header">Hubungkan ke cluster Anda<button data-href="#Connect-to-your-cluster" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1410,18 +1410,30 @@ curl --request POST \
      <td><p><code translate="no">mh_lsh_code_in_mem</code></p></td>
      <td><p>Apakah akan menyimpan kode hash LSH di memori anonim (<code translate="no">true</code>) atau menggunakan pemetaan memori (<code translate="no">false</code>).</p></td>
      <td><p>true, false</p></td>
-     <td><p>Gunakan <code translate="no">false</code> untuk dataset besar (&gt;1 juta set) guna mengurangi penggunaan memori. Gunakan <code translate="no">true</code> untuk dataset yang lebih kecil yang memerlukan kecepatan pencarian maksimum.</p></td>
+     <td><p>Gunakan <code translate="no">false</code> untuk kumpulan data besar (&gt;1 juta set) guna mengurangi penggunaan memori. Gunakan <code translate="no">true</code> untuk kumpulan data yang lebih kecil yang membutuhkan kecepatan pencarian maksimum.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">mh_lsh_shared_bloom_filter</code></p></td>
+     <td><p>Apakah semua band LSH berbagi satu filter Bloom (<code translate="no">true</code>) alih-alih satu filter Bloom per band (<code translate="no">false</code>). Berbagi satu filter mengurangi memori yang digunakan oleh filter Bloom sebanding dengan jumlah band. Berlaku saat indeks dimuat.</p></td>
+     <td><p>true, false<p><strong>Nilai default</strong>: <code translate="no">false</code></p></td>
+     <td><p>Atur ke <code translate="no">true</code> untuk kumpulan data besar dengan banyak band guna mengurangi memori yang digunakan oleh filter Bloom. Pertahankan nilai default <code translate="no">false</code> untuk mengurangi beban pencarian pada kumpulan data yang lebih kecil.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">mh_lsh_aligned_block_size</code></p></td>
+     <td><p>Ukuran blok (dalam byte) yang digunakan untuk mengatur data band LSH saat menulis berkas indeks. Menentukan format data indeks di disk.</p></td>
+     <td><p>[4096, <em>int_max</em>]<p><strong>Nilai default</strong>: <code translate="no">4096</code></p></td>
+     <td><p>Pertahankan nilai default <code translate="no">4096</code>, yang menyelaraskan berkas indeks dengan ukuran halaman penyimpanan 4 KB. Nilai yang lebih besar dapat mengurangi pembacaan halaman parsial dengan mengorbankan ukuran berkas indeks yang lebih besar.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">with_raw_data</code></p></td>
      <td><p>Apakah akan menyimpan tanda tangan MinHash asli bersama kode LSH untuk penyempurnaan.</p></td>
      <td><p>true, false</p></td>
-     <td><p>Gunakan <code translate="no">true</code> jika diperlukan presisi tinggi dan biaya penyimpanan masih dapat diterima. Gunakan <code translate="no">false</code> untuk meminimalkan beban penyimpanan dengan sedikit pengurangan akurasi.</p></td>
+     <td><p>Gunakan " <code translate="no">true</code> " saat presisi tinggi diperlukan dan biaya penyimpanan dapat diterima. Gunakan " <code translate="no">false</code> " untuk meminimalkan beban penyimpanan dengan sedikit pengurangan akurasi.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_bloom_false_positive_prob</code></p></td>
      <td><p>Probabilitas positif palsu untuk filter Bloom yang digunakan dalam optimasi bucket LSH.</p></td>
-     <td><p>[0,001; 0,1]</p></td>
+     <td><p>[0,0; 1,0]<p><strong>Nilai default</strong>: <code translate="no">0.01</code></p></td>
      <td><p>Gunakan <code translate="no">0.01</code> untuk keseimbangan antara penggunaan memori dan akurasi. Nilai yang lebih rendah (<code translate="no">0.001</code>) mengurangi false positive tetapi meningkatkan penggunaan memori. Nilai yang lebih tinggi (<code translate="no">0.05</code>) menghemat memori tetapi mungkin mengurangi presisi.</p></td>
    </tr>
 </table>
@@ -1457,13 +1469,13 @@ curl --request POST \
    <tr>
      <td><p><code translate="no">refine_k</code></p></td>
      <td><p>Jumlah kandidat yang akan diambil sebelum penyempurnaan Jaccard. Hanya efektif jika <code translate="no">mh_search_with_jaccard</code> adalah <code translate="no">true</code>.</p></td>
-     <td><p>[<em>top_k</em>, <em>top_k &amp;ast; 10</em>]</p></td>
-     <td><p>Atur ke 2-5 kali <em>top_k</em> yang diinginkan untuk keseimbangan recall-kinerja yang baik. Nilai yang lebih tinggi meningkatkan recall tetapi menambah biaya komputasi.</p></td>
+     <td><p>[1, <em>int_max</em>]<p><strong>Nilai default</strong>: <code translate="no">1</code></p></td>
+     <td><p>Atur ke 2-5 kali <em>top_k</em> yang diinginkan untuk keseimbangan recall-kinerja yang baik. Nilai yang lebih tinggi meningkatkan recall tetapi meningkatkan biaya komputasi.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_batch_search</code></p></td>
      <td><p>Apakah akan mengaktifkan optimasi batch untuk beberapa kueri simultan.</p></td>
      <td><p>true, false</p></td>
-     <td><p>Gunakan <code translate="no">true</code> saat melakukan pencarian dengan beberapa kueri secara bersamaan untuk throughput yang lebih baik. Gunakan <code translate="no">false</code> untuk skenario kueri tunggal guna mengurangi beban memori.</p></td>
+     <td><p>Gunakan " <code translate="no">true</code> " saat melakukan pencarian dengan beberapa kueri secara bersamaan untuk meningkatkan throughput. Gunakan " <code translate="no">false</code> " untuk skenario kueri tunggal guna mengurangi beban memori.</p></td>
    </tr>
 </table>

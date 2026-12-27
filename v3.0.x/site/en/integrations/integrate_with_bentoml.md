@@ -167,21 +167,12 @@ As for the argument of `MilvusClient`:
 
 </div>
 
-Or with old connections.connect API (not recommended):
-
-
-```python
-from pymilvus import connections
-
-connections.connect(uri="milvus_demo.db")
-```
-
 ## Creating Your Milvus Lite Collection 
 Creating a collection using Milvus Lite involves two steps: first, defining the schema, and second, defining the index. For this section, we need one module: DataType tells us what type of data will be in a field. We also need to use two functions to create schema and add fields. create_schema():  creates a collection schema, add_field(): adds a field to the schema of a collection.
 
 
 ```python
-from pymilvus import MilvusClient, DataType, Collection
+from pymilvus import MilvusClient, DataType
 
 # Create schema
 schema = MilvusClient.create_schema(

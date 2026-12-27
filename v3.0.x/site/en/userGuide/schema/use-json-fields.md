@@ -154,8 +154,8 @@ enable_dynamic_field: true
 import (
     "context"
 
-    "github.com/milvus-io/milvus/client/v2/entity"
-    "github.com/milvus-io/milvus/client/v2/milvusclient"
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -595,13 +595,14 @@ const indexParams = [
 
 ```go
 import (
-    "github.com/milvus-io/milvus/client/v2/index"
+    "github.com/milvus-io/milvus/client/v3/index"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
 )
 
-jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, "varchar", `metadata["category"]`)
-    .WithIndexName("category_index")
-jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, "array_varchar", `metadata["tags"]`)
-    .WithIndexName("tags_array_index")
+jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, "varchar", `metadata["category"]`).
+    WithIndexName("category_index")
+jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, "array_varchar", `metadata["tags"]`).
+    WithIndexName("tags_array_index")
 
 indexOpt1 := milvusclient.NewCreateIndexOption("product_catalog", "metadata", jsonIndex1)
 indexOpt2 := milvusclient.NewCreateIndexOption("product_catalog", "metadata", jsonIndex2)
@@ -810,7 +811,7 @@ curl --request POST \
 
 ## Filter by JSON field values
 
-After inserting and indexing JSON fields, you can filter on them using standard filter expressions with JSON path syntax.
+After inserting and indexing JSON fields, you can filter on them using standard filter expressions with JSON path syntax. Membership filters follow a special rule: if a JSON key is missing from an entity, both `in` and `not in` evaluate to UNKNOWN under SQL three-valued logic, and the entity is not returned — `metadata["k"] not in ["a", "b"]` does not match entities whose `metadata` field lacks the key `k`. For details, refer to [Nullable Fields](nullable-and-default.md).
 
 For example:
 

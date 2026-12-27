@@ -4,7 +4,7 @@ title: Caricamento e rilascio
 summary: >-
   Il caricamento di una raccolta è il prerequisito per effettuare ricerche di
   similarità e interrogazioni all'interno delle raccolte. Questa pagina illustra
-  le procedure per caricare e liberare una raccolta.
+  le procedure per il caricamento e la rimozione di una raccolta.
 ---
 <h1 id="Load--Release" class="common-anchor-header">Caricamento e rilascio<button data-href="#Load--Release" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -21,7 +21,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Il caricamento di una raccolta è il prerequisito per effettuare ricerche di similarità e interrogazioni all'interno delle raccolte. Questa pagina illustra le procedure per il caricamento e la rimozione di una raccolta.</p>
+    </button></h1><p>Il caricamento di una raccolta è il prerequisito per eseguire ricerche di similarità e query all'interno delle raccolte. Questa pagina illustra le procedure per il caricamento e la rimozione di una raccolta.</p>
 <h2 id="Prerequisites" class="common-anchor-header">Prerequisiti<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -39,7 +39,7 @@ summary: >-
       </svg>
     </button></h2><p>Prima di caricare una raccolta, verificare quanto segue:</p>
 <ul>
-<li>Di aver indicizzato almeno tutti i campi vettoriali e, facoltativamente, alcuni campi scalari.</li>
+<li>Avere indicizzato almeno tutti i campi vettoriali e, facoltativamente, alcuni campi scalari.</li>
 </ul>
 <h2 id="Load-Collection" class="common-anchor-header">Caricamento della raccolta<button data-href="#Load-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -57,6 +57,12 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>Quando si carica una raccolta, Milvus carica in memoria i file di indice e i dati grezzi di tutti i campi per garantire una risposta rapida alle ricerche e alle query. Le entità inserite dopo il caricamento di una raccolta vengono automaticamente indicizzate e caricate.</p>
+<div class="alert note">
+<blockquote>
+<p>Dopo un riavvio, Milvus Standalone e Milvus Cluster ricaricano automaticamente le collezioni caricate in precedenza se i metadati e i dati sottostanti rimangono intatti. È possibile evitare di richiamare nuovamente <code translate="no">load_collection()</code> per tali collezioni. Le collezioni rilasciate prima del riavvio rimangono scaricate finché non vengono caricate esplicitamente.</p>
+<p>Le ricerche e le query potrebbero risultare temporaneamente non disponibili durante il ricaricamento di una collezione. Utilizzare <code translate="no">get_load_state()</code> per verificare che la collezione sia <code translate="no">Loaded</code> prima di riprendere le ricerche e le query.</p>
+</blockquote>
+</div>
 <p>I seguenti frammenti di codice mostrano come caricare una collezione.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -332,9 +338,9 @@ curl --request POST \
       </svg>
     </button></h2><p>Milvus può caricare solo i campi coinvolti nelle ricerche e nelle query, riducendo l’utilizzo della memoria e migliorando le prestazioni di ricerca.</p>
 <div class="alert note">
-<p>Il caricamento parziale delle collezioni è attualmente in fase beta e non è consigliato per l’uso in produzione.</p>
+<p>Il caricamento parziale delle collezioni è attualmente in versione beta e non è consigliato per l'uso in produzione.</p>
 </div>
-<p>Il frammento di codice seguente presuppone che sia stata creata una collezione denominata <strong>my_collection</strong> e che al suo interno siano presenti due campi denominati <strong>my_id</strong> e <strong>my_vector</strong>.</p>
+<p>Il frammento di codice seguente presuppone che sia stata creata una collezione denominata <strong>my_collection</strong> e che nella collezione siano presenti due campi denominati <strong>my_id</strong> e <strong>my_vector</strong>.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -507,7 +513,7 @@ Console.WriteLine(res.State);
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Le ricerche e le query sono operazioni che richiedono un uso intensivo della memoria. Per ridurre il carico, si consiglia di rilasciare le raccolte che non sono attualmente in uso.</p>
+    </button></h2><p>Le ricerche e le query sono operazioni che richiedono un elevato utilizzo di memoria. Per ridurre il carico, si consiglia di rilasciare le raccolte che non sono attualmente in uso.</p>
 <p>Il seguente frammento di codice mostra come liberare una collezione.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>

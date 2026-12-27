@@ -1,14 +1,14 @@
 ---
 id: grant_roles.md
-title: Assegnazione di ruoli agli utenti
+title: Assegnazione dei ruoli agli utenti
 summary: >-
-  Dopo aver creato un ruolo e averne concesso i privilegi, è possibile assegnare
-  il ruolo agli utenti in modo che questi possano accedere alle risorse ed
-  eseguire le azioni definite dal ruolo. È possibile assegnare più ruoli a un
-  utente o assegnare un ruolo a più utenti. Questa guida illustra come assegnare
-  i ruoli agli utenti.
+  Dopo aver creato un ruolo e avergli assegnato i privilegi, è possibile
+  assegnare il ruolo agli utenti in modo che questi possano accedere alle
+  risorse ed eseguire le azioni definite dal ruolo. È possibile assegnare più
+  ruoli a un singolo utente oppure assegnare un ruolo a più utenti. Questa guida
+  illustra come assegnare i ruoli agli utenti.
 ---
-<h1 id="Grant-Roles-to-Users" class="common-anchor-header">Assegnazione di ruoli agli utenti<button data-href="#Grant-Roles-to-Users" class="anchor-icon" translate="no">
+<h1 id="Grant-Roles-to-Users" class="common-anchor-header">Assegnazione dei ruoli agli utenti<button data-href="#Grant-Roles-to-Users" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -23,8 +23,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Dopo aver creato un ruolo e averne concesso i privilegi, è possibile assegnare il ruolo agli utenti in modo che questi possano accedere alle risorse ed eseguire le azioni definite dal ruolo. È possibile assegnare più ruoli a un utente o assegnare un ruolo a più utenti. Questa guida spiega come assegnare i ruoli agli utenti.</p>
-<p>All'utente incorporato <code translate="no">root</code> in Milvus è già stato assegnato il ruolo <code translate="no">admin</code>, che ha tutti i privilegi. Non è necessario assegnargli altri ruoli.</p>
+    </button></h1><p>Dopo aver creato un ruolo e avergli assegnato i privilegi, è possibile assegnare il ruolo agli utenti in modo che questi possano accedere alle risorse ed eseguire le azioni definite dal ruolo. È possibile assegnare più ruoli a un utente o assegnare un ruolo a più utenti. Questa guida illustra come assegnare i ruoli agli utenti.</p>
+<p>All'utente predefinito <code translate="no">root</code> in Milvus è già stato assegnato il ruolo <code translate="no">admin</code>, che dispone di tutti i privilegi. Non è necessario assegnargli altri ruoli.</p>
 <h2 id="Grant-a-role-to-a-user" class="common-anchor-header">Assegnare un ruolo a un utente<button data-href="#Grant-a-role-to-a-user" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -40,9 +40,14 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>L'esempio seguente mostra come assegnare il ruolo <code translate="no">role_a</code> all'utente <code translate="no">user_1</code>.</p>
+    </button></h2><p>L’esempio seguente illustra come assegnare il ruolo <code translate="no">role_a</code> all’utente <code translate="no">user_1</code>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#go">Go</a> <a href="#javascript">NodeJS</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(
@@ -76,7 +81,7 @@ client.grantRole(grantRoleReq);
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -137,10 +142,15 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Una volta assegnato un ruolo a un utente, è possibile verificare se l'operazione di assegnazione è andata a buon fine tramite il metodo <code translate="no">describe_user()</code>.</p>
+    </button></h2><p>Una volta assegnato un ruolo a un utente, è possibile verificare se l’operazione di assegnazione è andata a buon fine tramite il metodo ` <code translate="no">describe_user()</code> `.</p>
 <p>L'esempio seguente mostra come verificare i ruoli dell'utente <code translate="no">user_1</code>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#go">Go</a> <a href="#javascript">NodeJS</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client.describe_user(user_name=<span class="hljs-string">&quot;user_1&quot;</span>)
@@ -188,10 +198,15 @@ client.describe_user(user_name=<span class="hljs-string">&quot;user_1&quot;</spa
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>È anche possibile revocare un ruolo assegnato a un utente.</p>
-<p>L'esempio seguente mostra come revocare il ruolo <code translate="no">role_a</code> assegnato all'utente <code translate="no">user_1</code>.</p>
+    </button></h2><p>È inoltre possibile revocare un ruolo che è stato assegnato a un utente.</p>
+<p>L'esempio seguente illustra come revocare il ruolo <code translate="no">role_a</code> assegnato all'utente <code translate="no">user_1</code>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#go">Go</a> <a href="#javascript">NodeJS</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client.revoke_role(

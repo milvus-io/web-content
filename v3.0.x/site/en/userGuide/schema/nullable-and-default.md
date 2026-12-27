@@ -19,7 +19,7 @@ Use nullable fields when:
 
 - Starting in Milvus 3.0.0, the parent [StructArray](array-of-structs.md) field can be nullable. Set `nullable=True` on the parent StructArray field, not on individual subfields. NULL applies to the whole StructArray field, not to an individual Struct element, and Milvus propagates the parent's nullability to its subfields internally. A StructArray field added to an existing collection must be nullable so existing entities can return NULL for the new field. Starting in Milvus 3.0.6, a subfield can additionally allow a NULL value in an individual Struct element: `nullable=True` on a scalar or vector subfield, `element_nullable=True` on an array subfield; a Struct element itself still cannot be NULL. For details, refer to [StructArray Limits](structarray-limits.md#Nullable-and-dynamic-schema-limits).
 
-- The nullable attribute is defined when a field is created and cannot be modified afterward. You cannot enable or disable nullability for an existing field.
+- The `nullable` and `element_nullable` attributes are defined when a field is created and cannot be modified afterward. You cannot enable or disable row-level or element-level nullability for an existing field.
 
 - Fields marked as nullable cannot be used as partition keys. Partition key fields must always contain valid, non-null values. For more information, refer to [Use Partition Key](use-partition-key.md).
 
@@ -129,8 +129,8 @@ import (
     "context"
     "fmt"
 
-    "github.com/milvus-io/milvus/client/v2/entity"
-    "github.com/milvus-io/milvus/client/v2/milvusclient"
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -464,7 +464,7 @@ import (
     "context"
     "fmt"
 
-    "github.com/milvus-io/milvus/client/v2/milvusclient"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
 )
 
 // Assumes `client` is the Milvus client from the Go schema example above.
@@ -645,9 +645,9 @@ import (
     "context"
     "fmt"
 
-    "github.com/milvus-io/milvus/client/v2/entity"
-    "github.com/milvus-io/milvus/client/v2/index"
-    "github.com/milvus-io/milvus/client/v2/milvusclient"
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/index"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
 )
 
 // Assumes `client` is the Milvus client from the Go schema example above.
@@ -827,8 +827,8 @@ import (
     "context"
     "fmt"
 
-    "github.com/milvus-io/milvus/client/v2/entity"
-    "github.com/milvus-io/milvus/client/v2/milvusclient"
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
 )
 
 // Assumes `client` is the Milvus client from the Go schema example above.
@@ -952,7 +952,7 @@ For supported types, syntax, and examples, see [IS NULL and IS NOT NULL operator
 </div>
 
 
-For scalar fields defined with `nullable=True`, comparison conditions such as `age > 18` or `status == "active"` do not match entities where the compared field is NULL.
+For scalar fields defined with `nullable=True`, comparison conditions such as `age > 18` or `status == "active"` do not match entities where the compared field is NULL. Milvus filter expressions follow SQL three-valued logic: a predicate evaluates to TRUE, FALSE, or UNKNOWN, and a comparison against a NULL value — or against a JSON key that is missing — evaluates to UNKNOWN. In the final filtering stage, only entities whose predicate evaluates to TRUE are returned; both FALSE and UNKNOWN are excluded.
 
 For example, given a nullable scalar field `age`, the following filter selects entities whose age is greater than 18:
 
@@ -1007,7 +1007,7 @@ string filter = "age > 18";
 # "filter": "age > 18"
 ```
 
-Entities where `age` is NULL are excluded from the results because a NULL value does not satisfy the filter condition.
+Entities where `age` is NULL are excluded from the results because the comparison evaluates to UNKNOWN rather than TRUE.
 
 Similarly, equality checks do not match NULL values. For example:
 
@@ -1063,7 +1063,23 @@ string filter = "status == \"active\"";
 
 Entities where `status` is NULL are excluded from the results.
 
-## Nullable fields and default values
+Negating a predicate does not make NULL values match. `NOT UNKNOWN` still evaluates to UNKNOWN, so negated predicates such as `!=` and `not in` do not return entities whose value is NULL or whose JSON key is missing. For example, the filter `metadata["k"] not in ["a", "b"]` does not match an entity whose `metadata` field lacks the key `k`: the membership check evaluates to UNKNOWN, and negating UNKNOWN leaves UNKNOWN.
+
+UNKNOWN applies beyond nullable scalar fields: [Nullable elements in ARRAY fields](array_data_type.md#Nullable-elements-in-ARRAY-fields) and [Null values in element-level predicates](struct-array-operators.md#Null-values-in-element-level-predicates--Milvus-306) describe how null ARRAY elements and null StructArray subfield values are evaluated.
+
+## Element-level nullability for ARRAY fields
+Starting in Milvus v3.0.8, in addition to row-level `nullable`, a top-level single-level scalar `ARRAY` field can set `element_nullable=True` (`element_nullable=True` in PyMilvus v3.0.3 and later, `WithElementNullable(true)` in the Go SDK, `"elementNullable": true` in RESTful API v2) to allow individual elements inside a non-null array to be `NULL`.
+
+`nullable` and `element_nullable` are configured independently:
+
+| `nullable` | `element_nullable` | Behavior |
+| --- | --- | --- |
+| `True` | `False` | The entire array field can be `NULL` or omitted; elements inside a non-null array cannot be `NULL`. |
+| `False` | `True` | Every entity must provide a non-null array, and individual elements inside the array can be `NULL` (for example, `[10, None, 30]`). |
+| `True` | `True` | Both the entire array field and individual elements inside a non-null array can be `NULL`. |
+
+When `element_nullable=True`, a null row (`None` / `null`), an empty array (`[]`), and an array containing null elements (`[None]` / `[null]`) are distinct states, and `max_capacity` counts all logical slots including null elements. The `ARRAY_APPEND` / `ARRAY_REMOVE` partial-update operators are not supported on `element_nullable=True` array fields, and scalar indexes are not supported on them either (element-level filters on these fields always evaluate against raw data). For schema examples, `PATH_REPLACE`, filtering semantics, bulk import, and limits, refer to [Nullable elements in ARRAY fields](array_data_type.md#Nullable-elements-in-ARRAY-fields).
+
 
 When both `nullable` and `default_value` are configured for a field, the following rules determine how Milvus handles NULL input or missing field values during insertion.
 

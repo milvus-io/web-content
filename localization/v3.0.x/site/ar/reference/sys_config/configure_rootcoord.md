@@ -2,9 +2,9 @@
 id: configure_rootcoord.md
 related_key: configure
 group: system_configuration.md
-summary: تعرف على كيفية تكوين rootCoord لـ Milvus.
+summary: تعرف على كيفية تهيئة rootCoord لـ Milvus.
 ---
-<h1 id="rootCoord-related-Configurations" class="common-anchor-header">التكوينات المتعلقة بـ rootCoord<button data-href="#rootCoord-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="rootCoord-related-Configurations" class="common-anchor-header">الإعدادات المتعلقة بـ rootCoord<button data-href="#rootCoord-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,7 +19,7 @@ summary: تعرف على كيفية تكوين rootCoord لـ Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>التكوين المرتبط بـ rootCoord، المستخدم للتعامل مع طلبات لغة تعريف البيانات (DDL) ولغة التحكم في البيانات (DCL)</p>
+    </button></h1><p>الإعدادات ذات الصلة بـ rootCoord، المستخدمة لمعالجة طلبات لغة تعريف البيانات (DDL) ولغة التحكم في البيانات (DCL)</p>
 <h2 id="rootCoorddmlChannelNum" class="common-anchor-header"><code translate="no">rootCoord.dmlChannelNum</code><button data-href="#rootCoorddmlChannelNum" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -44,7 +44,7 @@ summary: تعرف على كيفية تكوين rootCoord لـ Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        عدد قنوات DML-Channels المطلوب إنشاؤها عند بدء تشغيل جذر التنسيق.      </td>
+      <td>        عدد قنوات DML التي سيتم إنشاؤها عند بدء تشغيل rootCoord.      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -76,7 +76,7 @@ summary: تعرف على كيفية تكوين rootCoord لـ Milvus.
       <td>
         <li>الحد الأقصى لعدد الأقسام في كل مجموعة.</li>      
         <li>لا يمكن إنشاء أقسام جديدة إذا تم تعيين هذه المعلمة على 0 أو 1.</li>      
-        <li>المدى: [0، INT64MAX]</li>      </td>
+        <li>النطاق: [0، INT64MAX]</li>      </td>
       <td>1024</td>
     </tr>
   </tbody>
@@ -106,8 +106,8 @@ summary: تعرف على كيفية تكوين rootCoord لـ Milvus.
   <tbody>
     <tr>
       <td>
-        <li>الحد الأدنى لعدد صفوف المقطع المطلوب لإنشاء فهرس.</li>      
-        <li>لن تتم فهرسة المقاطع ذات الحجم الأصغر من هذه المعلمة، وسيتم البحث عنها بالقوة الغاشمة.</li>      </td>
+        <li>الحد الأدنى لعدد الصفوف في المقطع المطلوب لإنشاء الفهرس.</li>      
+        <li>لن يتم فهرسة المقاطع التي يقل حجمها عن هذه المعلمة، وسيتم البحث فيها باستخدام طريقة البحث الشامل.</li>      </td>
       <td>1024</td>
     </tr>
   </tbody>
@@ -136,7 +136,7 @@ summary: تعرف على كيفية تكوين rootCoord لـ Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        العدد الأقصى لقاعدة البيانات      </td>
+      <td>        الحد الأقصى لعدد قواعد البيانات      </td>
       <td>64</td>
     </tr>
   </tbody>
@@ -165,7 +165,7 @@ summary: تعرف على كيفية تكوين rootCoord لـ Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        الحد الأعلى لمجموع حاصل ضرب حاصل ضرب رقم القسم ورقم الجزء      </td>
+      <td>        الحد الأعلى لمجموع حاصل ضرب عدد الأقسام وعدد الشرائح      </td>
       <td>65536</td>
     </tr>
   </tbody>
@@ -194,7 +194,7 @@ summary: تعرف على كيفية تكوين rootCoord لـ Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        فرض إيقاف العقدة بدون توقف رشيق      </td>
+      <td>        ثوانٍ. إجبار العقدة على التوقف دون إيقاف تدريجي      </td>
       <td>5</td>
     </tr>
   </tbody>
@@ -223,7 +223,7 @@ summary: تعرف على كيفية تكوين rootCoord لـ Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        عنوان TCP/IP للعقدة الجذرية. إذا لم يتم تحديده، استخدم أول عنوان أحادي الإرسال      </td>
+      <td>        عنوان TCP/IP لـ rootCoord. إذا لم يتم تحديده، فاستخدم أول عنوان قابل للبث الأحادي      </td>
       <td></td>
     </tr>
   </tbody>
@@ -252,8 +252,8 @@ summary: تعرف على كيفية تكوين rootCoord لـ Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        منفذ TCP ل TCP ل rootCoord      </td>
-      <td>53100</td>
+      <td>        منفذ TCP الخاص بـ rootCoord      </td>
+      <td>22125</td>
     </tr>
   </tbody>
 </table>
@@ -281,7 +281,7 @@ summary: تعرف على كيفية تكوين rootCoord لـ Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        الحد الأقصى لحجم كل طلب RPC الذي يمكن أن يرسله rootCoord، الوحدة: بايت      </td>
+      <td>        الحجم الأقصى لكل طلب RPC الذي يمكن لـ rootCoord إرساله، الوحدة: بايت      </td>
       <td>536870912</td>
     </tr>
   </tbody>
@@ -310,7 +310,7 @@ summary: تعرف على كيفية تكوين rootCoord لـ Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        الحد الأقصى لحجم كل طلب RPC الذي يمكن أن يتلقاه الجذر، الوحدة: بايت      </td>
+      <td>        الحجم الأقصى لكل طلب RPC يمكن لـ rootCoord استلامه، الوحدة: بايت      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -339,7 +339,7 @@ summary: تعرف على كيفية تكوين rootCoord لـ Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        الحد الأقصى لحجم كل طلب RPC الذي يمكن للعملاء على rootCoord إرساله، الوحدة: بايت      </td>
+      <td>        الحجم الأقصى لكل طلب RPC يمكن للعملاء على rootCoord إرساله، الوحدة: بايت      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -368,7 +368,7 @@ summary: تعرف على كيفية تكوين rootCoord لـ Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        الحد الأقصى لحجم كل طلب طلب استدعاء أمر الشراء (RPC) الذي يمكن للعملاء على rootCoord تلقيه، الوحدة: بايت      </td>
+      <td>        الحجم الأقصى لكل طلب RPC يمكن للعملاء على rootCoord استلامه، الوحدة: بايت      </td>
       <td>536870912</td>
     </tr>
   </tbody>

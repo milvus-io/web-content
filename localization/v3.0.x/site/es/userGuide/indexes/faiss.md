@@ -25,7 +25,7 @@ beta: Milvus 3.0.0+
     </button></h1><p>El tipo de índice « <code translate="no">FAISS</code> » es una opción de nivel avanzado disponible en Milvus 3.0.0 y versiones posteriores. Permite proporcionar una <a href="https://github.com/facebookresearch/faiss/wiki/The-index-factory">cadena de fábrica de índices Faiss</a> en lugar de seleccionar un tipo de índice Milvus fijo.</p>
 <p>Utiliza « <code translate="no">FAISS</code> » cuando ya dispongas de una receta de Faiss probada y necesites un control directo sobre su composición. Para recetas comunes con un tipo de índice específico de Milvus, es preferible utilizar el tipo específico, ya que cuenta con un contrato de parámetros estable y documentado.</p>
 <div class="alert note">
-<p>Una cadena de fábrica aceptada por el Faiss original no es compatible automáticamente con Milvus. La compatibilidad depende del tipo de campo vectorial, la métrica, la dimensión, los módulos de Faiss compilados en la imagen de Milvus y de si el índice resultante admite las operaciones que requiere Milvus.</p>
+<p>Una cadena de fábrica aceptada por Faiss (upstream) no es compatible automáticamente con Milvus. La compatibilidad depende del tipo de campo vectorial, la métrica, la dimensión, los módulos de Faiss compilados en la imagen de Milvus y de si el índice resultante admite las operaciones que requiere Milvus.</p>
 </div>
 <h2 id="Limits" class="common-anchor-header">Límites<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -43,15 +43,15 @@ beta: Milvus 3.0.0+
         ></path>
       </svg>
     </button></h2><ul>
-<li><p><code translate="no">FAISS</code> Admite los campos « <code translate="no">FLOAT_VECTOR</code> » y « <code translate="no">BINARY_VECTOR</code> ». No admite los campos « <code translate="no">FLOAT16_VECTOR</code> », « <code translate="no">BFLOAT16_VECTOR</code> », « <code translate="no">INT8_VECTOR</code> » ni « <code translate="no">SPARSE_FLOAT_VECTOR</code> ».</p></li>
-<li><p>El adaptador genérico « <code translate="no">FAISS</code> » se ejecuta en la CPU. No se trata de un tipo de índice Faiss para GPU.</p></li>
+<li><p><code translate="no">FAISS</code> Admite campos de tipo « <code translate="no">FLOAT_VECTOR</code> » y « <code translate="no">BINARY_VECTOR</code> ». No admite campos de tipo « <code translate="no">FLOAT16_VECTOR</code> », « <code translate="no">BFLOAT16_VECTOR</code> », « <code translate="no">INT8_VECTOR</code> » ni « <code translate="no">SPARSE_FLOAT_VECTOR</code> ».</p></li>
+<li><p>El adaptador genérico « <code translate="no">FAISS</code> » se ejecuta en la CPU. No es un tipo de índice de Faiss para GPU.</p></li>
 <li><p>El parámetro de compilación « <code translate="no">faiss_index_name</code> » es obligatorio. Milvus pasa su valor a Faiss sin convertir la receta a un tipo de índice específico de Milvus.</p></li>
 <li><p>Los parámetros de compilación y búsqueda son específicos de cada fábrica. Un parámetro compatible con una fábrica puede ser rechazado por otra.</p></li>
 <li><p>El filtrado escalar requiere que el índice Faiss subyacente admita un selector de ID. Las pruebas de Milvus 3.0.0 cubren la búsqueda filtrada con las fábricas de tipo flotante <code translate="no">Flat</code>, <code translate="no">IVF64,Flat</code> y <code translate="no">HNSW16,Flat</code>. No se debe dar por sentado que todas las fábricas admiten filtros ni que los índices binarios <code translate="no">FAISS</code> admitan el filtrado escalar.</p></li>
 <li><p>No se admiten iteradores de búsqueda.</p></li>
 <li><p>El adaptador no permite la recuperación de vectores sin procesar.</p></li>
-<li><p>La compatibilidad con la búsqueda por rango depende de la fábrica. Float <code translate="no">Flat</code> cuenta con cobertura en la versión actual. No utilices la búsqueda por rango con índices binarios <code translate="no">FAISS</code>.</p></li>
-<li><p>Una fábrica puede compilarse correctamente, pero aun así rechazar algunas operaciones de búsqueda de Milvus. Por ejemplo, el índice independiente <code translate="no">PQ8x4</code> rechaza el selector utilizado por la búsqueda con filtrado escalar. Valida el uso sin filtrar por separado.</p></li>
+<li><p>La compatibilidad con la búsqueda por rango depende de la fábrica. Float <code translate="no">Flat</code> cuenta con cobertura de la versión. No utilices la búsqueda por rango con índices binarios <code translate="no">FAISS</code>.</p></li>
+<li><p>Una fábrica puede compilarse correctamente, pero aun así rechazar algunas operaciones de búsqueda de Milvus. Por ejemplo, la fábrica independiente <code translate="no">PQ8x4</code> rechaza el selector utilizado por la búsqueda con filtrado escalar. Valida el uso sin filtrar por separado.</p></li>
 <li><p>En Milvus 3.0.0, comprueba las puntuaciones de <code translate="no">COSINE</code> y los umbrales de búsqueda por rango tras recargar un índice. Knowhere v3.0.6 no restaura el estado de normalización coseno del adaptador <code translate="no">FAISS</code> durante la deserialización.</p></li>
 </ul>
 <h2 id="How-it-works" class="common-anchor-header">Cómo funciona<button data-href="#How-it-works" class="anchor-icon" translate="no">
@@ -75,8 +75,8 @@ beta: Milvus 3.0.0+
    <span>Flujo de trabajo de paso directo del índice FAISS</span>
   
  </span></p>
-<p>Para la creación de índices, Milvus reenvía <code translate="no">faiss_index_name</code>, el tipo de campo vectorial, la métrica y otros parámetros de creación al adaptador FAISS de Knowhere. El adaptador llama a <code translate="no">faiss::index_factory()</code> para campos de tipo « <code translate="no">FLOAT_VECTOR</code> » o a <code translate="no">faiss::index_binary_factory()</code> para campos de tipo « <code translate="no">BINARY_VECTOR</code> ». El objeto resultante es un índice FAISS nativo gestionado a través del ciclo de vida normal de los índices de Milvus.</p>
-<p>Para la búsqueda, el adaptador convierte los parámetros específicos de fábrica proporcionados en el objeto « <code translate="no">SearchParameters</code> » de Faiss correspondiente. En el caso de las fábricas de tipo «float» compatibles, también pasa el conjunto de bits de filtro de Milvus como selector de Faiss. La compatibilidad con los selectores depende de cada fábrica, y las pruebas publicadas no establecen un filtrado escalar para los índices binarios <code translate="no">FAISS</code>. Por este motivo, una receta puede ser válida en Faiss de forma independiente, pero rechazar una operación requerida por la ruta de búsqueda de Milvus.</p>
+<p>Para la creación de índices, Milvus reenvía <code translate="no">faiss_index_name</code>, el tipo de campo vectorial, la métrica y otros parámetros de creación al adaptador FAISS de Knowhere. El adaptador llama a <code translate="no">faiss::index_factory()</code> para los campos de tipo « <code translate="no">FLOAT_VECTOR</code> » o a <code translate="no">faiss::index_binary_factory()</code> para los campos de tipo « <code translate="no">BINARY_VECTOR</code> ». El objeto resultante es un índice FAISS nativo gestionado a través del ciclo de vida normal de los índices de Milvus.</p>
+<p>Para la búsqueda, el adaptador convierte los parámetros específicos de fábrica proporcionados en el objeto Faiss correspondiente <code translate="no">SearchParameters</code>. Para las fábricas de tipo flotante compatibles, también pasa el conjunto de bits de filtro de Milvus como selector de Faiss. La compatibilidad con los selectores depende de cada fábrica, y las pruebas publicadas no establecen un filtrado escalar para los índices binarios <code translate="no">FAISS</code>. Por este motivo, una receta puede ser válida en Faiss de forma independiente, pero rechazar una operación requerida por la ruta de búsqueda de Milvus.</p>
 <h2 id="Prerequisites" class="common-anchor-header">Requisitos previos<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -95,7 +95,7 @@ beta: Milvus 3.0.0+
     </button></h2><ul>
 <li>Milvus 3.0.0 o posterior</li>
 <li>PyMilvus 3.0.0 o posterior</li>
-<li>Conocimiento de la sintaxis de las fábricas de índices de Faiss y de los requisitos de entrenamiento de la fábrica seleccionada</li>
+<li>Conocimiento de la sintaxis de la fábrica de índices de Faiss y de los requisitos de entrenamiento de la fábrica seleccionada</li>
 </ul>
 <p>Para obtener instrucciones de instalación, consulta <a href="/docs/es/install-pymilvus.md">«Instalar PyMilvus</a>».</p>
 <h2 id="Choose-a-factory-string" class="common-anchor-header">Elige una cadena de fábrica<button data-href="#Choose-a-factory-string" class="anchor-icon" translate="no">
@@ -121,16 +121,16 @@ beta: Milvus 3.0.0+
 <tbody>
 <tr><td><code translate="no">Flat</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>, <code translate="no">IP</code>, <code translate="no">COSINE</code></td><td>Ninguno</td><td>Búsqueda exacta.</td></tr>
 <tr><td><code translate="no">IVF64,Flat</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>, <code translate="no">IP</code>, <code translate="no">COSINE</code></td><td><code translate="no">nprobe</code></td><td>IVF con 64 listas invertidas y vectores sin comprimir.</td></tr>
-<tr><td><code translate="no">HNSW16,Flat</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>, <code translate="no">IP</code>, <code translate="no">COSINE</code></td><td><code translate="no">efSearch</code></td><td>Grafo HNSW con almacenamiento de vectores planos.</td></tr>
+<tr><td><code translate="no">HNSW16,Flat</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>, <code translate="no">IP</code>, <code translate="no">COSINE</code></td><td><code translate="no">efSearch</code></td><td>Grafo HNSW con almacenamiento de vectores en formato plano.</td></tr>
 <tr><td><code translate="no">OPQ16,IVF64,PQ16x4</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code></td><td>Específico para cada fábrica</td><td>Combina OPQ, IVF y PQ. Valida el tamaño del entrenamiento y la recuperación con tus datos.</td></tr>
 <tr><td><code translate="no">IVF64,PQ8x4,RFlat</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code></td><td><code translate="no">nprobe</code>, <code translate="no">k_factor</code></td><td>Utiliza un refinador plano tras la recuperación de candidatos de PQ.</td></tr>
-<tr><td><code translate="no">PQ8x4</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code></td><td>Ninguno</td><td>Incorpora pruebas de lanzamiento. La búsqueda con filtro escalar falla porque el índice rechaza el selector; valida por separado el uso sin filtrar.</td></tr>
+<tr><td><code translate="no">PQ8x4</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code></td><td>Ninguno</td><td>Incorpora pruebas de lanzamiento. La búsqueda con filtro escalar falla porque el índice rechaza el selector; comprueba por separado el uso sin filtrar.</td></tr>
 <tr><td><code translate="no">BFlat</code></td><td><code translate="no">BINARY_VECTOR</code></td><td><code translate="no">HAMMING</code></td><td>Ninguna</td><td>Búsqueda exacta de vectores binarios.</td></tr>
-<tr><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>, <code translate="no">IP</code>, <code translate="no">COSINE</code></td><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td>Índice de grafos SVS Vamana con compresión LeanVec. Requiere una compilación de Milvus con SVS habilitado y una CPU Intel para el almacenamiento LeanVec. Véase <a href="/docs/es/search_with_svs_vamana.md">«Búsqueda con SVS Vamana y Milvus</a>».</td></tr>
+<tr><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>, <code translate="no">IP</code>, <code translate="no">COSINE</code></td><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td>Índice de grafos SVS Vamana con compresión LeanVec. Requiere una compilación de Milvus con SVS habilitado y una CPU Intel para el almacenamiento LeanVec. Véase <a href="/docs/es/../../integrations/search_with_svs_vamana.md">«Búsqueda con SVS Vamana y Milvus</a>».</td></tr>
 </tbody>
 </table>
-<p>Las entradas « <code translate="no">COSINE</code> » indican la cobertura de las pruebas de humo de compilación y búsqueda. En Milvus 3.0.0, no garantizan la corrección de la puntuación ni de la búsqueda por rango tras una recarga del índice. Véase <a href="#limits">«Límites</a>».</p>
-<h2 id="Build-and-search-a-float-index" class="common-anchor-header">Compilar y realizar búsquedas en un índice de tipo float<button data-href="#Build-and-search-a-float-index" class="anchor-icon" translate="no">
+<p>Las entradas « <code translate="no">COSINE</code> » indican la cobertura de pruebas de humo en la compilación y la búsqueda. En Milvus 3.0.0, no garantizan la corrección de la puntuación ni de la búsqueda por rango tras una recarga del índice. Véase <a href="#limits">«Límites</a>».</p>
+<h2 id="Build-and-search-a-float-index" class="common-anchor-header">Compilar y buscar en un índice de tipo float<button data-href="#Build-and-search-a-float-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -210,7 +210,7 @@ client.create_index(collection_name=collection_name, index_params=index_params)
 client.load_collection(collection_name=collection_name)
 <button class="copy-code-btn"></button></code></pre>
 <p>La cadena de fábrica <code translate="no">IVF64,Flat</code> crea un índice IVF con 64 listas invertidas y almacena vectores sin comprimir en cada lista.</p>
-<h3 id="Search-the-index" class="common-anchor-header">Buscar en el índice<button data-href="#Search-the-index" class="anchor-icon" translate="no">
+<h3 id="Search-the-index" class="common-anchor-header">Realizar una búsqueda en el índice<button data-href="#Search-the-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -244,7 +244,7 @@ results = client.search(
     <span class="hljs-keyword">for</span> hit <span class="hljs-keyword">in</span> hits:
         <span class="hljs-built_in">print</span>(hit)
 <button class="copy-code-btn"></button></code></pre>
-<p>La consulta utiliza ` <code translate="no">nprobe=8</code>`, por lo que Faiss busca en 8 de las 64 listas invertidas. El filtro restringe los resultados a las entidades cuyo valor de ` <code translate="no">category</code> ` sea ` <code translate="no">reference</code>`.</p>
+<p>La consulta utiliza <code translate="no">nprobe=8</code>, por lo que Faiss busca en 8 de las 64 listas invertidas. El filtro restringe los resultados a las entidades cuyo valor de <code translate="no">category</code> sea <code translate="no">reference</code>.</p>
 <h2 id="Build-and-search-a-binary-index" class="common-anchor-header">Crear y buscar en un índice binario<button data-href="#Build-and-search-a-binary-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -371,7 +371,7 @@ results = client.search(
 <tr><td><code translate="no">faiss_index_name</code></td><td><code translate="no">params</code> in <code translate="no">add_index()</code></td><td>La cadena de la fábrica de índices Faiss. Por ejemplo, <code translate="no">IVF64,Flat</code>.</td></tr>
 </tbody>
 </table>
-<p>Establece los parámetros de búsqueda específicos de la fábrica dentro de <code translate="no">search_params.params</code>. La siguiente tabla enumera ejemplos comunes y no es exhaustiva.</p>
+<p>Configure los parámetros de búsqueda específicos de la fábrica dentro de <code translate="no">search_params.params</code>. La siguiente tabla recoge ejemplos comunes, pero no es exhaustiva.</p>
 <table>
 <thead>
 <tr><th>Parámetro</th><th>Ejemplo de fábrica</th><th>Descripción</th></tr>
@@ -380,7 +380,7 @@ results = client.search(
 <tr><td><code translate="no">nprobe</code></td><td><code translate="no">IVF64,Flat</code></td><td>Número de listas invertidas que se van a buscar.</td></tr>
 <tr><td><code translate="no">efSearch</code></td><td><code translate="no">HNSW16,Flat</code></td><td>Tamaño de la lista de candidatos de búsqueda HNSW.</td></tr>
 <tr><td><code translate="no">k_factor</code></td><td><code translate="no">IVF64,PQ8x4,RFlat</code></td><td>Número de candidatos proporcionados al refinador en relación con el top-K solicitado.</td></tr>
-<tr><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td>Tamaño de la ventana de búsqueda de SVS Vamana y capacidad del búfer. Véase <a href="/docs/es/search_with_svs_vamana.md">«Búsqueda con SVS Vamana y Milvus</a>».</td></tr>
+<tr><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td>Tamaño de la ventana de búsqueda de SVS Vamana y capacidad del búfer. Véase <a href="/docs/es/../../integrations/search_with_svs_vamana.md">«Búsqueda con SVS Vamana y Milvus</a>».</td></tr>
 </tbody>
 </table>
 <p>Milvus solo reenvía los parámetros adicionales reconocidos por el adaptador. Se rechazan las claves de compilación y de búsqueda desconocidas que la familia de fábricas concreta no admite. Milvus no mantiene un esquema de parámetros universal para todas las fábricas posibles. Consulta la documentación de Faiss correspondiente a la fábrica seleccionada y, a continuación, valida el flujo completo de compilación y búsqueda con la versión y la imagen exactas de Milvus que tengas previsto implementar.</p>
@@ -424,5 +424,5 @@ results = client.search(
     </button></h2><ul>
 <li>Descubre cómo se organizan los índices de Milvus en <a href="/docs/es/index-explained.md">«Explicación de los índices</a>».</li>
 <li>Compara los tipos de índice específicos <a href="/docs/es/ivf-flat.md">IVF_FLAT</a> y <a href="/docs/es/hnsw.md">HNSW</a>.</li>
-<li>Consulta <a href="/docs/es/metric.md">«Tipos de métricas</a> » antes de elegir una métrica para la fábrica.</li>
+<li>Revisa <a href="/docs/es/metric.md">«Tipos de métricas</a> » antes de elegir una métrica para la fábrica.</li>
 </ul>

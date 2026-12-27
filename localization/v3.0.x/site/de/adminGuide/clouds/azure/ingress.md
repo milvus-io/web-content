@@ -1,10 +1,10 @@
 ---
 id: ingress.md
-title: Konfigurieren von ingress nginx mit Milvus
+title: Ingress-Nginx mit Milvus konfigurieren
 related_key: ingress nginx
-summary: 'Lernen Sie, wie man ingress nginx mit Milvus konfiguriert.'
+summary: 'Erfahren Sie, wie Sie Ingress Nginx mit Milvus konfigurieren.'
 ---
-<h1 id="Configure-ingress-nginx-with-Milvus" class="common-anchor-header">Konfigurieren von ingress nginx mit Milvus<button data-href="#Configure-ingress-nginx-with-Milvus" class="anchor-icon" translate="no">
+<h1 id="Configure-ingress-nginx-with-Milvus" class="common-anchor-header">Ingress-Nginx mit Milvus konfigurieren<button data-href="#Configure-ingress-nginx-with-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,8 +19,9 @@ summary: 'Lernen Sie, wie man ingress nginx mit Milvus konfiguriert.'
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Dieses Thema führt in die Konfiguration von ingress nginx mit Milvus ein. Weitere Details finden Sie unter <a href="https://learn.microsoft.com/en-us/azure/aks/ingress-tls?tabs=azure-cli">ingress-nginx</a>.</p>
-<h2 id="Configure-ingress-nginx" class="common-anchor-header">Konfigurieren Sie ingress nginx<button data-href="#Configure-ingress-nginx" class="anchor-icon" translate="no">
+    </button></h1><p>In diesem Abschnitt wird erläutert, wie Sie Ingress Nginx mit Milvus konfigurieren.
+Weitere Informationen finden Sie unter <a href="https://learn.microsoft.com/en-us/azure/aks/ingress-tls?tabs=azure-cli">ingress-nginx</a>.</p>
+<h2 id="Configure-ingress-nginx" class="common-anchor-header">Ingress-Nginx konfigurieren<button data-href="#Configure-ingress-nginx" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -36,13 +37,13 @@ summary: 'Lernen Sie, wie man ingress nginx mit Milvus konfiguriert.'
         ></path>
       </svg>
     </button></h2><ul>
-<li>Setzen Sie env.</li>
+<li>Umgebungsvariable setzen.</li>
 </ul>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> DNS_LABEL=<span class="hljs-string">&quot;milvustest&quot;</span> <span class="hljs-comment"># Your DNS label must be unique within its Azure location.</span>
 <span class="hljs-built_in">export</span> NAMESPACE=<span class="hljs-string">&quot;ingress-basic&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <ul>
-<li>Installieren Sie ingress nginx</li>
+<li>Installieren Sie Ingress-Nginx</li>
 </ul>
 <pre><code translate="no" class="language-bash">helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
 helm repo update
@@ -73,7 +74,7 @@ az network public-ip update --ids <span class="hljs-variable">$PUBLICIPID</span>
 az network public-ip show --ids <span class="hljs-variable">$PUBLICIPID</span> --query <span class="hljs-string">&quot;[dnsSettings.fqdn]&quot;</span> --output tsv
 <span class="hljs-comment"># sample output: milvustest.eastus2.cloudapp.azure.com</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Install-cert-manager" class="common-anchor-header">cert-manager installieren<button data-href="#Install-cert-manager" class="anchor-icon" translate="no">
+<h2 id="Install-cert-manager" class="common-anchor-header">Installieren Sie Cert-Manager<button data-href="#Install-cert-manager" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -94,7 +95,7 @@ helm install cert-manager jetstack/cert-manager \
     --namespace <span class="hljs-variable">$NAMESPACE</span> \
     --<span class="hljs-built_in">set</span> installCRDs=<span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Create-a-CA-cluster-issuer" class="common-anchor-header">Erstellen Sie einen CA-Cluster-Issuer<button data-href="#Create-a-CA-cluster-issuer" class="anchor-icon" translate="no">
+<h2 id="Create-a-CA-cluster-issuer" class="common-anchor-header">Erstellen Sie einen CA-Cluster-Aussteller<button data-href="#Create-a-CA-cluster-issuer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -110,7 +111,7 @@ helm install cert-manager jetstack/cert-manager \
         ></path>
       </svg>
     </button></h2><ul>
-<li>Erstellen Sie einen Cluster Issuer, z. B. cluster-issuer.yaml, unter Verwendung des folgenden Beispielmanifests. Ersetzen Sie MY_EMAIL_ADDRESS durch eine gültige Adresse Ihrer Organisation.</li>
+<li>Erstellen Sie einen Cluster-Issuer, z. B. „cluster-issuer.yaml“, anhand des folgenden Beispiel-Manifests. Ersetzen Sie „MY_EMAIL_ADDRESS“ durch eine gültige E-Mail-Adresse Ihrer Organisation.</li>
 </ul>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">cert-manager.io/v1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">ClusterIssuer</span>
@@ -128,11 +129,11 @@ helm install cert-manager jetstack/cert-manager \
           <span class="hljs-attr">class:</span> <span class="hljs-string">nginx</span>
 <button class="copy-code-btn"></button></code></pre>
 <ul>
-<li>Wenden Sie den Issuer mit dem Befehl kubectl apply an.</li>
+<li>Wenden Sie den Aussteller mit dem Befehl „kubectl apply“ an.</li>
 </ul>
 <pre><code translate="no" class="language-bash">kubectl apply -f cluster-issuer.yaml
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Deploy-Milvus" class="common-anchor-header">Milvus bereitstellen<button data-href="#Deploy-Milvus" class="anchor-icon" translate="no">
+<h2 id="Deploy-Milvus" class="common-anchor-header">Stellen Sie Milvus bereit<button data-href="#Deploy-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -147,8 +148,8 @@ helm install cert-manager jetstack/cert-manager \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>beziehen Sie sich auf <a href="https://milvus.io/docs/azure.md">Azure</a>, beachten Sie den Wert von config <code translate="no">service.type</code>, den Sie in <code translate="no">ClusterIP</code> ändern müssen.</p>
-<h2 id="Create-Milvus-ingress-route" class="common-anchor-header">Erstellen Sie die Milvus-Ingress-Route<button data-href="#Create-Milvus-ingress-route" class="anchor-icon" translate="no">
+    </button></h2><p>Beachten Sie in <a href="https://milvus.io/docs/azure.md">der Azure-Dokumentation</a> den Wert „config <code translate="no">service.type</code> “ – Sie müssen ihn in „ <code translate="no">ClusterIP</code> “ ändern.</p>
+<h2 id="Create-Milvus-ingress-route" class="common-anchor-header">Erstellen Sie eine Milvus-Ingress-Route<button data-href="#Create-Milvus-ingress-route" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -165,7 +166,7 @@ helm install cert-manager jetstack/cert-manager \
       </svg>
     </button></h2><pre><code translate="no" class="language-bash">kubectl apply -f ingress.yaml
 <button class="copy-code-btn"></button></code></pre>
-<p>den Inhalt der ingress.yaml:</p>
+<p>Inhalt der Datei „ingress.yaml“:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">networking.k8s.io/v1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Ingress</span>
 <span class="hljs-attr">metadata:</span>
@@ -193,7 +194,7 @@ helm install cert-manager jetstack/cert-manager \
                 <span class="hljs-attr">port:</span>
                   <span class="hljs-attr">number:</span> <span class="hljs-number">19530</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Verify" class="common-anchor-header">Überprüfen Sie<button data-href="#Verify" class="anchor-icon" translate="no">
+<h2 id="Verify" class="common-anchor-header">Überprüfen<button data-href="#Verify" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -230,6 +231,8 @@ my-release-milvus   nginx   milvustest.eastus2.cloudapp.azure.com   EXTERNAL-IP 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Siehe <a href="https://milvus.io/docs/v2.3.x/example_code.md">Hello Milvus</a>, ändern Sie uri args, dann führen Sie den Code aus.</p>
-<pre><code translate="no" class="language-python">connections.connect(<span class="hljs-string">&quot;default&quot;</span>,uri=<span class="hljs-string">&quot;https://milvustest.eastus2.cloudapp.azure.com:443&quot;</span>) 
+    </button></h2><p>Bitte lesen Sie <a href="/docs/de/quickstart.md">die Schnellstartanleitung</a>, aktualisieren Sie das Argument „ <code translate="no">uri</code> “ und führen Sie den Code aus:</p>
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
+
+client = MilvusClient(uri=<span class="hljs-string">&quot;https://milvustest.eastus2.cloudapp.azure.com:443&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>

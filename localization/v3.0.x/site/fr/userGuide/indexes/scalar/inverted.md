@@ -1,11 +1,12 @@
 ---
 id: inverted.md
-title: INVERSÉ
+title: INVERTÉ
 summary: >-
-  Utilisez les index INVERTED pour le filtrage par valeur sur les champs
-  scalaires, les tableaux et les chemins JSON typés.
+  Utilisez INVERTED pour le filtrage scalaire sur les champs scalaires, les
+  tableaux et les chemins JSON typés. Vérifiez les filtres pris en charge,
+  l'utilisation de la mémoire et la création d'index.
 ---
-<h1 id="INVERTED" class="common-anchor-header">INVERSÉ<button data-href="#INVERTED" class="anchor-icon" translate="no">
+<h1 id="INVERTED" class="common-anchor-header">INVERTÉ<button data-href="#INVERTED" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,7 +21,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">INVERTED</code> associe les valeurs des champs aux entités qui les contiennent afin d'accélérer le filtrage scalaire.</p>
+    </button></h1><p><code translate="no">INVERTED</code> est un index scalaire polyvalent qui associe chaque valeur de champ distincte aux entités qui la contiennent. Au lieu de parcourir chaque entité lors du filtrage scalaire, il recherche directement les identifiants d’entités correspondants à partir de ces correspondances entre valeurs et entités.</p>
+<p>Utilisez « <code translate="no">INVERTED</code> » pour accélérer le filtrage sur les champs scalaires courants, les champs à cardinalité élevée comportant de nombreuses valeurs distinctes, les éléments « <code translate="no">ARRAY</code> » et les chemins d’ <code translate="no">JSON</code> s typés. Cette page traite des cibles et des filtres pris en charge, des considérations relatives à la mémoire et de la création d’index.</p>
 <h2 id="Overview" class="common-anchor-header">Présentation<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -37,12 +39,12 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p><a id="When-to-use-INVERTED-indexes"></a></p>
-<p>Utilisez « <code translate="no">INVERTED</code> » pour les filtres d’égalité, d’appartenance et de plage sur des champs compatibles ou des chemins JSON, tels que <code translate="no">category == &quot;electronics&quot;</code>.</p>
+<p>Utilisez l’ <code translate="no">INVERTED</code> pour les filtres d’égalité, d’appartenance et de plage sur des champs compatibles ou des chemins JSON, tels que <code translate="no">category == &quot;electronics&quot;</code>.</p>
 <p><a id="Supported-data-types"></a>
 <a id="Queries-accelerated-by-INVERTED"></a>
 <a id="Supported-filters"></a>
 <a id="Filter-acceleration"></a></p>
-<h3 id="Index-targets-and-filters" class="common-anchor-header">Cibles d’index et filtres<button data-href="#Index-targets-and-filters" class="anchor-icon" translate="no">
+<h3 id="Index-targets-and-filters" class="common-anchor-header">Cibles et filtres d’index<button data-href="#Index-targets-and-filters" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -57,7 +59,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Le tableau suivant associe les cibles d’index « <code translate="no">INVERTED</code> » prises en charge aux filtres que l’index peut aider à évaluer :</p>
+    </button></h3><p>Le tableau suivant associe les cibles d’indexation prises en charge par « <code translate="no">INVERTED</code> » aux filtres que l’index peut aider à évaluer :</p>
 <table>
 <thead>
 <tr><th>Cible d’index</th><th>Filtres pouvant utiliser l’index</th></tr>
@@ -66,20 +68,20 @@ summary: >-
 <tr><td><code translate="no">BOOL</code> champ</td><td>Égalité (<code translate="no">==</code>, <code translate="no">!=</code>) et appartenance (<code translate="no">in</code>, <code translate="no">not in</code>).</td></tr>
 <tr><td>Champ numérique (<code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code>)</td><td>Égalité, appartenance et intervalles (<code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>).</td></tr>
 <tr><td><code translate="no">VARCHAR</code> champ</td><td>Égalité, appartenance, plages, correspondance de préfixe telle que <code translate="no">name LIKE &quot;abc%&quot;</code>, et opérateur LIKE général tel que <code translate="no">name LIKE &quot;a%b_c&quot;</code>.</td></tr>
-<tr><td>Champ « <code translate="no">ARRAY</code> » standard avec des éléments de type <code translate="no">BOOL</code>, <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code> ou <code translate="no">VARCHAR</code> </td><td>Contenance des éléments et comparaisons admissibles de tableaux entiers. Voir <a href="/docs/fr/array_data_type.md#Array-index-support">Prise en charge des index de tableaux</a>.</td></tr>
+<tr><td>Champ « <code translate="no">ARRAY</code> » standard avec des éléments de type <code translate="no">BOOL</code>, <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code> ou <code translate="no">VARCHAR</code> </td><td>Contenance des éléments et comparaisons admissibles de tableaux entiers. Voir <a href="/docs/fr/array_data_type.md#Array-index-support">Prise en charge des indices de tableau</a>.</td></tr>
 <tr><td>Chemin JSON typé</td><td>Filtres adaptés au type de conversion indexé. Spécifiez les paramètres de chemin et de conversion ; consultez la section « <a href="/docs/fr/json-indexing.md#Understand-cast-types">Indexation JSON</a> » pour connaître la compatibilité des types de conversion et la section « <a href="/docs/fr/json-indexing.md#Supported-filters">Détails des filtres JSON</a> » pour le comportement des requêtes.</td></tr>
 </tbody>
 </table>
 <div class="alert note">
 <blockquote>
-<p>Les index scalaires, y compris <code translate="no">AUTOINDEX</code>, ne prennent pas en charge les champs ARRAY récursifs ni les tableaux comportant des éléments pouvant être nuls. Voir <a href="/docs/fr/array_data_type.md#Array-index-support">Prise en charge des index de tableaux</a> pour les filtres de tableaux ordinaires et <a href="/docs/fr/index-structarray-fields.md#Create-scalar-indexes">Indexation des champs StructArray</a> pour les règles relatives aux sous-champs.</p>
+<p>Les index scalaires, y compris <code translate="no">AUTOINDEX</code>, ne prennent pas en charge les champs ARRAY récursifs ni les tableaux contenant des éléments pouvant être nuls. Voir <a href="/docs/fr/array_data_type.md#Array-index-support">Prise en charge des index de tableaux</a> pour les filtres de tableaux ordinaires et <a href="/docs/fr/index-structarray-fields.md#Create-scalar-indexes">Indexation des champs StructArray</a> pour les règles relatives aux sous-champs.</p>
 </blockquote>
 </div>
-<p>Les filtres simples de suffixe (<code translate="no">LIKE &quot;%abc&quot;</code>) et de sous-chaîne (<code translate="no">LIKE &quot;%abc%&quot;</code>) utilisent un chemin de balayage, même si des motifs LIKE plus complexes peuvent utiliser cet index. Les filtres Regex n’utilisent pas la recherche directe de motifs INVERTED. Ces règles s’appliquent après <a href="/docs/fr/pattern-matching.md#Accelerate-pattern-matching-with-indexes">les simplifications de la planification de la requête</a>.</p>
-<p>Un index scalaire de type « <code translate="no">INVERTED</code> » ne prend pas en charge les expressions de type « <code translate="no">TEXT_MATCH</code> » ou « <code translate="no">PHRASE_MATCH</code> » basées sur des tokens ; voir « <a href="/docs/fr/keyword-match.md">Correspondance de texte</a> ».</p>
+<p>Les filtres simples de suffixe (<code translate="no">LIKE &quot;%abc&quot;</code>) et de sous-chaîne (<code translate="no">LIKE &quot;%abc%&quot;</code>) utilisent un chemin de balayage, même si des motifs LIKE plus complexes peuvent utiliser cet index. Les filtres Regex n’utilisent pas la recherche directe de motifs INVERTED. Ces règles s’appliquent après <a href="/docs/fr/pattern-matching.md#Accelerate-pattern-matching-with-indexes">les simplifications de la planification des requêtes</a>.</p>
+<p>Un index scalaire de type « <code translate="no">INVERTED</code> » ne permet pas la recherche par sous-chaîne ( <code translate="no">TEXT_MATCH</code> ) ou par sous-mot ( <code translate="no">PHRASE_MATCH</code>) basée sur des tokens ; voir « <a href="/docs/fr/keyword-match.md">Correspondance de texte</a> ».</p>
 <div class="alert note">
 <blockquote>
-<p>Il s’agit là de capacités des index, et non de limites imposées aux expressions de filtrage valides. Voir <a href="/docs/fr/scalar_index.md#Filter-execution">Index scalaire</a> pour les contraintes de recherche partagées. Pour les tests <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code> et NULL (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), voir <a href="/docs/fr/basic-operators.md">Opérateurs de base</a>.</p>
+<p>Il s’agit là de capacités de l’index, et non de restrictions sur les expressions de filtrage valides. Voir <a href="/docs/fr/scalar_index.md#Filter-execution">Index scalaire</a> pour les contraintes de recherche partagées. Pour les tests <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code> et NULL (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), voir <a href="/docs/fr/basic-operators.md">Opérateurs de base</a>.</p>
 </blockquote>
 </div>
 <h3 id="Memory-considerations" class="common-anchor-header">Considérations relatives à la mémoire<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
@@ -98,10 +100,10 @@ summary: >-
         ></path>
       </svg>
     </button></h3><p>Pour obtenir une estimation approximative de la mémoire chargée, utilisez <code translate="no">S</code> octets, où <code translate="no">S</code> correspond à la taille de l’index créé avant compression de stockage. Créez un index sur des données représentatives pour obtenir <code translate="no">S</code>; la taille brute des données de champ ne peut pas servir de substitut.</p>
-<p>Ces estimations approximatives concernent la mémoire occupée par l’index chargé lorsque le mappage mémoire est désactivé. Calculez-les par segment, puis additionnez les résultats pour l’ensemble des segments chargés et des répliques.</p>
+<p>Ces estimations approximatives couvrent la mémoire occupée par l’index chargé lorsque le mappage mémoire est désactivé. Calculez-les par segment, puis additionnez les résultats pour l’ensemble des segments chargés et des répliques.</p>
 <div class="alert note">
 <blockquote>
-<p>Prévoyez de la mémoire supplémentaire pour les données de champ chargées, les index vectoriels, la surcharge liée aux collections et aux index, ainsi que les allocations temporaires. Validez ces chiffres à l’aide de données et de requêtes représentatives ; les tableaux, le format JSON, les anciens formats d’index et le mappage mémoire nécessitent des mesures distinctes.</p>
+<p>Prévoyez de la mémoire supplémentaire pour les données de champ chargées, les index vectoriels, la surcharge liée aux collections et aux index, ainsi que les allocations temporaires. Validez ces estimations à l’aide de données et de requêtes représentatives ; les tableaux, le format JSON, les anciens formats d’index et le mappage mémoire nécessitent des mesures distinctes.</p>
 </blockquote>
 </div>
 <p><a id="How-INVERTED-indexes-work"></a></p>

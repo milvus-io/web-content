@@ -1,12 +1,12 @@
 ---
 id: integrate_with_bentoml.md
 summary: >-
-  يوضّح هذا الدليل كيفية استخدام نموذج التضمين مفتوح المصدر ونموذج اللغة الكبيرة
-  على BentoCloud مع قاعدة بيانات Milvus المتجهة لبناء تطبيق الجيل المعزز
-  للاسترجاع (RAG).
-title: التوليد المعزز للاسترجاع (RAG) مع Milvus و BentoML
+  يوضح هذا الدليل كيفية استخدام نموذج تضمين مفتوح المصدر ونموذج لغوي ضخم على
+  منصة BentoCloud مع قاعدة بيانات المتجهات Milvus لإنشاء تطبيق يعتمد على تقنية
+  «التوليد المعزز بالاسترجاع» (RAG).
+title: التوليد المعزز بالاسترجاع (RAG) باستخدام Milvus وBentoML
 ---
-<h1 id="Retrieval-Augmented-Generation-RAG-with-Milvus-and-BentoML" class="common-anchor-header">التوليد المعزز للاسترجاع (RAG) مع Milvus و BentoML<button data-href="#Retrieval-Augmented-Generation-RAG-with-Milvus-and-BentoML" class="anchor-icon" translate="no">
+<h1 id="Retrieval-Augmented-Generation-RAG-with-Milvus-and-BentoML" class="common-anchor-header">التوليد المعزز بالاسترجاع (RAG) باستخدام Milvus وBentoML<button data-href="#Retrieval-Augmented-Generation-RAG-with-Milvus-and-BentoML" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -38,8 +38,9 @@ title: التوليد المعزز للاسترجاع (RAG) مع Milvus و Bento
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يوضح هذا الدليل كيفية استخدام نموذج التضمين مفتوح المصدر ونموذج اللغة الكبيرة على BentoCloud مع قاعدة بيانات Milvus المتجهة لبناء تطبيق RAG (التوليد المعزز للاسترجاع). BentoCloud هي منصة استدلالية للذكاء الاصطناعي لفرق الذكاء الاصطناعي سريعة الحركة، حيث تقدم بنية تحتية مُدارة بالكامل مصممة خصيصًا للاستدلال على النماذج. وهي تعمل جنباً إلى جنب مع BentoML، وهو إطار عمل مفتوح المصدر لخدمة النماذج، لتسهيل إنشاء ونشر خدمات النماذج عالية الأداء بسهولة. في هذا العرض التوضيحي، نستخدم Milvus Lite كقاعدة بيانات متجهة، وهي نسخة خفيفة الوزن من Milvus التي يمكن تضمينها في تطبيق Python الخاص بك.</p>
-<h2 id="Before-you-begin" class="common-anchor-header">قبل أن تبدأ<button data-href="#Before-you-begin" class="anchor-icon" translate="no">
+    </button></h2><p>يوضح هذا الدليل كيفية استخدام نموذج التضمين مفتوح المصدر ونموذج اللغة الكبير على BentoCloud مع قاعدة بيانات المتجهات Milvus لإنشاء تطبيق RAG (التوليد المعزز بالاسترجاع).
+BentoCloud هي منصة استدلال الذكاء الاصطناعي المخصصة لفرق الذكاء الاصطناعي سريعة الحركة، وتقدم بنية تحتية مُدارة بالكامل ومصممة خصيصًا لاستدلال النماذج. وهي تعمل بالاقتران مع BentoML، وهو إطار عمل مفتوح المصدر لتقديم النماذج، لتسهيل إنشاء ونشر خدمات النماذج عالية الأداء. في هذا العرض التوضيحي، نستخدم Milvus Lite كقاعدة بيانات متجهة، وهي النسخة الخفيفة من Milvus التي يمكن تضمينها في تطبيق Python الخاص بك.</p>
+<h2 id="Before-you-begin" class="common-anchor-header">قبل البدء<button data-href="#Before-you-begin" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -54,14 +55,15 @@ title: التوليد المعزز للاسترجاع (RAG) مع Milvus و Bento
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يتوفر Milvus Lite على PyPI. يمكنك تثبيته عبر pip لبايثون 3.8+:</p>
+    </button></h2><p>Milvus Lite متاح على PyPI. يمكنك تثبيته عبر pip لـ Python 3.8+:</p>
 <pre><code translate="no" class="language-python">$ pip install -U pymilvus milvus-lite bentoml
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>إذا كنت تستخدم Google Colab، لتمكين التبعيات المثبتة للتو، قد تحتاج إلى <strong>إعادة تشغيل وقت التشغيل</strong> (انقر على قائمة "وقت التشغيل" في أعلى الشاشة، وحدد "إعادة تشغيل الجلسة" من القائمة المنسدلة).</p>
+<p>إذا كنت تستخدم Google Colab، فلتفعيل التبعيات التي تم تثبيتها للتو، قد تحتاج إلى <strong>إعادة تشغيل بيئة التشغيل</strong> (انقر على قائمة «Runtime» في أعلى الشاشة، واختر «Restart session» من القائمة المنسدلة).</p>
 </div>
-<p>بعد تسجيل الدخول إلى بينتوكلاود، يمكننا التفاعل مع خدمات بينتوكلاود التي تم نشرها في عمليات النشر، وتوجد النهاية_POINT وواجهة برمجة التطبيقات المقابلة في ساحة اللعب -&gt; بايثون. يمكنك تنزيل بيانات المدينة <a href="https://github.com/ytang07/bento_octo_milvus_RAG/tree/main/data">هنا</a>.</p>
-<h2 id="Serving-Embeddings-with-BentoMLBentoCloud" class="common-anchor-header">خدمة التضمينات مع BentoML/BentoCloud<button data-href="#Serving-Embeddings-with-BentoMLBentoCloud" class="anchor-icon" translate="no">
+<p>بعد تسجيل الدخول إلى BentoCloud، يمكننا التفاعل مع خدمات BentoCloud التي تم نشرها في قسم "Deployments"، وتوجد END_POINT وAPI المقابلتان في "Playground" -&gt; "Python".
+يمكنك تنزيل بيانات المدن <a href="https://github.com/ytang07/bento_octo_milvus_RAG/tree/main/data">من هنا</a>.</p>
+<h2 id="Serving-Embeddings-with-BentoMLBentoCloud" class="common-anchor-header">تقديم التضمينات باستخدام BentoML/BentoCloud<button data-href="#Serving-Embeddings-with-BentoMLBentoCloud" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -76,7 +78,7 @@ title: التوليد المعزز للاسترجاع (RAG) مع Milvus و Bento
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>لاستخدام نقطة النهاية هذه، قم باستيراد <code translate="no">bentoml</code> وقم بإعداد عميل HTTP باستخدام <code translate="no">SyncHTTPClient</code> عن طريق تحديد نقطة النهاية واختيارياً الرمز المميز (إذا قمت بتشغيل <code translate="no">Endpoint Authorization</code> على BentoCloud). بدلاً من ذلك، يمكنك استخدام نفس النموذج الذي يتم تقديمه من خلال BentoML باستخدام مستودع <a href="https://github.com/bentoml/BentoSentenceTransformers">تضمينات محولات الجمل</a>.</p>
+    </button></h2><p>لاستخدام نقطة النهاية هذه، قم باستيراد <code translate="no">bentoml</code> وقم بإعداد عميل HTTP باستخدام <code translate="no">SyncHTTPClient</code> عن طريق تحديد نقطة النهاية واختياريًا الرمز المميز (إذا قمت بتشغيل ميزة " <code translate="no">Endpoint Authorization</code> " على BentoCloud). بدلاً من ذلك، يمكنك استخدام نفس النموذج الذي يتم تقديمه عبر BentoML باستخدام مستودع <a href="https://github.com/bentoml/BentoSentenceTransformers">Sentence Transformers Embeddings</a> الخاص به.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> bentoml
 
 BENTO_EMBEDDING_MODEL_END_POINT = <span class="hljs-string">&quot;BENTO_EMBEDDING_MODEL_END_POINT&quot;</span>
@@ -86,8 +88,8 @@ embedding_client = bentoml.SyncHTTPClient(
     BENTO_EMBEDDING_MODEL_END_POINT, token=BENTO_API_TOKEN
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>بمجرد أن نتصل بعميل_التضمين_التضمين، نحتاج إلى معالجة بياناتنا. لقد وفرنا عدة وظائف لإجراء تقسيم البيانات والتضمين.</p>
-<p>قراءة الملفات ومعالجة النص مسبقًا إلى قائمة من السلاسل.</p>
+<p>بمجرد الاتصال بـ embedding_client، نحتاج إلى معالجة بياناتنا. وقد وفرنا عدة دوال لإجراء تقسيم البيانات وتضمينها.</p>
+<p>قراءة الملفات والمعالجة المسبقة للنص لتحويله إلى قائمة من السلاسل.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># naively chunk on newlines</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">chunk_text</span>(<span class="hljs-params">filename: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">list</span>:
     <span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(filename, <span class="hljs-string">&quot;r&quot;</span>) <span class="hljs-keyword">as</span> f:
@@ -95,7 +97,7 @@ embedding_client = bentoml.SyncHTTPClient(
     sentences = text.split(<span class="hljs-string">&quot;\n&quot;</span>)
     <span class="hljs-keyword">return</span> sentences
 <button class="copy-code-btn"></button></code></pre>
-<p>نحتاج أولاً إلى تنزيل بيانات المدينة.</p>
+<p>أولاً، نحتاج إلى تنزيل بيانات المدن.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> os
 <span class="hljs-keyword">import</span> requests
 <span class="hljs-keyword">import</span> urllib.request
@@ -119,7 +121,7 @@ data = response.json()
         file_path = os.path.join(save_dir, item[<span class="hljs-string">&quot;name&quot;</span>])
         urllib.request.urlretrieve(file_url, file_path)
 <button class="copy-code-btn"></button></code></pre>
-<p>بعد ذلك، نقوم بمعالجة كل ملف من الملفات التي لدينا.</p>
+<p>بعد ذلك، نقوم بمعالجة كل ملف من الملفات المتوفرة لدينا.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># please upload your data directory under this file&#x27;s folder</span>
 cities = os.listdir(<span class="hljs-string">&quot;city_data&quot;</span>)
 <span class="hljs-comment"># store chunked text for each of the cities in a list of dicts</span>
@@ -133,7 +135,7 @@ city_chunks = []
     mapped = {<span class="hljs-string">&quot;city_name&quot;</span>: city.split(<span class="hljs-string">&quot;.&quot;</span>)[<span class="hljs-number">0</span>], <span class="hljs-string">&quot;chunks&quot;</span>: cleaned}
     city_chunks.append(mapped)
 <button class="copy-code-btn"></button></code></pre>
-<p>نقسّم قائمة من السلاسل إلى قائمة من التضمينات، كل منها مجمّعة 25 سلسلة نصية.</p>
+<p>تقسيم قائمة السلاسل إلى قائمة من التضمينات، حيث يتم تجميع كل منها في مجموعات مكونة من 25 سلسلة نصية.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">get_embeddings</span>(<span class="hljs-params">texts: <span class="hljs-built_in">list</span></span>) -&gt; <span class="hljs-built_in">list</span>:
     <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(texts) &gt; <span class="hljs-number">25</span>:
         splits = [texts[x : x + <span class="hljs-number">25</span>] <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(texts), <span class="hljs-number">25</span>)]
@@ -146,7 +148,7 @@ city_chunks = []
         sentences=texts,
     )
 <button class="copy-code-btn"></button></code></pre>
-<p>والآن، نحتاج إلى مطابقة التضمينات والسلاسل النصية. نظرًا لأنه يجب أن تتطابق قائمة التضمينات وقائمة الجمل حسب الفهرس، يمكننا <code translate="no">enumerate</code> من خلال أي من القائمتين لمطابقتها.</p>
+<p>الآن، نحتاج إلى مطابقة التضمينات ومجموعات النصوص. نظرًا لأن قائمة التضمينات وقائمة الجمل يجب أن تتطابقان حسب الفهرس، يمكننا استخدام <code translate="no">enumerate</code> على أي من القائمتين لمطابقتهما.</p>
 <pre><code translate="no" class="language-python">entries = []
 <span class="hljs-keyword">for</span> city_dict <span class="hljs-keyword">in</span> city_chunks:
     <span class="hljs-comment"># No need for the embeddings list if get_embeddings already returns a list of lists</span>
@@ -163,7 +165,7 @@ city_chunks = []
         entries.append(entry)
     <span class="hljs-built_in">print</span>(entries)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Inserting-Data-into-a-Vector-Database-for-Retrieval" class="common-anchor-header">إدراج البيانات في قاعدة بيانات المتجهات لاسترجاعها<button data-href="#Inserting-Data-into-a-Vector-Database-for-Retrieval" class="anchor-icon" translate="no">
+<h2 id="Inserting-Data-into-a-Vector-Database-for-Retrieval" class="common-anchor-header">إدراج البيانات في قاعدة بيانات متجهة لاسترجاعها<button data-href="#Inserting-Data-into-a-Vector-Database-for-Retrieval" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -178,7 +180,8 @@ city_chunks = []
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>بعد إعداد التضمينات والبيانات الخاصة بنا، يمكننا إدراج المتجهات مع البيانات الوصفية في Milvus Lite للبحث عن المتجهات لاحقًا. الخطوة الأولى في هذا القسم هي بدء تشغيل عميل من خلال الاتصال بـ Milvus Lite. نقوم ببساطة باستيراد الوحدة النمطية <code translate="no">MilvusClient</code> وتهيئة عميل Milvus Lite الذي يتصل بقاعدة بيانات متجهات Milvus Lite. يأتي حجم البُعد من حجم نموذج التضمين، على سبيل المثال نموذج محول الجملة <code translate="no">all-MiniLM-L6-v2</code> ينتج متجهات ذات أبعاد 384.</p>
+    </button></h2><p>بعد إعداد التضمينات والبيانات، يمكننا إدراج المتجهات مع البيانات الوصفية في Milvus Lite لإجراء البحث المتجه لاحقًا. تتمثل الخطوة الأولى في هذا القسم في تشغيل عميل عن طريق الاتصال بـ Milvus Lite.
+نقوم ببساطة باستيراد الوحدة النمطية <code translate="no">MilvusClient</code> وتهيئة عميل Milvus Lite الذي يتصل بقاعدة بيانات المتجهات Milvus Lite الخاصة بك. يأتي حجم البعد من حجم نموذج التضمين، على سبيل المثال، ينتج نموذج Sentence Transformer <code translate="no">all-MiniLM-L6-v2</code> متجهات ذات 384 بُعدًا.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 COLLECTION_NAME = <span class="hljs-string">&quot;Bento_Milvus_RAG&quot;</span>  <span class="hljs-comment"># random name for your collection</span>
@@ -188,19 +191,14 @@ DIMENSION = <span class="hljs-number">384</span>
 milvus_client = MilvusClient(<span class="hljs-string">&quot;milvus_demo.db&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>أما بالنسبة للوسيطة <code translate="no">MilvusClient</code>:</p>
+<p>أما بالنسبة لحجة <code translate="no">MilvusClient</code>:</p>
 <ul>
-<li>يعد تعيين <code translate="no">uri</code> كملف محلي، على سبيل المثال<code translate="no">./milvus.db</code> ، هو الطريقة الأكثر ملاءمة، حيث يستخدم تلقائيًا <a href="https://milvus.io/docs/milvus_lite.md">ملف Milvus Lite</a> لتخزين جميع البيانات في هذا الملف.</li>
-<li>إذا كان لديك حجم كبير من البيانات، يمكنك إعداد خادم Milvus أكثر أداءً على <a href="https://milvus.io/docs/quickstart.md">docker أو kubernetes</a>. في هذا الإعداد، يُرجى استخدام الخادم uri، على سبيل المثال<code translate="no">http://localhost:19530</code> ، كـ <code translate="no">uri</code>.</li>
-<li>إذا كنت ترغب في استخدام <a href="https://zilliz.com/cloud">Zilliz Cloud،</a> الخدمة السحابية المدارة بالكامل لـ Milvus، اضبط <code translate="no">uri</code> و <code translate="no">token</code> ، والتي تتوافق مع <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">نقطة النهاية العامة ومفتاح Api</a> في Zilliz Cloud.</li>
+<li>يُعد تعيين <code translate="no">uri</code> كملف محلي، على سبيل المثال<code translate="no">./milvus.db</code> ، الطريقة الأكثر ملاءمة، حيث يستخدم <a href="https://milvus.io/docs/milvus_lite.md">Milvus Lite</a> تلقائيًا لتخزين جميع البيانات في هذا الملف.</li>
+<li>إذا كانت لديك بيانات ضخمة الحجم، فيمكنك إعداد خادم Milvus أكثر كفاءة على <a href="https://milvus.io/docs/quickstart.md">Docker أو Kubernetes</a>. في هذا الإعداد، يرجى استخدام عنوان URI للخادم، على سبيل المثال<code translate="no">http://localhost:19530</code> ، كـ <code translate="no">uri</code> الخاص بك.</li>
+<li>إذا كنت ترغب في استخدام <a href="https://zilliz.com/cloud">Zilliz Cloud،</a> وهي الخدمة السحابية المُدارة بالكامل لـ Milvus، فقم بتعديل <code translate="no">uri</code> و <code translate="no">token</code> ، اللذين يتوافقان مع نقطة <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">النهاية العامة (Public Endpoint) ومفتاح واجهة برمجة التطبيقات (API key)</a> في Zilliz Cloud.</li>
 </ul>
 </div>
-<p>أو باستخدام واجهة برمجة التطبيقات القديمة للاتصالات.connect.API (غير مستحسن):</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> connections
-
-connections.connect(uri=<span class="hljs-string">&quot;milvus_demo.db&quot;</span>)
-<button class="copy-code-btn"></button></code></pre>
-<h2 id="Creating-Your-Milvus-Lite-Collection" class="common-anchor-header">إنشاء مجموعة ميلفوس لايت الخاصة بك<button data-href="#Creating-Your-Milvus-Lite-Collection" class="anchor-icon" translate="no">
+<h2 id="Creating-Your-Milvus-Lite-Collection" class="common-anchor-header">إنشاء مجموعة Milvus Lite الخاصة بك<button data-href="#Creating-Your-Milvus-Lite-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -215,8 +213,8 @@ connections.connect(uri=<span class="hljs-string">&quot;milvus_demo.db&quot;</sp
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يتضمن إنشاء مجموعة باستخدام Milvus Lite خطوتين: أولاً، تحديد المخطط، وثانياً، تحديد الفهرس. في هذا القسم، نحتاج إلى وحدة واحدة: DataType تخبرنا بنوع البيانات التي ستكون في الحقل. نحتاج أيضًا إلى استخدام دالتين لإنشاء مخطط وإضافة حقول. create_schema(): إنشاء مخطط مجموعة، و add_field(): إضافة حقل إلى مخطط المجموعة.</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType, Collection
+    </button></h2><p>يتضمن إنشاء مجموعة باستخدام Milvus Lite خطوتين: أولاً، تحديد المخطط، وثانياً، تحديد الفهرس. في هذا القسم، نحتاج إلى وحدة نمطية واحدة: DataType التي تحدد نوع البيانات التي ستتواجد في الحقل. نحتاج أيضًا إلى استخدام دالتين لإنشاء المخطط وإضافة الحقول. create_schema(): تُنشئ مخطط المجموعة، add_field(): تُضيف حقلًا إلى مخطط المجموعة.</p>
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType
 
 <span class="hljs-comment"># Create schema</span>
 schema = MilvusClient.create_schema(
@@ -228,8 +226,8 @@ schema = MilvusClient.create_schema(
 schema.add_field(field_name=<span class="hljs-string">&quot;id&quot;</span>, datatype=DataType.INT64, is_primary=<span class="hljs-literal">True</span>)
 schema.add_field(field_name=<span class="hljs-string">&quot;embedding&quot;</span>, datatype=DataType.FLOAT_VECTOR, dim=DIMENSION)
 <button class="copy-code-btn"></button></code></pre>
-<p>الآن بعد أن أنشأنا المخطط وحددنا حقل البيانات بنجاح، نحتاج إلى تحديد الفهرس. فيما يتعلق بالبحث، يحدد "الفهرس" كيف سنقوم بتعيين بياناتنا لاسترجاعها. نستخدم الخيار الافتراضي <a href="https://docs.zilliz.com/docs/autoindex-explained">AUTOINDEX</a> لفهرسة بياناتنا لهذا المشروع.</p>
-<p>بعد ذلك، ننشئ المجموعة بالاسم والمخطط والفهرس المعطى مسبقًا. أخيرًا، نقوم بإدراج البيانات التي تمت معالجتها مسبقًا.</p>
+<p>الآن بعد أن أنشأنا المخطط وحددنا حقل البيانات بنجاح، نحتاج إلى تحديد الفهرس. فيما يتعلق بالبحث، يحدد «الفهرس» كيفية توزيع بياناتنا لاسترجاعها. نستخدم الخيار الافتراضي <a href="https://docs.zilliz.com/docs/autoindex-explained">AUTOINDEX</a> لفهرسة بياناتنا في هذا المشروع.</p>
+<p>بعد ذلك، نقوم بإنشاء المجموعة باستخدام الاسم والمخطط والفهرس المحددة سابقًا. وأخيرًا، نقوم بإدراج البيانات التي تمت معالجتها مسبقًا.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># prepare index parameters</span>
 index_params = milvus_client.prepare_index_params()
 
@@ -250,7 +248,7 @@ milvus_client.create_collection(
 <span class="hljs-comment"># Outside the loop, now you upsert all the entries at once</span>
 milvus_client.insert(collection_name=COLLECTION_NAME, data=entries)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Set-up-Your-LLM-for-RAG" class="common-anchor-header">إعداد LLM الخاص بك لـ RAG<button data-href="#Set-up-Your-LLM-for-RAG" class="anchor-icon" translate="no">
+<h2 id="Set-up-Your-LLM-for-RAG" class="common-anchor-header">إعداد نموذج اللغة الكبير (LLM) الخاص بك لـ RAG<button data-href="#Set-up-Your-LLM-for-RAG" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -265,12 +263,12 @@ milvus_client.insert(collection_name=COLLECTION_NAME, data=entries)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>لإنشاء تطبيق RAG، نحتاج إلى نشر LLM على BentoCloud. دعنا نستخدم أحدث Llama3 LLM. بمجرد تشغيله وتشغيله، ما عليك سوى نسخ نقطة النهاية والرمز المميز لهذه الخدمة النموذجية وإعداد عميل لها.</p>
+    </button></h2><p>لبناء تطبيق RAG، نحتاج إلى نشر نموذج لغة كبير (LLM) على BentoCloud. دعونا نستخدم أحدث إصدار من نموذج Llama3 LLM. بمجرد أن يصبح جاهزًا ويعمل، ما عليك سوى نسخ نقطة النهاية (endpoint) والرمز المميز (token) لخدمة هذا النموذج وإعداد عميل له.</p>
 <pre><code translate="no" class="language-python">BENTO_LLM_END_POINT = <span class="hljs-string">&quot;BENTO_LLM_END_POINT&quot;</span>
 
 llm_client = bentoml.SyncHTTPClient(BENTO_LLM_END_POINT, token=BENTO_API_TOKEN)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="LLM-Instructions" class="common-anchor-header">تعليمات LLM<button data-href="#LLM-Instructions" class="anchor-icon" translate="no">
+<h2 id="LLM-Instructions" class="common-anchor-header">تعليمات نموذج اللغة الكبير (LLM)<button data-href="#LLM-Instructions" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -285,7 +283,7 @@ llm_client = bentoml.SyncHTTPClient(BENTO_LLM_END_POINT, token=BENTO_API_TOKEN)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>والآن، سنقوم بإعداد تعليمات LLM مع المطالبة والسياق والسؤال. هذه هي الدالة التي تتصرف كـ LLM ثم تقوم بإرجاع المخرجات من العميل بتنسيق سلسلة.</p>
+    </button></h2><p>الآن، نقوم بإعداد تعليمات نموذج اللغة الكبير (LLM) باستخدام المطالبة والسياق والسؤال. إليك الدالة التي تعمل كنموذج لغة كبير (LLM) ثم تُرجع الناتج من العميل بتنسيق سلسلة نصية.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">dorag</span>(<span class="hljs-params">question: <span class="hljs-built_in">str</span>, context: <span class="hljs-built_in">str</span></span>):
 
     prompt = (
@@ -304,7 +302,7 @@ llm_client = bentoml.SyncHTTPClient(BENTO_LLM_END_POINT, token=BENTO_API_TOKEN)
 
     <span class="hljs-keyword">return</span> res
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="A-RAG-Example" class="common-anchor-header">مثال RAG<button data-href="#A-RAG-Example" class="anchor-icon" translate="no">
+<h2 id="A-RAG-Example" class="common-anchor-header">مثال على RAG<button data-href="#A-RAG-Example" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -319,7 +317,7 @@ llm_client = bentoml.SyncHTTPClient(BENTO_LLM_END_POINT, token=BENTO_API_TOKEN)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>نحن الآن جاهزون لطرح سؤال. تأخذ هذه الدالة ببساطة سؤالًا ثم تقوم بعمل RAG لتوليد السياق ذي الصلة من المعلومات الأساسية. ثم نمرر السياق والسؤال إلى dorag() ونحصل على النتيجة.</p>
+    </button></h2><p>الآن نحن جاهزون لطرح سؤال. هذه الدالة تأخذ السؤال ببساطة ثم تقوم بعملية RAG لتوليد السياق ذي الصلة من المعلومات الأساسية. بعد ذلك، نمرر السياق والسؤال إلى dorag() ونحصل على النتيجة.</p>
 <pre><code translate="no" class="language-python">question = <span class="hljs-string">&quot;What state is Cambridge in?&quot;</span>
 
 
@@ -348,4 +346,4 @@ context = ask_a_question(question=question)
 <p>تنفيذ RAG</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">print</span>(dorag(question=question, context=context))
 <button class="copy-code-btn"></button></code></pre>
-<p>بالنسبة لمثال السؤال الذي يسأل عن الحالة التي تتواجد فيها كامبريدج، يمكننا طباعة الإجابة كاملةً من BentoML. ومع ذلك، إذا أخذنا الوقت الكافي لتحليله، سيبدو الأمر أجمل، وسيخبرنا أن كامبريدج تقع في ماساتشوستس.</p>
+<p>بالنسبة للسؤال المثال الذي يسأل عن الولاية التي تقع فيها كامبريدج، يمكننا طباعة الإجابة الكاملة من BentoML. ومع ذلك، إذا أخذنا الوقت الكافي لتحليلها، فستبدو أكثر وضوحًا، وستخبرنا أن كامبريدج تقع في ولاية ماساتشوستس.</p>

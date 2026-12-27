@@ -95,7 +95,7 @@ summary: >-
   
  </span></p>
 <div class="alert note">
-<p>Il numero di funzioni hash utilizzate determina la dimensionalità della firma MinHash. Dimensioni più elevate garantiscono una maggiore precisione di approssimazione, a scapito di un aumento dello spazio di archiviazione e della potenza di calcolo.</p>
+<p>Il numero di funzioni hash utilizzate determina la dimensionalità della firma MinHash. Dimensioni più elevate garantiscono una maggiore precisione di approssimazione, a scapito di un aumento dello spazio di archiviazione e del carico di calcolo.</p>
 </div>
 <h3 id="LSH-for-MinHash" class="common-anchor-header">LSH per MinHash<button data-href="#LSH-for-MinHash" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -113,7 +113,7 @@ summary: >-
         ></path>
       </svg>
     </button></h3><p>Sebbene le firme MinHash riducano significativamente il costo del calcolo della similarità esatta di Jaccard tra i documenti, il confronto esaustivo di ogni coppia di vettori di firma rimane comunque inefficiente su larga scala.</p>
-<p>Per risolvere questo problema, si ricorre <a href="https://zilliz.com/learn/Local-Sensitivity-Hashing-A-Comprehensive-Guide">all’LSH</a>. L’LSH consente una ricerca approssimativa e veloce della similarità, garantendo che gli elementi simili vengano inseriti con elevata probabilità nello stesso “bucket”, evitando così la necessità di confrontare direttamente ogni singola coppia.</p>
+<p>Per risolvere questo problema, si ricorre <a href="https://zilliz.com/learn/Local-Sensitivity-Hashing-A-Comprehensive-Guide">all’LSH</a>. L’LSH consente una ricerca approssimativa e veloce della similarità, garantendo che gli elementi simili vengano inseriti con elevata probabilità nello stesso “bucket”, evitando così la necessità di confrontare direttamente ogni coppia.</p>
 <p>Il processo prevede:</p>
 <ol>
 <li><p><strong>Segmentazione della firma:</strong></p>
@@ -130,7 +130,7 @@ summary: >-
 <ul>
 <li><p>la probabilità che siano identiche in una riga (posizione di hash) è <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><annotation encoding="application/x-tex">ss</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></p></li>
 <li><p>La probabilità che coincidano in tutte <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><annotation encoding="application/x-tex">le rr</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span> righe di una banda è <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><annotation encoding="application/x-tex">srs^r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span></span></span></span></span></span></span></span></p></li>
-<li><p>La probabilità che corrispondano in <strong>almeno una banda</strong> è <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>1−</mo><mo stretchy="false">(</mo><msup><mi>1−sr</mi></msup><msup><mo stretchy="false">)</mo></msup></mrow><annotation encoding="application/x-tex">b1 - (1 - s^r)^b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="katex-base"><span class="mopen"></span></span> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen"> </span></span> (<span class="katex-base"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="katex-base"><span class="mord"><span class="mord mathnormal"></span></span></span> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0991em;vertical-align:-0.25em;"></span><span class="mord"><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;"> </span></span></span></span></span></span></span></span></span></span></span> s <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="mord"><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span></span></span></span></span></span></span></span></p></li>
+<li><p>La probabilità che coincidano in <strong>almeno una banda</strong> è <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>1−</mo><mo stretchy="false">(</mo><msup><mi>1−sr</mi></msup><msup><mo stretchy="false">)</mo></msup></mrow><annotation encoding="application/x-tex">b1 - (1 - s^r)^b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="katex-base"><span class="mopen"></span></span> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen"> </span></span> (<span class="katex-base"><span class="mbin">1</span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="katex-base"><span class="mord"><span class="mord mathnormal"></span></span></span> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="mbin">−</span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="katex-base"><span class="mord"><span class="mord mathnormal"></span></span></span> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0991em;vertical-align:-0.25em;"></span><span class="mord"><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;"> s</span></span><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span></span></span></span></span></span></span></span></p></li>
 </ul>
 <p>Per ulteriori dettagli, consultare la sezione " <a href="https://en.wikipedia.org/wiki/Locality-sensitive_hashing">Hashing sensibile alla località</a>".</p>
 </div>
@@ -148,7 +148,7 @@ summary: >-
    <span>Flusso di lavoro LSH 2</span>
   
  </span></p>
-<p>Successivamente, ogni banda viene sottoposta a hash in diversi bucket utilizzando una funzione hash. Le coppie di documenti che condividono gli stessi bucket vengono selezionate come candidati di similarità. Nell’esempio riportato di seguito, il Documento A e il Documento B vengono selezionati come candidati di similarità poiché i loro risultati di hash coincidono nella <strong>Banda 0</strong>:</p>
+<p>Successivamente, ogni banda viene sottoposta a hashing in diversi bucket utilizzando una funzione hash. Le coppie di documenti che condividono gli stessi bucket vengono selezionate come candidati di similarità. Nell’esempio riportato di seguito, il Documento A e il Documento B vengono selezionati come candidati di similarità poiché i loro risultati di hashing collidono nella <strong>Banda 0</strong>:</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="/docs/v3.0.x/assets/lsh-workflow-3.png" alt="Lsh Workflow 3" class="doc-image" id="lsh-workflow-3" /> 
@@ -965,7 +965,7 @@ curl --request POST \
       </svg>
     </button></h3><p>Milvus supporta due modalità di ricerca per somiglianza utilizzando MinHash LSH:</p>
 <ul>
-<li><p><strong>Ricerca approssimativa</strong> — utilizza solo le firme MinHash e LSH per ottenere risultati rapidi ma probabilistici.</p></li>
+<li><p><strong>Ricerca approssimativa</strong> — utilizza solo le firme MinHash e LSH per ottenere risultati veloci ma probabilistici.</p></li>
 <li><p><strong>Ricerca raffinata</strong> — ricalcola la somiglianza di Jaccard utilizzando gli insiemi di token originali per una maggiore precisione.</p></li>
 </ul>
 <h4 id="51-Prepare-the-query" class="common-anchor-header">5.1 Preparare la query</h4><p>Per eseguire una ricerca per somiglianza, generare una firma MinHash per il documento oggetto della query. Questa firma deve corrispondere alla stessa dimensione e allo stesso formato di codifica utilizzati durante l’inserimento dei dati.</p>
@@ -1410,19 +1410,31 @@ curl --request POST \
      <td><p><code translate="no">mh_lsh_code_in_mem</code></p></td>
      <td><p>Se memorizzare i codici hash LSH in memoria anonima (<code translate="no">true</code>) o utilizzare la mappatura di memoria (<code translate="no">false</code>).</p></td>
      <td><p>true, false</p></td>
-     <td><p>Utilizzare <code translate="no">false</code> per set di dati di grandi dimensioni (&gt;1 milione di set) per ridurre l'utilizzo della memoria. Utilizzare <code translate="no">true</code> per set di dati più piccoli che richiedono la massima velocità di ricerca.</p></td>
+     <td><p>Utilizzare <code translate="no">false</code> per set di dati di grandi dimensioni (&gt;1 milione di set) per ridurre l’utilizzo della memoria. Utilizzare <code translate="no">true</code> per set di dati più piccoli che richiedono la massima velocità di ricerca.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">mh_lsh_shared_bloom_filter</code></p></td>
+     <td><p>Se tutte le bande LSH condividono un unico filtro Bloom (<code translate="no">true</code>) anziché un filtro Bloom per banda (<code translate="no">false</code>). La condivisione di un unico filtro riduce la memoria utilizzata dai filtri Bloom in proporzione al numero di bande. Ha effetto quando l’indice viene caricato.</p></td>
+     <td><p>true, false<p><strong>Valore predefinito</strong>: <code translate="no">false</code></p></td>
+     <td><p>Impostare su <code translate="no">true</code> per set di dati di grandi dimensioni con molte bande, al fine di ridurre la memoria utilizzata dai filtri Bloom. Mantenere l'impostazione predefinita <code translate="no">false</code> per ridurre il sovraccarico di ricerca su set di dati più piccoli.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">mh_lsh_aligned_block_size</code></p></td>
+     <td><p>Dimensione del blocco (in byte) utilizzata per organizzare i dati delle bande LSH durante la scrittura dei file di indice. Determina il formato dei dati su disco dell’indice.</p></td>
+     <td><p>[4096, <em>int_max</em>]<p><strong>Valore predefinito</strong>: <code translate="no">4096</code></p></td>
+     <td><p>Mantenere il valore predefinito <code translate="no">4096</code>, che allinea i file di indice alla dimensione della pagina di memoria di 4 KB. Valori più grandi possono ridurre le letture di pagine parziali, ma comportano file di indice più grandi.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">with_raw_data</code></p></td>
-     <td><p>Se memorizzare le firme MinHash originali insieme ai codici LSH per il perfezionamento.</p></td>
+     <td><p>Se memorizzare le firme MinHash originali insieme ai codici LSH per il raffinamento.</p></td>
      <td><p>true, false</p></td>
-     <td><p>Utilizzare <code translate="no">true</code> quando è richiesta un'elevata precisione e il costo di archiviazione è accettabile. Utilizzare <code translate="no">false</code> per ridurre al minimo il sovraccarico di archiviazione con una leggera riduzione della precisione.</p></td>
+     <td><p>Utilizzare l'<code translate="no">true</code> quando è richiesta un'elevata precisione e il costo di archiviazione è accettabile. Utilizzare l'<code translate="no">false</code> per ridurre al minimo il sovraccarico di archiviazione con una leggera riduzione della precisione.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_bloom_false_positive_prob</code></p></td>
      <td><p>Probabilità di falsi positivi per il filtro di Bloom utilizzato nell’ottimizzazione dei bucket LSH.</p></td>
-     <td><p>[0,001; 0,1]</p></td>
-     <td><p>Utilizzare <code translate="no">0.01</code> per un equilibrio tra utilizzo della memoria e precisione. Valori più bassi (<code translate="no">0.001</code>) riducono i falsi positivi ma aumentano l'utilizzo della memoria. Valori più alti (<code translate="no">0.05</code>) consentono di risparmiare memoria ma possono ridurre la precisione.</p></td>
+     <td><p>[0,0; 1,0]<p><strong>Valore predefinito</strong>: <code translate="no">0.01</code></p></td>
+     <td><p>Utilizzare <code translate="no">0.01</code> per un equilibrio tra utilizzo della memoria e precisione. Valori inferiori (<code translate="no">0.001</code>) riducono i falsi positivi ma aumentano l'utilizzo della memoria. Valori superiori (<code translate="no">0.05</code>) consentono di risparmiare memoria ma possono ridurre la precisione.</p></td>
    </tr>
 </table>
 <h3 id="Index-specific-search-params" class="common-anchor-header">Parametri di ricerca specifici dell’indice<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
@@ -1450,20 +1462,20 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">mh_search_with_jaccard</code></p></td>
-     <td><p>Se eseguire il calcolo esatto della similarità di Jaccard sui risultati candidati per l’affinamento.</p></td>
+     <td><p>Se eseguire il calcolo esatto della similarità di Jaccard sui risultati candidati per l'affinamento.</p></td>
      <td><p>true, false</p></td>
      <td><p>Utilizzare <code translate="no">true</code> per applicazioni che richiedono un'elevata precisione (ad es. la deduplicazione). Utilizzare <code translate="no">false</code> per una ricerca approssimativa più veloce quando è accettabile una leggera perdita di accuratezza.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">refine_k</code></p></td>
      <td><p>Numero di risultati candidati da recuperare prima dell’affinamento Jaccard. Efficace solo quando <code translate="no">mh_search_with_jaccard</code> è impostato su <code translate="no">true</code>.</p></td>
-     <td><p>[<em>top_k</em>, <em>top_k &amp;ast; 10</em>]</p></td>
-     <td><p>Impostare un valore compreso tra 2 e 5 volte il valore desiderato <em>per top_k</em> per ottenere un buon equilibrio tra richiamo e prestazioni. Valori più elevati migliorano il richiamo ma aumentano il costo computazionale.</p></td>
+     <td><p>[1, <em>int_max</em>]<p><strong>Valore predefinito</strong>: <code translate="no">1</code></p></td>
+     <td><p>Impostare un valore compreso tra 2 e 5 volte il valore desiderato <em>per `top_k`</em> per ottenere un buon equilibrio tra richiamo e prestazioni. Valori più elevati migliorano il richiamo ma aumentano il costo di calcolo.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_batch_search</code></p></td>
      <td><p>Se abilitare l’ottimizzazione in batch per più query simultanee.</p></td>
      <td><p>true, false</p></td>
-     <td><p>Utilizzare <code translate="no">true</code> quando si effettuano ricerche con più query contemporaneamente per ottenere un throughput migliore. Utilizzare <code translate="no">false</code> per scenari con una singola query al fine di ridurre il sovraccarico di memoria.</p></td>
+     <td><p>Utilizzare l’opzione ` <code translate="no">true</code> ` quando si effettuano più query contemporaneamente per ottenere un throughput migliore. Utilizzare l’opzione ` <code translate="no">false</code> ` per scenari con una singola query, al fine di ridurre il sovraccarico di memoria.</p></td>
    </tr>
 </table>

@@ -285,7 +285,7 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">ttl_field</code></p></td>
-     <td><p>각 엔티티의 절대 만료 타임스탬프(엔티티 수준 TTL)를 저장하는 ' <code translate="no">TIMESTAMPTZ</code> ' 필드의 이름입니다. 각 엔티티는 실제 시간이 이 필드에 저장된 값에 도달하면 만료되며, 필드에 ' <code translate="no">NULL</code> '가 설정되어 있으면 해당 엔티티는 만료되지 않습니다. ' <code translate="no">collection.ttl.seconds</code>'와 상호 배타적입니다.</p><p>자세한 내용은 <a href="/docs/ko/set-collection-ttl.md">‘엔티티 수준 TTL 설정</a>’을 참조하십시오.</p></td>
+     <td><p>각 엔티티의 절대 만료 타임스탬프(엔티티 수준 TTL)를 저장하는 ' <code translate="no">TIMESTAMPTZ</code> ' 필드의 이름입니다. 각 엔티티는 실제 시간이 이 필드에 저장된 값에 도달하면 만료되며, 필드에 ' <code translate="no">NULL</code> '가 설정되어 있으면 엔티티가 만료되지 않음을 의미합니다. ' <code translate="no">collection.ttl.seconds</code>'와 상호 배타적입니다.</p><p>자세한 내용은 <a href="/docs/ko/set-collection-ttl.md">‘엔티티 수준 TTL 설정</a>’을 참조하십시오.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mmap.enabled</code></p></td>
@@ -293,7 +293,7 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">partitionkey.isolation</code></p></td>
-     <td><p>파티션 키 격리(Partition Key Isolation)가 활성화되면 Milvus는 파티션 키 값을 기준으로 엔티티를 그룹화하고, 각 그룹에 대해 별도의 인덱스를 생성합니다. 검색 요청을 수신하면 Milvus는 필터링 조건에 지정된 파티션 키 값을 기반으로 인덱스를 찾아내고, 해당 인덱스에 포함된 엔티티 내에서만 검색 범위를 제한합니다. 이를 통해 검색 중 관련 없는 엔티티를 스캔하는 것을 방지하고 검색 성능을 크게 향상시킵니다.</p><p>자세한 내용은 <a href="/docs/ko/use-partition-key.md#Use-Partition-Key-Isolation">파티션 키 격리 사용을</a> 참조하십시오.</p></td>
+     <td><p>파티션 키 격리(Partition Key Isolation)가 활성화되면 Milvus는 파티션 키 값을 기준으로 엔티티를 그룹화하고, 각 그룹에 대해 별도의 인덱스를 생성합니다. 검색 요청을 수신하면 Milvus는 필터링 조건에 지정된 파티션 키 값을 기반으로 인덱스를 찾아내고, 해당 인덱스에 포함된 엔티티 내에서만 검색 범위를 제한합니다. 이를 통해 검색 중 관련 없는 엔티티를 스캔하는 것을 방지하여 검색 성능을 크게 향상시킵니다.</p><p>자세한 내용은 <a href="/docs/ko/use-partition-key.md#Use-Partition-Key-Isolation">파티션 키 격리 사용을</a> 참조하십시오.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">dynamicfield.enabled</code></p></td>
@@ -301,7 +301,7 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">allow_insert_auto_id</code></p></td>
-     <td><p>컬렉션에 AutoID가 활성화된 경우, 컬렉션이 사용자가 지정한 기본 키 값을 허용할지 여부를 지정합니다.</p><ul><li><p><strong>"true"</strong>로 설정된 경우: 삽입, 업서트 및 대량 가져오기 시 사용자가 제공한 기본 키가 있으면 이를 사용하며, 그렇지 않으면 기본 키 값이 자동 생성됩니다.</p></li><li><p><strong>"false"</strong>로 설정된 경우: 사용자가 지정한 기본 키 값은 거부되거나 무시되며, 기본 키 값은 항상 자동 생성됩니다. 기본값은 <strong>"false"</strong>입니다.</p></li></ul></td>
+     <td><p>컬렉션에 AutoID가 활성화된 경우, 컬렉션이 사용자가 지정한 기본 키 값을 허용할지 여부를 지정합니다.</p><ul><li><p><strong>"true"</strong>로 설정된 경우: 삽입, 업서트 및 대량 가져오기 시 사용자가 지정한 기본 키가 있으면 이를 사용하며, 그렇지 않으면 기본 키 값이 자동 생성됩니다.</p></li><li><p><strong>"false"</strong>로 설정된 경우: 사용자가 지정한 기본 키 값은 거부되거나 무시되며, 기본 키 값은 항상 자동 생성됩니다. 기본값은 <strong>"false"</strong>입니다.</p></li></ul></td>
    </tr>
    <tr>
      <td><p><code translate="no">timezone</code></p></td>
@@ -311,8 +311,16 @@ curl --request POST \
      <td><p><code translate="no">consistency_level</code></p></td>
      <td><p>컬렉션의 일관성 수준을 변경합니다. 새로운 수준은 자체 일관성 수준을 지정하지 않은 이 컬렉션에 대한 후속 검색 및 쿼리에 적용되며, 요청별 설정은 여전히 우선 적용됩니다. 값은 <strong>Strong</strong>, <strong>Session</strong>, <strong>Bounded</strong> (기본값) 또는 <strong>Eventually</strong> 중 하나여야 합니다. 이 속성을 변경할 때 컬렉션을 해제할 필요는 없습니다. 자세한 내용은 <a href="/docs/ko/tune_consistency.md">‘일관성 수준</a>’을 참조하십시오.</p></td>
    </tr>
+   <tr>
+     <td><p><code translate="no">collection.replica.number</code></p></td>
+     <td><p>컬렉션의 복제본 수입니다. Milvus는 컬렉션을 로드할 때 이 값을 기본 복제본 수로 사용하며, 로드된 컬렉션에서 이 값을 변경하면 컬렉션을 해제하고 다시 로드하지 않고도 복제본의 크기를 즉시 조정합니다. 자세한 내용은 <a href="/docs/ko/resource_group.md">‘리소스 그룹 관리’를</a> 참조하십시오.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">collection.resource_groups</code></p></td>
+     <td><p>컬렉션의 복제본을 호스팅하는 리소스 그룹으로, 공백 없이 쉼표로 구분된 문자열 형식입니다(예: <strong>rg1,rg2</strong>). Milvus는 복제본을 이러한 리소스 그룹에 로드하며, 로드된 컬렉션에서 이 속성을 변경하면 지정된 리소스 그룹에 걸쳐 복제본이 즉시 재분배됩니다. 자세한 내용은 <a href="/docs/ko/resource_group.md">‘리소스 그룹 관리</a>’를 참조하십시오.</p></td>
+   </tr>
 </table>
-<h3 id="Example-1-Set-collection-level-TTL" class="common-anchor-header">예제 1: 컬렉션 수준 TTL 설정<button data-href="#Example-1-Set-collection-level-TTL" class="anchor-icon" translate="no">
+<h3 id="Example-1-Set-collection-level-TTL" class="common-anchor-header">예 1: 컬렉션 수준 TTL 설정<button data-href="#Example-1-Set-collection-level-TTL" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -327,7 +335,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>다음 코드 스니펫은 컬렉션 TTL을 설정하는 방법을 보여줍니다.</p>
+    </button></h3><p>다음 코드 예제는 컬렉션 TTL을 설정하는 방법을 보여줍니다.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -638,7 +646,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>다음 코드 예제는 파티션 키를 활성화하는 방법을 보여줍니다.</p>
+    </button></h3><p>다음 코드 스니펫은 파티션 키를 활성화하는 방법을 보여줍니다.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -842,8 +850,8 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">allow_insert_auto_id</code> 속성을 사용하면 AutoID가 활성화된 컬렉션에서 삽입(insert), 업데이트 및 삽입(upsert), 대량 가져오기(bulk import) 시 사용자가 지정한 기본 키 값을 허용할 수 있습니다. <strong>이 속성을 “true”로</strong> 설정하면 Milvus는 사용자가 지정한 기본 키 값이 있는 경우 이를 사용하며, 그렇지 않은 경우 자동으로 생성합니다 <strong>.</strong> 기본값은 <strong>“false”입니다.</strong></p>
-<p>다음 예제는 <code translate="no">allow_insert_auto_id</code> 를 활성화하는 방법을 보여줍니다:</p>
+    </button></h3><p><code translate="no">allow_insert_auto_id</code> 속성은 AutoID가 활성화된 컬렉션이 삽입(insert), 업데이트 및 삽입(upsert), 대량 가져오기(bulk import <strong>)</strong> 시 사용자가 지정한 기본 키 값을 허용하도록 합니다. <strong>이 속성이 “true”로</strong> 설정되면 Milvus는 사용자가 지정한 기본 키 값이 있는 경우 이를 사용하며, 그렇지 않은 경우 자동으로 생성합니다. 기본값은 <strong>“false”입니다.</strong></p>
+<p>아래 예제는 <code translate="no">allow_insert_auto_id</code> 를 활성화하는 방법을 보여줍니다:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -946,7 +954,7 @@ curl --request POST \
       </svg>
     </button></h3><p><code translate="no">timezone</code> 속성을 사용하여 컬렉션의 기본 시간대를 설정할 수 있습니다. 이 설정은 데이터 삽입, 쿼리, 결과 표시를 포함하여 컬렉션 내의 모든 작업에서 시간 관련 데이터가 해석되고 표시되는 방식을 결정합니다.</p>
 <p><code translate="no">timezone</code> 의 값은 <code translate="no">Asia/Shanghai</code>, <code translate="no">America/Chicago</code>, <code translate="no">UTC</code> 과 같은 유효한 <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">IANA 시간대 식별자여야</a> 합니다. 유효하지 않거나 표준이 아닌 값을 사용하면 컬렉션 속성을 수정할 때 오류가 발생합니다.</p>
-<p>다음 예제는 컬렉션의 시간대를 <strong>Asia/Shanghai로</strong> 설정하는 방법을 보여줍니다:</p>
+<p>다음 예제는 컬렉션의 시간대를 <strong>Asia/Shanghai로</strong> 설정하는 방법을 보여줍니다.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>

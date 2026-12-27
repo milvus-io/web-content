@@ -3,7 +3,7 @@ id: rerank-with-xgboost.md
 title: XGBoost による再ランク付けCompatible with Milvus 3.0.0+
 summary: >-
   トレーニング済みのUBJ
-  XGBoostモデルをファイルリソースとして登録し、ファンクションチェーン内で使用して、QueryNode上の検索候補を再ランク付けします。
+  XGBoostモデルをファイルリソースとして登録し、ファンクションチェーン内で使用して、QueryNode上の検索候補の再ランク付けを行います。
 beta: Milvus 3.0.0+
 ---
 <h1 id="Rerank-with-XGBoost" class="common-anchor-header">XGBoost による再ランク付け<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Rerank-with-XGBoost" class="anchor-icon" translate="no">
@@ -83,7 +83,7 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>2つの数値特徴量（<code translate="no">price_score</code> および<code translate="no">popularity</code> ）を用いて、<code translate="no">binary:logistic</code> の小型XGBoostモデルを学習させ、<code translate="no">.ubj</code> 形式で保存します。学習時に使用された特徴量の順序（<code translate="no">[price_score, popularity]</code> ）は、検索時に<code translate="no">fn.xgboost(...)</code> に渡す正確な位置順序を定義します：</p>
+    </button></h2><p>2つの数値特徴量（<code translate="no">price_score</code> および<code translate="no">popularity</code> ）を用いて、<code translate="no">binary:logistic</code> の小型XGBoostモデルを学習させ、<code translate="no">.ubj</code> 形式で保存します。学習時に使用される特徴量の順序（<code translate="no">[price_score, popularity]</code> ）は、検索時に<code translate="no">fn.xgboost(...)</code> に渡す正確な位置順序を定義します：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 <span class="hljs-keyword">import</span> xgboost <span class="hljs-keyword">as</span> xgb
 
@@ -134,7 +134,7 @@ booster = xgb.train(
         ></path>
       </svg>
     </button></h2><p><code translate="no">product_ranker.ubj</code> を Milvus が使用するオブジェクトストアのバケットにアップロードし、<code translate="no">add_file_resource()</code> を使用してオブジェクトキーを登録します。</p>
-<p>MinIOのエンドポイント、認証情報、バケット名、および<code translate="no">remote_path</code> のプレフィックス（<code translate="no">file/...</code> ）を、ご自身のデプロイメントのオブジェクトストレージ設定に合わせて置き換えてください（オブジェクトキーのプレフィックスに関するルールについては、「<a href="/docs/ja/manage-file-resources.md">ファイルリソースの管理</a>」を参照してください）。</p>
+<p>MinIOのエンドポイント、認証情報、バケット名、および<code translate="no">remote_path</code> のプレフィックスを、ご自身のデプロイメントのオブジェクトストレージ設定に合わせて置き換えてください。オブジェクトキーは、設定済みの<code translate="no">rootPath</code> の<code translate="no">file_resource</code> サブディレクトリから始まる完全なキーでなければなりません（<code translate="no">rootPath: file</code> のデプロイメントの場合、<code translate="no">file/file_resource/...</code> となります）。また、モデルファイルは64 MiBの登録上限（<code translate="no">common.fileResource.maxFileSize</code> ）を超えてはなりません。 オブジェクトキーのプレフィックスに関する完全なルールについては、「<a href="/docs/ja/manage-file-resources.md">ファイルリソースの管理</a>」を参照してください：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
 <span class="hljs-keyword">from</span> minio <span class="hljs-keyword">import</span> Minio
 <span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
@@ -147,7 +147,7 @@ minio_client = Minio(
     secure=<span class="hljs-literal">False</span>,
 )
 bucket_name = <span class="hljs-string">&quot;milvus-bucket&quot;</span>
-remote_path = <span class="hljs-string">&quot;file/xgboost/product_ranker.ubj&quot;</span>
+remote_path = <span class="hljs-string">&quot;file/file_resource/xgboost/product_ranker.ubj&quot;</span>
 
 minio_client.fput_object(bucket_name, remote_path, <span class="hljs-built_in">str</span>(Path(<span class="hljs-string">&quot;product_ranker.ubj&quot;</span>)))
 
@@ -163,8 +163,8 @@ resource_name = <span class="hljs-string">&quot;product_xgb_ranker&quot;</span>
 <span class="highlighted-comment-line">    path=remote_path,</span>
 <span class="highlighted-comment-line">)</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">add_file_resource()</code> 設定されたバケット内の<code translate="no">remote_path</code> にオブジェクトが存在するかどうかを同期的に検証します。QueryNodes は、<code translate="no">product_xgb_ranker</code> を参照する最初の検索リクエスト時に、UBJ モデルをメモリ内キャッシュに遅延読み込みします。</p>
-<h2 id="Run-L0-reranking-with-fnxgboost" class="common-anchor-header">L0再ランク付けを以下のように実行します：<code translate="no">fn.xgboost</code><button data-href="#Run-L0-reranking-with-fnxgboost" class="anchor-icon" translate="no">
+<p><code translate="no">add_file_resource()</code> 設定されたバケット内の<code translate="no">remote_path</code> にオブジェクトが存在することを同期的に検証します。QueryNodes は、<code translate="no">product_xgb_ranker</code> を参照する最初の検索リクエスト時に、UBJ モデルをメモリ内キャッシュに遅延読み込みします。</p>
+<h2 id="Run-L0-reranking-with-fnxgboost" class="common-anchor-header">L0再ランク付けを以下のように実行します。<code translate="no">fn.xgboost</code><button data-href="#Run-L0-reranking-with-fnxgboost" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -179,7 +179,7 @@ resource_name = <span class="hljs-string">&quot;product_xgb_ranker&quot;</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>4つの商品からなるカタログを想定します。商品<code translate="no">1</code> (<code translate="no">Budget cable</code>) は、クエリベクトル<code translate="no">[1.0, 0.0]</code> と完全に一致しますが、<code translate="no">price_score</code> (<code translate="no">0.15</code>) と<code translate="no">popularity</code> (<code translate="no">0.20</code>) が低い一方、商品<code translate="no">2</code> (<code translate="no">Flagship headphones</code>) と<code translate="no">4</code> (<code translate="no">Studio microphone</code>) ははるかに高い特徴スコアを持ち、商品<code translate="no">3</code> (<code translate="no">Travel adapter</code>) はその中間に位置しています。</p>
+    </button></h2><p>4つの商品からなるカタログを例に考えてみましょう。商品<code translate="no">1</code> (<code translate="no">Budget cable</code>) は、クエリベクトル<code translate="no">[1.0, 0.0]</code> と完全に一致しますが、<code translate="no">price_score</code> (<code translate="no">0.15</code>) と<code translate="no">popularity</code> (<code translate="no">0.20</code>) が低い一方で、商品<code translate="no">2</code> (<code translate="no">Flagship headphones</code>) と<code translate="no">4</code> (<code translate="no">Studio microphone</code>) ははるかに高い特徴スコアを持ち、商品<code translate="no">3</code> (<code translate="no">Travel adapter</code>) はその中間に位置しています。</p>
 <p>コレクションを作成し、4つの商品を追加して、<code translate="no">L0_RERANK</code> でリコールされた候補を再ランク付けします：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
@@ -272,7 +272,7 @@ results = client.search(
 <tr><th style="text-align:left"><code translate="no">output</code></th><th style="text-align:left"><code translate="no">binary:logistic</code></th><th style="text-align:left"><code translate="no">reg:squarederror</code></th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">&quot;default&quot;</code> (デフォルト)</td><td style="text-align:left">シグモイド変換を適用し、<code translate="no">(0, 1)</code> 形式の確率を返します。</td><td style="text-align:left">生の回帰予測値を返します。</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;default&quot;</code> (デフォルト)</td><td style="text-align:left">シグモイド変換を適用し、<code translate="no">(0, 1)</code> で確率を返します。</td><td style="text-align:left">生の回帰予測値を返します。</td></tr>
 <tr><td style="text-align:left"><code translate="no">&quot;raw&quot;</code></td><td style="text-align:left">シグモイド変換前の生の対数オッズマージンを返します。</td><td style="text-align:left">生の回帰予測値を返します。</td></tr>
 </tbody>
 </table>
@@ -306,7 +306,7 @@ raw_results = client.search(
 3 -0.3780 Travel adapter
 1 -1.4422 Budget cable
 <button class="copy-code-btn"></button></code></pre>
-<p>シグモイド関数は単調であるため、順位は変わりませんが、返されるスコアは生の対数オッズマージンを反映しています（順位が高い製品ほど正の値、順位が低い製品ほど負の値となります）。</p>
+<p>シグモイド関数は単調であるため、順位は変わりませんが、返されるスコアは生の対数オッズマージンを反映しています（順位が高い製品ほど正の値、低い製品ほど負の値となります）。</p>
 <h2 id="Update-or-remove-a-model-resource" class="common-anchor-header">モデルリソースの更新または削除<button data-href="#Update-or-remove-a-model-resource" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -361,7 +361,7 @@ client.remove_file_resource(name=resource_name)
         ></path>
       </svg>
     </button></h2><ul>
-<li>『<a href="/docs/ja/function-chain-reference.md">Function Chain Reference</a>』に記載されているすべての<code translate="no">fn.xgboost</code> パラメータとステージルールを確認してください。</li>
-<li>「<a href="/docs/ja/rerank-hybrid-search-with-function-chain.md">Function Chain を使用したハイブリッド検索の再ランク付け</a>」で、L0 XGBoost スコアリングとトップレベルの融合を組み合わせてください。</li>
-<li>「<a href="/docs/ja/manage-file-resources.md">ファイルリソースの管理</a>」で、デプロイメントをまたいだリモートファイルリソースを管理してください。</li>
+<li>『<a href="/docs/ja/function-chain-reference.md">Function Chain Reference</a>』に記載されているすべての<code translate="no">fn.xgboost</code> パラメータとステージングルールを確認してください。</li>
+<li>「<a href="/docs/ja/rerank-hybrid-search-with-function-chain.md">ファンクションチェーンを使用したハイブリッド検索の再ランク付け</a>」で、L0 XGBoost スコアリングとトップレベルの融合を組み合わせてください。</li>
+<li>「<a href="/docs/ja/manage-file-resources.md">ファイルリソースの管理</a>」で、デプロイメントをまたぐリモートファイルリソースを管理してください。</li>
 </ul>

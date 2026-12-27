@@ -79,7 +79,7 @@ summary: >-
     </button></h3><p><a href="https://en.wikipedia.org/wiki/MinHash">MinHash</a> هي تقنية احتمالية توفر طريقة فعالة لتقدير تشابه جاكارد. وهي تعمل عن طريق تحويل كل مجموعة إلى <strong>متجه توقيع</strong> مضغوط، مع الحفاظ على معلومات كافية لتقدير تشابه المجموعات بكفاءة.</p>
 <p><strong>الفكرة الأساسية</strong>:</p>
 <p>كلما زاد التشابه بين المجموعتين، زادت احتمالية تطابق توقيعات MinHash الخاصة بهما في نفس المواضع. تتيح هذه الخاصية لـ MinHash تقدير تشابه جاكارد بين المجموعات تقريبياً.</p>
-<p>تسمح هذه الخاصية لـ MinHash <strong>بتقدير تشابه جاكارد</strong> بين المجموعات دون الحاجة إلى مقارنة المجموعات الكاملة مباشرةً.</p>
+<p>تسمح هذه الخاصية لـ MinHash <strong>بتقدير تشابه جاكارد</strong> بين المجموعات دون الحاجة إلى مقارنة المجموعات بالكامل مباشرةً.</p>
 <p>تتضمن عملية MinHash ما يلي:</p>
 <ol>
 <li><p><strong>التقسيم إلى شرائح</strong>: تحويل المستندات إلى مجموعات من تسلسلات الرموز المتداخلة (الشرائح)</p></li>
@@ -128,7 +128,7 @@ summary: >-
 <p>من الناحية الرياضية، إذا كان لتوقيعين تشابه جاكارد <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><annotation encoding="application/x-tex">ss</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span>،</p>
 <ul>
 <li><p>فإن احتمال تطابقهما في صف واحد (موضع التجزئة) هو <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><annotation encoding="application/x-tex">ss</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></p></li>
-<li><p>فإن احتمال تطابقهما في جميع الصفوف <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><annotation encoding="application/x-tex">rr</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span> للنطاق الواحد يساوي <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><annotation encoding="application/x-tex">srs^r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span></span></span></span></span></span></span></span></p></li>
+<li><p>فإن احتمال تطابقهما في جميع الصفوف <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><annotation encoding="application/x-tex">rr</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span> في النطاق الواحد يساوي <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><annotation encoding="application/x-tex">srs^r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span></span></span></span></span></span></span></span></p></li>
 <li><p>احتمال تطابقهما في <strong>شريط واحد على الأقل</strong> هو <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>1−</mo><mo stretchy="false">(</mo><msup><mi>1−sr</mi></msup><msup><mo stretchy="false">)</mo></msup></mrow><annotation encoding="application/x-tex">b1 - (1 - s^r)^b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="katex-base"><span class="mopen"></span></span> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen"> </span></span> (<span class="katex-base"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="katex-base"><span class="mord"><span class="mord mathnormal"></span></span></span> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0991em;vertical-align:-0.25em;"></span><span class="mord"><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;"> </span></span></span></span></span></span></span></span></span></span></span> s <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="mord"><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span></span></span></span></span></span></span></span></p></li>
 </ul>
 <p>للحصول على مزيد من التفاصيل، راجع <a href="https://en.wikipedia.org/wiki/Locality-sensitive_hashing">التجزئة الحساسة للموقع</a>.</p>
@@ -180,7 +180,7 @@ summary: >-
 <li><p>يجب أن يكون <code translate="no">index_type</code> من النوع <code translate="no">MINHASH_LSH</code> (أو <code translate="no">BIN_FLAT</code>)</p></li>
 <li><p>يجب ضبط <code translate="no">metric_type</code> على <code translate="no">MHJACCARD</code></p></li>
 </ul>
-<p>سيؤدي استخدام مقاييس أخرى إما إلى عدم صحة النتائج أو إلى نتائج غير صحيحة.</p>
+<p>سيؤدي استخدام مقاييس أخرى إما إلى عدم صحة العملية أو إلى نتائج غير صحيحة.</p>
 <p>لمزيد من المعلومات حول هذا النوع من المقاييس، راجع <a href="/docs/ar/metric.md#MHJACCARD">MHJACCARD</a>.</p>
 <h3 id="Deduplication-workflow" class="common-anchor-header">سير عمل إزالة التكرار<button data-href="#Deduplication-workflow" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -206,11 +206,11 @@ summary: >-
  </span></p>
 <ol>
 <li><p><strong>التقسيم والمعالجة المسبقة</strong>: تقسيم البيانات النصية الواردة أو البيانات المنظمة (مثل السجلات والحقول) إلى أجزاء؛ وتوحيد النص (تحويل الأحرف إلى أحرف صغيرة، وإزالة علامات الترقيم)، وإزالة الكلمات الممنوعة حسب الحاجة.</p></li>
-<li><p><strong>بناء السمات</strong>: إنشاء مجموعة الرموز المستخدمة في MinHash (مثل المقاطع من النص؛ ورموز الحقول المتسلسلة للبيانات المنظمة).</p></li>
+<li><p><strong>بناء السمات</strong>: إنشاء مجموعة الرموز المستخدمة في MinHash (مثل المقاطع من النص؛ ورموز الحقول المربوطة للبيانات المنظمة).</p></li>
 <li><p><strong>إنشاء توقيع MinHash</strong>: حساب توقيعات MinHash لكل جزء أو سجل.</p></li>
 <li><p><strong>تحويل المتجه الثنائي</strong>: تحويل التوقيع إلى متجه ثنائي متوافق مع Milvus.</p></li>
 <li><p><strong>البحث قبل الإدراج</strong>: استخدام فهرس MinHash LSH للبحث في المجموعة المستهدفة عن العناصر شبه المكررة للعنصر الوارد.</p></li>
-<li><p><strong>الإدراج والتخزين</strong>: إدراج العناصر الفريدة فقط في المجموعة. تصبح هذه العناصر قابلة للبحث من أجل عمليات فحص إزالة التكرارات في المستقبل.</p></li>
+<li><p><strong>الإدراج والتخزين</strong>: إدراج العناصر الفريدة فقط في المجموعة. وتصبح هذه العناصر قابلة للبحث من أجل عمليات التحقق من التكرار في المستقبل.</p></li>
 </ol>
 <h2 id="Prerequisites" class="common-anchor-header">المتطلبات الأساسية<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -229,7 +229,7 @@ summary: >-
       </svg>
     </button></h2><p>قبل استخدام MinHash LSH في Milvus، يجب أولاً إنشاء <strong>توقيعات MinHash</strong>. هذه التوقيعات الثنائية المدمجة تقارب تشابه جاكارد بين المجموعات وهي مطلوبة للبحث القائم على <code translate="no">MHJACCARD</code> في Milvus.</p>
 <div class="alert note">
-<p>يمكنك إعداد توقيعات MinHash لفهرس <code translate="no">MINHASH_LSH</code> بطريقتين:</p>
+<p>يمكنك إعداد توقيعات MinHash لمؤشر <code translate="no">MINHASH_LSH</code> بطريقتين:</p>
 <ul>
 <li><p>إنشاء التوقيعات بنفسك باستخدام أدوات خارجية وإدراجها في حقل BINARY_VECTOR، أو</p></li>
 <li><p>استخدام دالة MinHash المدمجة لإنشاء متجهات ثنائية متوافقة تلقائيًا من النص. للاطلاع على سير العمل من البداية إلى النهاية وخيارات التكوين الخاصة بدالة MinHash، راجع <a href="/docs/ar/minhash-function.md">دالة MinHash</a>.</p></li>
@@ -256,7 +256,7 @@ summary: >-
 <li><p>استخدم الأدوات الموزعة (مثل Spark وRay) لمجموعات البيانات واسعة النطاق</p></li>
 <li><p>تنفيذ منطق مخصص (NumPy، C++، إلخ) إذا كان تحسين الأداء أمرًا بالغ الأهمية</p></li>
 </ul>
-<p>في هذا الدليل، نستخدم لغة " <code translate="no">datasketch</code> " لتبسيط العملية والتوافق مع تنسيق إدخال Milvus.</p>
+<p>في هذا الدليل، نستخدم لغة " <code translate="no">datasketch</code> " ( ) لتبسيط العملية والتوافق مع تنسيق إدخال Milvus.</p>
 <h3 id="Install-required-libraries" class="common-anchor-header">تثبيت المكتبات المطلوبة<button data-href="#Install-required-libraries" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -322,7 +322,7 @@ HASH_BIT_WIDTH = <span class="hljs-number">64</span>
     </button></h3><p>بشكل افتراضي، يستخدم Milvus توقيعات MinHash وفهرس LSH فقط للعثور على الجيران التقريبيين. هذه العملية سريعة ولكنها قد تُرجع نتائج إيجابية خاطئة أو تفوت التطابقات القريبة.</p>
 <p>إذا كنت تريد <strong>تشابه جاكارد دقيقًا،</strong> فإن Milvus يدعم البحث المُحسّن الذي يستخدم مجموعات الرموز الأصلية. لتمكينه:</p>
 <ul>
-<li><p>قم بتخزين مجموعات الرموز كحقل منفصل باسم « <code translate="no">VARCHAR</code> »</p></li>
+<li><p>قم بتخزين مجموعات الرموز كحقل منفصل " <code translate="no">VARCHAR</code> "</p></li>
 <li><p>اضبط « <code translate="no">&quot;with_raw_data&quot;: True</code> » عند <a href="/docs/ar/minhash-lsh.md#Build-index-parameters-and-create-collection">إنشاء معلمات الفهرس</a></p></li>
 <li><p>وقم بتمكين <code translate="no">&quot;mh_search_with_jaccard&quot;: True</code> عند <a href="/docs/ar/minhash-lsh.md#Perform-similarity-search">إجراء بحث التشابه</a></p></li>
 </ul>
@@ -1175,7 +1175,7 @@ curl --request POST \
     \&quot;outputFields\&quot;: [\&quot;doc_id\&quot;, \&quot;document\&quot;]
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h4 id="53-Refined-search-recommended-for-accuracy" class="common-anchor-header">5.3 البحث المُحسّن (موصى به من أجل الدقة):</h4><p>يتيح هذا إجراء مقارنة جاكارد دقيقة باستخدام مجموعات الرموز الأصلية المخزنة في Milvus. وهو أبطأ قليلاً ولكنه موصى به للمهام التي تتطلب دقة عالية:</p>
+<h4 id="53-Refined-search-recommended-for-accuracy" class="common-anchor-header">5.3 البحث المُحسّن (موصى به من أجل الدقة):</h4><p>يتيح هذا إجراء مقارنة جاكارد دقيقة باستخدام مجموعات الرموز الأصلية المخزنة في Milvus. وهو أبطأ قليلاً ولكنه موصى به للمهام التي تتطلب جودة عالية:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -1412,16 +1412,28 @@ curl --request POST \
      <td><p>استخدم <code translate="no">false</code> لمجموعات البيانات الكبيرة (&gt;1M مجموعة) لتقليل استخدام الذاكرة. استخدم <code translate="no">true</code> لمجموعات البيانات الأصغر التي تتطلب أقصى سرعة بحث.</p></td>
    </tr>
    <tr>
+     <td><p><code translate="no">mh_lsh_shared_bloom_filter</code></p></td>
+     <td><p>ما إذا كانت جميع نطاقات LSH تشترك في مرشح بلوم واحد (<code translate="no">true</code>) بدلاً من مرشح بلوم واحد لكل نطاق (<code translate="no">false</code>). تؤدي مشاركة مرشح واحد إلى تقليل الذاكرة المستخدمة بواسطة مرشحات بلوم بما يتناسب مع عدد النطاقات. يسري المفعول عند تحميل الفهرس.</p></td>
+     <td><p>صحيح، خطأ<p><strong>القيمة الافتراضية</strong>: <code translate="no">false</code></p></td>
+     <td><p>اضبط على <code translate="no">true</code> لمجموعات البيانات الكبيرة التي تحتوي على العديد من النطاقات لتقليل الذاكرة التي تستخدمها مرشحات بلوم. احتفظ بالقيمة الافتراضية <code translate="no">false</code> لتقليل عبء البحث في مجموعات البيانات الأصغر.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">mh_lsh_aligned_block_size</code></p></td>
+     <td><p>حجم الكتلة (بالبايت) المستخدم لتنظيم بيانات نطاقات LSH عند كتابة ملفات الفهرس. يحدد تنسيق بيانات الفهرس على القرص.</p></td>
+     <td><p>[4096، <em>int_max</em>]<p><strong>القيمة الافتراضية</strong>: <code translate="no">4096</code></p></td>
+     <td><p>احتفظ بالقيمة الافتراضية <code translate="no">4096</code> ، التي تقوم بمحاذاة ملفات الفهرس مع حجم صفحة التخزين البالغ 4 كيلوبايت. قد تؤدي القيم الأكبر إلى تقليل عمليات قراءة الصفحات الجزئية على حساب زيادة حجم ملفات الفهرس.</p></td>
+   </tr>
+   <tr>
      <td><p><code translate="no">with_raw_data</code></p></td>
      <td><p>تحديد ما إذا كان سيتم تخزين توقيعات MinHash الأصلية جنبًا إلى جنب مع رموز LSH من أجل التحسين.</p></td>
      <td><p>صحيح، خطأ</p></td>
-     <td><p>استخدم <code translate="no">true</code> عندما تكون الدقة العالية مطلوبة وتكون تكلفة التخزين مقبولة. استخدم <code translate="no">false</code> لتقليل عبء التخزين مع انخفاض طفيف في الدقة.</p></td>
+     <td><p>استخدم " <code translate="no">true</code> " عندما تكون الدقة العالية مطلوبة وتكون تكلفة التخزين مقبولة. استخدم " <code translate="no">false</code> " لتقليل عبء التخزين مع انخفاض طفيف في الدقة.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_bloom_false_positive_prob</code></p></td>
-     <td><p>احتمال الإيجابية الكاذبة لمرشح بلوم المستخدم في تحسين دلو LSH.</p></td>
-     <td><p>[0.001، 0.1]</p></td>
-     <td><p>استخدم <code translate="no">0.01</code> لتحقيق التوازن بين استخدام الذاكرة والدقة. القيم الأقل (<code translate="no">0.001</code>) تقلل من الإيجابيات الكاذبة ولكنها تزيد من استخدام الذاكرة. القيم الأعلى (<code translate="no">0.05</code>) توفر الذاكرة ولكنها قد تقلل من الدقة.</p></td>
+     <td><p>احتمال الإيجابية الكاذبة لمرشح بلوم المستخدم في تحسين مجموعات LSH.</p></td>
+     <td><p>[0.0، 1.0]<p><strong>القيمة الافتراضية</strong>: <code translate="no">0.01</code></p></td>
+     <td><p>استخدم <code translate="no">0.01</code> لتحقيق التوازن بين استخدام الذاكرة والدقة. تؤدي القيم الأقل (<code translate="no">0.001</code>) إلى تقليل النتائج الإيجابية الخاطئة ولكنها تزيد من استخدام الذاكرة. أما القيم الأعلى (<code translate="no">0.05</code>) فتوفر الذاكرة ولكنها قد تقلل من الدقة.</p></td>
    </tr>
 </table>
 <h3 id="Index-specific-search-params" class="common-anchor-header">معلمات البحث الخاصة بالفهرس<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
@@ -1456,13 +1468,13 @@ curl --request POST \
    <tr>
      <td><p><code translate="no">refine_k</code></p></td>
      <td><p>عدد النتائج المرشحة المطلوب استرجاعها قبل التحسين باستخدام معامل جاكارد. لا يكون هذا الخيار فعالًا إلا عندما تكون قيمة <code translate="no">mh_search_with_jaccard</code> هي <code translate="no">true</code>.</p></td>
-     <td><p>[<em>top_k</em>, <em>top_k &amp;ast; 10</em>]</p></td>
+     <td><p>[1, <em>int_max</em>]<p><strong>القيمة الافتراضية</strong>: <code translate="no">1</code></p></td>
      <td><p>اضبطه على 2-5 أضعاف القيمة المطلوبة <em>لـ top_k</em> لتحقيق توازن جيد بين الاسترجاع والأداء. تؤدي القيم الأعلى إلى تحسين الاسترجاع ولكنها تزيد من تكلفة الحساب.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_batch_search</code></p></td>
      <td><p>ما إذا كان سيتم تمكين تحسين الدُفعات لعدة استعلامات متزامنة.</p></td>
      <td><p>صحيح، خطأ</p></td>
-     <td><p>استخدم <code translate="no">true</code> عند البحث باستخدام استعلامات متعددة في وقت واحد لتحقيق إنتاجية أفضل. استخدم <code translate="no">false</code> في سيناريوهات الاستعلام الفردي لتقليل الحمل الزائد على الذاكرة.</p></td>
+     <td><p>استخدم « <code translate="no">true</code> » عند البحث باستخدام استعلامات متعددة في وقت واحد لتحقيق إنتاجية أفضل. استخدم « <code translate="no">false</code> » في حالات الاستعلام الفردي لتقليل الحمل الزائد على الذاكرة.</p></td>
    </tr>
 </table>

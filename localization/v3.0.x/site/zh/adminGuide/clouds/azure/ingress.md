@@ -1,10 +1,10 @@
 ---
 id: ingress.md
-title: 使用 Milvus 配置 ingress nginx
+title: 配置 Milvus 与 Nginx 的 Ingress 集成
 related_key: ingress nginx
-summary: 了解如何使用 Milvus 配置 ingress nginx。
+summary: 了解如何配置 Milvus 的 Ingress Nginx。
 ---
-<h1 id="Configure-ingress-nginx-with-Milvus" class="common-anchor-header">使用 Milvus 配置 ingress nginx<button data-href="#Configure-ingress-nginx-with-Milvus" class="anchor-icon" translate="no">
+<h1 id="Configure-ingress-nginx-with-Milvus" class="common-anchor-header">配置 Milvus 与 Nginx 的 Ingress 集成<button data-href="#Configure-ingress-nginx-with-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,7 +19,8 @@ summary: 了解如何使用 Milvus 配置 ingress nginx。
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>本主题介绍如何使用 Milvus 配置 ingress nginx。 更多详情，请参阅<a href="https://learn.microsoft.com/en-us/azure/aks/ingress-tls?tabs=azure-cli">ingress-nginx</a>。</p>
+    </button></h1><p>本节介绍如何配置 Ingress Nginx 与 Milvus 的集成。
+更多详细信息，请参阅<a href="https://learn.microsoft.com/en-us/azure/aks/ingress-tls?tabs=azure-cli">ingress-nginx</a>。</p>
 <h2 id="Configure-ingress-nginx" class="common-anchor-header">配置 ingress nginx<button data-href="#Configure-ingress-nginx" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -36,7 +37,7 @@ summary: 了解如何使用 Milvus 配置 ingress nginx。
         ></path>
       </svg>
     </button></h2><ul>
-<li>设置环境</li>
+<li>设置环境变量。</li>
 </ul>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> DNS_LABEL=<span class="hljs-string">&quot;milvustest&quot;</span> <span class="hljs-comment"># Your DNS label must be unique within its Azure location.</span>
 <span class="hljs-built_in">export</span> NAMESPACE=<span class="hljs-string">&quot;ingress-basic&quot;</span>
@@ -53,12 +54,12 @@ helm install ingress-nginx ingress-nginx/ingress-nginx \
     --<span class="hljs-built_in">set</span> controller.service.annotations.<span class="hljs-string">&quot;service\.beta\.kubernetes\.io/azure-load-balancer-health-probe-request-path&quot;</span>=/healthz
 <button class="copy-code-btn"></button></code></pre>
 <ul>
-<li>获取外部IP地址</li>
+<li>获取外部 IP 地址。</li>
 </ul>
 <pre><code translate="no" class="language-bash">kubectl --namespace <span class="hljs-variable">$NAMESPACE</span> get services -o wide -w ingress-nginx-controller
 <button class="copy-code-btn"></button></code></pre>
 <ul>
-<li>为入口控制器配置 FQDN。</li>
+<li>为您的 ingress 控制器配置一个 FQDN。</li>
 </ul>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># Public IP address of your ingress controller</span>
 IP=<span class="hljs-string">&quot;MY_EXTERNAL_IP&quot;</span>
@@ -73,7 +74,7 @@ az network public-ip update --ids <span class="hljs-variable">$PUBLICIPID</span>
 az network public-ip show --ids <span class="hljs-variable">$PUBLICIPID</span> --query <span class="hljs-string">&quot;[dnsSettings.fqdn]&quot;</span> --output tsv
 <span class="hljs-comment"># sample output: milvustest.eastus2.cloudapp.azure.com</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Install-cert-manager" class="common-anchor-header">安装证书管理器<button data-href="#Install-cert-manager" class="anchor-icon" translate="no">
+<h2 id="Install-cert-manager" class="common-anchor-header">安装 cert-manager<button data-href="#Install-cert-manager" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -94,7 +95,7 @@ helm install cert-manager jetstack/cert-manager \
     --namespace <span class="hljs-variable">$NAMESPACE</span> \
     --<span class="hljs-built_in">set</span> installCRDs=<span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Create-a-CA-cluster-issuer" class="common-anchor-header">创建 CA 群集签发器<button data-href="#Create-a-CA-cluster-issuer" class="anchor-icon" translate="no">
+<h2 id="Create-a-CA-cluster-issuer" class="common-anchor-header">创建 CA 集群签发者<button data-href="#Create-a-CA-cluster-issuer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -110,7 +111,7 @@ helm install cert-manager jetstack/cert-manager \
         ></path>
       </svg>
     </button></h2><ul>
-<li>使用以下清单示例创建群集签发器，如 cluster-issuer.yaml。将 MY_EMAIL_ADDRESS 替换为贵组织的有效地址。</li>
+<li>使用以下示例清单创建集群签发者（例如 cluster-issuer.yaml）。请将 MY_EMAIL_ADDRESS 替换为贵组织中的有效邮箱地址。</li>
 </ul>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">cert-manager.io/v1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">ClusterIssuer</span>
@@ -128,7 +129,7 @@ helm install cert-manager jetstack/cert-manager \
           <span class="hljs-attr">class:</span> <span class="hljs-string">nginx</span>
 <button class="copy-code-btn"></button></code></pre>
 <ul>
-<li>使用 kubectl apply 命令应用签发器。</li>
+<li>使用 `kubectl apply` 命令应用该签发者。</li>
 </ul>
 <pre><code translate="no" class="language-bash">kubectl apply -f cluster-issuer.yaml
 <button class="copy-code-btn"></button></code></pre>
@@ -147,7 +148,7 @@ helm install cert-manager jetstack/cert-manager \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>请参阅<a href="https://milvus.io/docs/azure.md">Azure</a>，注意配置<code translate="no">service.type</code> 值，您需要将其更改为<code translate="no">ClusterIP</code> 。</p>
+    </button></h2><p>请参考<a href="https://milvus.io/docs/azure.md">Azure</a> 文档，注意 config 中的 `<code translate="no">service.type</code> ` 值，您需要将其更改为 `<code translate="no">ClusterIP</code>`。</p>
 <h2 id="Create-Milvus-ingress-route" class="common-anchor-header">创建 Milvus 入口路由<button data-href="#Create-Milvus-ingress-route" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -165,7 +166,7 @@ helm install cert-manager jetstack/cert-manager \
       </svg>
     </button></h2><pre><code translate="no" class="language-bash">kubectl apply -f ingress.yaml
 <button class="copy-code-btn"></button></code></pre>
-<p>请参阅 ingress.yaml 内容：</p>
+<p>ingress.yaml 的内容如下：</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">networking.k8s.io/v1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Ingress</span>
 <span class="hljs-attr">metadata:</span>
@@ -215,7 +216,7 @@ kubectl get ingress
 NAME                CLASS   HOSTS                                   ADDRESS        PORTS     AGE
 my-release-milvus   nginx   milvustest.eastus2.cloudapp.azure.com   EXTERNAL-IP   80, 443   8m15s
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Hello-Milvus" class="common-anchor-header">你好 Milvus<button data-href="#Hello-Milvus" class="anchor-icon" translate="no">
+<h2 id="Hello-Milvus" class="common-anchor-header">Hello Milvus<button data-href="#Hello-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -230,6 +231,8 @@ my-release-milvus   nginx   milvustest.eastus2.cloudapp.azure.com   EXTERNAL-IP 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>请参考<a href="https://milvus.io/docs/v2.3.x/example_code.md">Hello Milvus</a>，更改 uri args，然后运行代码。</p>
-<pre><code translate="no" class="language-python">connections.connect(<span class="hljs-string">&quot;default&quot;</span>,uri=<span class="hljs-string">&quot;https://milvustest.eastus2.cloudapp.azure.com:443&quot;</span>) 
+    </button></h2><p>请参阅<a href="/docs/zh/quickstart.md">快速入门指南</a>，更新<code translate="no">uri</code> 参数，然后运行代码：</p>
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
+
+client = MilvusClient(uri=<span class="hljs-string">&quot;https://milvustest.eastus2.cloudapp.azure.com:443&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>

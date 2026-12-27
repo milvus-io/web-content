@@ -2,10 +2,10 @@
 id: icu-tokenizer.md
 title: ICUCompatible with Milvus 2.5.11+
 summary: >-
-  تم تطوير أداة تقطيع النص icu استنادًا إلى مشروع «مكونات التدويل في يونيكود»
-  (ICU) مفتوح المصدر، الذي يوفر أدوات أساسية لتدويل البرمجيات. ومن خلال استخدام
-  خوارزمية فصل الكلمات الخاصة بـ ICU، يمكن لأداة التقطيع تقسيم النص بدقة إلى
-  كلمات في معظم لغات العالم.
+  تم تطوير أداة تقسيم النص إلى رموز (tokenizer) الخاصة بـ icu استنادًا إلى مشروع
+  «مكونات التدويل في يونيكود» (ICU) مفتوح المصدر، الذي يوفر أدوات أساسية لتدويل
+  البرمجيات. وباستخدام خوارزمية فصل الكلمات الخاصة بـ ICU، يمكن لأداة تقسيم النص
+  إلى رموز تقسيم النص بدقة إلى كلمات في معظم لغات العالم.
 beta: Milvus 2.5.11+
 ---
 <h1 id="ICU" class="common-anchor-header">ICU<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.5.11+</span><button data-href="#ICU" class="anchor-icon" translate="no">
@@ -23,9 +23,9 @@ beta: Milvus 2.5.11+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>تم تطوير أداة تحليل النص " <code translate="no">icu</code> " استنادًا إلى مشروع مفتوح المصدر <a href="http://site.icu-project.org/">"Internationalization Components of Unicode</a> " (ICU)، الذي يوفر أدوات أساسية لتدويل البرمجيات. وباستخدام خوارزمية فصل الكلمات الخاصة بـ ICU، يمكن لأداة تحليل النص تقسيم النص بدقة إلى كلمات في معظم لغات العالم.</p>
+    </button></h1><p>تم تطوير أداة تحليل النصوص <code translate="no">icu</code> استنادًا إلى مشروع مفتوح المصدر <a href="http://site.icu-project.org/">Internationalization Components of Unicode</a> (ICU)، الذي يوفر أدوات أساسية لتدويل البرمجيات. وباستخدام خوارزمية فصل الكلمات الخاصة بـ ICU، يمكن لأداة تحليل النصوص تقسيم النص بدقة إلى كلمات في معظم لغات العالم.</p>
 <div class="alert note">
-<p>يحافظ أداة تقطيع النص « <code translate="no">icu</code> » على علامات الترقيم والمسافات كوحدات منفصلة في الناتج. على سبيل المثال، يتحول النص « <code translate="no">&quot;Привет! Как дела?&quot;</code> » إلى « <code translate="no">[&quot;Привет&quot;, &quot;!&quot;, &quot; &quot;, &quot;Как&quot;, &quot; &quot;, &quot;дела&quot;, &quot;?&quot;]</code> ». لإزالة وحدات علامات الترقيم المنفصلة هذه، استخدم مرشح <a href="/docs/ar/removepunct-filter.md"><code translate="no">removepunct</code></a> المرشح.</p>
+<p>يحافظ أداة تقطيع النص « <code translate="no">icu</code> » على علامات الترقيم والمسافات كوحدات منفصلة في الناتج. على سبيل المثال، يتحول النص « <code translate="no">&quot;Привет! Как дела?&quot;</code> » إلى « <code translate="no">[&quot;Привет&quot;, &quot;!&quot;, &quot; &quot;, &quot;Как&quot;, &quot; &quot;, &quot;дела&quot;, &quot;?&quot;]</code> ». لإزالة وحدات علامات الترقيم المستقلة هذه، استخدم مرشح <a href="/docs/ar/removepunct-filter.md"><code translate="no">removepunct</code></a> المرشح.</p>
 </div>
 <h2 id="Configuration" class="common-anchor-header">التكوين<button data-href="#Configuration" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -79,7 +79,106 @@ analyzerParams=<span class="hljs-string">&#x27;{
   &quot;tokenizer&quot;: &quot;icu&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>يمكن لمُجزئ <code translate="no">icu</code> العمل بالاقتران مع مرشح واحد أو أكثر. على سبيل المثال، يُعرّف الكود التالي مُحللًا يستخدم مُجزئ <code translate="no">icu</code> <a href="/docs/ar/removepunct-filter.md">ومرشح remove punct</a>:</p>
+<p>بدءًا من Milvus 3.0.8، يقبل أداة التقطيع <code translate="no">icu</code> المعلمات الاختيارية من خلال النموذج الكائني لـ <code translate="no">tokenizer</code>. لاستخدامها، قم بتعيين <code translate="no">tokenizer</code> إلى كائن مع تعيين <code translate="no">type</code> إلى <code translate="no">icu</code> وإضافة المعلمات المذكورة أدناه.</p>
+<table>
+   <tr>
+     <th><p>المعلمة</p></th>
+     <th><p>الوصف</p></th>
+     <th><p>القيمة الافتراضية</p></th>
+   </tr>
+   <tr>
+     <td><p><code translate="no">position_mode</code></p></td>
+     <td><p>كيفية حساب مواقع الرموز، مما يؤثر على مطابقة العبارات والقرب. القيم الممكنة:</p><ul><li><p><code translate="no">"char"</code>: "Positions count Unicode characters". يمتد كل رمز على عدد من المواضع يساوي عدد أحرفه، وتحتل الرموز الفاصلة المواضع التي تغطيها في النص.</p></li><li><p><code translate="no">"token"</code>: يتم حساب المواضع بناءً على الرموز الصادرة. يشغل كل رمز، بما في ذلك رموز الفصل مثل علامات الترقيم والمسافات، موضعًا واحدًا بالضبط.</p></li></ul><p>أي قيمة أخرى تفشل في التحقق من صحة المخطط.</p></td>
+     <td><p><code translate="no">"char"</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">skip_none</code></p></td>
+     <td><p>علامة منطقية. عندما تكون القيمة <code translate="no">true</code> ، يتم حذف المقاطع التي لا تحتوي على أحرف أو أرقام أو رموز تعبيرية — مثل المسافات البيضاء وعلامات الترقيم المستقلة — قبل تشغيل المرشحات ولا تشغل أي موضع في الناتج. هذا بديل لمرشح <a href="/docs/ar/removepunct-filter.md">removepunct</a>.</p></td>
+     <td><p><code translate="no">false</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">keep_types</code></p></td>
+     <td><p>قائمة غير فارغة بأنواع الرموز التي يجب الاحتفاظ بها؛ يتم حذف المقاطع من جميع الأنواع الأخرى. القيم الممكنة: <code translate="no">"letter"</code> ، <code translate="no">"number"</code> ، <code translate="no">"emoji"</code> ، <code translate="no">"none"</code>. على عكس <code translate="no">skip_none</code> ، لا تزال الرموز التي تمت إزالتها بواسطة <code translate="no">keep_types</code> تشغل مواقعها، لذا تحتفظ الرموز المتبقية بنفس المواقع التي كانت ستحتلها بدون المرشح. تؤدي القائمة الفارغة أو القيمة التي ليست قائمة من السلاسل إلى فشل التحقق من صحة المخطط.</p></td>
+     <td><p>غير محدد (يتم الاحتفاظ بجميع الأنواع)</p></td>
+   </tr>
+</table>
+<p>عند تعيين <code translate="no">position_mode</code> إلى <code translate="no">&quot;char&quot;</code> (القيمة الافتراضية)، تكون مواقع الرموز هي إزاحات الأحرف في المدخلات. بالنسبة لـ <code translate="no">&quot;Привет! Как дела?&quot;</code> ، تحتل الرموز الصادرة المواقع <code translate="no">0</code> و <code translate="no">6</code> و <code translate="no">7</code> و <code translate="no">8</code> و <code translate="no">11</code> و <code translate="no">12</code> و <code translate="no">16</code> — وهي إزاحة الحرف الأول لكل رمز. عند تعيين <code translate="no">position_mode</code> إلى <code translate="no">&quot;token&quot;</code> ، تحتل الرموز نفسها المواقع المتتالية من <code translate="no">0</code> إلى <code translate="no">6</code>. يصدر كلا الوضعين نفس الرموز؛ ويختلفان فقط في المواقع.</p>
+<p>يجمع المثال التالي بين المعلمات. فهو يتجاهل الفواصل ويحتفظ بالحروف فقط، مع حساب المواضع في الرموز:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;icu&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+        <span class="hljs-string">&quot;skip_none&quot;</span>: <span class="hljs-literal">True</span>,
+        <span class="hljs-string">&quot;keep_types&quot;</span>: [<span class="hljs-string">&quot;letter&quot;</span>],
+    }
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+analyzerParams.put(<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;String, Object&gt;() {{
+  put(<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;icu&quot;</span>);
+  put(<span class="hljs-string">&quot;position_mode&quot;</span>, <span class="hljs-string">&quot;token&quot;</span>);
+  put(<span class="hljs-string">&quot;skip_none&quot;</span>, <span class="hljs-literal">true</span>);
+  put(<span class="hljs-string">&quot;keep_types&quot;</span>, Collections.singletonList(<span class="hljs-string">&quot;letter&quot;</span>));
+}});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+  <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+    <span class="hljs-string">&quot;type&quot;</span>:          <span class="hljs-string">&quot;icu&quot;</span>,
+    <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+    <span class="hljs-string">&quot;skip_none&quot;</span>:     <span class="hljs-literal">true</span>,
+    <span class="hljs-string">&quot;keep_types&quot;</span>:    []any{<span class="hljs-string">&quot;letter&quot;</span>},
+  },
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = serde_json::json!({
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;icu&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+        <span class="hljs-string">&quot;skip_none&quot;</span>: <span class="hljs-literal">true</span>,
+        <span class="hljs-string">&quot;keep_types&quot;</span>: [<span class="hljs-string">&quot;letter&quot;</span>]
+    }
+});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {
+    {<span class="hljs-string">&quot;tokenizer&quot;</span>, {
+        {<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;icu&quot;</span>},
+        {<span class="hljs-string">&quot;position_mode&quot;</span>, <span class="hljs-string">&quot;token&quot;</span>},
+        {<span class="hljs-string">&quot;skip_none&quot;</span>, <span class="hljs-literal">true</span>},
+        {<span class="hljs-string">&quot;keep_types&quot;</span>, {<span class="hljs-string">&quot;letter&quot;</span>}}
+    }}
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = {
+    <span class="hljs-attr">tokenizer</span>: {
+        <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;icu&quot;</span>,
+        <span class="hljs-attr">position_mode</span>: <span class="hljs-string">&quot;token&quot;</span>,
+        <span class="hljs-attr">skip_none</span>: <span class="hljs-literal">true</span>,
+        <span class="hljs-attr">keep_types</span>: [<span class="hljs-string">&quot;letter&quot;</span>],
+    },
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
+analyzerParams=<span class="hljs-string">&#x27;{
+  &quot;tokenizer&quot;: {
+    &quot;type&quot;: &quot;icu&quot;,
+    &quot;position_mode&quot;: &quot;token&quot;,
+    &quot;skip_none&quot;: true,
+    &quot;keep_types&quot;: [&quot;letter&quot;]
+  }
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>بالنسبة للمدخلات <code translate="no">&quot;hello, 123 world!&quot;</code> ، ينتج عن هذا التكوين <code translate="no">hello</code> في الموضع <code translate="no">0</code> و <code translate="no">world</code> في الموضع <code translate="no">2</code>: <code translate="no">skip_none</code> يزيل الفاصلة والمسافات دون شغل أي مواضع، بينما يتم استبعاد <code translate="no">123</code> بواسطة <code translate="no">keep_types</code> لكنه لا يزال يشغل الموضع <code translate="no">1</code>.</p>
+<p>يقوم مُجزئ « <code translate="no">icu</code> » بتصنيف المقاطع التي يحمل حرفها الأول خاصية « <code translate="no">Emoji</code> » أو « <code translate="no">Extended_Pictographic</code> » في يونيكود على أنها رموز « <code translate="no">emoji</code> »، بما في ذلك تسلسلات الأعلام، وأغطية المفاتيح، وتسلسلات نقاط الترميز المتعددة المرتبطة بمحددات الاختلاف ووحدات الربط ذات العرض الصفري. القواعد الغامضة — الأرقام <code translate="no">0</code>-<code translate="no">9</code> ، <code translate="no">#</code> ، <code translate="no">*</code> ، والأحرف <code translate="no">©</code> ، <code translate="no">®</code> ، <code translate="no">™</code> ، <code translate="no">〰</code> ، <code translate="no">〽</code> — تُعتبر <code translate="no">emoji</code> فقط عندما يتبعها محدد تباين (<code translate="no">U+FE0F</code>) أو غطاء مفتاح (<code translate="no">U+20E3</code>)؛ وإلا يتم تصنيفها حسب نوع الكلمة العادي، مثل <code translate="no">number</code> للأرقام. استخدم <code translate="no">keep_types</code> للاحتفاظ بـ <code translate="no">emoji</code> أو حذفها بشكل مستقل عن الحروف والأرقام.</p>
+<p>يمكن لمُجزئ الكلمات <code translate="no">icu</code> العمل بالاقتران مع مرشح واحد أو أكثر. على سبيل المثال، يُعرّف الكود التالي مُحللًا يستخدم مُجزئ الكلمات <code translate="no">icu</code> <a href="/docs/ar/removepunct-filter.md">ومرشح إزالة علامات الترقيم</a>:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -124,7 +223,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
   &quot;filter&quot;: [&quot;removepunct&quot;]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>بعد تعريف <code translate="no">analyzer_params</code> ، يمكنك تطبيقها على حقل <code translate="no">VARCHAR</code> عند تعريف مخطط المجموعة. وهذا يسمح لـ Milvus بمعالجة النص الموجود في هذا الحقل باستخدام أداة التحليل المحددة من أجل التقطيع والتصفية بكفاءة. لمزيد من التفاصيل، راجع <a href="/docs/ar/analyzer-overview.md#Example-use">مثال الاستخدام</a>.</p>
+<p>بعد تعريف <code translate="no">analyzer_params</code> ، يمكنك تطبيقها على حقل <code translate="no">VARCHAR</code> عند تعريف مخطط المجموعة. وهذا يسمح لـ Milvus بمعالجة النص الموجود في هذا الحقل باستخدام أداة التحليل المحددة من أجل التقطيع والتصفية بكفاءة. لمزيد من التفاصيل، راجع <a href="/docs/ar/analyzer-overview.md#Example-use">أمثلة الاستخدام</a>.</p>
 <h2 id="Examples" class="common-anchor-header">أمثلة<button data-href="#Examples" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

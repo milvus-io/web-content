@@ -2,9 +2,9 @@
 id: load-and-release.md
 title: Memuat & Melepaskan
 summary: >-
-  Memuat koleksi merupakan prasyarat untuk melakukan pencarian kesamaan dan
-  kueri dalam koleksi. Halaman ini berfokus pada prosedur untuk memuat dan
-  melepaskan koleksi.
+  Memuat koleksi merupakan syarat awal untuk melakukan pencarian kesamaan dan
+  kueri dalam koleksi. Halaman ini membahas prosedur untuk memuat dan melepaskan
+  koleksi.
 ---
 <h1 id="Load--Release" class="common-anchor-header">Memuat &amp; Melepaskan<button data-href="#Load--Release" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -21,7 +21,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Memuat koleksi merupakan prasyarat untuk melakukan pencarian dan kueri kesamaan dalam koleksi. Halaman ini berfokus pada prosedur untuk memuat dan melepaskan koleksi.</p>
+    </button></h1><p>Memuat koleksi merupakan prasyarat untuk melakukan pencarian kesamaan dan kueri dalam koleksi. Halaman ini berfokus pada prosedur untuk memuat dan melepaskan koleksi.</p>
 <h2 id="Load-Collection" class="common-anchor-header">Memuat Koleksi<button data-href="#Load-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -37,10 +37,21 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Ketika Anda memuat koleksi, Milvus memuat file indeks dan data mentah dari semua bidang ke dalam memori untuk respons cepat terhadap pencarian dan kueri. Entitas yang dimasukkan setelah koleksi dimuat secara otomatis diindeks dan dimuat.</p>
-<p>Cuplikan kode berikut ini menunjukkan cara memuat koleksi.</p>
+    </button></h2><p>Saat Anda memuat koleksi, Milvus memuat berkas indeks dan data mentah dari semua bidang ke dalam memori untuk respons cepat terhadap pencarian dan kueri. Entitas yang dimasukkan setelah pemuatan koleksi akan diindeks dan dimuat secara otomatis.</p>
+<div class="alert note">
+<blockquote>
+<p>Setelah restart, Milvus Standalone dan Milvus Cluster secara otomatis memuat ulang koleksi yang sebelumnya telah dimuat jika metadata dan data dasarnya tetap utuh. Anda dapat melewatkan panggilan ` <code translate="no">load_collection()</code> ` lagi untuk koleksi tersebut. Koleksi yang dilepas sebelum restart tetap tidak dimuat hingga Anda memuatnya secara eksplisit.</p>
+<p>Pencarian dan kueri mungkin sementara tidak tersedia saat koleksi dimuat ulang. Gunakan ` <code translate="no">get_load_state()</code> ` untuk memastikan bahwa koleksi tersebut berada dalam status " <code translate="no">Loaded</code> " sebelum melanjutkan pencarian dan kueri.</p>
+</blockquote>
+</div>
+<p>Potongan kode berikut menunjukkan cara memuat koleksi.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(
@@ -217,13 +228,18 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus hanya dapat memuat bidang yang terlibat dalam pencarian dan kueri, sehingga mengurangi penggunaan memori dan meningkatkan kinerja pencarian.</p>
+    </button></h2><p>Milvus hanya dapat memuat bidang-bidang yang terlibat dalam pencarian dan kueri, sehingga mengurangi penggunaan memori dan meningkatkan kinerja pencarian.</p>
 <div class="alert note">
-<p>Pemuatan sebagian koleksi saat ini masih dalam versi beta dan tidak direkomendasikan untuk penggunaan produksi.</p>
+<p>Pemuatan koleksi parsial saat ini masih dalam tahap beta dan tidak disarankan untuk penggunaan produksi.</p>
 </div>
-<p>Cuplikan kode berikut ini mengasumsikan bahwa Anda telah membuat koleksi bernama <strong>my_collection</strong>, dan ada dua field bernama <strong>my_id</strong> dan <strong>my_vector</strong> di dalam koleksi tersebut.</p>
+<p>Potongan kode berikut mengasumsikan bahwa Anda telah membuat koleksi bernama <strong>my_collection</strong>, dan terdapat dua bidang bernama <strong>my_id</strong> dan <strong>my_vector</strong> di dalam koleksi tersebut.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python">client.load_collection(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,
 <span class="highlighted-wrapper-line">    load_fields=[<span class="hljs-string">&quot;my_id&quot;</span>, <span class="hljs-string">&quot;my_vector&quot;</span>] <span class="hljs-comment"># Load only the specified fields</span></span>
@@ -294,9 +310,9 @@ fmt.Println(state)
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># REST</span>
 Not support yet
 <button class="copy-code-btn"></button></code></pre>
-<p>Jika Anda memilih untuk memuat bidang tertentu, perlu dicatat bahwa hanya bidang yang disertakan dalam <code translate="no">load_fields</code> yang dapat digunakan sebagai filter dan bidang keluaran dalam pencarian dan kueri. Anda harus selalu menyertakan nama bidang utama dan setidaknya satu bidang vektor di <code translate="no">load_fields</code>.</p>
-<p>Anda juga dapat menggunakan <code translate="no">skip_load_dynamic_field</code> untuk menentukan apakah akan memuat bidang dinamis. Bidang dinamis adalah bidang JSON yang dicadangkan bernama <strong>$meta</strong> dan menyimpan semua bidang yang tidak ditentukan skema dan nilainya dalam pasangan kunci-nilai. Saat memuat bidang dinamis, semua kunci dalam bidang dimuat dan tersedia untuk pemfilteran dan keluaran. Jika semua kunci dalam bidang dinamis tidak terlibat dalam pemfilteran dan keluaran metadata, setel <code translate="no">skip_load_dynamic_field</code> ke <code translate="no">True</code>.</p>
-<p>Untuk memuat lebih banyak bidang setelah koleksi dimuat, Anda harus melepaskan koleksi terlebih dahulu untuk menghindari kemungkinan kesalahan yang disebabkan oleh perubahan indeks.</p>
+<p>Jika Anda memilih untuk memuat bidang tertentu, perlu diperhatikan bahwa hanya bidang yang tercantum dalam ` <code translate="no">load_fields</code> ` yang dapat digunakan sebagai filter dan bidang keluaran dalam pencarian dan kueri. Anda harus selalu menyertakan nama bidang utama dan setidaknya satu bidang vektor dalam ` <code translate="no">load_fields</code>`.</p>
+<p>Anda juga dapat menggunakan <code translate="no">skip_load_dynamic_field</code> untuk menentukan apakah akan memuat bidang dinamis. Bidang dinamis adalah bidang JSON yang dicadangkan bernama <strong>$meta</strong> dan menyimpan semua bidang yang tidak didefinisikan dalam skema beserta nilainya dalam pasangan kunci-nilai. Saat memuat bidang dinamis, semua kunci dalam bidang tersebut dimuat dan tersedia untuk penyaringan dan keluaran. Jika semua kunci dalam bidang dinamis tidak terlibat dalam penyaringan dan keluaran metadata, atur <code translate="no">skip_load_dynamic_field</code> menjadi <code translate="no">True</code>.</p>
+<p>Untuk memuat lebih banyak bidang setelah pemuatan koleksi, Anda perlu melepaskan koleksi terlebih dahulu guna menghindari kemungkinan kesalahan yang muncul akibat perubahan indeks.</p>
 <h2 id="Release-Collection" class="common-anchor-header">Melepaskan Koleksi<button data-href="#Release-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -312,10 +328,15 @@ Not support yet
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Pencarian dan kueri adalah operasi yang memakan banyak memori. Untuk menghemat biaya, Anda disarankan untuk melepaskan koleksi yang sedang tidak digunakan.</p>
-<p>Potongan kode berikut ini menunjukkan cara melepaskan koleksi.</p>
+    </button></h2><p>Pencarian dan kueri merupakan operasi yang memakan banyak memori. Untuk menghemat sumber daya, disarankan untuk melepaskan koleksi yang saat ini tidak digunakan.</p>
+<p>Potongan kode berikut menunjukkan cara melepaskan koleksi.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># 8. Release the collection</span>
 client.release_collection(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>

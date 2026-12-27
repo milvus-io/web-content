@@ -1,7 +1,7 @@
 ---
 id: jieba-tokenizer.md
 title: Jieba
-summary: jieba 词法分析器通过将中文文本拆分为其中的各个词来处理中文文本。
+summary: jieba 词法分析器通过将中文文本拆分为其中的单词来处理中文文本。
 ---
 <h1 id="Jieba" class="common-anchor-header">Jieba<button data-href="#Jieba" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -20,7 +20,7 @@ summary: jieba 词法分析器通过将中文文本拆分为其中的各个词�
       </svg>
     </button></h1><p><code translate="no">jieba</code> 分词器通过将中文文本拆分为其中的单词来处理中文文本。</p>
 <div class="alert note">
-<p><code translate="no">jieba</code> 词法分析器会在输出中将标点符号作为独立的词元保留下来。例如，<code translate="no">&quot;你好！世界。&quot;</code> 将变为<code translate="no">[&quot;你好&quot;, &quot;！&quot;, &quot;世界&quot;, &quot;。&quot;]</code> 。若要移除这些独立的标点词元，请使用 <a href="/docs/zh/removepunct-filter.md"><code translate="no">removepunct</code></a> 过滤器。</p>
+<p><code translate="no">jieba</code> 分词器会在输出中将标点符号作为独立的词元保留下来。例如，<code translate="no">&quot;你好！世界。&quot;</code> 会被处理为<code translate="no">[&quot;你好&quot;, &quot;！&quot;, &quot;世界&quot;, &quot;。&quot;]</code> 。若要移除这些独立的标点词元，请使用 <a href="/docs/zh/removepunct-filter.md"><code translate="no">removepunct</code></a> 过滤器。</p>
 </div>
 <h2 id="Configuration" class="common-anchor-header">配置<button data-href="#Configuration" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -304,7 +304,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
    </tr>
    <tr>
      <td><p><code translate="no">dict</code></p></td>
-     <td><p>分析器将作为词汇表来源加载的词典列表。内置选项：</p><ul><li><p><code translate="no">"_default_"</code>: 加载引擎内置的简体中文词典。详情请参阅<a href="https://github.com/messense/jieba-rs/blob/v0.6.8/src/data/dict.txt">dict.txt</a>。</p></li><li><p><code translate="no">"_extend_default_"</code>: 加载<code translate="no">"_default_"</code> 中的所有内容，并额外加载繁体中文补充词典。详情请参<a href="https://github.com/milvus-io/milvus/blob/v2.5.11/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/data/jieba/dict.txt.big">阅dict.txt.big</a>。</p><p>您还可以将内置词典与任意数量的自定义词典混合使用。示例：<code translate="no">["_default_", "结巴分词器"]</code> 。</p></li></ul></td>
+     <td><p>分析器将作为词汇表来源加载的词典列表。内置选项：</p><ul><li><p><code translate="no">"_default_"</code>: 加载引擎内置的简体中文词典。详情请参阅<a href="https://github.com/messense/jieba-rs/blob/v0.6.8/src/data/dict.txt">dict.txt</a>。</p></li><li><p><code translate="no">"_extend_default_"</code>: 加载<code translate="no">"_default_"</code> 中的所有内容，并额外包含繁体中文补充词汇。详情请参<a href="https://github.com/milvus-io/milvus/blob/v2.5.11/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/data/jieba/dict.txt.big">阅dict.txt.big</a>。</p><p>您还可以将内置词典与任意数量的自定义词典混合使用。示例：<code translate="no">["_default_", "结巴分词器"]</code> 。</p></li></ul></td>
      <td><p><code translate="no">["_default_"]</code></p></td>
    </tr>
    <tr>
@@ -317,9 +317,15 @@ analyzerParams=<span class="hljs-string">&#x27;{
      <td><p>一个布尔标志，用于指示是否启用隐马尔可夫模型（HMM），以对词典中未收录的词进行概率性分词。</p></td>
      <td><p><code translate="no">true</code></p></td>
    </tr>
+   <tr>
+     <td><p><code translate="no">position_mode</code></p></td>
+     <td><p>自 Milvus 3.0.8 起可用。令牌位置的计数方式，这会影响短语匹配和邻近匹配。可能的取值：</p><ul><li><p><code translate="no">"char"</code>: 按 Unicode 字符计数；每个词元所占位置数等于其字符数。</p></li><li><p><code translate="no">"token"</code>: 位置按输出的词元计数；每个词元占用一个位置。此选项要求<code translate="no">mode</code> 的值设置为<code translate="no">"exact"</code> ：搜索模式会输出重叠的词元，且无法表达基于词元的定位，因此将<code translate="no">"token"</code> 与<code translate="no">"search"</code> 结合使用会导致Schema验证失败。</p></li></ul></td>
+     <td><p><code translate="no">"char"</code></p></td>
+   </tr>
 </table>
-<p>若要从外部文件加载大型自定义词汇表（而非通过<code translate="no">dict</code> 内联加载），请参阅下文<a href="/docs/zh/jieba-tokenizer.md#Custom-configuration-with-a-dictionary-file">“使用词典文件的自定义配置”</a>。</p>
-<p>定义<code translate="no">analyzer_params</code> 后，您可以在定义Collection Schema时将其应用于<code translate="no">VARCHAR</code> 字段。这使Milvus能够使用指定的分析器处理该字段中的文本，从而实现高效的分词和过滤。有关详细信息，请参阅<a href="/docs/zh/analyzer-overview.md#Example-use">“使用示例”</a>。</p>
+<p>在<code translate="no">&quot;char&quot;</code> 模式（默认）下，每个令牌的位置是其在输入中的字符偏移量；在<code translate="no">&quot;token&quot;</code> 模式下，位置是顺序的令牌索引。分析器设置在字段创建时即被固定，因此请在导入数据前选择模式。</p>
+<p>若要从外部文件加载大型自定义词汇表，而非通过<code translate="no">dict</code> 内联加载，请参阅<a href="/docs/zh/jieba-tokenizer.md#Custom-configuration-with-a-dictionary-file">下文“使用词典文件的自定义配置”</a>。</p>
+<p>定义完<code translate="no">analyzer_params</code> 后，您可以在定义Collection Schema时将其应用于<code translate="no">VARCHAR</code> 字段。这使Milvus能够使用指定的分析器处理该字段中的文本，从而实现高效的分词和过滤。有关详细信息，请参阅<a href="/docs/zh/analyzer-overview.md#Example-use">“使用示例”</a>。</p>
 <!-- This section is published to both Cloud manuals, so the heading stays product-neutral. -->
 ### 使用词典文件进行自定义配置
 <p>对于大型自定义词汇表（如领域术语表、产品术语或专有名词列表），请将词汇存储在文件中，并将该文件注册为远程文件资源，然后通过<code translate="no">extra_dict_file</code> 参数在分词器中引用该文件。分析器会将这些词汇加载到其词汇表中，作为内置词典的补充。</p>
@@ -327,7 +333,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
 <pre><code translate="no" class="language-plaintext">结巴分词器
 向量数据库
 <button class="copy-code-btn"></button></code></pre>
-<p>将文件上传至 Milvus 集群配置中指定的对象存储，然后进行注册：</p>
+<p>将文件上传到 Milvus 集群配置中指定的对象存储，然后将其注册：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -348,7 +354,7 @@ client = MilvusClient(
 <span class="hljs-comment"># Register the uploaded file under a name you&#x27;ll reference from analyzer configs.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;zh_terms&quot;</span>,
-    path=<span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>,    <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>,    <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.client.ConnectConfig;
@@ -363,7 +369,7 @@ client.add_file_resource(
 
 client.addFileResource(AddFileResourceReq.builder()
         .name(<span class="hljs-string">&quot;zh_terms&quot;</span>)
-        .path(<span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>)
+        .path(<span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>)
         .build());
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
@@ -384,7 +390,7 @@ client, err := milvusclient.New(ctx, &amp;milvusclient.ClientConfig{
     <span class="hljs-comment">// handle error</span>
 }
 
-err = client.AddFileResource(ctx, milvusclient.NewAddFileResourceOption(<span class="hljs-string">&quot;zh_terms&quot;</span>, <span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>))
+err = client.AddFileResource(ctx, milvusclient.NewAddFileResourceOption(<span class="hljs-string">&quot;zh_terms&quot;</span>, <span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>))
 <span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
     fmt.Println(err.Error())
     <span class="hljs-comment">// handle error</span>
@@ -397,7 +403,7 @@ err = client.AddFileResource(ctx, milvusclient.NewAddFileResourceOption(<span cl
 
 client.<span class="hljs-title function_ invoke__">add_file_resource</span>(AddFileResourceRequest::<span class="hljs-title function_ invoke__">builder</span>()
     .<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;zh_terms&quot;</span>)
-    .<span class="hljs-title function_ invoke__">path</span>(<span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>)
+    .<span class="hljs-title function_ invoke__">path</span>(<span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>)
     .<span class="hljs-title function_ invoke__">build</span>()?).<span class="hljs-keyword">await</span>?;
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;milvus/MilvusClientV2.h&quot;</span></span>
@@ -413,7 +419,7 @@ milvus::ConnectParam connect_param{<span class="hljs-string">&quot;http://localh
 
 milvus::AddFileResourceRequest add_file_request;
 add_file_request.<span class="hljs-built_in">WithName</span>(<span class="hljs-string">&quot;zh_terms&quot;</span>);
-add_file_request.<span class="hljs-built_in">WithPath</span>(<span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>);
+add_file_request.<span class="hljs-built_in">WithPath</span>(<span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>);
 status = client-&gt;<span class="hljs-built_in">AddFileResource</span>(add_file_request);
 <span class="hljs-keyword">if</span> (!status.<span class="hljs-built_in">IsOk</span>()) {
     std::cout &lt;&lt; status.<span class="hljs-built_in">Message</span>() &lt;&lt; std::endl;
@@ -428,7 +434,7 @@ status = client-&gt;<span class="hljs-built_in">AddFileResource</span>(add_file_
 
 <span class="hljs-keyword">await</span> client.<span class="hljs-title function_">addFileResource</span>({
   <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;zh_terms&quot;</span>,
-  <span class="hljs-attr">path</span>: <span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>,
+  <span class="hljs-attr">path</span>: <span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>,
 });
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-csharp"><span class="hljs-keyword">using</span> Milvus.Client.V2;
@@ -445,7 +451,7 @@ status = client-&gt;<span class="hljs-built_in">AddFileResource</span>(add_file_
 <span class="hljs-keyword">await</span> client.AddFileResourceAsync(<span class="hljs-keyword">new</span> AddFileResourceReq
 {
     Name = <span class="hljs-string">&quot;zh_terms&quot;</span>,
-    Path = <span class="hljs-string">&quot;file/zh_terms.txt&quot;</span> <span class="hljs-comment">// full S3 object key, including the rootPath prefix</span>
+    Path = <span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span> <span class="hljs-comment">// complete object key: rootPath prefix + default file_resource directory</span>
 });
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
@@ -455,10 +461,11 @@ curl --request POST \
   --header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
   --data-raw <span class="hljs-string">&#x27;{
     &quot;name&quot;: &quot;zh_terms&quot;,
-    &quot;path&quot;: &quot;file/zh_terms.txt&quot;
+    &quot;path&quot;: &quot;file/file_resource/zh_terms.txt&quot;
   }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>通过<code translate="no">extra_dict_file</code> 在分词器中引用已注册的资源：</p>
+<p>注册路径必须是您配置的<code translate="no">rootPath</code> 中默认<code translate="no">file_resource</code> 子目录下的完整对象键，且文件大小不得超过64 MiB的注册上限（<code translate="no">common.fileResource.maxFileSize</code> ）。有关完整的前缀规则、大小限制以及<code translate="no">&quot;type&quot;: &quot;local&quot;</code> 的替代形式，请参阅<a href="/docs/zh/manage-file-resources.md">“管理文件资源”</a>。</p>
+<p>在令牌化器中通过 `<code translate="no">extra_dict_file</code>` 引用已注册的资源：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -660,10 +667,10 @@ status = client-&gt;<span class="hljs-built_in">RunAnalyzer</span>(request, resp
    </tr>
    <tr>
      <td><p><code translate="no">file_name</code></p></td>
-     <td><p>已注册资源的对象存储路径中的文件名部分（例如，如果资源是在<code translate="no">path="file/zh_terms.txt"</code> 上注册的，则为<code translate="no">"zh_terms.txt"</code> ）。</p></td>
+     <td><p>已注册资源的对象存储路径中的文件名部分（例如，如果资源是在<code translate="no">path="file/file_resource/zh_terms.txt"</code> 上注册的，则为<code translate="no">"zh_terms.txt"</code> ）。</p></td>
    </tr>
 </table>
-<p>通过<code translate="no">extra_dict_file</code> 添加的词汇会与内置词典合并，因此 jieba 的分词算法会将其与现有词条一同处理。特定术语是否作为独立词元出现，取决于 jieba 的概率加权有向无环图（DAG）选择机制——像<code translate="no">向量数据库</code> 这样较长的自定义术语，如果<code translate="no">向量</code> 和<code translate="no">数据库</code> 这两个较短词条在内置词典中的出现频率更高，仍可能被拆分为 + 。</p>
+<p>通过<code translate="no">extra_dict_file</code> 添加的词汇会与内置词典合并，因此 jieba 的分词算法会将其与现有词条一同处理。特定术语是否作为独立词元出现，取决于 jieba 的概率加权有向无环图（DAG）选择机制——像<code translate="no">向量数据库</code> 这样较长的自定义术语，如果<code translate="no">向量</code> 和<code translate="no">数据库</code> 这些较短词条在内置词典中的出现频率更高，仍可能被拆分为 + 。</p>
 <h2 id="Examples" class="common-anchor-header">示例<button data-href="#Examples" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -679,7 +686,7 @@ status = client-&gt;<span class="hljs-built_in">RunAnalyzer</span>(request, resp
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在将分析器配置应用到您的 Collection Schema 之前，请使用<code translate="no">run_analyzer</code> 方法验证其行为。</p>
+    </button></h2><p>在将分析器配置应用于您的 Collection Schema 之前，请使用<code translate="no">run_analyzer</code> 方法验证其行为。</p>
 <h3 id="Analyzer-configuration" class="common-anchor-header">分析器配置<button data-href="#Analyzer-configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

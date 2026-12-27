@@ -57,6 +57,12 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>Al cargar una colección, Milvus carga en memoria los archivos de índice y los datos sin procesar de todos los campos para ofrecer una respuesta rápida a las búsquedas y consultas. Las entidades insertadas tras la carga de una colección se indexan y cargan automáticamente.</p>
+<div class="alert note">
+<blockquote>
+<p>Tras un reinicio, Milvus Standalone y Milvus Cluster vuelven a cargar automáticamente las colecciones cargadas anteriormente si los metadatos y los datos subyacentes permanecen intactos. Puedes omitir volver a llamar a <code translate="no">load_collection()</code> para esas colecciones. Las colecciones liberadas antes del reinicio permanecen sin cargar hasta que las cargues explícitamente.</p>
+<p>Es posible que las búsquedas y consultas no estén disponibles temporalmente mientras se recarga una colección. Utilice <code translate="no">get_load_state()</code> para confirmar que la colección está <code translate="no">Loaded</code> antes de reanudar las búsquedas y consultas.</p>
+</blockquote>
+</div>
 <p>Los siguientes fragmentos de código muestran cómo cargar una colección.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -490,7 +496,7 @@ Console.WriteLine(res.State);
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># The RESTful API does not expose partial collection loading.</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Si decides cargar campos específicos, ten en cuenta que solo los campos incluidos en <code translate="no">load_fields</code> pueden utilizarse como filtros y campos de salida en búsquedas y consultas. Debes incluir siempre los nombres del campo primario y al menos un campo vectorial en <code translate="no">load_fields</code>.</p>
-<p>También puedes utilizar <code translate="no">skip_load_dynamic_field</code> para determinar si se debe cargar el campo dinámico. El campo dinámico es un campo JSON reservado denominado <strong>$meta</strong> que almacena todos los campos no definidos en el esquema y sus valores en pares clave-valor. Al cargar el campo dinámico, se cargan todas las claves de los campos y quedan disponibles para el filtrado y la salida. Si no todas las claves del campo dinámico intervienen en el filtrado y la salida de metadatos, establece <code translate="no">skip_load_dynamic_field</code> en <code translate="no">True</code>.</p>
+<p>También puedes utilizar <code translate="no">skip_load_dynamic_field</code> para determinar si se debe cargar el campo dinámico. El campo dinámico es un campo JSON reservado denominado <strong>$meta</strong> que almacena todos los campos no definidos en el esquema y sus valores en pares clave-valor. Al cargar el campo dinámico, se cargan todas las claves de los campos y quedan disponibles para el filtrado y la salida. Si no todas las claves del campo dinámico intervienen en el filtrado y la salida de metadatos, configura <code translate="no">skip_load_dynamic_field</code> en <code translate="no">True</code>.</p>
 <p>Para cargar más campos tras la carga de la colección, primero debe liberar la colección para evitar posibles errores provocados por cambios en el índice.</p>
 <h2 id="Release-Collection" class="common-anchor-header">Liberar la colección<button data-href="#Release-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -507,7 +513,7 @@ Console.WriteLine(res.State);
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Las búsquedas y las consultas son operaciones que consumen mucha memoria. Para reducir el coste, se recomienda liberar las colecciones que no se estén utilizando en ese momento.</p>
+    </button></h2><p>Las búsquedas y las consultas son operaciones que consumen mucha memoria. Para reducir el consumo, se recomienda liberar las colecciones que no se estén utilizando en ese momento.</p>
 <p>El siguiente fragmento de código muestra cómo liberar una colección.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>

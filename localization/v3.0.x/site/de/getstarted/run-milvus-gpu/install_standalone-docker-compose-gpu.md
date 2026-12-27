@@ -76,15 +76,15 @@ title: Milvus mit GPU-Unterstützung über Docker Compose ausführen
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Laden Sie <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose-gpu.yaml"><code translate="no">milvus-standalone-docker-compose-gpu.yaml</code></a> und speichern Sie sie manuell oder mit dem folgenden Befehl als „docker-compose.yml“.</p>
-<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose-gpu.yaml -O docker-compose.yml</span>
+    </button></h3><p>Laden Sie <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.8/milvus-standalone-docker-compose-gpu.yaml"><code translate="no">milvus-standalone-docker-compose-gpu.yaml</code></a> und speichern Sie sie manuell oder mit dem folgenden Befehl als „docker-compose.yml“.</p>
+<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.8/milvus-standalone-docker-compose-gpu.yaml -O docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Um den Download zu überprüfen, vergleichen Sie die Ausgabe des folgenden Befehls mit dem „ <code translate="no">sha256</code> “-Digest, der auf der <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.7">Release-Seite</a> unter <code translate="no">milvus-standalone-docker-compose-gpu.yaml</code> aufgeführt ist:</p>
+<p>Um den Download zu überprüfen, vergleichen Sie die Ausgabe des folgenden Befehls mit dem „ <code translate="no">sha256</code> “-Digest, der auf der <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.8">Release-Seite</a> unter <code translate="no">milvus-standalone-docker-compose-gpu.yaml</code> aufgeführt ist:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sha256sum</span> docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Sie können die Milvus zugewiesenen GPU-Geräte im Abschnitt „ <code translate="no">deploy</code> “ des Dienstes „ <code translate="no">standalone</code> “ in der YAML-Datei wie folgt ändern:</p>
 <ul>
-<li>Um Milvus ein bestimmtes GPU-Gerät zuzuweisen, suchen Sie das Feld „ <code translate="no">deploy.resources.reservations.devices[0].device_ids</code> “ in der Definition des Dienstes „ <code translate="no">standalone</code> “ und ersetzen Sie dessen Wert durch die ID der gewünschten GPU. Mit dem Tool „ <code translate="no">nvidia-smi</code> “, das im Lieferumfang der NVIDIA-GPU-Grafiktreiber enthalten ist, können Sie die ID eines GPU-Geräts ermitteln. Milvus unterstützt mehrere GPU-Geräte.</li>
+<li>Um Milvus ein bestimmtes GPU-Gerät zuzuweisen, suchen Sie das Feld „ <code translate="no">deploy.resources.reservations.devices[0].device_ids</code> “ in der Definition des Dienstes „ <code translate="no">standalone</code> “ und ersetzen Sie dessen Wert durch die ID der gewünschten GPU. Sie können das Tool „ <code translate="no">nvidia-smi</code> “, das im Lieferumfang der NVIDIA-GPU-Grafiktreiber enthalten ist, verwenden, um die ID eines GPU-Geräts zu ermitteln. Milvus unterstützt mehrere GPU-Geräte.</li>
 </ul>
 <p>Ein einzelnes GPU-Gerät Milvus zuweisen:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">...</span>
@@ -137,7 +137,7 @@ title: Milvus mit GPU-Unterstützung über Docker Compose ausführen
 <ul>
 <li>sind die Container mit den Namen <strong>„milvus-standalone“</strong>, <strong>„milvus-minio“</strong> und <strong>„milvus-etcd“</strong> aktiv.
 <ul>
-<li>Der Container <strong>„milvus-etcd“</strong> stellt keine Ports für den Host bereit und ordnet seine Daten dem Verzeichnis <strong>„volumes/etcd“</strong> im aktuellen Ordner zu.</li>
+<li>Der Container <strong>„milvus-etcd“</strong> gibt keine Ports für den Host frei und ordnet seine Daten dem Verzeichnis <strong>„volumes/etcd“</strong> im aktuellen Ordner zu.</li>
 <li>Der Container <strong>„milvus-minio“</strong> bedient die Ports <strong>9000</strong> und <strong>9001</strong> mit den Standard-Anmeldedaten und ordnet seine Daten dem Verzeichnis <strong>„volumes/minio“</strong> im aktuellen Ordner zu.</li>
 <li>Der Container <strong>„milvus-standalone“</strong> bedient die Ports <strong>19530</strong> und <strong>9091</strong> mit den Standardeinstellungen und ordnet seine Daten dem Verzeichnis <strong>„volumes/milvus“</strong> im aktuellen Ordner zu.</li>
 </ul></li>
@@ -145,7 +145,7 @@ title: Milvus mit GPU-Unterstützung über Docker Compose ausführen
 <p>Der Dienst „ <code translate="no">standalone</code> “ setzt „ <code translate="no">security_opt: seccomp:unconfined</code> “, sodass der Milvus-Container ohne das Standard-Docker-Seccomp-Profil läuft.</p>
 <div class="alert warning">
 <blockquote>
-<p>Die Compose-Datei veröffentlicht diese Ports ohne Host-IP, sodass Docker sie an alle Netzwerkschnittstellen des Hosts bindet und andere Rechner, die diesen Host erreichen können, eine Verbindung zu Milvus und MinIO herstellen können. MinIO verwendet den Zugriffsschlüssel und den geheimen Schlüssel „ <code translate="no">minioadmin</code> “, die in der Compose-Datei festgelegt sind. Um die Ports nur auf der Loopback-Adresse zu veröffentlichen, fügen Sie „ <code translate="no">127.0.0.1:</code> “ zu den Einträgen „ <code translate="no">ports</code> “ der Dienste „ <code translate="no">minio</code> “ und „ <code translate="no">standalone</code> “ in „ <code translate="no">docker-compose.yml</code> “ hinzu, zum Beispiel „ <code translate="no">&quot;127.0.0.1:19530:19530&quot;</code> “, und führen Sie „ <code translate="no">sudo docker compose up -d</code> “ erneut aus. Weitere Informationen finden Sie unter <a href="https://docs.docker.com/engine/network/port-publishing/">„Portveröffentlichung und -zuordnung</a>“. Um andere MinIO-Anmeldedaten zu verwenden, ändern Sie die Einträge „ <code translate="no">MINIO_ACCESS_KEY</code> “ und „ <code translate="no">MINIO_SECRET_KEY</code> “ des Dienstes „ <code translate="no">minio</code> “ und legen Sie dieselben Werte in den Einträgen „ <code translate="no">minio.accessKeyID</code> “ und „ <code translate="no">minio.secretAccessKey</code> “ der Milvus-Konfiguration fest. Informationen dazu, wie Sie für Client-Verbindungen zu Milvus einen Benutzernamen und ein Passwort erfordern können, finden Sie unter <a href="/docs/de/authenticate.md">„Benutzerzugriff authentifizieren</a>“.</p>
+<p>Die Compose-Datei veröffentlicht diese Ports ohne Host-IP, sodass Docker sie an alle Netzwerkschnittstellen des Hosts bindet und andere Rechner, die diesen Host erreichen können, eine Verbindung zu Milvus und MinIO herstellen können. MinIO verwendet den Zugriffsschlüssel und den geheimen Schlüssel <code translate="no">minioadmin</code>, die in der Compose-Datei festgelegt sind. Um die Ports nur auf der Loopback-Adresse zu veröffentlichen, fügen Sie „ <code translate="no">127.0.0.1:</code> “ zu den Einträgen „ <code translate="no">ports</code> “ der Dienste „ <code translate="no">minio</code> “ und „ <code translate="no">standalone</code> “ in der Datei „ <code translate="no">docker-compose.yml</code> “ hinzu, zum Beispiel „ <code translate="no">&quot;127.0.0.1:19530:19530&quot;</code> “, und führen Sie „ <code translate="no">sudo docker compose up -d</code> “ erneut aus. Weitere Informationen finden Sie unter <a href="https://docs.docker.com/engine/network/port-publishing/">„Portveröffentlichung und -zuordnung</a>“. Um andere MinIO-Anmeldedaten zu verwenden, ändern Sie die Einträge „ <code translate="no">MINIO_ACCESS_KEY</code> “ und „ <code translate="no">MINIO_SECRET_KEY</code> “ des Dienstes „ <code translate="no">minio</code> “ und legen Sie dieselben Werte in den Einträgen „ <code translate="no">minio.accessKeyID</code> “ und „ <code translate="no">minio.secretAccessKey</code> “ der Milvus-Konfiguration fest. Informationen dazu, wie Sie für Client-Verbindungen zu Milvus einen Benutzernamen und ein Passwort erfordern können, finden Sie unter <a href="/docs/de/authenticate.md">„Benutzerzugriff authentifizieren</a>“.</p>
 </blockquote>
 </div>
 <p>Mit dem folgenden Befehl können Sie überprüfen, ob die Container aktiv und laufen:</p>
@@ -153,7 +153,7 @@ title: Milvus mit GPU-Unterstützung über Docker Compose ausführen
 <button class="copy-code-btn"></button></code></pre>
 <p>Standardmäßig listet der Befehl nur laufende Container auf. Vergewissern Sie sich, dass in der Ausgabe die Container <strong>„milvus-etcd“</strong>, <strong>„milvus-minio“</strong> und <strong>„milvus-standalone“</strong> aufgeführt sind und dass die Spalte „ <code translate="no">STATUS</code> “ bei jedem dieser Container mit „ <code translate="no">Up</code> “ beginnt.</p>
 <p>Sie können auch über <code translate="no">http://127.0.0.1:9091/webui/</code> auf die Milvus-WebUI zugreifen, um mehr über Ihre Milvus-Instanz zu erfahren. Weitere Informationen finden Sie unter <a href="/docs/de/milvus-webui.md">„Milvus-WebUI</a>“.</p>
-<p>Um die von Milvus verwendeten GPU-Geräte nach dem Start zu ändern, bearbeiten Sie das Feld „ <code translate="no">device_ids</code> “ unter „ <code translate="no">deploy.resources.reservations.devices</code> “ des Dienstes „ <code translate="no">standalone</code> “ in der Datei „docker-compose.yml“, wie in Schritt 1 gezeigt, und führen Sie anschließend den folgenden Befehl aus. Da sich die Dienstkonfiguration geändert hat, wird „ <code translate="no">docker compose up</code> “ angehalten und der Container <strong>„milvus-standalone“</strong> neu erstellt. Weitere Informationen finden Sie unter <a href="https://docs.docker.com/compose/how-tos/gpu-support/">„Docker-Compose-Dienste mit GPU-Zugriff ausführen</a>“.</p>
+<p>Um die von Milvus verwendeten GPU-Geräte nach dem Start zu ändern, bearbeiten Sie das Feld „ <code translate="no">device_ids</code> “ unter „ <code translate="no">deploy.resources.reservations.devices</code> “ des Dienstes „ <code translate="no">standalone</code> “ in der Datei „docker-compose.yml“ wie in Schritt 1 gezeigt und führen Sie anschließend den folgenden Befehl aus. Da sich die Dienstkonfiguration geändert hat, wird „ <code translate="no">docker compose up</code> “ angehalten und der Container <strong>„milvus-standalone“</strong> neu erstellt. Weitere Informationen finden Sie unter <a href="https://docs.docker.com/compose/how-tos/gpu-support/">„Docker-Compose-Dienste mit GPU-Zugriff ausführen</a>“.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose up -d</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Sie können diesen Container wie folgt anhalten und löschen.</p>
@@ -182,7 +182,7 @@ title: Milvus mit GPU-Unterstützung über Docker Compose ausführen
 <div class="alert note">
 <p>Die Datei „ <code translate="no">milvus.yaml</code> “ befindet sich im Verzeichnis „ <code translate="no">/milvus/configs/</code> “ innerhalb des Milvus-Containers. Einstellungen in einer „ <code translate="no">user.yaml</code> “-Datei im selben Verzeichnis überschreiben die Werte in „ <code translate="no">milvus.yaml</code> “.</p>
 </div>
-<p>Um Ihre Einstellungen bei einer Neuerstellung des Containers beizubehalten, speichern Sie diese in einer „ <code translate="no">user.yaml</code> “-Datei auf dem Host und mounten Sie die Datei wie folgt in den Container ein.</p>
+<p>Um Ihre Einstellungen beim Neuanlegen des Containers beizubehalten, speichern Sie diese in einer „ <code translate="no">user.yaml</code> “-Datei auf dem Host und mounten Sie die Datei wie folgt in den Container ein.</p>
 <ol>
 <li><p>Erstellen Sie in dem Verzeichnis, in dem sich die Datei „docker-compose.yml“ befindet, eine Datei namens „ <code translate="no">user.yaml</code> “ mit den Einstellungen, die Sie ändern möchten. Das folgende Beispiel zeigt den Abschnitt „ <code translate="no">gpu</code> “ mit seinen Standardwerten. Ersetzen Sie diese durch die von Ihnen benötigten Größen:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">gpu:</span>
@@ -206,13 +206,13 @@ title: Milvus mit GPU-Unterstützung über Docker Compose ausführen
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose up -d</span>
 <button class="copy-code-btn"></button></code></pre></li>
 </ol>
-<p>Nachdem die Datei eingebunden wurde, starten Sie den Dienst „ <code translate="no">standalone</code> “ neu, um spätere Änderungen an „ <code translate="no">user.yaml</code> “ zu übernehmen:</p>
+<p>Starten Sie den Dienst „ <code translate="no">standalone</code> “ neu, nachdem die Datei eingebunden wurde, um spätere Änderungen an „ <code translate="no">user.yaml</code> “ zu übernehmen:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose restart standalone</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
 <p>Storage V3 ist standardmäßig deaktiviert. Aktivieren Sie es, bevor Sie Funktionen nutzen, die davon abhängen. Informationen zu Anforderungen und Kompatibilitätsaspekten finden Sie unter <a href="/docs/de/storage-v3.md">„Storage V3</a>“.</p>
 </div>
-<h2 id="Whats-next" class="common-anchor-header">Was kommt als Nächstes<button data-href="#Whats-next" class="anchor-icon" translate="no">
+<h2 id="Whats-next" class="common-anchor-header">Was folgt<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -240,7 +240,7 @@ title: Milvus mit GPU-Unterstützung über Docker Compose ausführen
 <li><a href="/docs/de/single-vector-search.md">Suche nach einzelnen Vektoren</a></li>
 <li><a href="/docs/de/multi-vector-search.md">Hybride Suche</a></li>
 </ul></li>
-<li><p><a href="/docs/de/upgrade_milvus_standalone-docker.md">Aktualisieren Sie Milvus Standalone mit Docker Compose</a>. Auf dieser Seite wird das CPU-Image-Tag angezeigt. Behalten Sie für diese GPU-Bereitstellung das Suffix „ <code translate="no">-gpu</code> “ (<code translate="no">milvusdb/milvus:v3.0.7-gpu</code>) bei und behalten Sie Ihre Einstellungen für „ <code translate="no">deploy</code> “ und „ <code translate="no">user.yaml</code> “ bei.</p></li>
+<li><p><a href="/docs/de/upgrade_milvus_standalone-docker.md">Aktualisieren Sie Milvus Standalone mit Docker Compose</a>. Auf dieser Seite wird das CPU-Image-Tag angezeigt. Behalten Sie für diese GPU-Bereitstellung das Suffix „ <code translate="no">-gpu</code> “ (<code translate="no">milvusdb/milvus:v3.0.8-gpu</code>) bei und behalten Sie Ihre Einstellungen für „ <code translate="no">deploy</code> “ und „ <code translate="no">user.yaml</code> “ bei.</p></li>
 <li><p><a href="/docs/de/scaleout.md">Skalieren Sie einen Milvus-Cluster</a> auf Kubernetes. Diese Vorgehensweise nutzt Helm und gilt nicht für diese Docker-Bereitstellung.</p></li>
 <li><p>Stellen Sie Ihren Milvus-Cluster in folgenden Clouds bereit:</p>
 <ul>

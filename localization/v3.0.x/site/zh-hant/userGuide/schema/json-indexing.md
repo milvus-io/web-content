@@ -1,9 +1,9 @@
 ---
 id: json-indexing.md
-title: JSON 索引
+title: JSON Indexing
 summary: 選擇一個 JSON 路徑並進行型別轉換、檢查 JSON 特定的要求，並建立路徑索引。
 ---
-<h1 id="JSON-Indexing" class="common-anchor-header">JSON 索引<button data-href="#JSON-Indexing" class="anchor-icon" translate="no">
+<h1 id="JSON-Indexing" class="common-anchor-header">JSON Indexing<button data-href="#JSON-Indexing" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -18,10 +18,41 @@ summary: 選擇一個 JSON 路徑並進行型別轉換、檢查 JSON 特定的�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>JSON 路徑索引可加速針對<a href="/docs/zh-hant/json-field-overview.md">JSON 欄位中選定鍵值的</a>篩選操作。本指南涵蓋路徑與型別轉換設定、受支援的組合，以及特定於 JSON 的建立步驟。有關一般索引選取與自動選取規則，請參閱<a href="/docs/zh-hant/scalar_index.md">「標量索引」</a>。</p>
-<p>對於具有多種查詢路徑的文件，請考慮使用<a href="/docs/zh-hant/json-shredding.md">JSON 分片</a>。</p>
+    </button></h1><p>JSON path indexes accelerate filters on selected keys in a <a href="/docs/zh-hant/json-field-overview.md">JSON field</a>. This guide covers the path and cast settings, supported combinations, and creation steps specific to JSON. For general index selection and automatic-selection rules, see <a href="/docs/zh-hant/scalar_index.md">Scalar Index</a>.</p>
+<p>For documents with diverse query paths, consider <a href="/docs/zh-hant/json-shredding.md">JSON Shredding</a>.</p>
+<h2 id="Legacy-JSON-flat-index-definitions" class="common-anchor-header">Legacy JSON flat index definitions<button data-href="#Legacy-JSON-flat-index-definitions" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Milvus versions before 3.0.8 could build a single flat index over an entire JSON field by setting <code translate="no">json_cast_type</code> to <code translate="no">JSON</code> with no <code translate="no">json_path</code> (or with a subtree path). Milvus 3.0.8 no longer builds physical indexes of this kind, but it keeps old definitions working:</p>
+<ul>
+<li>Existing <code translate="no">json_cast_type=JSON</code> definitions remain visible and are preserved as-is, including their names and parameters. Creating such an index succeeds with a deprecation hint, but no per-segment index is built and none is loaded at query time.</li>
+<li>Index descriptions still report these definitions as <code translate="no">Finished</code> with <code translate="no">indexed_rows</code> equal to <code translate="no">total_rows</code> and <code translate="no">pending_index_rows</code> of <code translate="no">0</code>. For legacy flat definitions, completion only means the request required no build — it is <strong>not</strong> evidence that a loadable index artifact exists.</li>
+<li>Filters on paths covered only by a legacy flat definition are answered by the next available mechanism: a typed JSON path index where one exists, then JSON key statistics or <a href="/docs/zh-hant/json-shredding.md">JSON Shredding</a> where enabled, and otherwise a scan of the raw JSON.</li>
+</ul>
+<p>If your collection carries legacy <code translate="no">json_cast_type=JSON</code> definitions, migrate the paths you actually filter on:</p>
+<ol>
+<li>List the index definitions on the JSON field and identify entries whose <code translate="no">json_cast_type</code> is <code translate="no">JSON</code>.</li>
+<li>Collect the JSON paths your query filters use and the value type stored at each path.</li>
+<li>Create strongly typed path indexes for those paths, following <a href="#Before-you-create-an-index">Before you create an index</a>. Use the cast that matches the stored values, and a cast function such as <code translate="no">STRING_TO_DOUBLE</code> where values need conversion at index time.</li>
+<li>Verify each new index builds normally: <code translate="no">indexed_rows</code> increases until it reaches <code translate="no">total_rows</code>, and <code translate="no">pending_index_rows</code> returns to <code translate="no">0</code>.</li>
+<li>When filters touch many distinct or unpredictable paths, evaluate <a href="/docs/zh-hant/json-shredding.md">JSON Shredding</a> instead of maintaining one index per path.</li>
+<li>Optionally drop legacy flat definitions that no path relies on. This removes the misleading <code translate="no">Finished</code> report and does not affect typed path indexes on the same field.</li>
+</ol>
+<p>Typed path indexes — everything documented on this page — continue to build physical indexes and are unaffected by this change. Note that fallback execution does not reproduce every legacy flat-index result on edge cases such as empty strings, duplicate keys, or unusual numeric values, so validate critical filters after migrating.</p>
 <p><a id="Index-type-overview"></a></p>
-<h2 id="Before-you-create-an-index" class="common-anchor-header">建立索引前<button data-href="#Before-you-create-an-index" class="anchor-icon" translate="no">
+<h2 id="Before-you-create-an-index" class="common-anchor-header">Before you create an index<button data-href="#Before-you-create-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -36,7 +67,7 @@ summary: 選擇一個 JSON 路徑並進行型別轉換、檢查 JSON 特定的�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="Understand-cast-types" class="common-anchor-header">了解轉換類型<button data-href="#Understand-cast-types" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Understand-cast-types" class="common-anchor-header">Understand cast types<button data-href="#Understand-cast-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -51,7 +82,7 @@ summary: 選擇一個 JSON 路徑並進行型別轉換、檢查 JSON 特定的�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>使用 `<code translate="no">json_path</code>` 選擇要建立索引的鍵，例如 `<code translate="no">metadata[&quot;price&quot;]</code>`。將 `<code translate="no">json_cast_type</code> ` 設定為該路徑下值的類型；欄位架構仍維持為 `<code translate="no">JSON</code>`。無論是明示索引還是 `<code translate="no">AUTOINDEX</code>`，皆需進行類型轉換。若省略 `<code translate="no">json_path</code>`，Milvus 將使用請求中提供的欄位名稱。</p>
+    </button></h3><p>Choose the key to index with <code translate="no">json_path</code>, such as <code translate="no">metadata[&quot;price&quot;]</code>. Set <code translate="no">json_cast_type</code> to the type of values at that path; the field schema remains <code translate="no">JSON</code>. The cast is required for both explicit indexes and <code translate="no">AUTOINDEX</code>. If you omit <code translate="no">json_path</code>, Milvus uses the field name supplied in the request.</p>
 <p><a id="Choose-an-index-type"></a>
 <a id="Compatibility-reference"></a>
 <a id="How-do-I-choose-between-AUTOINDEX-and-an-explicit-index-type"></a>
@@ -59,23 +90,23 @@ summary: 選擇一個 JSON 路徑並進行型別轉換、檢查 JSON 特定的�
 <a id="STLSORT"></a>
 <a id="BITMAP"></a>
 <a id="NGRAM"></a></p>
-<p>請選擇一種型別轉換及其支援的索引類型之一。下表列出了 Milvus 3.0.6 中支援的 JSON 路徑組合及其預設的自動型別映射；標有 * 的選項需要<a href="#Index-requirements">手動啟用設定</a>：</p>
+<p>Choose a cast and one of its supported index types. This table lists the JSON path combinations supported in Milvus 3.0.6 with the default automatic type mapping; options marked * require the <a href="#Index-requirements">opt-in setup</a>:</p>
 <table>
 <thead>
-<tr><th>轉換類型</th><th>路徑下的值</th><th>支援的索引類型</th></tr>
+<tr><th>Cast type</th><th>Values at the path</th><th>Supported index types</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">BOOL</code></td><td>布林值，例如<code translate="no">true</code></td><td><code translate="no">AUTOINDEX</code>、<code translate="no">INVERTED</code> 、<code translate="no">BITMAP</code>*</td></tr>
-<tr><td><code translate="no">DOUBLE</code></td><td>數字，例如<code translate="no">99.99</code></td><td><code translate="no">AUTOINDEX</code>、<code translate="no">INVERTED</code> 、<code translate="no">STL_SORT</code>*</td></tr>
-<tr><td><code translate="no">VARCHAR</code></td><td>字串，例如<code translate="no">&quot;electronics&quot;</code></td><td><code translate="no">AUTOINDEX</code>，<code translate="no">INVERTED</code><em> ，</em> <code translate="no">STL_SORT</code><em> ，<code translate="no">BITMAP</code></em> ，<code translate="no">NGRAM</code></td></tr>
-<tr><td><code translate="no">ARRAY_BOOL</code></td><td>布林數組，例如<code translate="no">[true, false]</code></td><td><code translate="no">INVERTED</code></td></tr>
-<tr><td><code translate="no">ARRAY_DOUBLE</code></td><td>數字陣列，例如<code translate="no">[1.2, 3.14]</code></td><td><code translate="no">INVERTED</code></td></tr>
-<tr><td><code translate="no">ARRAY_VARCHAR</code></td><td>字串陣列，例如<code translate="no">[&quot;tag1&quot;, &quot;tag2&quot;]</code></td><td><code translate="no">INVERTED</code></td></tr>
+<tr><td><code translate="no">BOOL</code></td><td>Boolean, such as <code translate="no">true</code></td><td><code translate="no">AUTOINDEX</code>, <code translate="no">INVERTED</code>, <code translate="no">BITMAP</code>*</td></tr>
+<tr><td><code translate="no">DOUBLE</code></td><td>Number, such as <code translate="no">99.99</code></td><td><code translate="no">AUTOINDEX</code>, <code translate="no">INVERTED</code>, <code translate="no">STL_SORT</code>*</td></tr>
+<tr><td><code translate="no">VARCHAR</code></td><td>String, such as <code translate="no">&quot;electronics&quot;</code></td><td><code translate="no">AUTOINDEX</code>, <code translate="no">INVERTED</code>, <code translate="no">STL_SORT</code><em>, <code translate="no">BITMAP</code></em>, <code translate="no">NGRAM</code></td></tr>
+<tr><td><code translate="no">ARRAY_BOOL</code></td><td>Boolean array, such as <code translate="no">[true, false]</code></td><td><code translate="no">INVERTED</code></td></tr>
+<tr><td><code translate="no">ARRAY_DOUBLE</code></td><td>Number array, such as <code translate="no">[1.2, 3.14]</code></td><td><code translate="no">INVERTED</code></td></tr>
+<tr><td><code translate="no">ARRAY_VARCHAR</code></td><td>String array, such as <code translate="no">[&quot;tag1&quot;, &quot;tag2&quot;]</code></td><td><code translate="no">INVERTED</code></td></tr>
 </tbody>
 </table>
 <p><a id="What-if-a-JSON-key-has-inconsistent-data-types-across-different-entities"></a></p>
-<p>僅會索引與轉換條件相符的值。例如，<code translate="no">DOUBLE</code> 轉換會索引<code translate="no">99.99</code> ，但會跳過<code translate="no">&quot;99.99&quot;</code> 。若要在索引過程中轉換數值字串，請<a href="#Example-5-Convert-data-type-at-index-time">如範例 5</a> 所示，使用<code translate="no">json_cast_function=&quot;STRING_TO_DOUBLE&quot;</code> 並搭配<code translate="no">DOUBLE</code> 轉換。此函式無法與其他轉換方式併用；轉換失敗的值將會被跳過。</p>
-<h3 id="Index-requirements" class="common-anchor-header">索引要求<button data-href="#Index-requirements" class="anchor-icon" translate="no">
+<p>Only values matching the cast are indexed. For example, a <code translate="no">DOUBLE</code> cast indexes <code translate="no">99.99</code> but skips <code translate="no">&quot;99.99&quot;</code>. To convert numeric strings during indexing, use <code translate="no">json_cast_function=&quot;STRING_TO_DOUBLE&quot;</code> with a <code translate="no">DOUBLE</code> cast, as shown in <a href="#Example-5-Convert-data-type-at-index-time">Example 5</a>. This function cannot be used with other casts; values that fail conversion are skipped.</p>
+<h3 id="Index-requirements" class="common-anchor-header">Index requirements<button data-href="#Index-requirements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -92,36 +123,36 @@ summary: 選擇一個 JSON 路徑並進行型別轉換、檢查 JSON 特定的�
       </svg>
     </button></h3><p><a id="Can-I-create-multiple-indexes-on-the-same-JSON-key"></a>
 <a id="What-happens-if-a-querys-filter-expression-uses-a-different-type-than-the-indexed-cast-type"></a></p>
-<p>建立索引前請確認以下條件：</p>
+<p>Check these conditions before creating an index:</p>
 <ul>
-<li><strong>每個路徑僅能建立一個索引：</strong>每個<code translate="no">(field, json_path)</code> 組合在所有轉換類型與索引類型中，最多僅支援一個索引。</li>
-<li><strong>查詢類型須相容：</strong>查詢必須以與索引路徑相容的值類型為目標，才能使用該索引。不相容的篩選條件可能會回退至全域掃描。</li>
-<li><strong>陣列轉換：</strong>對於 `<code translate="no">ARRAY_BOOL</code>`、`<code translate="no">ARRAY_DOUBLE</code>` 及 `<code translate="no">ARRAY_VARCHAR</code>`，請明確指定 `<code translate="no">INVERTED</code> `。預設的自動類型映射不接受這些轉換。</li>
-<li><strong>字串模式索引：</strong>對於<code translate="no">NGRAM</code> 索引，請使用<code translate="no">VARCHAR</code> 型別轉換，並提供<code translate="no">min_gram</code> 和<code translate="no">max_gram</code> 。有關參數及建立範例，請參閱<a href="/docs/zh-hant/ngram.md#Example-2-Create-on-a-JSON-path">「JSON 路徑上的 NGRAM</a>」。</li>
+<li><strong>One index per path:</strong> Each <code translate="no">(field, json_path)</code> pair supports at most one index across all cast and index types.</li>
+<li><strong>Matching query types:</strong> A query must target the indexed path with a compatible value type to use the index. Incompatible filters can fall back to scanning.</li>
+<li><strong>Array casts:</strong> Specify <code translate="no">INVERTED</code> explicitly for <code translate="no">ARRAY_BOOL</code>, <code translate="no">ARRAY_DOUBLE</code>, and <code translate="no">ARRAY_VARCHAR</code>. The default automatic type mapping does not accept these casts.</li>
+<li><strong>String-pattern indexes:</strong> For a <code translate="no">NGRAM</code> index, use a <code translate="no">VARCHAR</code> cast and supply <code translate="no">min_gram</code> and <code translate="no">max_gram</code>. See <a href="/docs/zh-hant/ngram.md#Example-2-Create-on-a-JSON-path">NGRAM on a JSON path</a> for parameters and creation examples.</li>
 </ul>
 <p><a id="AUTOINDEX"></a></p>
-<p>JSON 標量<code translate="no">BITMAP</code> 、<code translate="no">STL_SORT</code> 以及基於基數的自動選取功能，自 Milvus 3.0.0 起提供。在使用標有 * 或基於基數的<code translate="no">AUTOINDEX</code> 選項之前，請讓您的系統管理員完成<a href="/docs/zh-hant/release_notes.md#Compatibility-and-behavior-notes">相容性說明中所述的索引啟用設定</a>。</p>
+<p>JSON scalar <code translate="no">BITMAP</code>, <code translate="no">STL_SORT</code>, and cardinality-based automatic selection are available from Milvus 3.0.0. Before using the options marked * or cardinality-based <code translate="no">AUTOINDEX</code>, have your administrator complete the <a href="/docs/zh-hant/release_notes.md#Compatibility-and-behavior-notes">index opt-in setup in the compatibility notes</a>.</p>
 <div class="alert note">
 <blockquote>
-<p>若未進行此啟用設定，<code translate="no">AUTOINDEX</code> 將針對標量 JSON 路徑使用<code translate="no">INVERTED</code> ，而明示的 JSON<code translate="no">BITMAP</code> 或<code translate="no">STL_SORT</code> 請求將會失敗。<code translate="no">INVERTED</code> 和<code translate="no">NGRAM</code> 則無需此設定。有關自動選取規則及管理員覆寫設定，請參閱<a href="/docs/zh-hant/scalar_index.md#AUTOINDEX-behavior">AUTOINDEX 行為說明</a>。</p>
+<p>Without the opt-in setup, <code translate="no">AUTOINDEX</code> uses <code translate="no">INVERTED</code> for scalar JSON paths, and explicit JSON <code translate="no">BITMAP</code> or <code translate="no">STL_SORT</code> requests fail. <code translate="no">INVERTED</code> and <code translate="no">NGRAM</code> do not require this setup. For automatic-selection rules and administrator overrides, see <a href="/docs/zh-hant/scalar_index.md#AUTOINDEX-behavior">AUTOINDEX behavior</a>.</p>
 </blockquote>
 </div>
 <p><details id="Supported-filters">
-<summary><strong>JSON 篩選器執行詳情</strong></summary></p>
-<p>對於標量比較和字串模式，請遵循所選索引的<a href="/docs/zh-hant/scalar_index.md#Index-types">篩選器功能</a>。字串篩選器語法和規劃規則詳見「<a href="/docs/zh-hant/pattern-matching.md">模式匹配</a>」。</p>
-<p>JSON 專屬運算具有以下額外行為：</p>
+<summary><strong>JSON filter execution details</strong></summary></p>
+<p>For scalar comparisons and string patterns, follow the selected index’s <a href="/docs/zh-hant/scalar_index.md#Index-types">filter capabilities</a>. String filter syntax and planning rules are described in <a href="/docs/zh-hant/pattern-matching.md">Pattern Matching</a>.</p>
+<p>JSON-specific operations have these additional behaviors:</p>
 <table>
 <thead>
-<tr><th>篩選器</th><th>JSON 路徑索引行為</th></tr>
+<tr><th>Filter</th><th>JSON path index behavior</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">JSON_CONTAINS</code>,<code translate="no">JSON_CONTAINS_ANY</code>,<code translate="no">JSON_CONTAINS_ALL</code></td><td>在類型化陣列路徑上使用 `<code translate="no">INVERTED</code> ` 索引時，可查詢相容的元素。混合類型或嵌套陣列的操作數可能會回退至掃描。</td></tr>
-<tr><td><code translate="no">exists</code>，例如<code translate="no">exists metadata[&quot;price&quot;]</code></td><td>可使用索引路徑來檢測其是否存在。這與比較值或檢測整個欄位是否為 NULL 有所不同。</td></tr>
+<tr><td><code translate="no">JSON_CONTAINS</code>, <code translate="no">JSON_CONTAINS_ANY</code>, <code translate="no">JSON_CONTAINS_ALL</code></td><td>An <code translate="no">INVERTED</code> index on a typed array path can look up compatible elements. Mixed-type or nested-array operands can fall back to scanning.</td></tr>
+<tr><td><code translate="no">exists</code>, such as <code translate="no">exists metadata[&quot;price&quot;]</code></td><td>Can use an indexed path to test its presence. This differs from comparing the value or testing whether the entire field is NULL.</td></tr>
 </tbody>
 </table>
-<p>有關表達式語法，請參閱<a href="/docs/zh-hant/json-operators.md">JSON 運算子</a>。</p>
+<p>For expression syntax, see <a href="/docs/zh-hant/json-operators.md">JSON Operators</a>.</p>
 <p></details></p>
-<h2 id="Create-a-JSON-index" class="common-anchor-header">建立 JSON 索引<button data-href="#Create-a-JSON-index" class="anchor-icon" translate="no">
+<h2 id="Create-a-JSON-index" class="common-anchor-header">Create a JSON index<button data-href="#Create-a-JSON-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -136,8 +167,8 @@ summary: 選擇一個 JSON 路徑並進行型別轉換、檢查 JSON 特定的�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>以下範例使用連線中的客戶端，以及一個包含名為<code translate="no">metadata</code> 的<code translate="no">JSON</code> 欄位的集合，其中資料結構如下：</p>
-<h3 id="Sample-JSON-structure" class="common-anchor-header">JSON 結構範例<button data-href="#Sample-JSON-structure" class="anchor-icon" translate="no">
+    </button></h2><p>The examples use a connected client and a collection with a <code translate="no">JSON</code> field named <code translate="no">metadata</code>, containing data shaped as follows:</p>
+<h3 id="Sample-JSON-structure" class="common-anchor-header">Sample JSON structure<button data-href="#Sample-JSON-structure" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -171,7 +202,7 @@ summary: 選擇一個 JSON 路徑並進行型別轉換、檢查 JSON 特定的�
   <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Basic-setup" class="common-anchor-header">基本設定<button data-href="#Basic-setup" class="anchor-icon" translate="no">
+<h3 id="Basic-setup" class="common-anchor-header">Basic setup<button data-href="#Basic-setup" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -186,18 +217,18 @@ summary: 選擇一個 JSON 路徑並進行型別轉換、檢查 JSON 特定的�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>有關連線與集合的設定，請展開以下區塊：</p>
+    </button></h3><p>For connection and collection setup, expand the following block:</p>
 <p><details></p>
-<p><summary><strong>建立連線並建立範例集合</strong></summary></p>
+<p><summary><strong>Connect and create a sample collection</strong></summary></p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, MilvusClient
 
@@ -633,16 +664,16 @@ curl --request POST \
   }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p></details></p>
-<p>準備一個 index-params 物件，用以收集下方範例中新增的索引定義：</p>
+<p>Prepare an index-params object to collect the index definitions added in the examples below:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params = client.prepare_index_params()
 <button class="copy-code-btn"></button></code></pre>
@@ -663,8 +694,8 @@ curl --request POST \
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># REST creates one index per request; collect the definitions below</span>
 <span class="hljs-built_in">export</span> indexParams=<span class="hljs-string">&quot;[]&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>將符合您資料的定義新增至同一個 index-params 物件中，然後透過單一請求<a href="#Apply-the-index">套用這些索引</a>。</p>
-<h3 id="Example-1-Index-a-top-level-key-with-AUTOINDEX" class="common-anchor-header">範例 1：使用 AUTOINDEX 為頂層鍵建立索引<button data-href="#Example-1-Index-a-top-level-key-with-AUTOINDEX" class="anchor-icon" translate="no">
+<p>Add the definitions that match your data to the same index-params object, then <a href="#Apply-the-index">apply the indexes</a> in one request.</p>
+<h3 id="Example-1-Index-a-top-level-key-with-AUTOINDEX" class="common-anchor-header">Example 1: Index a top-level key with AUTOINDEX<button data-href="#Example-1-Index-a-top-level-key-with-AUTOINDEX" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -679,16 +710,16 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>使用<code translate="no">VARCHAR</code> 型別轉換及<code translate="no">AUTOINDEX</code> ，為<code translate="no">metadata[&quot;category&quot;]</code> 建立索引。<a href="#Index-requirements">索引需求</a>說明您的部署所使用的自動選取模式。</p>
+    </button></h3><p>Index <code translate="no">metadata[&quot;category&quot;]</code> with a <code translate="no">VARCHAR</code> cast and <code translate="no">AUTOINDEX</code>. The <a href="#Index-requirements">index requirements</a> explain which automatic-selection mode your deployment uses.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params.add_index(
     field_name=<span class="hljs-string">&quot;metadata&quot;</span>,
@@ -779,7 +810,7 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-2-Index-a-nested-key" class="common-anchor-header">範例 2：建立嵌套鍵的索引<button data-href="#Example-2-Index-a-nested-key" class="anchor-icon" translate="no">
+<h3 id="Example-2-Index-a-nested-key" class="common-anchor-header">Example 2: Index a nested key<button data-href="#Example-2-Index-a-nested-key" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -794,16 +825,16 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>為供應商聯絡人查詢，將深度嵌套的<code translate="no">email</code> 欄位納入索引。<code translate="no">json_path</code> 參數可接受任何深度的方括號表示法。</p>
+    </button></h3><p>Index the deeply nested <code translate="no">email</code> field for supplier contact lookups. The <code translate="no">json_path</code> parameter accepts any depth of bracket notation.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params.add_index(
     field_name=<span class="hljs-string">&quot;metadata&quot;</span>,
@@ -894,7 +925,7 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-3-Range-queries-with-STLSORT" class="common-anchor-header">範例 3：使用 STL_SORT 進行範圍查詢<button data-href="#Example-3-Range-queries-with-STLSORT" class="anchor-icon" translate="no">
+<h3 id="Example-3-Range-queries-with-STLSORT" class="common-anchor-header">Example 3: Range queries with STL_SORT<button data-href="#Example-3-Range-queries-with-STLSORT" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -909,16 +940,16 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>完成<a href="#Index-requirements">啟用設定</a>後，使用<code translate="no">DOUBLE</code> 型別轉換及<a href="/docs/zh-hant/stl-sort.md">STL_SORT</a> 為<code translate="no">metadata[&quot;price&quot;]</code> 建立索引。</p>
+    </button></h3><p>After completing the <a href="#Index-requirements">opt-in setup</a>, index <code translate="no">metadata[&quot;price&quot;]</code> with a <code translate="no">DOUBLE</code> cast and <a href="/docs/zh-hant/stl-sort.md">STL_SORT</a>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params.add_index(
     field_name=<span class="hljs-string">&quot;metadata&quot;</span>,
@@ -1009,8 +1040,8 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>此設定支援諸如<code translate="no">metadata[&quot;price&quot;] &gt; 50 AND metadata[&quot;price&quot;] &lt; 100</code> 之類的範圍查詢。</p>
-<h3 id="Example-4-Equality-queries-with-BITMAP" class="common-anchor-header">範例 4：使用 BITMAP 進行相等性查詢<button data-href="#Example-4-Equality-queries-with-BITMAP" class="anchor-icon" translate="no">
+<p>This supports range lookups such as <code translate="no">metadata[&quot;price&quot;] &gt; 50 AND metadata[&quot;price&quot;] &lt; 100</code>.</p>
+<h3 id="Example-4-Equality-queries-with-BITMAP" class="common-anchor-header">Example 4: Equality queries with BITMAP<button data-href="#Example-4-Equality-queries-with-BITMAP" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1025,16 +1056,16 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>完成<a href="#Index-requirements">啟用設定</a>後，請使用<code translate="no">BOOL</code> 型別轉換和<a href="/docs/zh-hant/bitmap.md">BITMAP</a> 為<code translate="no">metadata[&quot;in_stock&quot;]</code> 建立索引。</p>
+    </button></h3><p>After completing the <a href="#Index-requirements">opt-in setup</a>, index <code translate="no">metadata[&quot;in_stock&quot;]</code> with a <code translate="no">BOOL</code> cast and <a href="/docs/zh-hant/bitmap.md">BITMAP</a>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params.add_index(
     field_name=<span class="hljs-string">&quot;metadata&quot;</span>,
@@ -1125,7 +1156,7 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-5-Convert-data-type-at-index-time" class="common-anchor-header">範例 5：在建立索引時轉換資料型別<button data-href="#Example-5-Convert-data-type-at-index-time" class="anchor-icon" translate="no">
+<h3 id="Example-5-Convert-data-type-at-index-time" class="common-anchor-header">Example 5: Convert data type at index time<button data-href="#Example-5-Convert-data-type-at-index-time" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1140,16 +1171,16 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>當數值以字串形式儲存時，請使用<code translate="no">STRING_TO_DOUBLE</code> 並搭配<code translate="no">DOUBLE</code> 型別轉換，以便在建立索引時進行轉換。</p>
+    </button></h3><p>When numeric values are stored as strings, use <code translate="no">STRING_TO_DOUBLE</code> with a <code translate="no">DOUBLE</code> cast to convert them during index build.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params.add_index(
     field_name=<span class="hljs-string">&quot;metadata&quot;</span>,
@@ -1249,8 +1280,8 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>有關轉換與跳過值的行為，請參閱《<a href="#Understand-cast-types">了解型別轉換》</a>。</p>
-<h3 id="Apply-the-index" class="common-anchor-header">套用索引<button data-href="#Apply-the-index" class="anchor-icon" translate="no">
+<p>For conversion and skipped-value behavior, see <a href="#Understand-cast-types">Understand cast types</a>.</p>
+<h3 id="Apply-the-index" class="common-anchor-header">Apply the index<button data-href="#Apply-the-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1265,16 +1296,16 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>新增所有索引參數後，請將其套用至您的集合：</p>
+    </button></h3><p>After adding all your index parameters, apply them to your collection:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.create_index(
     collection_name=<span class="hljs-string">&quot;your_collection_name&quot;</span>,
@@ -1348,16 +1379,16 @@ curl --request POST \
     \&quot;indexParams\&quot;: <span class="hljs-variable">$indexParams</span>
   }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>提交定義後，請檢查每個索引的建置狀態。當建置完成時，<code translate="no">state</code> 欄位會顯示「<code translate="no">Finished</code> 」；而「<code translate="no">total_rows</code> 」、「<code translate="no">indexed_rows</code> 」及「<code translate="no">pending_index_rows</code> 」則會顯示進度：</p>
+<p>After submitting the definitions, check each index’s build state. The <code translate="no">state</code> field reports <code translate="no">Finished</code> when the build is complete; <code translate="no">total_rows</code>, <code translate="no">indexed_rows</code>, and <code translate="no">pending_index_rows</code> report progress:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.describe_index(
     collection_name=<span class="hljs-string">&quot;your_collection_name&quot;</span>,
@@ -1428,7 +1459,7 @@ status = client-&gt;<span class="hljs-built_in">DescribeIndex</span>(describe_re
     &quot;indexName&quot;: &quot;category_index&quot;
   }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>回應範例：</p>
+<p>Sample response:</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;json_path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;metadata[\&quot;category\&quot;]&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;json_cast_type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;VARCHAR&quot;</span><span class="hljs-punctuation">,</span>
@@ -1441,21 +1472,21 @@ status = client-&gt;<span class="hljs-built_in">DescribeIndex</span>(describe_re
   <span class="hljs-attr">&quot;state&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Finished&quot;</span>
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>一旦<code translate="no">state</code> 回報<code translate="no">Finished</code> ，該索引即可供使用相容篩選條件的查詢所使用。</p>
-<p>針對<code translate="no">AUTOINDEX</code> 條目，此回應中的<code translate="no">index_type</code> 欄位會回報為<code translate="no">AUTOINDEX</code> 。此回應不會標示底層索引的佈局。有關選取規則，請參閱<a href="/docs/zh-hant/scalar_index.md#AUTOINDEX-behavior">AUTOINDEX 的運作方式</a>；<a href="#Index-requirements">路徑與型別轉換要求</a>仍然適用。</p>
+<p>Once <code translate="no">state</code> reports <code translate="no">Finished</code>, the index is available to queries with compatible filters. For legacy <code translate="no">json_cast_type=JSON</code> definitions, a <code translate="no">Finished</code> report does not indicate a physical index; see <a href="#Legacy-JSON-flat-index-definitions">Legacy JSON flat index definitions</a>.</p>
+<p>For <code translate="no">AUTOINDEX</code> entries, the <code translate="no">index_type</code> field in this response is reported as <code translate="no">AUTOINDEX</code>. The response does not identify the underlying index layout. For the selection rules, see <a href="/docs/zh-hant/scalar_index.md#AUTOINDEX-behavior">AUTOINDEX behavior</a>; the <a href="#Index-requirements">path and cast requirements</a> still apply.</p>
 <p><a id="FAQ"></a></p>
 <p><details id="How-do-I-tune-AUTOINDEXs-BITMAP-vs-STLSORT-threshold">
-<summary><strong>進階：調整 JSON 路徑的自動選取</strong></summary></p>
-<p>此範例會變更<code translate="no">metadata[&quot;category&quot;]</code> 的基數閾值。此操作需要基於基數的<code translate="no">AUTOINDEX</code> ；使用前請先確認<a href="#Index-requirements">索引要求</a>。有關參數範圍、佈局選項及顯式索引行為，請參閱<a href="/docs/zh-hant/scalar_index.md#Cardinality-threshold">「基數閾值</a>」：</p>
+<summary><strong>Advanced: Tune automatic selection for a JSON path</strong></summary></p>
+<p>This example changes the cardinality threshold for <code translate="no">metadata[&quot;category&quot;]</code>. It requires cardinality-based <code translate="no">AUTOINDEX</code>; check the <a href="#Index-requirements">index requirements</a> before using it. For the parameter range, layout choices, and explicit-index behavior, see <a href="/docs/zh-hant/scalar_index.md#Cardinality-threshold">Cardinality threshold</a>:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params.add_index(
     field_name=<span class="hljs-string">&quot;metadata&quot;</span>,
@@ -1555,5 +1586,5 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>將此定義套用以取代範例 1，然後<a href="#Apply-the-index">套用索引</a>。</p>
+<p>Apply this definition in place of Example 1, then <a href="#Apply-the-index">apply the index</a>.</p>
 <p></details></p>

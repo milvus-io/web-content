@@ -54,11 +54,11 @@ title: البدء السريع مع Attu - واجهة المستخدم على ا
       </svg>
     </button></h2><p>قبل البدء، قم بإعداد ما يلي:</p>
 <ul>
-<li>خادم Milvus قيد التشغيل يمكن لكل من Attu وبيئة Python الخاصة بك الوصول إليه. يستخدم هذا البرنامج التعليمي Milvus Standalone الموجود على <code translate="no">http://localhost:19530</code> ، وليس ملف Milvus Lite المحلي <code translate="no">.db</code>.</li>
-<li>إصدار من Attu متوافق مع الخادم الخاص بك. يدعم Attu 3.0 Milvus 2.6.0 والإصدارات الأحدث، بما في ذلك Milvus 3.x؛ استخدم <a href="https://github.com/zilliztech/attu#compatibility">جدول التوافق</a> للخوادم الأقدم.</li>
-<li>بيئة Python بها إصدار PyMilvus متوافق مع الخادم الخاص بك. راجع <a href="/docs/ar/install-pymilvus.md">«تثبيت Milvus Python SDK</a> » <a href="/docs/ar/release_notes.md">و«ملاحظات الإصدار</a>». بالنسبة لإصدار SDK المستخدم في فرع الوثائق هذا، قم بتثبيت التبعيات model extra و progress-bar:</li>
+<li>خادم Milvus قيد التشغيل يمكن لـ Attu وبيئة Python الخاصة بك الوصول إليه. يستخدم هذا البرنامج التعليمي Milvus Standalone الموجود على <code translate="no">http://localhost:19530</code> ، وليس ملف Milvus Lite المحلي <code translate="no">.db</code>.</li>
+<li>إصدار Attu متوافق مع الخادم الخاص بك. يدعم Attu 3.0 Milvus 2.6.0 والإصدارات الأحدث، بما في ذلك Milvus 3.x؛ استخدم <a href="https://github.com/zilliztech/attu#compatibility">جدول التوافق</a> للخوادم الأقدم.</li>
+<li>بيئة Python مع إصدار PyMilvus متوافق مع الخادم الخاص بك. راجع <a href="/docs/ar/install-pymilvus.md">«تثبيت Milvus Python SDK</a> » <a href="/docs/ar/release_notes.md">و«ملاحظات الإصدار</a>». بالنسبة لإصدار SDK المستخدم في فرع الوثائق هذا، قم بتثبيت التبعية model extra و progress-bar:</li>
 </ul>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.4&quot;</span> tqdm
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.5&quot;</span> tqdm
 <button class="copy-code-btn"></button></code></pre>
 <p>تستخدم خطوات إعداد البيانات أيضًا <code translate="no">wget</code> و <code translate="no">unzip</code>. تقوم وظيفة التضمين بتنزيل نموذجها عند الاستخدام الأول، لذا اسمح بالوصول عبر الشبكة إلى مضيف النموذج أو قم بإعداد ذاكرة التخزين المؤقت للنموذج مسبقًا. توضح لقطات الشاشة سير العمل؛ وقد تختلف التسميات والتخطيطات بين إصدارات Attu.</p>
 <h2 id="2-Install-Desktop-Application" class="common-anchor-header">2. تثبيت تطبيق سطح المكتب<button data-href="#2-Install-Desktop-Application" class="anchor-icon" translate="no">
@@ -328,7 +328,7 @@ client.insert(collection_name=collection_name, data=data)
     </button></h3><p>انتقل إلى علامة التبويب <strong>«البحث المتجهي» (Vector Search</strong> ) في Attu.</p>
 <ol>
 <li>انقر على زر " <strong>إنشاء بيانات عشوائية</strong> " لإنشاء استعلامات اختبارية.</li>
-<li>انقر على <strong>«Search»</strong> (البحث) لاسترداد النتائج بناءً على البيانات التي تم إنشاؤها.</li>
+<li>انقر على <strong>«Search»</strong> (بحث) لاسترداد النتائج بناءً على البيانات التي تم إنشاؤها.</li>
 </ol>
 <p>يتم عرض النتائج في جدول، يوضح المعرفات ودرجات التشابه والحقول الديناميكية لكل كيان مطابق. تختبر المتجهات العشوائية سير عمل البحث، وليس الصلة الدلالية. للحصول على استعلام نصي ذي مغزى، قم بترميزه باستخدام نفس دالة " <code translate="no">embedding_model.encode_queries()</code> " المستخدمة في هذه المجموعة، ثم ابحث باستخدام هذا المتجه. انظر <a href="/docs/ar/single-vector-search.md">"البحث باستخدام متجه واحد</a> " للاطلاع على مثال بلغة Python.</p>
 <p align="center">

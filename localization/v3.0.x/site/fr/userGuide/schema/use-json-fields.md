@@ -22,7 +22,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus vous permet de stocker et d'indexer des données structurées au sein d'un seul champ à l'aide du type de données « <code translate="no">JSON</code> ». Cela permet de créer des schémas flexibles avec des attributs imbriqués, tout en garantissant un filtrage efficace grâce à l'indexation JSON.</p>
+    </button></h1><p>Milvus vous permet de stocker et d'indexer des données structurées au sein d'un seul champ à l'aide du type de données « <code translate="no">JSON</code> ». Cela permet de créer des schémas flexibles comportant des attributs imbriqués, tout en garantissant un filtrage efficace grâce à l'indexation JSON.</p>
 <h2 id="What-is-a-JSON-field" class="common-anchor-header">Qu'est-ce qu'un champ JSON ?<button data-href="#What-is-a-JSON-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -178,8 +178,8 @@ client.createCollection(requestCreate);
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
     <span class="hljs-string">&quot;context&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -487,7 +487,7 @@ curl --request POST \
 </ul></li>
 <li><p><strong>Type de conversion JSON</strong> (<code translate="no">json_cast_type</code>) : type de données que Milvus doit utiliser pour interpréter et indexer la valeur située au chemin spécifié.</p>
 <ul>
-<li><p>Ce type doit correspondre au type de données réel du champ en cours d’indexation. Si vous souhaitez convertir le type de données en un autre lors de l’indexation, envisagez <a href="/docs/fr/use-json-fields.md#Use-JSON-cast-functions-for-type-conversion--Milvus-2514">d’utiliser une fonction de conversion</a>.</p></li>
+<li><p>Ce type doit correspondre au type de données réel du champ indexé. Si vous souhaitez convertir le type de données en un autre lors de l'indexation, envisagez <a href="/docs/fr/use-json-fields.md#Use-JSON-cast-functions-for-type-conversion--Milvus-2514">d'utiliser une fonction de conversion</a>.</p></li>
 <li><p>Pour une liste complète, voir <a href="/docs/fr/use-json-fields.md#Supported-JSON-cast-types">ci-dessous</a>.</p></li>
 </ul></li>
 </ul>
@@ -532,7 +532,7 @@ curl --request POST \
 <div class="alert note">
 <p>Les tableaux doivent contenir des éléments de même type pour une indexation optimale. Pour plus d’informations, reportez-vous à <a href="/docs/fr/array_data_type.md">la section</a> « <a href="/docs/fr/array_data_type.md">Champ de type tableau</a> ».</p>
 </div>
-<h4 id="Example-Create-JSON-path-indexes" class="common-anchor-header">Exemple : création d’index de chemin JSON</h4><p>À l'aide de la structure JSON <code translate="no">metadata</code> de notre introduction, voici des exemples illustrant comment créer des index sur différents chemins JSON :</p>
+<h4 id="Example-Create-JSON-path-indexes" class="common-anchor-header">Exemple : création d’index de chemin JSON</h4><p>En utilisant la structure JSON <code translate="no">metadata</code> de notre introduction, voici des exemples illustrant comment créer des index sur différents chemins JSON :</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -611,13 +611,14 @@ indexParams.add(IndexParam.builder()
 
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
-jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;category&quot;]`</span>)
-    .WithIndexName(<span class="hljs-string">&quot;category_index&quot;</span>)
-jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;array_varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;tags&quot;]`</span>)
-    .WithIndexName(<span class="hljs-string">&quot;tags_array_index&quot;</span>)
+jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;category&quot;]`</span>).
+    WithIndexName(<span class="hljs-string">&quot;category_index&quot;</span>)
+jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;array_varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;tags&quot;]`</span>).
+    WithIndexName(<span class="hljs-string">&quot;tags_array_index&quot;</span>)
 
 indexOpt1 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;product_catalog&quot;</span>, <span class="hljs-string">&quot;metadata&quot;</span>, jsonIndex1)
 indexOpt2 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;product_catalog&quot;</span>, <span class="hljs-string">&quot;metadata&quot;</span>, jsonIndex2)
@@ -643,8 +644,8 @@ indexOpt2 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;p
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h4 id="Use-JSON-cast-functions-for-type-conversion" class="common-anchor-header">Utilisez les fonctions de conversion JSON pour la conversion de types<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.5.14+</span></h4><p>Si la clé de votre champ JSON contient des valeurs dans un format incorrect (par exemple, des nombres stockés sous forme de chaînes de caractères), vous pouvez utiliser des fonctions de conversion pour convertir les valeurs lors de l’indexation.</p>
-<h5 id="Supported-cast-functions" class="common-anchor-header">Fonctions de conversion prises en charge</h5><p>Les fonctions de conversion ne sont pas sensibles à la casse. Les types suivants sont pris en charge :</p>
+<h4 id="Use-JSON-cast-functions-for-type-conversion" class="common-anchor-header">Utilisez les fonctions de conversion JSON pour la conversion de types<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.5.14+</span></h4><p>Si la clé de votre champ JSON contient des valeurs dans un format incorrect (par exemple, des nombres stockés sous forme de chaînes de caractères), vous pouvez utiliser des fonctions de conversion pour convertir les valeurs lors de l'indexation.</p>
+<h5 id="Supported-cast-functions" class="common-anchor-header">Fonctions de conversion prises en charge</h5><p>Les fonctions de conversion ne distinguent pas la casse. Les types suivants sont pris en charge :</p>
 <table>
    <tr>
      <th><p>Fonction de conversion</p></th>
@@ -654,7 +655,7 @@ indexOpt2 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;p
    <tr>
      <td><p><code translate="no">"STRING_TO_DOUBLE"</code></p></td>
      <td><p>Chaîne → Nombre (double)</p></td>
-     <td><p>Convertit l'<code translate="no">"99.99"</code> e en <code translate="no">99.99</code></p></td>
+     <td><p>Convertit une <code translate="no">"99.99"</code> e en <code translate="no">99.99</code></p></td>
    </tr>
 </table>
 <h5 id="Example-Cast-string-numbers-to-double" class="common-anchor-header">Exemple : conversion de chaînes de caractères représentant des nombres en double</h5><div class="multipleCode">
@@ -739,7 +740,7 @@ indexOpt3 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;p
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Après avoir défini les paramètres d'index, vous pouvez les appliquer à la collection à l'aide de ` <code translate="no">create_index()</code>` :</p>
+    </button></h3><p>Après avoir défini les paramètres d’index, vous pouvez les appliquer à la collection à l’aide de ` <code translate="no">create_index()</code>` :</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -849,7 +850,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <li><p>La collection est chargée en mémoire.</p></li>
 </ul>
 <p>Pour obtenir la liste complète des opérateurs et expressions pris en charge, consultez la section <a href="/docs/fr/json-operators.md">Opérateurs JSON</a>.</p>
-<h2 id="Pull-it-all-together" class="common-anchor-header">Rassemblez le tout<button data-href="#Pull-it-all-together" class="anchor-icon" translate="no">
+<h2 id="Pull-it-all-together" class="common-anchor-header">Récapitulatif<button data-href="#Pull-it-all-together" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -942,7 +943,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
         ></path>
       </svg>
     </button></h3><p>Non, les champs JSON ne prennent pas en charge les valeurs par défaut. Cependant, vous pouvez définir l’option « <code translate="no">nullable=True</code> » lors de la définition du champ pour autoriser les entrées vides.</p>
-<p>Pour plus d'informations, consultez la section « <a href="/docs/fr/nullable-and-default.md">Valeurs nulles et valeurs par défaut</a> ».</p>
+<p>Pour plus d'informations, consultez la section « <a href="/docs/fr/nullable-and-default.md">Nullable &amp; Default</a> ».</p>
 <h3 id="Are-there-any-naming-conventions-for-JSON-field-keys" class="common-anchor-header">Existe-t-il des conventions de nommage pour les clés des champs JSON ?<button data-href="#Are-there-any-naming-conventions-for-JSON-field-keys" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1004,8 +1005,8 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
     </button></h3><ul>
 <li><p><strong>Indexation numérique</strong>:</p>
 <p>Si un index est créé avec l'option « <code translate="no">json_cast_type=&quot;double&quot;</code> », seules les conditions de filtrage numériques (par exemple, <code translate="no">&gt;</code>, <code translate="no">&lt;</code>, <code translate="no">== 42</code>) exploiteront cet index. Les conditions non numériques peuvent recourir à un balayage par force brute.</p></li>
-<li><p><strong>Indexation de chaînes</strong>:</p>
-<p>Si un index utilise <code translate="no">json_cast_type=&quot;varchar&quot;</code>, seules les conditions de filtrage de chaînes de caractères bénéficieront de l’index ; les autres types de données peuvent recourir à une analyse par force brute.</p></li>
+<li><p><strong>Indexation des chaînes de caractères</strong>:</p>
+<p>Si un index utilise <code translate="no">json_cast_type=&quot;varchar&quot;</code>, seules les conditions de filtrage de chaînes de caractères bénéficieront de l’index ; les autres types de données peuvent recourir à un balayage par force brute.</p></li>
 <li><p><strong>Indexation booléenne</strong>:</p>
 <p>L'indexation booléenne se comporte de manière similaire à l'indexation de chaînes de caractères : l'index n'est utilisé que lorsque la condition correspond strictement à « vrai » ou « faux ».</p></li>
 </ul>
@@ -1041,7 +1042,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Non, chaque chemin JSON <strong>ne</strong> prend en charge <strong>qu’un seul index</strong>. Vous devez choisir un seul type de conversion ( <code translate="no">json_cast_type</code> ) correspondant à vos données. La création de plusieurs index sur le même chemin avec des types de conversion différents n’est pas prise en charge.</p>
+    </button></h3><p>Non, chaque chemin JSON <strong>ne</strong> prend en charge <strong>qu’un seul index</strong>. Vous devez choisir un seul type de conversion ( <code translate="no">json_cast_type</code> ) correspondant à vos données. La création de plusieurs index sur un même chemin avec des types de conversion différents n’est pas prise en charge.</p>
 <h3 id="What-if-values-on-a-JSON-path-have-inconsistent-types" class="common-anchor-header">Que se passe-t-il si les valeurs d’un chemin JSON ont des types incohérents ?<button data-href="#What-if-values-on-a-JSON-path-have-inconsistent-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

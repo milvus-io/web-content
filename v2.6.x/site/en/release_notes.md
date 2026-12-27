@@ -8,6 +8,61 @@ title: Release Notes
 
 Find out what’s new in Milvus! This page summarizes new features, improvements, known issues, and bug fixes in each release. You can find the release notes for each released version after v2.6.0 in this section. We suggest that you regularly visit this page to learn about updates.
 
+## v2.6.28
+
+Release date: December 9, 2026
+
+| Milvus Version | Python SDK Version | Node.js SDK Version | Java SDK Version | Go SDK Version |
+| -------------- | ------------------ | ------------------- | ---------------- | -------------- |
+| 2.6.28         | 2.6.19             | 2.6.17              | 2.6.28           | 2.6.5          |
+
+We are excited to announce the release of Milvus v2.6.28! This release improves search performance under heavy workloads, accelerates recovery, and reduces downtime after node failures. It also addresses critical issues in WAL replay, query correctness, and collection loading.
+
+### Improvements
+
+- Improved recovery performance for collections using BM25 full-text search by merging IDF statistics across segments in parallel ([#54274](https://github.com/milvus-io/milvus/pull/54274))
+- Improved schema consistency during collection creation and WAL replay by preserving the original schema version recorded in the WAL ([#55321](https://github.com/milvus-io/milvus/pull/55321))
+- Reduced read and write downtime after a StreamingNode crash by promptly removing its session and enabling earlier WAL channel reassignment in subprocess mode ([#55346](https://github.com/milvus-io/milvus/pull/55346), [#55352](https://github.com/milvus-io/milvus/pull/55352), [#55355](https://github.com/milvus-io/milvus/pull/55355))
+- Improved filtering performance on nullable fields by short-circuiting `AND` expressions for rows that cannot match ([#55508](https://github.com/milvus-io/milvus/pull/55508))
+- Optimized `IN` and `NOT IN` filtering on `STL_SORT` scalar indexes by eliminating duplicate lookups and reusing search progress ([#55653](https://github.com/milvus-io/milvus/pull/55653))
+- Upgraded Woodpecker to v0.1.49 to reduce write stalls during embedded WAL segment rollover, accelerate recovery, and improve replay reliability during compaction ([#55723](https://github.com/milvus-io/milvus/pull/55723))
+- Improved gRPC tokenizer security by restricting access to TLS credential files under `tls.allowedPath` and preventing file contents from appearing in error messages ([#55973](https://github.com/milvus-io/milvus/pull/55973))
+- Reduced tail latency and excessive queueing under load by enabling latency-weighted replica selection, hedged reads, and QueryNode queue-wait limits by default ([#56182](https://github.com/milvus-io/milvus/pull/56182))
+- Improved cancellation handling for permission policy refreshes and compaction planning to preserve existing caches and release resources after failed task submissions ([#56194](https://github.com/milvus-io/milvus/pull/56194))
+- Improved QueryNode restart recovery by promptly removing stale nodes from resource groups when newly registered nodes share the same address ([#56199](https://github.com/milvus-io/milvus/pull/56199))
+- Added configurable thresholds for average memory usage across QueryNodes serving each collection to provide more flexible write protection ([#56278](https://github.com/milvus-io/milvus/pull/56278))
+
+### Bug fixes
+
+- Fixed an issue where transient etcd errors during restarts or leader elections could cause MixCoord to crash and interrupt service ([#55077](https://github.com/milvus-io/milvus/pull/55077))
+- Fixed an issue where Milvus could crash during startup while recovering segments stored with manifests ([#55264](https://github.com/milvus-io/milvus/pull/55264))
+- Fixed an issue where the reported size of streamed index files could be understated or incorrectly shown as zero ([#55280](https://github.com/milvus-io/milvus/pull/55280))
+- Fixed an issue where subsequent loads of an already loaded collection could omit newly added fields ([#55397](https://github.com/milvus-io/milvus/pull/55397))
+- Fixed an issue where canceling one search request could cause other searches in the same batch to fail ([#55402](https://github.com/milvus-io/milvus/pull/55402), [#55413](https://github.com/milvus-io/milvus/pull/55413), [#55482](https://github.com/milvus-io/milvus/pull/55482), [#55576](https://github.com/milvus-io/milvus/pull/55576), [#55579](https://github.com/milvus-io/milvus/pull/55579), [#55580](https://github.com/milvus-io/milvus/pull/55580), [#55600](https://github.com/milvus-io/milvus/pull/55600), [#55623](https://github.com/milvus-io/milvus/pull/55623))
+- Fixed an issue where REST v2 and gRPC searches that omitted `nq` could bypass search rate limits and read restrictions and underreport query vector counts ([#55787](https://github.com/milvus-io/milvus/pull/55787))
+- Fixed an issue where WAL consumers could skip writes or committed transactions after reconnecting ([#55825](https://github.com/milvus-io/milvus/pull/55825))
+- Fixed an issue where ready replicas could remain unavailable for queries while replicas in other resource groups were still loading ([#55841](https://github.com/milvus-io/milvus/pull/55841), [#55845](https://github.com/milvus-io/milvus/pull/55845))
+- Fixed excessive memory retention when parsing large or invalid filter expressions and added configurable memory limits for the expression parse cache ([#55848](https://github.com/milvus-io/milvus/pull/55848))
+- Fixed an issue where Milvus could write data in an incorrect storage format when recovering segments after a downgrade ([#55889](https://github.com/milvus-io/milvus/pull/55889))
+- Fixed a compatibility issue that could cause filters on indexed `StructArray` subfields to miss matching rows after upgrading from Milvus 2.6 to 3.0 ([#55913](https://github.com/milvus-io/milvus/pull/55913))
+- Fixed an issue where Milvus incorrectly rejected memory mapping for `STL_SORT` and `TRIE` scalar indexes ([#56047](https://github.com/milvus-io/milvus/pull/56047))
+- Fixed an issue where writes could remain unavailable when all StreamingNodes in the preferred resource group were unreachable despite healthy nodes in other groups ([#56175](https://github.com/milvus-io/milvus/pull/56175))
+- Fixed an issue where replayed replication messages could trigger duplicate primary promotions or leave replication state inconsistent after a failed switchover ([#56177](https://github.com/milvus-io/milvus/pull/56177))
+- Fixed an issue where Milvus could exit with a success code after a startup failure and obscure the underlying error ([#56192](https://github.com/milvus-io/milvus/pull/56192), [#56221](https://github.com/milvus-io/milvus/pull/56221))
+- Fixed an issue where some collections failed to recover after a restart when another collection reached its recovery retry limit ([#56211](https://github.com/milvus-io/milvus/pull/56211))
+- Fixed an issue where searches requiring result retrieval or keyword highlighting could stall or fail under heavy query loads ([#56241](https://github.com/milvus-io/milvus/pull/56241), [#56318](https://github.com/milvus-io/milvus/pull/56318))
+- Fixed an issue where subsequent file operations after a disk write failure could cause Milvus to crash or incorrectly report success ([#56281](https://github.com/milvus-io/milvus/pull/56281))
+- Fixed an issue where continuous search traffic could delay index updates for several minutes, preventing searches from using newly built indexes ([#56283](https://github.com/milvus-io/milvus/pull/56283), [#56285](https://github.com/milvus-io/milvus/pull/56285))
+- Fixed an issue where searches on a newly added vector field could incorrectly report that the field was not loaded after indexing completed if all existing rows contained null values for that field ([#56319](https://github.com/milvus-io/milvus/pull/56319))
+- Fixed an issue where full and partial upserts accepted arrays exceeding the field's declared `max_capacity` ([#56368](https://github.com/milvus-io/milvus/pull/56368))
+- Fixed an issue where segment loading could repeatedly fail because recovery tasks were reassigned to QueryNodes with insufficient resources ([#56402](https://github.com/milvus-io/milvus/pull/56402), [#56415](https://github.com/milvus-io/milvus/pull/56415))
+- Fixed an issue where sealed or dropped segments could reappear as growing segments during data recovery, potentially causing incorrect query results ([#56419](https://github.com/milvus-io/milvus/pull/56419))
+- Fixed an issue where `VARCHAR` `STL_SORT` indexes with at least 2 GiB of string data could fail to load or return incorrect query results ([#56428](https://github.com/milvus-io/milvus/pull/56428))
+- Fixed an issue where changes to `cipherPlugin.updatePeriodInMinutes` did not take effect and standby MixCoord instances initialized encryption prematurely ([#56470](https://github.com/milvus-io/milvus/pull/56470))
+- Fixed an issue where checking collection load progress during concurrent loading could cause QueryCoord to crash ([#56471](https://github.com/milvus-io/milvus/pull/56471))
+- Fixed an issue where loading collections with BM25 enabled could skip required raw data for segments without a BM25 index ([#56483](https://github.com/milvus-io/milvus/pull/56483))
+- Fixed issues that could cause dropped functions to reappear after a RootCoord restart, CDC replication to stop when resuming from an older checkpoint, or Milvus to crash during shutdown ([#56557](https://github.com/milvus-io/milvus/pull/56557))
+
 ## v2.6.27
 
 Release date: November 10, 2026

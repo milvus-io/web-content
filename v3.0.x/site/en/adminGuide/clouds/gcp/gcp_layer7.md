@@ -246,25 +246,25 @@ This guide uses PyMilvus to verify the connection to the Milvus service behind t
 Notice that connection parameters vary with the way you choose to manage the certificates in [Prepare TLS certificates](#prepare-tls-certificates).
 
 ```python
-from pymilvus import (
-    connections,
-    utility,
-    FieldSchema,
-    CollectionSchema,
-    DataType,
-    Collection,
+from pymilvus import MilvusClient
+
+# For self-managed certificates, include the certificate path when initializing the client.
+client = MilvusClient(
+    uri="https://34.111.144.65:443",
+    server_pem_path="tls.crt",
+    server_name="my-release.milvus.io",
 )
 
-# For self-managed certificates, you need to include the certificate in the parameters used to set up the connection.
-connections.connect("default", host="34.111.144.65", port="443", server_pem_path="tls.crt", secure=True, server_name="my-release.milvus.io")
-
-# For Google-managed certificates, there is not need to do so.
-connections.connect("default", host="34.111.144.65", port="443", secure=True, server_name="my-release.milvus.io")
+# For Google-managed certificates, omit server_pem_path.
+client = MilvusClient(
+    uri="https://34.111.144.65:443",
+    server_name="my-release.milvus.io",
+)
 ```
 
 <div class="alert note">
 
-- The IP address and port number in **host** and **port** should match those listed at the end of [Create an Ingress to generate a Layer-7 Load Balancer](#create-an-ingress-to-generate-a-layer-7-load-balancer).
-- If you have set up a DNS record to map domain name to the host IP address, replace the IP address in **host** with the domain name and omit **server_name**.
+- The IP address and port number in **uri** should match those listed at the end of [Create an Ingress to generate a Layer-7 Load Balancer](#create-an-ingress-to-generate-a-layer-7-load-balancer).
+- If you have set up a DNS record to map your domain name to the host IP address, replace the IP address in **uri** with the domain name and omit **server_name**.
 
 </div>

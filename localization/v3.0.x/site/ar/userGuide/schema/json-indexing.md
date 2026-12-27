@@ -1,11 +1,11 @@
 ---
 id: json-indexing.md
-title: فهرسة JSON
+title: JSON Indexing
 summary: >-
   اختر مسار JSON وقم بالتحويل، وتحقق من المتطلبات الخاصة بـ JSON، وأنشئ فهارس
   المسارات.
 ---
-<h1 id="JSON-Indexing" class="common-anchor-header">فهرسة JSON<button data-href="#JSON-Indexing" class="anchor-icon" translate="no">
+<h1 id="JSON-Indexing" class="common-anchor-header">JSON Indexing<button data-href="#JSON-Indexing" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,10 +20,41 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>تعمل فهارس مسار JSON على تسريع عمليات التصفية على المفاتيح المحددة في <a href="/docs/ar/json-field-overview.md">حقل JSON</a>. يغطي هذا الدليل إعدادات المسار والتحويل، والتركيبات المدعومة، وخطوات الإنشاء الخاصة بـ JSON. للاطلاع على قواعد اختيار الفهرس العامة وقواعد الاختيار التلقائي، راجع <a href="/docs/ar/scalar_index.md">الفهرس القياسي</a>.</p>
-<p>بالنسبة للمستندات التي تحتوي على مسارات استعلام متنوعة، ضع في اعتبارك <a href="/docs/ar/json-shredding.md">تقطيع JSON</a>.</p>
+    </button></h1><p>JSON path indexes accelerate filters on selected keys in a <a href="/docs/ar/json-field-overview.md">JSON field</a>. This guide covers the path and cast settings, supported combinations, and creation steps specific to JSON. For general index selection and automatic-selection rules, see <a href="/docs/ar/scalar_index.md">Scalar Index</a>.</p>
+<p>For documents with diverse query paths, consider <a href="/docs/ar/json-shredding.md">JSON Shredding</a>.</p>
+<h2 id="Legacy-JSON-flat-index-definitions" class="common-anchor-header">Legacy JSON flat index definitions<button data-href="#Legacy-JSON-flat-index-definitions" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Milvus versions before 3.0.8 could build a single flat index over an entire JSON field by setting <code translate="no">json_cast_type</code> to <code translate="no">JSON</code> with no <code translate="no">json_path</code> (or with a subtree path). Milvus 3.0.8 no longer builds physical indexes of this kind, but it keeps old definitions working:</p>
+<ul>
+<li>Existing <code translate="no">json_cast_type=JSON</code> definitions remain visible and are preserved as-is, including their names and parameters. Creating such an index succeeds with a deprecation hint, but no per-segment index is built and none is loaded at query time.</li>
+<li>Index descriptions still report these definitions as <code translate="no">Finished</code> with <code translate="no">indexed_rows</code> equal to <code translate="no">total_rows</code> and <code translate="no">pending_index_rows</code> of <code translate="no">0</code>. For legacy flat definitions, completion only means the request required no build — it is <strong>not</strong> evidence that a loadable index artifact exists.</li>
+<li>Filters on paths covered only by a legacy flat definition are answered by the next available mechanism: a typed JSON path index where one exists, then JSON key statistics or <a href="/docs/ar/json-shredding.md">JSON Shredding</a> where enabled, and otherwise a scan of the raw JSON.</li>
+</ul>
+<p>If your collection carries legacy <code translate="no">json_cast_type=JSON</code> definitions, migrate the paths you actually filter on:</p>
+<ol>
+<li>List the index definitions on the JSON field and identify entries whose <code translate="no">json_cast_type</code> is <code translate="no">JSON</code>.</li>
+<li>Collect the JSON paths your query filters use and the value type stored at each path.</li>
+<li>Create strongly typed path indexes for those paths, following <a href="#Before-you-create-an-index">Before you create an index</a>. Use the cast that matches the stored values, and a cast function such as <code translate="no">STRING_TO_DOUBLE</code> where values need conversion at index time.</li>
+<li>Verify each new index builds normally: <code translate="no">indexed_rows</code> increases until it reaches <code translate="no">total_rows</code>, and <code translate="no">pending_index_rows</code> returns to <code translate="no">0</code>.</li>
+<li>When filters touch many distinct or unpredictable paths, evaluate <a href="/docs/ar/json-shredding.md">JSON Shredding</a> instead of maintaining one index per path.</li>
+<li>Optionally drop legacy flat definitions that no path relies on. This removes the misleading <code translate="no">Finished</code> report and does not affect typed path indexes on the same field.</li>
+</ol>
+<p>Typed path indexes — everything documented on this page — continue to build physical indexes and are unaffected by this change. Note that fallback execution does not reproduce every legacy flat-index result on edge cases such as empty strings, duplicate keys, or unusual numeric values, so validate critical filters after migrating.</p>
 <p><a id="Index-type-overview"></a></p>
-<h2 id="Before-you-create-an-index" class="common-anchor-header">قبل إنشاء فهرس<button data-href="#Before-you-create-an-index" class="anchor-icon" translate="no">
+<h2 id="Before-you-create-an-index" class="common-anchor-header">Before you create an index<button data-href="#Before-you-create-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -38,7 +69,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="Understand-cast-types" class="common-anchor-header">افهم أنواع التحويل<button data-href="#Understand-cast-types" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Understand-cast-types" class="common-anchor-header">Understand cast types<button data-href="#Understand-cast-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -53,7 +84,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>اختر المفتاح المراد فهرسته باستخدام <code translate="no">json_path</code> ، مثل <code translate="no">metadata[&quot;price&quot;]</code>. اضبط <code translate="no">json_cast_type</code> على نوع القيم في ذلك المسار؛ ويظل مخطط الحقل <code translate="no">JSON</code>. التحويل مطلوب لكل من الفهارس الصريحة و <code translate="no">AUTOINDEX</code>. إذا حذفت <code translate="no">json_path</code> ، فسيستخدم Milvus اسم الحقل المقدم في الطلب.</p>
+    </button></h3><p>Choose the key to index with <code translate="no">json_path</code>, such as <code translate="no">metadata[&quot;price&quot;]</code>. Set <code translate="no">json_cast_type</code> to the type of values at that path; the field schema remains <code translate="no">JSON</code>. The cast is required for both explicit indexes and <code translate="no">AUTOINDEX</code>. If you omit <code translate="no">json_path</code>, Milvus uses the field name supplied in the request.</p>
 <p><a id="Choose-an-index-type"></a>
 <a id="Compatibility-reference"></a>
 <a id="How-do-I-choose-between-AUTOINDEX-and-an-explicit-index-type"></a>
@@ -61,23 +92,23 @@ summary: >-
 <a id="STLSORT"></a>
 <a id="BITMAP"></a>
 <a id="NGRAM"></a></p>
-<p>اختر تحويلًا وأحد أنواع الفهارس المدعومة. يسرد هذا الجدول تركيبات مسارات JSON المدعومة في Milvus 3.0.6 مع التعيين التلقائي الافتراضي للأنواع؛ تتطلب الخيارات المميزة بعلامة * <a href="#Index-requirements">إعدادًا اختياريًا</a>:</p>
+<p>Choose a cast and one of its supported index types. This table lists the JSON path combinations supported in Milvus 3.0.6 with the default automatic type mapping; options marked * require the <a href="#Index-requirements">opt-in setup</a>:</p>
 <table>
 <thead>
-<tr><th>نوع التحويل</th><th>القيم في المسار</th><th>أنواع الفهارس المدعومة</th></tr>
+<tr><th>Cast type</th><th>Values at the path</th><th>Supported index types</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">BOOL</code></td><td>منطقية، مثل <code translate="no">true</code></td><td><code translate="no">AUTOINDEX</code>، <code translate="no">INVERTED</code> ، <code translate="no">BITMAP</code>*</td></tr>
-<tr><td><code translate="no">DOUBLE</code></td><td>الأرقام، مثل <code translate="no">99.99</code></td><td><code translate="no">AUTOINDEX</code>، <code translate="no">INVERTED</code> ، <code translate="no">STL_SORT</code>*</td></tr>
-<tr><td><code translate="no">VARCHAR</code></td><td>السلسلة، مثل <code translate="no">&quot;electronics&quot;</code></td><td><code translate="no">AUTOINDEX</code>، <code translate="no">INVERTED</code> ، <code translate="no">STL_SORT</code><em> ، <code translate="no">BITMAP</code></em> ، <code translate="no">NGRAM</code></td></tr>
-<tr><td><code translate="no">ARRAY_BOOL</code></td><td>مصفوفة من القيم المنطقية، مثل <code translate="no">[true, false]</code></td><td><code translate="no">INVERTED</code></td></tr>
-<tr><td><code translate="no">ARRAY_DOUBLE</code></td><td>مصفوفة أرقام، مثل <code translate="no">[1.2, 3.14]</code></td><td><code translate="no">INVERTED</code></td></tr>
-<tr><td><code translate="no">ARRAY_VARCHAR</code></td><td>مصفوفة سلاسل، مثل <code translate="no">[&quot;tag1&quot;, &quot;tag2&quot;]</code></td><td><code translate="no">INVERTED</code></td></tr>
+<tr><td><code translate="no">BOOL</code></td><td>Boolean, such as <code translate="no">true</code></td><td><code translate="no">AUTOINDEX</code>, <code translate="no">INVERTED</code>, <code translate="no">BITMAP</code>*</td></tr>
+<tr><td><code translate="no">DOUBLE</code></td><td>Number, such as <code translate="no">99.99</code></td><td><code translate="no">AUTOINDEX</code>, <code translate="no">INVERTED</code>, <code translate="no">STL_SORT</code>*</td></tr>
+<tr><td><code translate="no">VARCHAR</code></td><td>String, such as <code translate="no">&quot;electronics&quot;</code></td><td><code translate="no">AUTOINDEX</code>, <code translate="no">INVERTED</code>, <code translate="no">STL_SORT</code><em>, <code translate="no">BITMAP</code></em>, <code translate="no">NGRAM</code></td></tr>
+<tr><td><code translate="no">ARRAY_BOOL</code></td><td>Boolean array, such as <code translate="no">[true, false]</code></td><td><code translate="no">INVERTED</code></td></tr>
+<tr><td><code translate="no">ARRAY_DOUBLE</code></td><td>Number array, such as <code translate="no">[1.2, 3.14]</code></td><td><code translate="no">INVERTED</code></td></tr>
+<tr><td><code translate="no">ARRAY_VARCHAR</code></td><td>String array, such as <code translate="no">[&quot;tag1&quot;, &quot;tag2&quot;]</code></td><td><code translate="no">INVERTED</code></td></tr>
 </tbody>
 </table>
 <p><a id="What-if-a-JSON-key-has-inconsistent-data-types-across-different-entities"></a></p>
-<p>يتم فهرسة القيم المطابقة لعملية التحويل فقط. على سبيل المثال، عملية التحويل من نوع " <code translate="no">DOUBLE</code> " تقوم بفهرسة " <code translate="no">99.99</code> " ولكنها تتخطى " <code translate="no">&quot;99.99&quot;</code>". لتحويل السلاسل الرقمية أثناء الفهرسة، استخدم الدالة <code translate="no">json_cast_function=&quot;STRING_TO_DOUBLE&quot;</code> مع عملية التحويل من نوع " <code translate="no">DOUBLE</code> "، كما هو موضح في <a href="#Example-5-Convert-data-type-at-index-time">المثال 5</a>. لا يمكن استخدام هذه الدالة مع عمليات تحويل أخرى؛ حيث يتم تخطي القيم التي تفشل في التحويل.</p>
-<h3 id="Index-requirements" class="common-anchor-header">متطلبات الفهرسة<button data-href="#Index-requirements" class="anchor-icon" translate="no">
+<p>Only values matching the cast are indexed. For example, a <code translate="no">DOUBLE</code> cast indexes <code translate="no">99.99</code> but skips <code translate="no">&quot;99.99&quot;</code>. To convert numeric strings during indexing, use <code translate="no">json_cast_function=&quot;STRING_TO_DOUBLE&quot;</code> with a <code translate="no">DOUBLE</code> cast, as shown in <a href="#Example-5-Convert-data-type-at-index-time">Example 5</a>. This function cannot be used with other casts; values that fail conversion are skipped.</p>
+<h3 id="Index-requirements" class="common-anchor-header">Index requirements<button data-href="#Index-requirements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -94,36 +125,36 @@ summary: >-
       </svg>
     </button></h3><p><a id="Can-I-create-multiple-indexes-on-the-same-JSON-key"></a>
 <a id="What-happens-if-a-querys-filter-expression-uses-a-different-type-than-the-indexed-cast-type"></a></p>
-<p>تحقق من هذه الشروط قبل إنشاء فهرس:</p>
+<p>Check these conditions before creating an index:</p>
 <ul>
-<li><strong>فهرس واحد لكل مسار:</strong> يدعم كل زوج من <code translate="no">(field, json_path)</code> فهرسًا واحدًا على الأكثر عبر جميع أنواع التحويلات والفهرسات.</li>
-<li><strong>أنواع الاستعلامات المطابقة:</strong> يجب أن يستهدف الاستعلام المسار المفهرس بنوع قيمة متوافق لاستخدام الفهرس. قد تلجأ المرشحات غير المتوافقة إلى المسح.</li>
-<li><strong>عمليات التحويل إلى صفيف:</strong> حدد <code translate="no">INVERTED</code> صراحةً لـ <code translate="no">ARRAY_BOOL</code> و <code translate="no">ARRAY_DOUBLE</code> و <code translate="no">ARRAY_VARCHAR</code>. لا يقبل التعيين التلقائي الافتراضي للأنواع عمليات التحويل هذه.</li>
-<li><strong>فهارس أنماط السلاسل:</strong> بالنسبة لفهرس <code translate="no">NGRAM</code> ، استخدم تحويل <code translate="no">VARCHAR</code> وقم بتوفير <code translate="no">min_gram</code> و <code translate="no">max_gram</code>. راجع <a href="/docs/ar/ngram.md#Example-2-Create-on-a-JSON-path">NGRAM على مسار JSON</a> للاطلاع على المعلمات وأمثلة الإنشاء.</li>
+<li><strong>One index per path:</strong> Each <code translate="no">(field, json_path)</code> pair supports at most one index across all cast and index types.</li>
+<li><strong>Matching query types:</strong> A query must target the indexed path with a compatible value type to use the index. Incompatible filters can fall back to scanning.</li>
+<li><strong>Array casts:</strong> Specify <code translate="no">INVERTED</code> explicitly for <code translate="no">ARRAY_BOOL</code>, <code translate="no">ARRAY_DOUBLE</code>, and <code translate="no">ARRAY_VARCHAR</code>. The default automatic type mapping does not accept these casts.</li>
+<li><strong>String-pattern indexes:</strong> For a <code translate="no">NGRAM</code> index, use a <code translate="no">VARCHAR</code> cast and supply <code translate="no">min_gram</code> and <code translate="no">max_gram</code>. See <a href="/docs/ar/ngram.md#Example-2-Create-on-a-JSON-path">NGRAM on a JSON path</a> for parameters and creation examples.</li>
 </ul>
 <p><a id="AUTOINDEX"></a></p>
-<p>تتوفر القيم العددية لـ JSON <code translate="no">BITMAP</code> و <code translate="no">STL_SORT</code> والاختيار التلقائي القائم على الكاردينالية بدءًا من Milvus 3.0.0. قبل استخدام الخيارات المميزة بعلامة * أو <code translate="no">AUTOINDEX</code> القائم على الكاردينالية، اطلب من المسؤول إكمال <a href="/docs/ar/release_notes.md#Compatibility-and-behavior-notes">إعداد الاشتراك في الفهرس كما هو موضح في ملاحظات التوافق</a>.</p>
+<p>JSON scalar <code translate="no">BITMAP</code>, <code translate="no">STL_SORT</code>, and cardinality-based automatic selection are available from Milvus 3.0.0. Before using the options marked * or cardinality-based <code translate="no">AUTOINDEX</code>, have your administrator complete the <a href="/docs/ar/release_notes.md#Compatibility-and-behavior-notes">index opt-in setup in the compatibility notes</a>.</p>
 <div class="alert note">
 <blockquote>
-<p>بدون إعداد التفعيل، يستخدم <code translate="no">AUTOINDEX</code> <code translate="no">INVERTED</code> لمسارات JSON القيمية، وتفشل طلبات JSON الصريحة <code translate="no">BITMAP</code> أو <code translate="no">STL_SORT</code>. لا يتطلب <code translate="no">INVERTED</code> و <code translate="no">NGRAM</code> هذا الإعداد. للاطلاع على قواعد الاختيار التلقائي وتجاوزات المسؤول، راجع <a href="/docs/ar/scalar_index.md#AUTOINDEX-behavior">سلوك AUTOINDEX</a>.</p>
+<p>Without the opt-in setup, <code translate="no">AUTOINDEX</code> uses <code translate="no">INVERTED</code> for scalar JSON paths, and explicit JSON <code translate="no">BITMAP</code> or <code translate="no">STL_SORT</code> requests fail. <code translate="no">INVERTED</code> and <code translate="no">NGRAM</code> do not require this setup. For automatic-selection rules and administrator overrides, see <a href="/docs/ar/scalar_index.md#AUTOINDEX-behavior">AUTOINDEX behavior</a>.</p>
 </blockquote>
 </div>
 <p><details id="Supported-filters">
-<summary><strong>تفاصيل تنفيذ مرشح JSON</strong></summary></p>
-<p>بالنسبة للمقارنات القياسية وأنماط السلاسل، اتبع <a href="/docs/ar/scalar_index.md#Index-types">إمكانيات التصفية</a> الخاصة بالفهرس المحدد. يتم وصف صيغة تصفية السلاسل وقواعد التخطيط في <a href="/docs/ar/pattern-matching.md">«مطابقة الأنماط</a>».</p>
-<p>تتميز العمليات الخاصة بـ JSON بالسلوكيات الإضافية التالية:</p>
+<summary><strong>JSON filter execution details</strong></summary></p>
+<p>For scalar comparisons and string patterns, follow the selected index’s <a href="/docs/ar/scalar_index.md#Index-types">filter capabilities</a>. String filter syntax and planning rules are described in <a href="/docs/ar/pattern-matching.md">Pattern Matching</a>.</p>
+<p>JSON-specific operations have these additional behaviors:</p>
 <table>
 <thead>
-<tr><th>التصفية</th><th>سلوك فهرس مسار JSON</th></tr>
+<tr><th>Filter</th><th>JSON path index behavior</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">JSON_CONTAINS</code>، <code translate="no">JSON_CONTAINS_ANY</code> ، <code translate="no">JSON_CONTAINS_ALL</code></td><td>يمكن لمؤشر « <code translate="no">INVERTED</code> » على مسار مصفوفة محددة النوع البحث عن العناصر المتوافقة. يمكن أن تلجأ المعاملات ذات الأنواع المختلطة أو المصفوفات المتداخلة إلى المسح.</td></tr>
-<tr><td><code translate="no">exists</code>، مثل <code translate="no">exists metadata[&quot;price&quot;]</code></td><td>يمكن استخدام مسار مفهرس لاختبار وجوده. وهذا يختلف عن مقارنة القيمة أو اختبار ما إذا كان الحقل بأكمله NULL.</td></tr>
+<tr><td><code translate="no">JSON_CONTAINS</code>, <code translate="no">JSON_CONTAINS_ANY</code>, <code translate="no">JSON_CONTAINS_ALL</code></td><td>An <code translate="no">INVERTED</code> index on a typed array path can look up compatible elements. Mixed-type or nested-array operands can fall back to scanning.</td></tr>
+<tr><td><code translate="no">exists</code>, such as <code translate="no">exists metadata[&quot;price&quot;]</code></td><td>Can use an indexed path to test its presence. This differs from comparing the value or testing whether the entire field is NULL.</td></tr>
 </tbody>
 </table>
-<p>للاطلاع على صيغة التعبير، انظر " <a href="/docs/ar/json-operators.md">مشغلات JSON</a>".</p>
+<p>For expression syntax, see <a href="/docs/ar/json-operators.md">JSON Operators</a>.</p>
 <p></details></p>
-<h2 id="Create-a-JSON-index" class="common-anchor-header">إنشاء فهرس JSON<button data-href="#Create-a-JSON-index" class="anchor-icon" translate="no">
+<h2 id="Create-a-JSON-index" class="common-anchor-header">Create a JSON index<button data-href="#Create-a-JSON-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -138,8 +169,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>تستخدم الأمثلة عميلاً متصلاً ومجموعة تحتوي على حقل <code translate="no">JSON</code> باسم <code translate="no">metadata</code> ، يحتوي على بيانات بالشكل التالي:</p>
-<h3 id="Sample-JSON-structure" class="common-anchor-header">هيكل JSON نموذجي<button data-href="#Sample-JSON-structure" class="anchor-icon" translate="no">
+    </button></h2><p>The examples use a connected client and a collection with a <code translate="no">JSON</code> field named <code translate="no">metadata</code>, containing data shaped as follows:</p>
+<h3 id="Sample-JSON-structure" class="common-anchor-header">Sample JSON structure<button data-href="#Sample-JSON-structure" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -173,7 +204,7 @@ summary: >-
   <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Basic-setup" class="common-anchor-header">الإعداد الأساسي<button data-href="#Basic-setup" class="anchor-icon" translate="no">
+<h3 id="Basic-setup" class="common-anchor-header">Basic setup<button data-href="#Basic-setup" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -188,18 +219,18 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>لإعداد الاتصال والمجموعة، قم بتوسيع الكتلة التالية:</p>
+    </button></h3><p>For connection and collection setup, expand the following block:</p>
 <p><details></p>
-<p><summary><strong>الاتصال وإنشاء مجموعة نموذجية</strong></summary></p>
+<p><summary><strong>Connect and create a sample collection</strong></summary></p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, MilvusClient
 
@@ -635,16 +666,16 @@ curl --request POST \
   }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p></details></p>
-<p>قم بإعداد كائن index-params لجمع تعريفات الفهرس المضافة في الأمثلة أدناه:</p>
+<p>Prepare an index-params object to collect the index definitions added in the examples below:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params = client.prepare_index_params()
 <button class="copy-code-btn"></button></code></pre>
@@ -665,8 +696,8 @@ curl --request POST \
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># REST creates one index per request; collect the definitions below</span>
 <span class="hljs-built_in">export</span> indexParams=<span class="hljs-string">&quot;[]&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>أضف التعريفات التي تتطابق مع بياناتك إلى نفس كائن index-params، ثم <a href="#Apply-the-index">قم بتطبيق الفهارس</a> في طلب واحد.</p>
-<h3 id="Example-1-Index-a-top-level-key-with-AUTOINDEX" class="common-anchor-header">المثال 1: فهرسة مفتاح من المستوى الأعلى باستخدام AUTOINDEX<button data-href="#Example-1-Index-a-top-level-key-with-AUTOINDEX" class="anchor-icon" translate="no">
+<p>Add the definitions that match your data to the same index-params object, then <a href="#Apply-the-index">apply the indexes</a> in one request.</p>
+<h3 id="Example-1-Index-a-top-level-key-with-AUTOINDEX" class="common-anchor-header">Example 1: Index a top-level key with AUTOINDEX<button data-href="#Example-1-Index-a-top-level-key-with-AUTOINDEX" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -681,16 +712,16 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>قم بفهرسة <code translate="no">metadata[&quot;category&quot;]</code> باستخدام تحويل <code translate="no">VARCHAR</code> و <code translate="no">AUTOINDEX</code>. توضح <a href="#Index-requirements">متطلبات الفهرسة</a> وضع الاختيار التلقائي الذي يستخدمه النشر الخاص بك.</p>
+    </button></h3><p>Index <code translate="no">metadata[&quot;category&quot;]</code> with a <code translate="no">VARCHAR</code> cast and <code translate="no">AUTOINDEX</code>. The <a href="#Index-requirements">index requirements</a> explain which automatic-selection mode your deployment uses.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params.add_index(
     field_name=<span class="hljs-string">&quot;metadata&quot;</span>,
@@ -781,7 +812,7 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-2-Index-a-nested-key" class="common-anchor-header">المثال 2: فهرسة مفتاح متداخل<button data-href="#Example-2-Index-a-nested-key" class="anchor-icon" translate="no">
+<h3 id="Example-2-Index-a-nested-key" class="common-anchor-header">Example 2: Index a nested key<button data-href="#Example-2-Index-a-nested-key" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -796,16 +827,16 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>قم بفهرسة الحقل <code translate="no">email</code> المتداخل بعمق للبحث عن جهات اتصال الموردين. تقبل المعلمة <code translate="no">json_path</code> أي عمق لترميز الأقواس.</p>
+    </button></h3><p>Index the deeply nested <code translate="no">email</code> field for supplier contact lookups. The <code translate="no">json_path</code> parameter accepts any depth of bracket notation.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params.add_index(
     field_name=<span class="hljs-string">&quot;metadata&quot;</span>,
@@ -896,7 +927,7 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-3-Range-queries-with-STLSORT" class="common-anchor-header">المثال 3: استعلامات النطاق باستخدام STL_SORT<button data-href="#Example-3-Range-queries-with-STLSORT" class="anchor-icon" translate="no">
+<h3 id="Example-3-Range-queries-with-STLSORT" class="common-anchor-header">Example 3: Range queries with STL_SORT<button data-href="#Example-3-Range-queries-with-STLSORT" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -911,16 +942,16 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>بعد إتمام <a href="#Index-requirements">إعداد الاشتراك</a>، قم بفهرسة <code translate="no">metadata[&quot;price&quot;]</code> باستخدام تحويل <code translate="no">DOUBLE</code> و <a href="/docs/ar/stl-sort.md">STL_SORT</a>.</p>
+    </button></h3><p>After completing the <a href="#Index-requirements">opt-in setup</a>, index <code translate="no">metadata[&quot;price&quot;]</code> with a <code translate="no">DOUBLE</code> cast and <a href="/docs/ar/stl-sort.md">STL_SORT</a>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params.add_index(
     field_name=<span class="hljs-string">&quot;metadata&quot;</span>,
@@ -1011,8 +1042,8 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>وهذا يدعم عمليات البحث عن النطاقات مثل <code translate="no">metadata[&quot;price&quot;] &gt; 50 AND metadata[&quot;price&quot;] &lt; 100</code>.</p>
-<h3 id="Example-4-Equality-queries-with-BITMAP" class="common-anchor-header">المثال 4: استعلامات المساواة باستخدام BITMAP<button data-href="#Example-4-Equality-queries-with-BITMAP" class="anchor-icon" translate="no">
+<p>This supports range lookups such as <code translate="no">metadata[&quot;price&quot;] &gt; 50 AND metadata[&quot;price&quot;] &lt; 100</code>.</p>
+<h3 id="Example-4-Equality-queries-with-BITMAP" class="common-anchor-header">Example 4: Equality queries with BITMAP<button data-href="#Example-4-Equality-queries-with-BITMAP" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1027,16 +1058,16 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>بعد إتمام <a href="#Index-requirements">إعداد الاشتراك</a>، قم بفهرسة <code translate="no">metadata[&quot;in_stock&quot;]</code> باستخدام تحويل <code translate="no">BOOL</code> و <a href="/docs/ar/bitmap.md">BITMAP</a>.</p>
+    </button></h3><p>After completing the <a href="#Index-requirements">opt-in setup</a>, index <code translate="no">metadata[&quot;in_stock&quot;]</code> with a <code translate="no">BOOL</code> cast and <a href="/docs/ar/bitmap.md">BITMAP</a>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params.add_index(
     field_name=<span class="hljs-string">&quot;metadata&quot;</span>,
@@ -1127,7 +1158,7 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-5-Convert-data-type-at-index-time" class="common-anchor-header">المثال 5: تحويل نوع البيانات عند الفهرسة<button data-href="#Example-5-Convert-data-type-at-index-time" class="anchor-icon" translate="no">
+<h3 id="Example-5-Convert-data-type-at-index-time" class="common-anchor-header">Example 5: Convert data type at index time<button data-href="#Example-5-Convert-data-type-at-index-time" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1142,16 +1173,16 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>عندما يتم تخزين القيم الرقمية كسلاسل نصية، استخدم <code translate="no">STRING_TO_DOUBLE</code> مع تحويل إلى <code translate="no">DOUBLE</code> لتحويلها أثناء إنشاء الفهرس.</p>
+    </button></h3><p>When numeric values are stored as strings, use <code translate="no">STRING_TO_DOUBLE</code> with a <code translate="no">DOUBLE</code> cast to convert them during index build.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params.add_index(
     field_name=<span class="hljs-string">&quot;metadata&quot;</span>,
@@ -1251,8 +1282,8 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>للاطلاع على سلوك التحويل والقيم المُتخطاة، راجع <a href="#Understand-cast-types">فهم أنواع التحويل</a>.</p>
-<h3 id="Apply-the-index" class="common-anchor-header">تطبيق الفهرس<button data-href="#Apply-the-index" class="anchor-icon" translate="no">
+<p>For conversion and skipped-value behavior, see <a href="#Understand-cast-types">Understand cast types</a>.</p>
+<h3 id="Apply-the-index" class="common-anchor-header">Apply the index<button data-href="#Apply-the-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1267,16 +1298,16 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>بعد إضافة جميع معلمات الفهرس، قم بتطبيقها على المجموعة:</p>
+    </button></h3><p>After adding all your index parameters, apply them to your collection:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.create_index(
     collection_name=<span class="hljs-string">&quot;your_collection_name&quot;</span>,
@@ -1350,16 +1381,16 @@ curl --request POST \
     \&quot;indexParams\&quot;: <span class="hljs-variable">$indexParams</span>
   }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>بعد إرسال التعريفات، تحقق من حالة إنشاء كل فهرس. يُبلغ الحقل « <code translate="no">state</code> » (حالة الفهرس) بـ « <code translate="no">Finished</code> » (تم إنشاء الفهرس) عند اكتمال الإنشاء؛ بينما تُبلغ الحقول « <code translate="no">total_rows</code> » و« <code translate="no">indexed_rows</code> » و« <code translate="no">pending_index_rows</code> » عن التقدم المحرز:</p>
+<p>After submitting the definitions, check each index’s build state. The <code translate="no">state</code> field reports <code translate="no">Finished</code> when the build is complete; <code translate="no">total_rows</code>, <code translate="no">indexed_rows</code>, and <code translate="no">pending_index_rows</code> report progress:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.describe_index(
     collection_name=<span class="hljs-string">&quot;your_collection_name&quot;</span>,
@@ -1430,7 +1461,7 @@ status = client-&gt;<span class="hljs-built_in">DescribeIndex</span>(describe_re
     &quot;indexName&quot;: &quot;category_index&quot;
   }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>نموذج للاستجابة:</p>
+<p>Sample response:</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;json_path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;metadata[\&quot;category\&quot;]&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;json_cast_type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;VARCHAR&quot;</span><span class="hljs-punctuation">,</span>
@@ -1443,21 +1474,21 @@ status = client-&gt;<span class="hljs-built_in">DescribeIndex</span>(describe_re
   <span class="hljs-attr">&quot;state&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Finished&quot;</span>
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>بمجرد أن يُبلغ <code translate="no">state</code> عن <code translate="no">Finished</code> ، يصبح الفهرس متاحًا للاستعلامات ذات المرشحات المتوافقة.</p>
-<p>بالنسبة لمدخلات <code translate="no">AUTOINDEX</code> ، يتم الإبلاغ عن الحقل <code translate="no">index_type</code> في هذا الرد على أنه <code translate="no">AUTOINDEX</code>. لا يحدد الرد تخطيط الفهرس الأساسي. للاطلاع على قواعد الاختيار، راجع <a href="/docs/ar/scalar_index.md#AUTOINDEX-behavior">سلوك AUTOINDEX</a>؛ ولا تزال <a href="#Index-requirements">متطلبات المسار والتحويل</a> سارية.</p>
+<p>Once <code translate="no">state</code> reports <code translate="no">Finished</code>, the index is available to queries with compatible filters. For legacy <code translate="no">json_cast_type=JSON</code> definitions, a <code translate="no">Finished</code> report does not indicate a physical index; see <a href="#Legacy-JSON-flat-index-definitions">Legacy JSON flat index definitions</a>.</p>
+<p>For <code translate="no">AUTOINDEX</code> entries, the <code translate="no">index_type</code> field in this response is reported as <code translate="no">AUTOINDEX</code>. The response does not identify the underlying index layout. For the selection rules, see <a href="/docs/ar/scalar_index.md#AUTOINDEX-behavior">AUTOINDEX behavior</a>; the <a href="#Index-requirements">path and cast requirements</a> still apply.</p>
 <p><a id="FAQ"></a></p>
 <p><details id="How-do-I-tune-AUTOINDEXs-BITMAP-vs-STLSORT-threshold">
-<summary><strong>متقدم: ضبط الاختيار التلقائي لمسار JSON</strong></summary></p>
-<p>يغير هذا المثال عتبة الكاردينالية لـ <code translate="no">metadata[&quot;category&quot;]</code>. ويتطلب هذا استخدام <code translate="no">AUTOINDEX</code> القائم على الكاردينالية؛ تحقق من <a href="#Index-requirements">متطلبات الفهرس</a> قبل استخدامه. للاطلاع على نطاق المعلمات وخيارات التخطيط وسلوك الفهرس الصريح، راجع <a href="/docs/ar/scalar_index.md#Cardinality-threshold">عتبة الكاردينالية</a>:</p>
+<summary><strong>Advanced: Tune automatic selection for a JSON path</strong></summary></p>
+<p>This example changes the cardinality threshold for <code translate="no">metadata[&quot;category&quot;]</code>. It requires cardinality-based <code translate="no">AUTOINDEX</code>; check the <a href="#Index-requirements">index requirements</a> before using it. For the parameter range, layout choices, and explicit-index behavior, see <a href="/docs/ar/scalar_index.md#Cardinality-threshold">Cardinality threshold</a>:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params.add_index(
     field_name=<span class="hljs-string">&quot;metadata&quot;</span>,
@@ -1557,5 +1588,5 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>قم بتطبيق هذا التعريف بدلاً من المثال 1، ثم <a href="#Apply-the-index">قم بتطبيق الفهرس</a>.</p>
+<p>Apply this definition in place of Example 1, then <a href="#Apply-the-index">apply the index</a>.</p>
 <p></details></p>

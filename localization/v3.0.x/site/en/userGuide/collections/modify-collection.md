@@ -313,6 +313,14 @@ curl --request POST \
      <td><p><code translate="no">consistency_level</code></p></td>
      <td><p>Alters the consistency level of the collection. The new level applies to subsequent searches and queries on this collection that do not specify a consistency level of their own; per-request settings still take precedence. The value must be one of <strong>Strong</strong>, <strong>Session</strong>, <strong>Bounded</strong> (default), or <strong>Eventually</strong>. Changing this property does not require releasing the collection. For details, refer to <a href="/docs/tune_consistency.md">Consistency Level</a>.</p></td>
    </tr>
+   <tr>
+     <td><p><code translate="no">collection.replica.number</code></p></td>
+     <td><p>The number of replicas of the collection. Milvus uses this value as the default replica count when you load the collection, and altering it on a loaded collection resizes the replicas in place, without releasing and reloading the collection. For details, refer to <a href="/docs/resource_group.md">Manage Resource Groups</a>.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">collection.resource_groups</code></p></td>
+     <td><p>The resource groups that host the replicas of the collection, formatted as a comma-separated string without spaces (for example, <strong>rg1,rg2</strong>). Milvus loads the replicas into these resource groups, and altering this property on a loaded collection redistributes the replicas across the specified resource groups in place. For details, refer to <a href="/docs/resource_group.md">Manage Resource Groups</a>.</p></td>
+   </tr>
 </table>
 <h3 id="Example-1-Set-collection-level-TTL" class="common-anchor-header">Example 1: Set collection-level TTL<button data-href="#Example-1-Set-collection-level-TTL" class="anchor-icon" translate="no">
       <svg translate="no"

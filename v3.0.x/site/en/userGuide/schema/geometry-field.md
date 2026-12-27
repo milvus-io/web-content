@@ -1381,7 +1381,7 @@ No, geometry data cannot be inserted into a dynamic field. Before inserting geom
 
 ### Does the GEOMETRY field support the mmap feature?
 
-Yes, the `GEOMETRY` field supports mmap. For more information, refer to [Use mmap](https://zilliverse.feishu.cn/wiki/P3wrwSMNNihy8Vkf9p6cTsWYnTb).
+Yes, the `GEOMETRY` field supports mmap. For more information, refer to [Use mmap](mmap.md).
 
 ### Can I define the GEOMETRY field as nullable or set a default value?
 

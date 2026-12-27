@@ -183,6 +183,54 @@ res = client.search(
      <td><p>Use <code translate="no">"DAAT_MAXSCORE"</code> for BM25 full text search workloads with high k values or queries with many terms.</p><p>Use <code translate="no">"DAAT_WAND"</code> for BM25 workloads with small k values or short queries.</p><p>Use <code translate="no">"TAAT_NAIVE"</code> as a baseline, or when you need scoring to adapt dynamically to global collection statistics such as average document length.</p><p>Use <code translate="no">"BLOCK_MAX_MAXSCORE"</code> or <code translate="no">"BLOCK_MAX_WAND"</code> to use block-level max-score metadata for query pruning.</p><p>Use <code translate="no">"SINDI"</code> for sparse embedding search with <code translate="no">IP</code>.</p></td>
    </tr>
    <tr>
+     <td><p><code translate="no">quant_type</code></p></td>
+     <td><p>Controls the storage precision of posting list values in the index. Lower-precision types reduce memory usage and speed up search, possibly at the cost of recall. The chosen type is persisted in the index and restored automatically on load.</p></td>
+     <td><p>For <code translate="no">IP</code>: <code translate="no">fp16</code> (default), <code translate="no">fp32</code>, <code translate="no">e5m7</code></p><p>For <code translate="no">BM25</code>: <code translate="no">u16</code> (default), <code translate="no">u8</code>, <code translate="no">u32</code>, <code translate="no">u4_lut</code>, <code translate="no">u4_lut_u12</code>, <code translate="no">u4_lut_u16</code>, <code translate="no">auto</code></p><p><code translate="no">u4_lut</code> is an alias of <code translate="no">u4_lut_u12</code>. For details, refer to the [quantization notes](#Quantization-quant_type).</p></td>
+     <td><p>Use the defaults unless you need to adjust the memory/precision trade-off.</p><p>For <code translate="no">IP</code>, use <code translate="no">fp32</code> to restore full-precision scoring, or <code translate="no">e5m7</code> for the smallest footprint (requires SINDI with <code translate="no">sindi_window_size</code> 4096, index engine version 11 or later, and no block codec).</p><p>For <code translate="no">BM25</code>, <code translate="no">u8</code> requires a sealed SINDI index (index engine version 11 or later); <code translate="no">auto</code> picks <code translate="no">u8</code> or <code translate="no">u16</code> for sealed SINDI indexes based on <code translate="no">bm25_u8_max_overflow_ratio</code>, and <code translate="no">u16</code> for other indexes.</p><p>The U4 LUT types require a sealed SINDI BM25 index built without refinement and without a block codec (<code translate="no">u4_lut_u12</code> caps <code translate="no">sindi_window_size</code> at 4096; <code translate="no">u4_lut_u16</code> allows up to 65535).</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">inverted_index_codec</code></p></td>
+     <td><p>The codec used to compress posting lists for non-SINDI algorithms. SINDI indexes use their own window-based encoding instead, and the <code translate="no">quant_type</code> values <code translate="no">e5m7</code> and U4 LUT explicitly require this parameter to be left unset.</p></td>
+     <td><p><code translate="no">block_streamvbyte</code>, <code translate="no">block_maskedvbyte</code>, <code translate="no">block_adaptive</code></p><p>Default value: <code translate="no">block_adaptive</code> on index engine version 11 or later; <code translate="no">block_streamvbyte</code> on older engines.</p></td>
+     <td><p>Leave unset unless you need a specific codec. <code translate="no">block_adaptive</code> generally offers the best compression and speed trade-off.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">block_max_block_size</code></p></td>
+     <td><p>Size of the blocks used by the block-max algorithms <code translate="no">BLOCK_MAX_MAXSCORE</code> and <code translate="no">BLOCK_MAX_WAND</code>. Applies only when <code translate="no">inverted_index_algo</code> is one of these two values.</p></td>
+     <td><p>Range: [1, 2147483647]</p><p>Default value: 128</p></td>
+     <td><p>Smaller blocks allow finer-grained query pruning at the cost of a larger index. Keep the default unless benchmarking on your workload suggests otherwise.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">sindi_window_size</code></p></td>
+     <td><p>Size of the document-id windows used by the SINDI algorithm. Applies only when <code translate="no">inverted_index_algo</code> is <code translate="no">SINDI</code>.</p></td>
+     <td><p>Range: [1024, 65535]</p><p>Default value: 4096</p></td>
+     <td><p>Smaller windows improve pruning granularity and search speed but increase index size; larger windows do the opposite. Keep the default unless benchmarks suggest otherwise. <code translate="no">e5m7</code> requires this value to be 4096.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">refine</code></p></td>
+     <td><p>Builds a SINDI IP index with full-query refinement support, which enables accurate reranking of coarse candidates at search time through <code translate="no">refine_k</code> and <code translate="no">refine_query_mass_percentage</code>. Applies only to SINDI indexes on <code translate="no">IP</code> fields with <code translate="no">fp16</code> or <code translate="no">e5m7</code> quantization. Requires index engine version 11 or later. Available starting with Milvus 3.0.5.</p></td>
+     <td><p><code translate="no">true</code>, <code translate="no">false</code></p><p>Default value: <code translate="no">false</code></p></td>
+     <td><p>Set to <code translate="no">true</code> when IP sparse search needs higher recall and you can afford extra build time and memory. Searches on refined indexes cannot set <code translate="no">drop_ratio_search</code>; tune <code translate="no">refine_k</code> and <code translate="no">refine_query_mass_percentage</code> to control the refinement.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">sindi_doc_reorder</code></p></td>
+     <td><p>Reorders documents within a sealed SINDI index to improve data locality and query pruning. Search results keep the original row IDs. Applies only to sealed SINDI indexes (ignored while data is still growing). Requires index engine version 11 or later. Available starting with Milvus 3.0.7.</p></td>
+     <td><p><code translate="no">none</code> (default), <code translate="no">bp_kmeans</code> (recursive bisection with BP and k-means gains)</p></td>
+     <td><p>Use <code translate="no">bp_kmeans</code> for large, mostly static collections where SINDI search speed matters. It adds build time.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">sindi_h2</code></p></td>
+     <td><p><b>Experimental.</b> Enables window-local score bounds for sealed SINDI indexes; the bounds are re-derived on load using the scorer in use. Applies to sealed SINDI indexes with <code translate="no">IP</code> (<code translate="no">fp16</code>) or <code translate="no">BM25</code> (<code translate="no">u8</code>, <code translate="no">u16</code>, <code translate="no">auto</code>) quantization. Requires index engine version 10 or later. Available starting with Milvus 3.0.8.</p></td>
+     <td><p><code translate="no">true</code>, <code translate="no">false</code></p><p>Default value: <code translate="no">false</code></p></td>
+     <td><p>Leave <code translate="no">false</code>. This option is experimental: enable it only when benchmarks or support guidance indicate a benefit for your workload.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">bm25_u8_max_overflow_ratio</code></p></td>
+     <td><p>When BM25 <code translate="no">quant_type</code> is <code translate="no">auto</code>, the maximum ratio of overflow postings above which the index selects <code translate="no">u16</code> instead of <code translate="no">u8</code>. Applies only to BM25 indexes with <code translate="no">quant_type</code> set to <code translate="no">auto</code>. Available starting with Milvus 3.0.3.</p></td>
+     <td><p>Range: [0, 1]</p><p>Default value: 0.0001 (0.01%)</p></td>
+     <td><p>Raise this value to prefer <code translate="no">u16</code> more often (safer scoring, more memory); lower it to prefer <code translate="no">u8</code>.</p></td>
+   </tr>
+   <tr>
      <td><p><code translate="no">bm25_k1</code></p></td>
      <td><p>Controls term frequency saturation for BM25 scoring. This parameter applies only when <code translate="no">metric_type</code> is <code translate="no">BM25</code>.</p></td>
      <td><p>Recommended range: [1.2, 2.0]</p><p>Default value: 1.2</p></td>
@@ -195,6 +243,71 @@ res = client.search(
      <td><p>Use a higher value to apply stronger length normalization. Use a lower value to reduce the effect of document length on ranking.</p></td>
    </tr>
 </table>
+<p><strong>Deprecated parameters</strong></p>
+<ul>
+<li><p><code translate="no">drop_ratio_build</code>: Deprecated. Milvus accepts this parameter for backward compatibility, but it no longer has any effect on how the sparse index is built. Use <code translate="no">drop_ratio_search</code> to reduce noise at query time.</p></li>
+<li><p><code translate="no">refine_factor</code>: Legacy integer multiplier retained for compatibility. Current sparse search does not use this parameter; SINDI refinement is controlled by <code translate="no">refine_k</code>.</p></li>
+</ul>
+<h3 id="Quantization-quanttype" class="common-anchor-header">Quantization (<code translate="no">quant_type</code>)<button data-href="#Quantization-quanttype" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Milvus stores the posting list values of a sparse index at a configurable precision. A lower-precision type reduces memory usage and improves search speed, possibly at the cost of recall:</p>
+<ul>
+<li><p><strong>IP fields</strong>: <code translate="no">fp16</code> (default), <code translate="no">fp32</code>, and <code translate="no">e5m7</code>. Use <code translate="no">fp32</code> when you need full-precision inner product scoring, or <code translate="no">e5m7</code> when memory is the primary concern. <code translate="no">e5m7</code> requires the SINDI algorithm with <code translate="no">sindi_window_size</code> 4096, index engine version 11 or later, and no block codec.</p></li>
+<li><p><strong>BM25 fields</strong>: <code translate="no">u16</code> (default), <code translate="no">u8</code>, <code translate="no">u32</code>, <code translate="no">u4_lut</code>/<code translate="no">u4_lut_u12</code>, <code translate="no">u4_lut_u16</code>, and <code translate="no">auto</code>. <code translate="no">u8</code> and the U4 LUT types require a sealed SINDI index on index engine version 11 or later; <code translate="no">auto</code> resolves to <code translate="no">u8</code> or <code translate="no">u16</code> for sealed SINDI indexes (based on <code translate="no">bm25_u8_max_overflow_ratio</code>) and to <code translate="no">u16</code> for other indexes.</p></li>
+</ul>
+<p>The concrete quantization type is persisted in the index and restored automatically when the index is loaded, so you do not need to repeat it on load.</p>
+<h3 id="Posting-list-compression-invertedindexcodec" class="common-anchor-header">Posting list compression (<code translate="no">inverted_index_codec</code>)<button data-href="#Posting-list-compression-invertedindexcodec" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>For non-SINDI algorithms, posting lists are compressed with a block codec: <code translate="no">block_streamvbyte</code>, <code translate="no">block_maskedvbyte</code>, or <code translate="no">block_adaptive</code>. On index engine version 11 or later the default is <code translate="no">block_adaptive</code>; older engines default to <code translate="no">block_streamvbyte</code>. SINDI indexes use their own window-based encoding, and the <code translate="no">e5m7</code> and U4 LUT quantization types explicitly require this parameter to be left unset. In most cases you do not need to set this parameter.</p>
+<h3 id="SINDI-tuning" class="common-anchor-header">SINDI tuning<button data-href="#SINDI-tuning" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p><code translate="no">SINDI</code> (the default algorithm for <code translate="no">IP</code>) groups document IDs into fixed-size windows, which enables SIMD-accelerated scoring and window-level pruning. The parameters you are most likely to tune are:</p>
+<ul>
+<li><p><code translate="no">sindi_window_size</code>: controls the trade-off between pruning granularity (smaller windows) and index size (larger windows). The default of 4096 suits most workloads.</p></li>
+<li><p><code translate="no">sindi_doc_reorder</code>: reorders documents inside a sealed SINDI index for better locality and pruning. Use <code translate="no">bp_kmeans</code> on large, mostly static collections.</p></li>
+<li><p><code translate="no">refine</code>: enables full-query refinement for SINDI IP indexes. Build with <code translate="no">refine</code> set to <code translate="no">true</code> and tune <code translate="no">refine_k</code> and <code translate="no">refine_query_mass_percentage</code> at search time to improve recall.</p></li>
+<li><p><code translate="no">sindi_ip_filter_threshold</code> and <code translate="no">sindi_bm25_filter_threshold</code>: search-time caps on the window-local pass fraction of SINDI posting pre-filtering. Leave the defaults unless benchmarking suggests otherwise.</p></li>
+</ul>
+<p><code translate="no">sindi_h2</code> is an experimental build-time option for sealed SINDI indexes and is disabled by default.</p>
 <h3 id="Index-specific-search-params" class="common-anchor-header">Index-specific search params<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -223,5 +336,47 @@ res = client.search(
      <td><p>The proportion of the smallest values to ignore during search, helping to reduce noise.</p></td>
      <td><p>Range: [0.0, 1.0) (for example, 0.2 ignores the smallest 20% of values)</p></td>
      <td><p>Tune this parameter based on the sparsity and noise level of your query vectors.</p><p>This parameter controls the proportion of low-magnitude values dropped during search. Increasing this value (for example, to <code translate="no">0.2</code>) can reduce noise and focus the search on more significant components, which may improve precision and efficiency. However, dropping more values can also reduce recall by excluding potentially relevant signals. Choose a value that balances recall and accuracy for your workload.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">search_algo</code></p></td>
+     <td><p>Overrides the query-processing algorithm used at search time. By default, search inherits the algorithm the index was built with.</p></td>
+     <td><p><code translate="no">INHERIT</code> (default), <code translate="no">DAAT_MAXSCORE</code>, <code translate="no">DAAT_WAND</code>, <code translate="no">TAAT_NAIVE</code>, <code translate="no">BLOCK_MAX_MAXSCORE</code>, <code translate="no">BLOCK_MAX_WAND</code>, <code translate="no">SINDI</code></p></td>
+     <td><p>Leave unset in most cases. A SINDI index only supports <code translate="no">SINDI</code> or <code translate="no">INHERIT</code>; other indexes cannot use <code translate="no">SINDI</code> at search time.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">dim_max_score_ratio</code></p></td>
+     <td><p>Scales the per-dimension maximum scores cached in the index, controlling how aggressively query-processing algorithms prune candidates.</p></td>
+     <td><p>Range: [0.5, 1.3]</p><p>Default value: 1.05</p></td>
+     <td><p>Values above 1.0 prune less aggressively (safer recall, lower speed); values below 1.0 prune more aggressively. Leave the default unless benchmarking suggests otherwise.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">bulk_query_nnz_threshold</code></p></td>
+     <td><p>Minimum effective number of non-zero query entries (NNZ) at which the bulk-window MaxScore scoring path is used. Available starting with Milvus 3.0.3.</p></td>
+     <td><p>Range: [0, 2147483647]</p><p>Default value: 20</p></td>
+     <td><p>Leave the default.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">sindi_ip_filter_threshold</code></p></td>
+     <td><p>Maximum window-local pass fraction for SINDI IP posting pre-filtering. Setting this to <code translate="no">0</code> disables the pre-filter. Applies only when the index uses SINDI with <code translate="no">IP</code>. Available starting with Milvus 3.0.5.</p></td>
+     <td><p>Range: [0, 1]</p><p>Default value: 1/512 (≈ 0.002)</p></td>
+     <td><p>Leave the default. Lower values make the pre-filter more aggressive, trading recall for speed.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">sindi_bm25_filter_threshold</code></p></td>
+     <td><p>Maximum window-local pass fraction for SINDI BM25 posting pre-filtering. Setting this to <code translate="no">0</code> disables the pre-filter. Applies only when the index uses SINDI with <code translate="no">BM25</code>. Available starting with Milvus 3.0.5.</p></td>
+     <td><p>Range: [0, 1]</p><p>Default value: 1/64 (≈ 0.0156)</p></td>
+     <td><p>Leave the default. Lower values make the pre-filter more aggressive, trading recall for speed.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">refine_k</code></p></td>
+     <td><p>Multiplier for the coarse candidate pool used by SINDI refinement: the pool size is <code translate="no">ceil(k × refine_k)</code>. Effective only on indexes built with <code translate="no">refine</code> set to <code translate="no">true</code>; searches on such indexes cannot set <code translate="no">drop_ratio_search</code>. Supports top-k search only (range search and iterators require the default value). Available starting with Milvus 3.0.5.</p></td>
+     <td><p>Range: [1.0, +∞)</p><p>Default value: 1.0</p></td>
+     <td><p>Increase (for example, 2.0–5.0) to improve recall on refined indexes at the cost of search latency.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">refine_query_mass_percentage</code></p></td>
+     <td><p>Fraction of the query weight mass retained in the coarse phase of SINDI refinement, applied to indexed dimensions. Effective only on indexes built with <code translate="no">refine</code> set to <code translate="no">true</code>. Supports top-k search only (range search and iterators require the default value). Available starting with Milvus 3.0.5.</p></td>
+     <td><p>Range: (0, 1]</p><p>Default value: 1.0</p></td>
+     <td><p>Lower below 1.0 to make the coarse phase cheaper on very long queries; keep 1.0 unless the recall loss is acceptable.</p></td>
    </tr>
 </table>

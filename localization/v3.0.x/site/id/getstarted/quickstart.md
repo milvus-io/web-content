@@ -20,7 +20,7 @@ title: Panduan Cepat
       </svg>
     </button></h1><p><a href="https://colab.research.google.com/github/milvus-io/bootcamp/blob/master/tutorials/quickstart/quickstart.ipynb" target="_parent"><img translate="no" src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
 <a href="https://github.com/milvus-io/bootcamp/blob/master/tutorials/quickstart/quickstart.ipynb" target="_blank"><img translate="no" src="https://img.shields.io/badge/View%20on%20GitHub-555555?style=flat&logo=github&logoColor=white" alt="GitHub Repository"/></a></p>
-<p>Vektor, format data keluaran dari model Jaringan Saraf Tiruan, dapat secara efektif mengkodekan informasi dan memainkan peran penting dalam aplikasi AI seperti basis pengetahuan, pencarian semantik, Retrieval Augmented Generation (RAG), dan lainnya.</p>
+<p>Vektor, format data keluaran dari model Jaringan Saraf Tiruan, dapat mengenkode informasi secara efektif dan memainkan peran penting dalam aplikasi AI seperti basis pengetahuan, pencarian semantik, Retrieval Augmented Generation (RAG), dan lainnya.</p>
 <p>Milvus adalah basis data vektor sumber terbuka yang cocok untuk aplikasi AI dalam skala apa pun, mulai dari menjalankan chatbot demo di Jupyter notebook hingga membangun sistem pencarian berskala web yang melayani miliaran pengguna. Dalam panduan ini, kami akan memandu Anda langkah demi langkah tentang cara menginstal Milvus secara lokal dalam hitungan menit dan menggunakan pustaka klien Python untuk menghasilkan, menyimpan, dan mencari vektor.</p>
 <h2 id="Install-Milvus" class="common-anchor-header">Instal Milvus<button data-href="#Install-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -54,10 +54,10 @@ title: Panduan Cepat
         ></path>
       </svg>
     </button></h3><p>Panduan ini menggunakan Milvus Lite, sebuah dependensi opsional dari SDK Python PyMilvus yang berjalan secara lokal. Untuk penyebaran server, lihat <a href="/docs/id/install_standalone-docker.md">Docker</a> atau <a href="/docs/id/install_cluster-milvusoperator.md">Kubernetes</a>.</p>
-<p>Gunakan Python 3.10 atau yang lebih baru di macOS, Linux, atau Windows, dengan paket biner (wheels) yang tersedia untuk dependensi Milvus Lite seperti <code translate="no">faiss-cpu</code> dan <code translate="no">pyarrow</code>. Contoh-contoh ini menggunakan PyMilvus 3.0.4 dan Milvus Lite 3.2.2. Instal kedua paket tersebut secara eksplisit:</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.4&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
+<p>Gunakan Python 3.10 atau yang lebih baru di macOS, Linux, atau Windows, dengan paket biner (wheels) yang tersedia untuk dependensi Milvus Lite seperti <code translate="no">faiss-cpu</code> dan <code translate="no">pyarrow</code>. Contoh-contoh ini menggunakan PyMilvus 3.0.5 dan Milvus Lite 3.2.2. Instal kedua paket tersebut secara eksplisit:</p>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.5&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Di Windows, pip melewatkan dependensi tambahan <code translate="no">milvus-lite</code> dari PyMilvus 3.0.4; perintah di atas secara eksplisit menyebutkan <code translate="no">milvus-lite</code>, sehingga jalur lokal juga berfungsi di sana. Untuk persyaratan instalasi SDK saja, lihat <a href="/docs/id/install-pymilvus.md">Install Milvus Python SDK</a>.</p>
+<p>Di Windows, pip mengabaikan dependensi tambahan <code translate="no">milvus-lite</code> dari PyMilvus 3.0.5; perintah di atas secara eksplisit menyebutkan <code translate="no">milvus-lite</code>, sehingga jalur lokal juga berfungsi di sana. Untuk persyaratan instalasi SDK saja, lihat <a href="/docs/id/install-pymilvus.md">Install Milvus Python SDK</a>.</p>
 <div class="alert note">
 <blockquote>
 <p>Jika Anda menggunakan Google Colab, untuk mengaktifkan dependensi yang baru saja diinstal, Anda mungkin perlu <strong>me-restart runtime</strong>. (Klik menu “Runtime” di bagian atas layar, lalu pilih “Restart session” dari menu dropdown).</p>
@@ -78,11 +78,11 @@ title: Panduan Cepat
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Jika Anda telah menginstal Milvus dengan Docker atau Kubernetes, atau memiliki titik akhir Zilliz Cloud, instal hanya SDK-nya saja. PyMilvus 3.0.4 memerlukan Python 3.9 atau yang lebih baru; Anda tidak memerlukan dependensi Lite lokal untuk jalur ini:</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus==3.0.4&quot;</span>
+    </button></h3><p>Jika Anda telah menginstal Milvus dengan Docker atau Kubernetes, atau memiliki titik akhir Zilliz Cloud, instal hanya SDK-nya saja. PyMilvus 3.0.5 memerlukan Python 3.9 atau yang lebih baru; Anda tidak memerlukan dependensi Lite lokal untuk jalur ini:</p>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus==3.0.5&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Gunakan blok koneksi server di bagian berikutnya alih-alih membuka jalur <code translate="no">.db</code>. Pastikan versi SDK kompatibel dengan server Anda; lihat <a href="/docs/id/release_notes.md">Catatan Rilis</a>.</p>
-<h2 id="Set-Up-Vector-Database" class="common-anchor-header">Menyiapkan Basis Data Vektor<button data-href="#Set-Up-Vector-Database" class="anchor-icon" translate="no">
+<h2 id="Set-Up-Vector-Database" class="common-anchor-header">Siapkan Basis Data Vektor<button data-href="#Set-Up-Vector-Database" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -113,7 +113,7 @@ title: Panduan Cepat
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Untuk membuat basis data vektor Milvus lokal, buat instance <code translate="no">MilvusClient</code> dengan jalur penyimpanan, seperti <code translate="no">milvus_demo.db</code>. Milvus Lite 3.x akan membuat direktori di jalur ini, bahkan jika namanya berakhir dengan <code translate="no">.db</code>.</p>
+    </button></h3><p>Untuk membuat basis data vektor Milvus lokal, buat instance <code translate="no">MilvusClient</code> dengan jalur penyimpanan, seperti <code translate="no">milvus_demo.db</code>. Milvus Lite 3.x akan membuat direktori di jalur ini, bahkan jika namanya berakhiran <code translate="no">.db</code>.</p>
 <p>Jika Anda memiliki berkas basis data yang dibuat oleh Milvus Lite 2.x, ekspor berkas tersebut menggunakan versi lama sebelum melakukan migrasi. Jangan membuka berkas tersebut secara langsung dengan Milvus Lite 3.x. Lihat <a href="/docs/id/milvus_lite.md#Migrating-data-from-Milvus-Lite">Migrasi data dari Milvus Lite</a>.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
@@ -155,7 +155,7 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Di Milvus, kita memerlukan koleksi untuk menyimpan vektor dan metadata terkaitnya. Anda dapat menganggapnya sebagai tabel dalam basis data SQL tradisional. Saat membuat koleksi, Anda dapat mendefinisikan parameter skema dan indeks untuk mengonfigurasi spesifikasi vektor seperti dimensi, jenis indeks, dan metrik jarak. Ada juga konsep-konsep kompleks untuk mengoptimalkan indeks demi kinerja pencarian vektor. Untuk saat ini, mari kita fokus pada dasar-dasarnya saja dan gunakan pengaturan default untuk semua yang memungkinkan. Setidaknya, Anda hanya perlu menetapkan nama koleksi dan dimensi bidang vektor dari koleksi tersebut.</p>
+    </button></h2><p>Di Milvus, kita memerlukan koleksi untuk menyimpan vektor dan metadata terkaitnya. Anda dapat menganggapnya sebagai tabel dalam basis data SQL tradisional. Saat membuat koleksi, Anda dapat mendefinisikan parameter skema dan indeks untuk mengonfigurasi spesifikasi vektor seperti dimensi, jenis indeks, dan metrik jarak. Ada juga konsep-konsep kompleks untuk mengoptimalkan indeks demi kinerja pencarian vektor. Untuk saat ini, mari kita fokus pada dasar-dasarnya saja dan gunakan pengaturan default untuk semua yang memungkinkan. Setidaknya, Anda hanya perlu menetapkan nama koleksi dan dimensi bidang vektor koleksi tersebut.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">if</span> client.has_collection(collection_name=<span class="hljs-string">&quot;demo_collection&quot;</span>):
     client.drop_collection(collection_name=<span class="hljs-string">&quot;demo_collection&quot;</span>)
 client.create_collection(
@@ -166,7 +166,7 @@ client.create_collection(
 <p>Dalam pengaturan di atas,</p>
 <ul>
 <li>Kunci utama dan bidang vektor menggunakan nama defaultnya (“id” dan “vector”).</li>
-<li>Jenis metrik (definisi jarak vektor) disetel ke nilai defaultnya (<a href="https://milvus.io/docs/metric.md#Cosine-Similarity">COSINE</a>).</li>
+<li>Jenis metrik (definisi jarak vektor) diatur ke nilai defaultnya (<a href="https://milvus.io/docs/metric.md#Cosine-Similarity">COSINE</a>).</li>
 <li>Bidang kunci utama menerima bilangan bulat dan tidak bertambah secara otomatis (yaitu, tidak menggunakan <a href="https://milvus.io/docs/schema.md">fitur auto-id</a>).
 Sebagai alternatif, Anda dapat mendefinisikan skema koleksi secara formal dengan mengikuti <a href="https://milvus.io/api-reference/pymilvus/v3.0.x/MilvusClient/Collections/create_schema.md">petunjuk</a> ini.</li>
 </ul>
@@ -185,7 +185,7 @@ Sebagai alternatif, Anda dapat mendefinisikan skema koleksi secara formal dengan
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Dalam panduan ini, kami menggunakan vektor untuk melakukan pencarian semantik pada teks. Kami perlu menghasilkan vektor untuk teks dengan mengunduh model embedding. Hal ini dapat dilakukan dengan mudah menggunakan fungsi utilitas dari pustak <code translate="no">pymilvus[model]</code>.</p>
+    </button></h2><p>Dalam panduan ini, kami menggunakan vektor untuk melakukan pencarian semantik pada teks. Kami perlu menghasilkan vektor untuk teks dengan mengunduh model embedding. Hal ini dapat dilakukan dengan mudah menggunakan fungsi utilitas dari perpustaka <code translate="no">pymilvus[model]</code>.</p>
 <h2 id="Represent-text-with-vectors" class="common-anchor-header">Mewakili teks dengan vektor<button data-href="#Represent-text-with-vectors" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -202,7 +202,7 @@ Sebagai alternatif, Anda dapat mendefinisikan skema koleksi secara formal dengan
         ></path>
       </svg>
     </button></h2><p>Pertama, instal pustaka model. Paket ini mencakup alat ML penting seperti PyTorch. Pengunduhan paket mungkin memerlukan waktu jika lingkungan lokal Anda belum pernah menginstal PyTorch.</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.4&quot;</span>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.5&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Buat embedding vektor dengan model default. Milvus mengharapkan data dimasukkan dalam bentuk daftar kamus, di mana setiap kamus mewakili satu catatan data, yang disebut sebagai entitas.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> model
@@ -254,7 +254,7 @@ Vector dim: <span class="hljs-number">768</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Jika Anda tidak dapat mengunduh model karena masalah jaringan, sebagai solusi sementara, Anda dapat menggunakan vektor acak untuk mewakili teks dan tetap menyelesaikan contoh ini. Perlu diperhatikan bahwa hasil pencarian tidak akan mencerminkan kesamaan semantik karena vektor-vektor tersebut adalah vektor palsu.</p>
+    </button></h2><p>Jika Anda tidak dapat mengunduh model karena masalah jaringan, sebagai solusi sementara, Anda dapat menggunakan vektor acak untuk merepresentasikan teks dan tetap menyelesaikan contoh ini. Perlu diperhatikan bahwa hasil pencarian tidak akan mencerminkan kesamaan semantik karena vektor-vektor tersebut adalah vektor palsu.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> random
 
 <span class="hljs-comment"># Text strings to search from.</span>
@@ -405,7 +405,7 @@ res = client.search(
 <button class="copy-code-btn"></button></code></pre>
 <p>Secara default, bidang skalar tidak diindeks. Jika Anda perlu melakukan pencarian yang difilter berdasarkan metadata pada kumpulan data besar, Anda dapat mempertimbangkan untuk menggunakan skema tetap dan juga mengaktifkan <a href="https://milvus.io/docs/scalar_index.md">indeks</a> untuk meningkatkan kinerja pencarian.</p>
 <p>Selain pencarian vektor, Anda juga dapat melakukan jenis pencarian lainnya:</p>
-<h3 id="Query" class="common-anchor-header">Kueri<button data-href="#Query" class="anchor-icon" translate="no">
+<h3 id="Query" class="common-anchor-header">Query<button data-href="#Query" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

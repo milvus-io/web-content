@@ -70,4 +70,13 @@ err = cli.AlterCollectionProperties(ctx, milvusclient.NewAlterCollectionProperti
 if err != nil {
 	// handle error
 }
+
+// Scale a loaded collection to two replicas across rg1 and rg2
+// without releasing and reloading it.
+err = cli.AlterCollectionProperties(ctx, milvusclient.NewAlterCollectionPropertiesOption("my_collection").
+	WithProperty(common.CollectionReplicaNumber, 2).
+	WithProperty(common.CollectionResourceGroups, "rg1,rg2"))
+if err != nil {
+	// handle error
+}
 ```

@@ -38,15 +38,20 @@ summary: >-
         ></path>
       </svg>
     </button></h2><ul>
-<li><p>Sie haben Ihre Daten bereits vorbereitet und in den Milvus-Bucket verschoben.</p>
+<li><p>Sie haben Ihre Daten bereits vorbereitet und Milvus auf eine der folgenden Arten zur Verfügung gestellt:</p>
+<ul>
+<li><p>Sie haben sie in den Milvus-Bucket verschoben.</p>
 <p>Falls nicht, sollten Sie zunächst <strong>RemoteBulkWriter</strong> verwenden, um Ihre Daten vorzubereiten, und sicherstellen, dass die vorbereiteten Daten bereits in den Milvus-Bucket auf der MinIO-Instanz übertragen wurden, die zusammen mit Ihrer Milvus-Instanz gestartet wurde. Weitere Informationen finden Sie unter <a href="/docs/de/prepare-source-data.md">„Quelldaten vorbereiten</a>“.</p></li>
+<li><p>Speichern Sie sie in einem externen S3-kompatiblen Bucket und lassen Sie den Import-Job sie direkt einlesen.</p>
+<p>Ein gewöhnlicher Massenimport kann JSON-, JSONL-, CSV-, Parquet- und NumPy-Dateien mithilfe der Importoptionen „ <code translate="no">storage.*</code> “ (pro Anfrage) direkt aus einem externen S3-kompatiblen Bucket lesen, ohne die Dateien zuvor in den Milvus-Bucket zu kopieren. Weitere Informationen finden Sie unter <a href="#Import-from-an-external-S3-compatible-bucket">„Import aus einem externen S3-kompatiblen Bucket</a>“.</p></li>
+</ul></li>
 <li><p>Sie haben bereits eine Sammlung mit dem Schema erstellt, das Sie zur Aufbereitung Ihrer Daten verwenden. Falls nicht, lesen Sie den Abschnitt <a href="/docs/de/manage-collections.md">„Sammlungen verwalten</a>“.</p></li>
 </ul>
 <div class="language-python">
 <p>Der folgende Codeausschnitt erstellt eine einfache Sammlung mit dem angegebenen Schema. Weitere Informationen zu den Parametern finden Sie unter <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md"><code translate="no">create_schema()</code></a> sowie <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_collection.md"><code translate="no">create_collection()</code></a> in der SDK-Referenz.</p>
 </div>
 <div class="language-java">
-<p>Der folgende Codeausschnitt erstellt eine einfache Sammlung mit dem angegebenen Schema. Weitere Informationen zu den Parametern finden Sie <a href="https://milvus.io/api-reference/java/v2.4.x/v1/Collection/createCollection.md"><code translate="no">createCollection()</code></a> in der SDK-Referenz.</p>
+<p>Das folgende Code-Snippet erstellt eine einfache Sammlung mit dem angegebenen Schema. Weitere Informationen zu den Parametern finden Sie <a href="https://milvus.io/api-reference/java/v2.4.x/v1/Collection/createCollection.md"><code translate="no">createCollection()</code></a> in der SDK-Referenz.</p>
 </div>
 <h2 id="Import-data" class="common-anchor-header">Daten importieren<button data-href="#Import-data" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -134,20 +139,19 @@ curl --request POST &quot;http://${MILVUS_URI}/v2/vectordb/jobs/import/create&qu
 <li><p><code translate="no">collectionName</code></p>
 <p>Den Namen der Zielsammlung.</p></li>
 <li><p><code translate="no">files</code></p>
-<p>Eine Liste von Listen mit Dateipfaden, relativ zum Stammverzeichnis des Milvus-Buckets auf der MioIO-Instanz, die zusammen mit Ihrer Milvus-Instanz gestartet wurde. Mögliche Unterlisten sind wie folgt:</p>
+<p>Eine Liste von Listen mit Dateipfaden, relativ zum Stammverzeichnis des Milvus-Buckets auf der MinIO-Instanz, die zusammen mit Ihrer Milvus-Instanz gestartet wurde. Mögliche Unterlisten sind wie folgt:</p>
 <ul>
 <li><p><strong>JSON-Dateien</strong></p>
 <p>Wenn die vorbereitete Datei im JSON-Format vorliegt, <strong>sollte jede Unterliste den Pfad zu einer einzelnen vorbereiteten JSON-Datei enthalten</strong>.</p>
 <pre><code translate="no">[
     <span class="hljs-string">&quot;/d1782fa1-6b65-4ff3-b05a-43a436342445/1.json&quot;</span>
-],
+]
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p><strong>Parquet-Dateien</strong></p>
 <p>Wenn die vorbereitete Datei im Parquet-Format vorliegt, <strong>sollte jede Unterliste den Pfad zu einer einzelnen vorbereiteten Parquet-Datei enthalten</strong>.</p>
 <pre><code translate="no">[
     <span class="hljs-string">&quot;/a6fb2d1c-7b1b-427c-a8a3-178944e3b66d/1.parquet&quot;</span>
 ]
-
 <button class="copy-code-btn"></button></code></pre></li>
 </ul></li>
 </ul>
@@ -159,6 +163,66 @@ curl --request POST &quot;http://${MILVUS_URI}/v2/vectordb/jobs/import/create&qu
     <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
+<h3 id="Import-from-an-external-S3-compatible-bucket" class="common-anchor-header">Import aus einem externen S3-kompatiblen Bucket<button data-href="#Import-from-an-external-S3-compatible-bucket" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Anstatt Dateien in den Milvus-Bucket zu kopieren, können Sie einen Importauftrag direkt auf einen externen S3-kompatiblen Bucket verweisen, indem Sie die Option „ <code translate="no">storage.*</code> “ in der „ <code translate="no">options</code> “-Zuordnung des Request-Bodys übergeben. Der Importauftrag verfügt dann über eine dedizierte Quellverbindung: Alle Datendateien werden aus dem von Ihnen angegebenen Quell-Bucket gelesen, während Segmente, Indizes, Zwischendateien und Importergebnisse weiterhin in den eigens konfigurierten Speicher des Clusters geschrieben werden.</p>
+<pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;collectionName&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;target&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;files&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;exports/part-000.parquet&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;exports/part-001.parquet&quot;</span><span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;options&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;storage.endpoint&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;s3.us-east-1.amazonaws.com&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;storage.bucket&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;source-bucket&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;storage.accessKeyID&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&lt;source-access-key&gt;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;storage.secretAccessKey&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&lt;source-secret-key&gt;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;storage.region&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;us-east-1&quot;</span>
+    <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+<button class="copy-code-btn"></button></code></pre>
+<table>
+<thead>
+<tr><th>Option</th><th>Voraussetzung / Standard</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">storage.type</code></td><td>Optional. Es wird nur „ <code translate="no">remote</code> “ unterstützt, dies ist die Standardeinstellung.</td></tr>
+<tr><td><code translate="no">storage.endpoint</code></td><td>Erforderlich. Ein Host oder ein <code translate="no">host:port</code> ohne Schema, Anmeldedaten, Pfad, Abfrage oder Fragment, zum Beispiel <code translate="no">s3.us-east-1.amazonaws.com</code>.</td></tr>
+<tr><td><code translate="no">storage.bucket</code></td><td>Erforderlich. Ein gültiger S3-Bucket-Name.</td></tr>
+<tr><td><code translate="no">storage.accessKeyID</code></td><td>Erforderlich. Statischer Zugriffsschlüssel des Quell-Buckets.</td></tr>
+<tr><td><code translate="no">storage.secretAccessKey</code></td><td>Erforderlich. Statischer geheimer Schlüssel, der zum Zugriffsschlüssel passt.</td></tr>
+<tr><td><code translate="no">storage.useSSL</code></td><td>Optionaler boolescher Wert, standardmäßig „ <code translate="no">true</code> “.</td></tr>
+<tr><td><code translate="no">storage.region</code></td><td>Optional. Wird dieser Wert weggelassen, erfolgt die Regionserkennung über das Storage-SDK.</td></tr>
+<tr><td><code translate="no">storage.useVirtualHost</code></td><td>Optionaler boolescher Wert, standardmäßig „ <code translate="no">false</code> “.</td></tr>
+</tbody>
+</table>
+<div class="alert note">
+<ul>
+<li>Bei Optionsnamen wird zwischen Groß- und Kleinschreibung unterschieden. Die Angabe einer beliebigen „ <code translate="no">storage.*</code> “-Option erfordert eine vollständige, in sich geschlossene Quellkonfiguration: Die Quelle erbt niemals die Anmeldedaten, IAM-Einstellungen, den Bucket oder den Stammpfad des Clusters. Fehlende, doppelte, unbekannte oder fehlerhafte Optionen führen zum Fehlschlagen der Anfrage, bevor der Auftrag geplant wird.</li>
+<li><code translate="no">files</code> sind vollständige Objektschlüssel <strong>relativ zum Quell-Bucket</strong>, wie z. B. ` <code translate="no">exports/part-000.parquet</code>`. Vorangestellte „ <code translate="no">/</code> “ und URI-Schemas (`<code translate="no">s3://</code>`, ` <code translate="no">https://</code>`) werden abgelehnt, und die Schlüssel werden unverändert an den Quell-Bucket übergeben: Es wird kein Stammpfad vorangestellt, und Punktkomponenten oder wiederholte Trennzeichen werden nicht normalisiert. Schlüssel, die Doppelpunkte enthalten, bleiben gültig.</li>
+<li>Objekt-Lesezugriffsrechte (GET/HEAD) sind ausreichend, wenn „ <code translate="no">storage.region</code> “ angegeben wird; bei einer weggelassenen Region ist möglicherweise die Ermittlung des Bucket-Speicherorts erforderlich. Der Import liest ausschließlich aus dem Quell-Bucket – bei einem Fehler der Quelle wird niemals auf das Lesen aus dem Milvus-Bucket zurückgegriffen.</li>
+<li><code translate="no">storage.*</code> Werte, einschließlich Anmeldedaten, werden in den Protokollen unkenntlich gemacht und aus dem Importauftrag entfernt, sobald dieser einen Endzustand erreicht hat.</li>
+</ul>
+</div>
+<p><strong>Einschränkungen bei Importen aus externen Buckets</strong></p>
+<ul>
+<li><code translate="no">storage.*</code> Optionen werden nur für gewöhnliche Dateiimporte (JSON, JSONL, CSV, Parquet, NumPy) unterstützt. Sie können nicht mit Backup-Wiederherstellungen, Snapshot-basierten Importen oder Importen von „Delete-Only“-Segmenten kombiniert werden.</li>
+<li>Importe aus externen Buckets werden in einem Cluster mit einer Replikationstopologie (CDC) abgelehnt, selbst wenn gewöhnliche Importe auf replizierenden Clustern mit manuellem Commit aktiviert sind.</li>
+<li>Alle Proxys, Koordinatoren und Import-Worker im Cluster müssen auf eine Version aktualisiert werden, die diese Optionen unterstützt, bevor Sie sie verwenden können. Ältere Worker ignorieren unbekannte Optionen stillschweigend und lesen stattdessen aus dem Cluster-Speicher.</li>
+</ul>
 <h2 id="bulkimport-parameters" class="common-anchor-header"><code translate="no">bulk_import</code> Parameter<button data-href="#bulkimport-parameters" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -184,11 +248,11 @@ obige Beispiel hinaus stellt er die folgenden Parameter bereit (PyMilvus 2.6 und
 <tr><td><code translate="no">url</code></td><td><code translate="no">str</code></td><td>Serveradresse, zum Beispiel <code translate="no">http://127.0.0.1:19530</code> oder <code translate="no">https://api.cloud.zilliz.com</code>.</td></tr>
 <tr><td><code translate="no">collection_name</code></td><td><code translate="no">str</code></td><td>Zielsammlung.</td></tr>
 <tr><td><code translate="no">db_name</code></td><td><code translate="no">str</code></td><td>Zieldatenbank. Wird als „ <code translate="no">DB-Name</code> “-Header für RBAC gesendet.</td></tr>
-<tr><td><code translate="no">files</code></td><td><code translate="no">list[list[str]]</code></td><td>Dateien, die der Milvus-Instanz bereits zur Verfügung stehen, beispielsweise auf MinIO. Hierbei handelt es sich um <strong>serverseitige Pfade, nicht um Objekt-URLs</strong>. Jede Unterliste entspricht einer JSON- oder Parquet-Datei oder einem Satz von NumPy-Dateien.</td></tr>
+<tr><td><code translate="no">files</code></td><td><code translate="no">list[list[str]]</code></td><td>Dateien, die der Milvus-Instanz bereits zur Verfügung stehen, zum Beispiel auf MinIO. Hierbei handelt es sich um <strong>serverseitige Pfade, nicht um Objekt-URLs</strong>. Jede Unterliste ist eine JSON- oder Parquet-Datei oder ein Satz von NumPy-Dateien. Wenn „ <code translate="no">options</code> “ die Quelleneinstellungen von „ <code translate="no">storage.*</code> “ enthält, ist jeder Eintrag stattdessen ein Objektschlüssel relativ zum externen Quell-Bucket; siehe <a href="#Import-from-an-external-S3-compatible-bucket">„Import aus einem externen S3-kompatiblen Bucket</a>“.</td></tr>
 <tr><td><code translate="no">partition_name</code></td><td><code translate="no">str</code></td><td>Zielpartition. Wird über zusätzliche Schlüsselwortargumente statt über einen deklarierten Parameter übergeben, sodass sie in der Signatur leicht übersehen werden kann. Bei Sammlungen, die einen Partitionsschlüssel verwenden, leer lassen.</td></tr>
-<tr><td><code translate="no">object_url</code></td><td><code translate="no">str</code></td><td>Einzelne Objekt-URL im Cloud-Objektspeicher. Wird durch <code translate="no">object_urls</code> ersetzt.</td></tr>
-<tr><td><code translate="no">object_urls</code></td><td><code translate="no">list[list[str]]</code></td><td>Objekt-URLs im Cloud-Objektspeicher, zum Beispiel <code translate="no">s3://bucket/prefix/1.parquet</code>. Jede Unterliste entspricht einem Objekt oder einem Präfix, das auf <code translate="no">/</code> endet. Verwenden Sie dies <strong>anstelle von</strong> <code translate="no">files</code>; es handelt sich um zwei unterschiedliche Transportmechanismen, nicht um Synonyme.</td></tr>
-<tr><td><code translate="no">cluster_id</code></td><td><code translate="no">str</code></td><td>Zilliz Cloud-Cluster-ID.</td></tr>
+<tr><td><code translate="no">object_url</code></td><td><code translate="no">str</code></td><td>URL eines einzelnen Objekts im Cloud-Objektspeicher. Wird durch „ <code translate="no">object_urls</code> “ ersetzt.</td></tr>
+<tr><td><code translate="no">object_urls</code></td><td><code translate="no">list[list[str]]</code></td><td>Objekt-URLs im Cloud-Objektspeicher, zum Beispiel <code translate="no">s3://bucket/prefix/1.parquet</code>. Jede Unterliste entspricht einem Objekt oder einem Präfix, das mit <code translate="no">/</code> endet. Verwenden Sie dies <strong>anstelle von</strong> <code translate="no">files</code>; es handelt sich um zwei unterschiedliche Transportmechanismen, nicht um Synonyme.</td></tr>
+<tr><td><code translate="no">cluster_id</code></td><td><code translate="no">str</code></td><td>Zilliz-Cloud-Cluster-ID.</td></tr>
 <tr><td><code translate="no">project_id</code></td><td><code translate="no">str</code></td><td>Zilliz-Cloud-Projekt-ID für Projektdatenbanken.</td></tr>
 <tr><td><code translate="no">region_id</code></td><td><code translate="no">str</code></td><td>Region der Projektdatenbank.</td></tr>
 <tr><td><code translate="no">api_key</code></td><td><code translate="no">str</code></td><td>API-Schlüssel oder „ <code translate="no">username:password</code> “ für eine selbst gehostete Instanz.</td></tr>
@@ -197,13 +261,29 @@ obige Beispiel hinaus stellt er die folgenden Parameter bereit (PyMilvus 2.6 und
 <tr><td><code translate="no">volume_name</code></td><td><code translate="no">str</code></td><td>Zilliz-Cloud-Volume, aus dem importiert werden soll. Erfordert <code translate="no">data_paths</code>.</td></tr>
 <tr><td><code translate="no">data_paths</code></td><td><code translate="no">list[list[str]]</code></td><td>Pfade innerhalb von <code translate="no">volume_name</code>. Jede Unterliste entspricht einer Datei oder einem Präfix, das mit <code translate="no">/</code> endet.</td></tr>
 <tr><td><code translate="no">verify</code></td><td><code translate="no">bool</code> oder <code translate="no">str</code></td><td>Überprüfen Sie das TLS-Zertifikat des Servers; standardmäßig <code translate="no">True</code>. Eine Zeichenfolge wird als Pfad zum CA-Bundle behandelt.</td></tr>
-<tr><td><code translate="no">cert</code></td><td><code translate="no">str</code> oder <code translate="no">tuple</code></td><td>Client-Zertifikat für gegenseitiges TLS: ein Dateipfad oder ein „ <code translate="no">('cert', 'key')</code> “-Paar.</td></tr>
-<tr><td><code translate="no">headers</code></td><td><code translate="no">dict[str, str]</code></td><td>Zusätzliche HTTP-Header, die in die Anfrage eingefügt werden; die Werte des Aufrufers haben Vorrang. Verwenden Sie dies beispielsweise zum Senden eines Idempotenzschlüssels, z. B. <code translate="no">{IDEMPOTENCY_KEY_HEADER: &quot;nightly-2026-09-07-batch-3&quot;}</code>; siehe <a href="/docs/de/idempotent-import.md">Idempotenter Massenimport</a>.</td></tr>
-<tr><td><code translate="no">options</code></td><td><code translate="no">dict</code></td><td>Zusätzliche Importoptionen, die im Anfragetext an den Server weitergeleitet werden.</td></tr>
+<tr><td><code translate="no">cert</code></td><td><code translate="no">str</code> oder <code translate="no">tuple</code></td><td>Client-Zertifikat für gegenseitiges TLS: ein Dateipfad oder ein <code translate="no">('cert', 'key')</code> -Paar.</td></tr>
+<tr><td><code translate="no">headers</code></td><td><code translate="no">dict[str, str]</code></td><td>Zusätzliche HTTP-Header, die in die Anfrage eingefügt werden; die Werte des Aufrufers haben Vorrang. Verwenden Sie dies, um beispielsweise einen Idempotenzschlüssel zu senden, z. B. <code translate="no">{IDEMPOTENCY_KEY_HEADER: &quot;nightly-2026-09-07-batch-3&quot;}</code>; siehe <a href="/docs/de/idempotent-import.md">Idempotenter Massenimport</a>.</td></tr>
+<tr><td><code translate="no">options</code></td><td><code translate="no">dict</code></td><td>Zusätzliche Importoptionen, die im Anfragetext an den Server weitergeleitet werden, wie z. B. ` <code translate="no">auto_commit</code>` oder die Schlüssel ` <code translate="no">storage.*</code> `, die Quelldateien aus einem externen S3-kompatiblen Bucket lesen; siehe <a href="#Import-from-an-external-S3-compatible-bucket">„Import aus einem externen S3-kompatiblen Bucket</a>“.</td></tr>
 </tbody>
 </table>
-<p>Alle verbleibenden Schlüsselwortargumente werden an ` <code translate="no">requests.post</code>` weitergeleitet, sodass ` <code translate="no">timeout</code> ` und ` <code translate="no">proxies</code>` 
+<p>Alle verbleibenden Schlüsselwortargumente werden an „ <code translate="no">requests.post</code> “ weitergeleitet, sodass „ <code translate="no">timeout</code> “ und „ <code translate="no">proxies</code>“ 
 dort wie gewohnt funktionieren. Der Wrapper sendet standardmäßig ein Timeout von 20 Sekunden.</p>
+<h2 id="Snapshot-imports-in-CDC-replication" class="common-anchor-header">Snapshot-Importe bei der CDC-Replikation<button data-href="#Snapshot-imports-in-CDC-replication" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Snapshot-basierte Importe unterstützen eine weitere Option, die das Ende des Snapshots am Flush-Punkt des jeweiligen Kanals des Quellclusters abschneidet, damit es bei der CDC-Wiedergabe nicht doppelt berücksichtigt wird. Snapshot-basierte Importe in eine bestehende Sammlung sind Teil der Backup- und Wiederherstellungswerkzeuge und nicht Teil des regulären Importablaufs; Einzelheiten finden Sie in der <a href="/docs/de/bulk_import_in_cdc_replication.md#Snapshot-sourced-imports-and-the-CDC-time-boundary">Milvus-CDC-Dokumentation</a>.</p>
 <h2 id="Check-import-progress" class="common-anchor-header">Importfortschritt überprüfen<button data-href="#Check-import-progress" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -407,7 +487,8 @@ curl --request POST &quot;http://${MILVUS_URI}/v2/vectordb/jobs/import/list&quot
 <li><p>Die maximale Anzahl gleichzeitiger Importanfragen ist auf <strong>1024</strong> begrenzt.</p></li>
 </ul>
 <ul>
-<li>In einem Importauftrag kann nur ein Partitionsname angegeben werden. Wenn kein Partitionsname angegeben wird, werden die Daten in die Standardpartition eingefügt. Außerdem können Sie in dem Importauftrag keinen Partitionsnamen festlegen, wenn Sie in der Zielsammlung den Partitionsschlüssel festgelegt haben.</li>
+<li><p>In einem Importauftrag kann nur ein Partitionsname angegeben werden. Wenn kein Partitionsname angegeben wird, werden die Daten in die Standardpartition eingefügt. Außerdem können Sie in dem Importauftrag keinen Partitionsnamen festlegen, wenn Sie in der Zielsammlung den Partitionsschlüssel festgelegt haben.</p></li>
+<li><p>Die „ <code translate="no">storage.*</code> “-Optionen, bei denen Quelldateien aus einem externen Bucket gelesen werden, gelten nur für gewöhnliche Dateiimporte. Sie können nicht mit Backup-Wiederherstellungen, Snapshot-basierten Importen, Importen von „Delete-Only“-Segmenten oder Replikationstopologien (CDC) kombiniert werden. Weitere Informationen finden Sie unter <a href="#Import-from-an-external-S3-compatible-bucket">„Import aus einem externen S3-kompatiblen Bucket</a>“.</p></li>
 </ul>
 <h2 id="Constraints" class="common-anchor-header">Einschränkungen<button data-href="#Constraints" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -426,7 +507,7 @@ curl --request POST &quot;http://${MILVUS_URI}/v2/vectordb/jobs/import/list&quot
       </svg>
     </button></h2><p>Stellen Sie vor dem Importieren von Daten sicher, dass Sie die Einschränkungen hinsichtlich der folgenden Milvus-Verhaltensweisen zur Kenntnis genommen haben:</p>
 <ul>
-<li><p>Einschränkungen bezüglich des Ladeverhaltens:</p>
+<li><p>Einschränkungen bezüglich des „Load“-Verhaltens:</p>
 <ul>
 <li>Wenn eine Sammlung bereits vor einem Import geladen wurde, können Sie die Funktion „ <code translate="no">refresh_load</code> “ verwenden, um die neu importierten Daten nach Abschluss des Imports zu laden.</li>
 </ul></li>
@@ -435,13 +516,13 @@ curl --request POST &quot;http://${MILVUS_URI}/v2/vectordb/jobs/import/list&quot
 <li><p>Solange der Status des Importauftrags nicht <strong>„Abgeschlossen“</strong> lautet, sind die neu importierten Daten für Abfragen und Suchvorgänge garantiert nicht sichtbar.</p></li>
 <li><p>Sobald der Auftragsstatus <strong>„Abgeschlossen</strong>“ lautet,</p>
 <ul>
-<li><p>können Sie, falls die Sammlung noch nicht geladen ist, die Funktion „ <code translate="no">load</code> “ verwenden, um die neu importierten Daten zu laden.</p></li>
-<li><p>Ist die Sammlung bereits geladen, können Sie „ <code translate="no">load(is_refresh=True)</code> “ aufrufen, um die importierten Daten zu laden.</p></li>
+<li><p>können Sie, sofern die Sammlung noch nicht geladen ist, die Funktion „ <code translate="no">load</code> “ verwenden, um die neu importierten Daten zu laden.</p></li>
+<li><p>Wenn die Sammlung bereits geladen ist, können Sie „ <code translate="no">load(is_refresh=True)</code> “ aufrufen, um die importierten Daten zu laden.</p></li>
 </ul></li>
 </ul></li>
 <li><p>Einschränkungen bezüglich des Löschverhaltens:</p>
 <ul>
-<li><p>Solange der Status des Import-Jobs nicht <strong>„Abgeschlossen“</strong> lautet, ist das Löschen nicht garantiert und kann erfolgreich sein oder auch nicht.</p></li>
+<li><p>Bevor der Status des Import-Jobs <strong>„Abgeschlossen“</strong> lautet, ist das Löschen nicht garantiert und kann erfolgreich sein oder auch nicht.</p></li>
 <li><p>Das Löschen nach Erreichen des Status <strong>„Abgeschlossen“</strong> ist garantiert erfolgreich.</p></li>
 </ul></li>
 </ul>
@@ -460,4 +541,4 @@ curl --request POST &quot;http://${MILVUS_URI}/v2/vectordb/jobs/import/list&quot
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Wir empfehlen dringend, die Funktion zum Importieren mehrerer Dateien zu nutzen, mit der Sie mehrere Dateien in einer einzigen Anfrage hochladen können. Diese Methode vereinfacht nicht nur den Importvorgang, sondern steigert auch die Importleistung erheblich. Durch die Bündelung Ihrer Uploads können Sie zudem den Zeitaufwand für die Datenverwaltung reduzieren und Ihren Arbeitsablauf effizienter gestalten.</p>
+    </button></h2><p>Wir empfehlen dringend, die Funktion zum Import mehrerer Dateien zu nutzen, mit der Sie mehrere Dateien in einer einzigen Anfrage hochladen können. Diese Methode vereinfacht nicht nur den Importvorgang, sondern steigert auch die Importleistung erheblich. Durch die Bündelung Ihrer Uploads können Sie zudem den Zeitaufwand für die Datenverwaltung reduzieren und Ihren Arbeitsablauf effizienter gestalten.</p>

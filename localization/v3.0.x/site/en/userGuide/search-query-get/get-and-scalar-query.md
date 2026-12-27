@@ -1414,6 +1414,58 @@ status = client-&gt;<span class="hljs-built_in">Query</span>(request, response);
     std::cout &lt;&lt; status.<span class="hljs-built_in">Message</span>() &lt;&lt; std::endl;
 }
 <button class="copy-code-btn"></button></code></pre>
+<h3 id="Base64-encoded-float-vectors-in-REST-responses" class="common-anchor-header">Base64-encoded float vectors in REST responses<button data-href="#Base64-encoded-float-vectors-in-REST-responses" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Available in Milvus v3.0.7 and later.</p>
+<p>By default, RESTful API responses return <code translate="no">FLOAT_VECTOR</code> fields as numeric arrays. You can opt in to Base64 encoding by sending the <code translate="no">Accept-Type-Float-Vector-Encoding: base64</code> header on any request to the following endpoints: <code translate="no">/v2/vectordb/entities/get</code>, <code translate="no">/v2/vectordb/entities/query</code>, <code translate="no">/v2/vectordb/entities/search</code>, <code translate="no">/v2/vectordb/entities/advanced_search</code>, and <code translate="no">/v2/vectordb/entities/hybrid_search</code>.</p>
+<p>The header accepts a single value:</p>
+<ul>
+<li><code translate="no">array</code> (default): float vectors are returned as numeric arrays, one number per dimension.</li>
+<li><code translate="no">base64</code>: each <code translate="no">FLOAT_VECTOR</code> value is returned as a standard Base64 string of the raw vector bytes, encoded as little-endian 32-bit IEEE-754 floats (four bytes per dimension, in dimension order). This also applies to <code translate="no">FLOAT_VECTOR</code> fields nested inside <a href="/docs/array-of-structs.md">Struct Array</a> fields. Other vector types (<code translate="no">FLOAT16_VECTOR</code>, <code translate="no">BF16_VECTOR</code>, <code translate="no">BINARY_VECTOR</code>, and sparse vectors) are unaffected and keep their existing response formats.</li>
+</ul>
+<p>If you omit the header or leave it empty, Milvus returns numeric arrays. Milvus rejects unsupported values and repeated headers, even when the values are identical.</p>
+<p>The following example requests Base64-encoded float vectors in a query:</p>
+<div class="multipleCode">
+    <a href="#bash">cURL</a>
+</div>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/query&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+--header <span class="hljs-string">&quot;Accept-Type-Float-Vector-Encoding: base64&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;my_collection&quot;,
+    &quot;filter&quot;: &quot;color == \&quot;red_7025\&quot;&quot;,
+    &quot;outputFields&quot;: [&quot;id&quot;, &quot;vector&quot;]
+}&#x27;</span>
+
+<span class="hljs-comment"># {&quot;code&quot;:0,&quot;cost&quot;:0,&quot;data&quot;:[{&quot;id&quot;:1,&quot;vector&quot;:&quot;FqRLPpy5dj06nDI/cdyFPvq2Vj8=&quot;}]}</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Decode the Base64 string as little-endian float32 bytes on the client side. For example, in Python:</p>
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> base64
+<span class="hljs-keyword">import</span> struct
+
+b64 = <span class="hljs-string">&quot;FqRLPpy5dj06nDI/cdyFPvq2Vj8=&quot;</span>  <span class="hljs-comment"># In your application, use row[&quot;vector&quot;].</span>
+raw = base64.b64decode(b64)
+vector = struct.unpack(<span class="hljs-string">f&quot;&lt;<span class="hljs-subst">{<span class="hljs-built_in">len</span>(raw) // <span class="hljs-number">4</span>}</span>f&quot;</span>, raw)
+<span class="hljs-comment"># (0.19886813, 0.060235605, 0.6976963, 0.26144746, 0.8387295)</span>
+<button class="copy-code-btn"></button></code></pre>
+<div class="alert note">
+<p>If you use NumPy, <code translate="no">numpy.frombuffer(raw, dtype=&quot;&lt;f4&quot;)</code> decodes the same bytes.</p>
+</div>
 <h2 id="Use-QueryIterator" class="common-anchor-header">Use QueryIterator<button data-href="#Use-QueryIterator" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

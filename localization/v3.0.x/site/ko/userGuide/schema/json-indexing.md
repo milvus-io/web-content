@@ -1,9 +1,9 @@
 ---
 id: json-indexing.md
-title: JSON 인덱싱
-summary: 'JSON 경로를 선택하고 형 변환을 수행하며, JSON 관련 요구 사항을 확인하고, 경로 인덱스를 생성합니다.'
+title: JSON Indexing
+summary: 'JSON 경로를 선택하고 형변환을 수행하며, JSON 관련 요구 사항을 확인하고, 경로 인덱스를 생성합니다.'
 ---
-<h1 id="JSON-Indexing" class="common-anchor-header">JSON 인덱싱<button data-href="#JSON-Indexing" class="anchor-icon" translate="no">
+<h1 id="JSON-Indexing" class="common-anchor-header">JSON Indexing<button data-href="#JSON-Indexing" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -18,10 +18,41 @@ summary: 'JSON 경로를 선택하고 형 변환을 수행하며, JSON 관련 �
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>JSON 경로 인덱스는 <a href="/docs/ko/json-field-overview.md">JSON 필드</a> 내의 선택된 키에 대한 필터링 속도를 높여줍니다. 이 가이드에서는 경로 및 형 변환 설정, 지원되는 조합, 그리고 JSON에 특화된 생성 단계를 다룹니다. 일반적인 인덱스 선택 및 자동 선택 규칙에 대해서는 <a href="/docs/ko/scalar_index.md">스칼라 인덱스를</a> 참조하십시오.</p>
-<p>쿼리 경로가 다양한 문서의 경우 <a href="/docs/ko/json-shredding.md">JSON 분할을</a> 고려해 보십시오.</p>
+    </button></h1><p>JSON path indexes accelerate filters on selected keys in a <a href="/docs/ko/json-field-overview.md">JSON field</a>. This guide covers the path and cast settings, supported combinations, and creation steps specific to JSON. For general index selection and automatic-selection rules, see <a href="/docs/ko/scalar_index.md">Scalar Index</a>.</p>
+<p>For documents with diverse query paths, consider <a href="/docs/ko/json-shredding.md">JSON Shredding</a>.</p>
+<h2 id="Legacy-JSON-flat-index-definitions" class="common-anchor-header">Legacy JSON flat index definitions<button data-href="#Legacy-JSON-flat-index-definitions" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Milvus versions before 3.0.8 could build a single flat index over an entire JSON field by setting <code translate="no">json_cast_type</code> to <code translate="no">JSON</code> with no <code translate="no">json_path</code> (or with a subtree path). Milvus 3.0.8 no longer builds physical indexes of this kind, but it keeps old definitions working:</p>
+<ul>
+<li>Existing <code translate="no">json_cast_type=JSON</code> definitions remain visible and are preserved as-is, including their names and parameters. Creating such an index succeeds with a deprecation hint, but no per-segment index is built and none is loaded at query time.</li>
+<li>Index descriptions still report these definitions as <code translate="no">Finished</code> with <code translate="no">indexed_rows</code> equal to <code translate="no">total_rows</code> and <code translate="no">pending_index_rows</code> of <code translate="no">0</code>. For legacy flat definitions, completion only means the request required no build — it is <strong>not</strong> evidence that a loadable index artifact exists.</li>
+<li>Filters on paths covered only by a legacy flat definition are answered by the next available mechanism: a typed JSON path index where one exists, then JSON key statistics or <a href="/docs/ko/json-shredding.md">JSON Shredding</a> where enabled, and otherwise a scan of the raw JSON.</li>
+</ul>
+<p>If your collection carries legacy <code translate="no">json_cast_type=JSON</code> definitions, migrate the paths you actually filter on:</p>
+<ol>
+<li>List the index definitions on the JSON field and identify entries whose <code translate="no">json_cast_type</code> is <code translate="no">JSON</code>.</li>
+<li>Collect the JSON paths your query filters use and the value type stored at each path.</li>
+<li>Create strongly typed path indexes for those paths, following <a href="#Before-you-create-an-index">Before you create an index</a>. Use the cast that matches the stored values, and a cast function such as <code translate="no">STRING_TO_DOUBLE</code> where values need conversion at index time.</li>
+<li>Verify each new index builds normally: <code translate="no">indexed_rows</code> increases until it reaches <code translate="no">total_rows</code>, and <code translate="no">pending_index_rows</code> returns to <code translate="no">0</code>.</li>
+<li>When filters touch many distinct or unpredictable paths, evaluate <a href="/docs/ko/json-shredding.md">JSON Shredding</a> instead of maintaining one index per path.</li>
+<li>Optionally drop legacy flat definitions that no path relies on. This removes the misleading <code translate="no">Finished</code> report and does not affect typed path indexes on the same field.</li>
+</ol>
+<p>Typed path indexes — everything documented on this page — continue to build physical indexes and are unaffected by this change. Note that fallback execution does not reproduce every legacy flat-index result on edge cases such as empty strings, duplicate keys, or unusual numeric values, so validate critical filters after migrating.</p>
 <p><a id="Index-type-overview"></a></p>
-<h2 id="Before-you-create-an-index" class="common-anchor-header">인덱스를 생성하기 전에<button data-href="#Before-you-create-an-index" class="anchor-icon" translate="no">
+<h2 id="Before-you-create-an-index" class="common-anchor-header">Before you create an index<button data-href="#Before-you-create-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -36,7 +67,7 @@ summary: 'JSON 경로를 선택하고 형 변환을 수행하며, JSON 관련 �
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="Understand-cast-types" class="common-anchor-header">캐스트 유형 이해하기<button data-href="#Understand-cast-types" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Understand-cast-types" class="common-anchor-header">Understand cast types<button data-href="#Understand-cast-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -51,7 +82,7 @@ summary: 'JSON 경로를 선택하고 형 변환을 수행하며, JSON 관련 �
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">json_path</code> 를 사용하여 인덱싱할 키를 선택합니다(예: <code translate="no">metadata[&quot;price&quot;]</code>). 해당 경로의 값 유형에 맞게 ` <code translate="no">json_cast_type</code> `을 설정하십시오. 필드 스키마는 ` <code translate="no">JSON</code>`로 유지됩니다. 이 캐스트는 명시적 인덱스(explicit indexes)와 자동 인덱스( <code translate="no">AUTOINDEX</code>) 모두에 필수입니다. ` <code translate="no">json_path</code>`을 생략하면 Milvus는 요청에 제공된 필드 이름을 사용합니다.</p>
+    </button></h3><p>Choose the key to index with <code translate="no">json_path</code>, such as <code translate="no">metadata[&quot;price&quot;]</code>. Set <code translate="no">json_cast_type</code> to the type of values at that path; the field schema remains <code translate="no">JSON</code>. The cast is required for both explicit indexes and <code translate="no">AUTOINDEX</code>. If you omit <code translate="no">json_path</code>, Milvus uses the field name supplied in the request.</p>
 <p><a id="Choose-an-index-type"></a>
 <a id="Compatibility-reference"></a>
 <a id="How-do-I-choose-between-AUTOINDEX-and-an-explicit-index-type"></a>
@@ -59,23 +90,23 @@ summary: 'JSON 경로를 선택하고 형 변환을 수행하며, JSON 관련 �
 <a id="STLSORT"></a>
 <a id="BITMAP"></a>
 <a id="NGRAM"></a></p>
-<p>캐스트와 지원되는 인덱스 유형 중 하나를 선택하십시오. 이 표에는 Milvus 3.0.6에서 기본 자동 유형 매핑과 함께 지원되는 JSON 경로 조합이 나열되어 있습니다. *로 표시된 옵션은 <a href="#Index-requirements">별도의 설정이</a> 필요합니다:</p>
+<p>Choose a cast and one of its supported index types. This table lists the JSON path combinations supported in Milvus 3.0.6 with the default automatic type mapping; options marked * require the <a href="#Index-requirements">opt-in setup</a>:</p>
 <table>
 <thead>
-<tr><th>캐스트 유형</th><th>경로의 값</th><th>지원되는 인덱스 유형</th></tr>
+<tr><th>Cast type</th><th>Values at the path</th><th>Supported index types</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">BOOL</code></td><td>Boolean(예: <code translate="no">true</code></td><td><code translate="no">AUTOINDEX</code>, <code translate="no">INVERTED</code>, <code translate="no">BITMAP</code>*</td></tr>
-<tr><td><code translate="no">DOUBLE</code></td><td>숫자(예: <code translate="no">99.99</code></td><td><code translate="no">AUTOINDEX</code>, <code translate="no">INVERTED</code>, <code translate="no">STL_SORT</code>*</td></tr>
-<tr><td><code translate="no">VARCHAR</code></td><td>문자열(String), 예: <code translate="no">&quot;electronics&quot;</code></td><td><code translate="no">AUTOINDEX</code>, <code translate="no">INVERTED</code>, <code translate="no">STL_SORT</code><em>, <code translate="no">BITMAP</code></em>, <code translate="no">NGRAM</code></td></tr>
-<tr><td><code translate="no">ARRAY_BOOL</code></td><td>부울 배열, 예: <code translate="no">[true, false]</code></td><td><code translate="no">INVERTED</code></td></tr>
-<tr><td><code translate="no">ARRAY_DOUBLE</code></td><td>다음과 같은 숫자 배열 <code translate="no">[1.2, 3.14]</code></td><td><code translate="no">INVERTED</code></td></tr>
-<tr><td><code translate="no">ARRAY_VARCHAR</code></td><td>다음과 같은 문자열 배열 <code translate="no">[&quot;tag1&quot;, &quot;tag2&quot;]</code></td><td><code translate="no">INVERTED</code></td></tr>
+<tr><td><code translate="no">BOOL</code></td><td>Boolean, such as <code translate="no">true</code></td><td><code translate="no">AUTOINDEX</code>, <code translate="no">INVERTED</code>, <code translate="no">BITMAP</code>*</td></tr>
+<tr><td><code translate="no">DOUBLE</code></td><td>Number, such as <code translate="no">99.99</code></td><td><code translate="no">AUTOINDEX</code>, <code translate="no">INVERTED</code>, <code translate="no">STL_SORT</code>*</td></tr>
+<tr><td><code translate="no">VARCHAR</code></td><td>String, such as <code translate="no">&quot;electronics&quot;</code></td><td><code translate="no">AUTOINDEX</code>, <code translate="no">INVERTED</code>, <code translate="no">STL_SORT</code><em>, <code translate="no">BITMAP</code></em>, <code translate="no">NGRAM</code></td></tr>
+<tr><td><code translate="no">ARRAY_BOOL</code></td><td>Boolean array, such as <code translate="no">[true, false]</code></td><td><code translate="no">INVERTED</code></td></tr>
+<tr><td><code translate="no">ARRAY_DOUBLE</code></td><td>Number array, such as <code translate="no">[1.2, 3.14]</code></td><td><code translate="no">INVERTED</code></td></tr>
+<tr><td><code translate="no">ARRAY_VARCHAR</code></td><td>String array, such as <code translate="no">[&quot;tag1&quot;, &quot;tag2&quot;]</code></td><td><code translate="no">INVERTED</code></td></tr>
 </tbody>
 </table>
 <p><a id="What-if-a-JSON-key-has-inconsistent-data-types-across-different-entities"></a></p>
-<p>변환 조건에 부합하는 값만 인덱싱됩니다. 예를 들어, ` <code translate="no">DOUBLE</code> ` 변환은 ` <code translate="no">99.99</code> `를 인덱싱하지만 ` <code translate="no">&quot;99.99&quot;</code>`는 건너뜁니다. 인덱싱 중에 숫자 문자열을 변환하려면 <a href="#Example-5-Convert-data-type-at-index-time">예제 5에</a> 표시된 대로 ` <code translate="no">DOUBLE</code> ` 변환과 함께 ` <code translate="no">json_cast_function=&quot;STRING_TO_DOUBLE&quot;</code> `를 사용하십시오. 이 함수는 다른 변환과 함께 사용할 수 없으며, 변환에 실패한 값은 건너뜁니다.</p>
-<h3 id="Index-requirements" class="common-anchor-header">인덱스 요구 사항<button data-href="#Index-requirements" class="anchor-icon" translate="no">
+<p>Only values matching the cast are indexed. For example, a <code translate="no">DOUBLE</code> cast indexes <code translate="no">99.99</code> but skips <code translate="no">&quot;99.99&quot;</code>. To convert numeric strings during indexing, use <code translate="no">json_cast_function=&quot;STRING_TO_DOUBLE&quot;</code> with a <code translate="no">DOUBLE</code> cast, as shown in <a href="#Example-5-Convert-data-type-at-index-time">Example 5</a>. This function cannot be used with other casts; values that fail conversion are skipped.</p>
+<h3 id="Index-requirements" class="common-anchor-header">Index requirements<button data-href="#Index-requirements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -92,36 +123,36 @@ summary: 'JSON 경로를 선택하고 형 변환을 수행하며, JSON 관련 �
       </svg>
     </button></h3><p><a id="Can-I-create-multiple-indexes-on-the-same-JSON-key"></a>
 <a id="What-happens-if-a-querys-filter-expression-uses-a-different-type-than-the-indexed-cast-type"></a></p>
-<p>인덱스를 생성하기 전에 다음 조건을 확인하십시오:</p>
+<p>Check these conditions before creating an index:</p>
 <ul>
-<li><strong>경로당 하나의 인덱스:</strong> 각 <code translate="no">(field, json_path)</code> 쌍은 모든 캐스트 및 인덱스 유형을 통틀어 최대 하나의 인덱스만 지원합니다.</li>
-<li><strong>일치하는 쿼리 유형:</strong> 인덱스를 사용하려면 쿼리가 호환되는 값 유형을 사용하여 인덱싱된 경로를 대상으로 해야 합니다. 호환되지 않는 필터의 경우 스캔으로 대체될 수 있습니다.</li>
-<li><strong>배열 캐스트:</strong> ` <code translate="no">ARRAY_BOOL</code>`, ` <code translate="no">ARRAY_DOUBLE</code>`, ` <code translate="no">ARRAY_VARCHAR</code>`의 경우 ` <code translate="no">INVERTED</code> `을 명시적으로 지정해야 합니다. 기본 자동 유형 매핑은 이러한 캐스트를 허용하지 않습니다.</li>
-<li><strong>문자열 패턴 인덱스:</strong> <code translate="no">NGRAM</code> 인덱스의 경우, <code translate="no">VARCHAR</code> 형 변환을 사용하고 <code translate="no">min_gram</code> 및 <code translate="no">max_gram</code> 을 지정하십시오. 매개변수 및 생성 예제는 <a href="/docs/ko/ngram.md#Example-2-Create-on-a-JSON-path">JSON 경로 기반 NGRAM을</a> 참조하십시오.</li>
+<li><strong>One index per path:</strong> Each <code translate="no">(field, json_path)</code> pair supports at most one index across all cast and index types.</li>
+<li><strong>Matching query types:</strong> A query must target the indexed path with a compatible value type to use the index. Incompatible filters can fall back to scanning.</li>
+<li><strong>Array casts:</strong> Specify <code translate="no">INVERTED</code> explicitly for <code translate="no">ARRAY_BOOL</code>, <code translate="no">ARRAY_DOUBLE</code>, and <code translate="no">ARRAY_VARCHAR</code>. The default automatic type mapping does not accept these casts.</li>
+<li><strong>String-pattern indexes:</strong> For a <code translate="no">NGRAM</code> index, use a <code translate="no">VARCHAR</code> cast and supply <code translate="no">min_gram</code> and <code translate="no">max_gram</code>. See <a href="/docs/ko/ngram.md#Example-2-Create-on-a-JSON-path">NGRAM on a JSON path</a> for parameters and creation examples.</li>
 </ul>
 <p><a id="AUTOINDEX"></a></p>
-<p>JSON 스칼라 <code translate="no">BITMAP</code>, <code translate="no">STL_SORT</code> 및 카디널리티 기반 자동 선택 기능은 Milvus 3.0.0부터 사용할 수 있습니다. *로 표시된 옵션이나 카디널리티 기반 <code translate="no">AUTOINDEX</code> 을 사용하기 전에, 관리자가 <a href="/docs/ko/release_notes.md#Compatibility-and-behavior-notes">호환성 참고 사항에 명시된 인덱스 옵트인 설정을</a> 완료하도록 하십시오.</p>
+<p>JSON scalar <code translate="no">BITMAP</code>, <code translate="no">STL_SORT</code>, and cardinality-based automatic selection are available from Milvus 3.0.0. Before using the options marked * or cardinality-based <code translate="no">AUTOINDEX</code>, have your administrator complete the <a href="/docs/ko/release_notes.md#Compatibility-and-behavior-notes">index opt-in setup in the compatibility notes</a>.</p>
 <div class="alert note">
 <blockquote>
-<p>옵트인 설정이 없으면 <code translate="no">AUTOINDEX</code> 는 스칼라 JSON 경로에 대해 <code translate="no">INVERTED</code> 를 사용하며, 명시적인 JSON <code translate="no">BITMAP</code> 또는 <code translate="no">STL_SORT</code> 요청은 실패합니다. <code translate="no">INVERTED</code> 및 <code translate="no">NGRAM</code> 는 이 설정이 필요하지 않습니다. 자동 선택 규칙 및 관리자 재정의에 대해서는 <a href="/docs/ko/scalar_index.md#AUTOINDEX-behavior">AUTOINDEX 동작을</a> 참조하십시오.</p>
+<p>Without the opt-in setup, <code translate="no">AUTOINDEX</code> uses <code translate="no">INVERTED</code> for scalar JSON paths, and explicit JSON <code translate="no">BITMAP</code> or <code translate="no">STL_SORT</code> requests fail. <code translate="no">INVERTED</code> and <code translate="no">NGRAM</code> do not require this setup. For automatic-selection rules and administrator overrides, see <a href="/docs/ko/scalar_index.md#AUTOINDEX-behavior">AUTOINDEX behavior</a>.</p>
 </blockquote>
 </div>
 <p><details id="Supported-filters">
-<summary><strong>JSON 필터 실행 세부 정보</strong></summary></p>
-<p>스칼라 비교 및 문자열 패턴의 경우, 선택된 인덱스의 <a href="/docs/ko/scalar_index.md#Index-types">필터 기능을</a> 따릅니다. 문자열 필터 구문 및 계획 규칙은 <a href="/docs/ko/pattern-matching.md">‘패턴</a> 매칭’에서 설명합니다.</p>
-<p>JSON 전용 연산에는 다음과 같은 추가 동작이 있습니다:</p>
+<summary><strong>JSON filter execution details</strong></summary></p>
+<p>For scalar comparisons and string patterns, follow the selected index’s <a href="/docs/ko/scalar_index.md#Index-types">filter capabilities</a>. String filter syntax and planning rules are described in <a href="/docs/ko/pattern-matching.md">Pattern Matching</a>.</p>
+<p>JSON-specific operations have these additional behaviors:</p>
 <table>
 <thead>
-<tr><th>필터</th><th>JSON 경로 인덱스 동작</th></tr>
+<tr><th>Filter</th><th>JSON path index behavior</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">JSON_CONTAINS</code>, <code translate="no">JSON_CONTAINS_ANY</code>, <code translate="no">JSON_CONTAINS_ALL</code></td><td>유형 지정된 배열 경로에 대한 ` <code translate="no">INVERTED</code> ` 인덱스는 호환되는 요소를 조회할 수 있습니다. 혼합 유형 또는 중첩된 배열 연산자는 스캔 방식으로 대체될 수 있습니다.</td></tr>
-<tr><td><code translate="no">exists</code>, 예를 들어 <code translate="no">exists metadata[&quot;price&quot;]</code></td><td>인덱스된 경로를 사용하여 해당 요소의 존재 여부를 확인할 수 있습니다. 이는 값을 비교하거나 전체 필드가 NULL인지 확인하는 것과는 다릅니다.</td></tr>
+<tr><td><code translate="no">JSON_CONTAINS</code>, <code translate="no">JSON_CONTAINS_ANY</code>, <code translate="no">JSON_CONTAINS_ALL</code></td><td>An <code translate="no">INVERTED</code> index on a typed array path can look up compatible elements. Mixed-type or nested-array operands can fall back to scanning.</td></tr>
+<tr><td><code translate="no">exists</code>, such as <code translate="no">exists metadata[&quot;price&quot;]</code></td><td>Can use an indexed path to test its presence. This differs from comparing the value or testing whether the entire field is NULL.</td></tr>
 </tbody>
 </table>
-<p>표현식 구문에 대해서는 <a href="/docs/ko/json-operators.md">JSON 연산자를</a> 참조하십시오.</p>
+<p>For expression syntax, see <a href="/docs/ko/json-operators.md">JSON Operators</a>.</p>
 <p></details></p>
-<h2 id="Create-a-JSON-index" class="common-anchor-header">JSON 인덱스 생성<button data-href="#Create-a-JSON-index" class="anchor-icon" translate="no">
+<h2 id="Create-a-JSON-index" class="common-anchor-header">Create a JSON index<button data-href="#Create-a-JSON-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -136,8 +167,8 @@ summary: 'JSON 경로를 선택하고 형 변환을 수행하며, JSON 관련 �
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>이 예제에서는 연결된 클라이언트와 <code translate="no">metadata</code> 라는 이름의 <code translate="no">JSON</code> 필드가 포함된 컬렉션을 사용하며, 이 컬렉션에는 다음과 같은 형식의 데이터가 들어 있습니다.</p>
-<h3 id="Sample-JSON-structure" class="common-anchor-header">JSON 구조 예시<button data-href="#Sample-JSON-structure" class="anchor-icon" translate="no">
+    </button></h2><p>The examples use a connected client and a collection with a <code translate="no">JSON</code> field named <code translate="no">metadata</code>, containing data shaped as follows:</p>
+<h3 id="Sample-JSON-structure" class="common-anchor-header">Sample JSON structure<button data-href="#Sample-JSON-structure" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -171,7 +202,7 @@ summary: 'JSON 경로를 선택하고 형 변환을 수행하며, JSON 관련 �
   <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Basic-setup" class="common-anchor-header">기본 설정<button data-href="#Basic-setup" class="anchor-icon" translate="no">
+<h3 id="Basic-setup" class="common-anchor-header">Basic setup<button data-href="#Basic-setup" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -186,18 +217,18 @@ summary: 'JSON 경로를 선택하고 형 변환을 수행하며, JSON 관련 �
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>연결 및 컬렉션 설정을 위해 다음 블록을 펼치십시오:</p>
+    </button></h3><p>For connection and collection setup, expand the following block:</p>
 <p><details></p>
-<p><summary><strong>연결 및 샘플 컬렉션 생성</strong></summary></p>
+<p><summary><strong>Connect and create a sample collection</strong></summary></p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, MilvusClient
 
@@ -633,16 +664,16 @@ curl --request POST \
   }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p></details></p>
-<p>아래 예제에 추가된 인덱스 정의를 수집하기 위해 index-params 객체를 준비하세요:</p>
+<p>Prepare an index-params object to collect the index definitions added in the examples below:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params = client.prepare_index_params()
 <button class="copy-code-btn"></button></code></pre>
@@ -663,8 +694,8 @@ curl --request POST \
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># REST creates one index per request; collect the definitions below</span>
 <span class="hljs-built_in">export</span> indexParams=<span class="hljs-string">&quot;[]&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>데이터에 맞는 정의를 동일한 index-params 객체에 추가한 다음, 단일 요청으로 <a href="#Apply-the-index">인덱스를 적용하십시오</a>.</p>
-<h3 id="Example-1-Index-a-top-level-key-with-AUTOINDEX" class="common-anchor-header">예제 1: AUTOINDEX를 사용하여 최상위 키에 인덱스 지정<button data-href="#Example-1-Index-a-top-level-key-with-AUTOINDEX" class="anchor-icon" translate="no">
+<p>Add the definitions that match your data to the same index-params object, then <a href="#Apply-the-index">apply the indexes</a> in one request.</p>
+<h3 id="Example-1-Index-a-top-level-key-with-AUTOINDEX" class="common-anchor-header">Example 1: Index a top-level key with AUTOINDEX<button data-href="#Example-1-Index-a-top-level-key-with-AUTOINDEX" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -679,16 +710,16 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>` <code translate="no">metadata[&quot;category&quot;]</code> `에 ` <code translate="no">VARCHAR</code> ` 형 변환과 ` <code translate="no">AUTOINDEX</code>`을 사용하여 인덱싱합니다. <a href="#Index-requirements">인덱스 요구 사항에서</a> 배포 환경이 사용하는 자동 선택 모드를 확인할 수 있습니다.</p>
+    </button></h3><p>Index <code translate="no">metadata[&quot;category&quot;]</code> with a <code translate="no">VARCHAR</code> cast and <code translate="no">AUTOINDEX</code>. The <a href="#Index-requirements">index requirements</a> explain which automatic-selection mode your deployment uses.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params.add_index(
     field_name=<span class="hljs-string">&quot;metadata&quot;</span>,
@@ -779,7 +810,7 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-2-Index-a-nested-key" class="common-anchor-header">예제 2: 중첩된 키 색인 생성<button data-href="#Example-2-Index-a-nested-key" class="anchor-icon" translate="no">
+<h3 id="Example-2-Index-a-nested-key" class="common-anchor-header">Example 2: Index a nested key<button data-href="#Example-2-Index-a-nested-key" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -794,16 +825,16 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>공급업체 연락처 조회를 위해 깊게 중첩된 <code translate="no">email</code> 필드를 인덱싱합니다. <code translate="no">json_path</code> 매개변수는 어떤 깊이의 대괄호 표기법도 허용합니다.</p>
+    </button></h3><p>Index the deeply nested <code translate="no">email</code> field for supplier contact lookups. The <code translate="no">json_path</code> parameter accepts any depth of bracket notation.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params.add_index(
     field_name=<span class="hljs-string">&quot;metadata&quot;</span>,
@@ -894,7 +925,7 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-3-Range-queries-with-STLSORT" class="common-anchor-header">예제 3: STL_SORT를 사용한 범위 쿼리<button data-href="#Example-3-Range-queries-with-STLSORT" class="anchor-icon" translate="no">
+<h3 id="Example-3-Range-queries-with-STLSORT" class="common-anchor-header">Example 3: Range queries with STL_SORT<button data-href="#Example-3-Range-queries-with-STLSORT" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -909,16 +940,16 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><a href="#Index-requirements">옵트인 설정을</a> 완료한 후, <code translate="no">DOUBLE</code> 형 변환 및 <a href="/docs/ko/stl-sort.md">STL_SORT를</a> 사용하여 <code translate="no">metadata[&quot;price&quot;]</code> 에 인덱스를 생성합니다.</p>
+    </button></h3><p>After completing the <a href="#Index-requirements">opt-in setup</a>, index <code translate="no">metadata[&quot;price&quot;]</code> with a <code translate="no">DOUBLE</code> cast and <a href="/docs/ko/stl-sort.md">STL_SORT</a>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params.add_index(
     field_name=<span class="hljs-string">&quot;metadata&quot;</span>,
@@ -1009,8 +1040,8 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>이를 통해 <code translate="no">metadata[&quot;price&quot;] &gt; 50 AND metadata[&quot;price&quot;] &lt; 100</code> 과 같은 범위 조회가 지원됩니다.</p>
-<h3 id="Example-4-Equality-queries-with-BITMAP" class="common-anchor-header">예제 4: BITMAP을 사용한 등가 쿼리<button data-href="#Example-4-Equality-queries-with-BITMAP" class="anchor-icon" translate="no">
+<p>This supports range lookups such as <code translate="no">metadata[&quot;price&quot;] &gt; 50 AND metadata[&quot;price&quot;] &lt; 100</code>.</p>
+<h3 id="Example-4-Equality-queries-with-BITMAP" class="common-anchor-header">Example 4: Equality queries with BITMAP<button data-href="#Example-4-Equality-queries-with-BITMAP" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1025,16 +1056,16 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><a href="#Index-requirements">옵트인 설정을</a> 완료한 후, <code translate="no">BOOL</code> 형 변환 및 <a href="/docs/ko/bitmap.md">BITMAP을</a> 사용하여 <code translate="no">metadata[&quot;in_stock&quot;]</code> 을 인덱싱합니다.</p>
+    </button></h3><p>After completing the <a href="#Index-requirements">opt-in setup</a>, index <code translate="no">metadata[&quot;in_stock&quot;]</code> with a <code translate="no">BOOL</code> cast and <a href="/docs/ko/bitmap.md">BITMAP</a>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params.add_index(
     field_name=<span class="hljs-string">&quot;metadata&quot;</span>,
@@ -1125,7 +1156,7 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-5-Convert-data-type-at-index-time" class="common-anchor-header">예제 5: 인덱싱 시 데이터 유형 변환<button data-href="#Example-5-Convert-data-type-at-index-time" class="anchor-icon" translate="no">
+<h3 id="Example-5-Convert-data-type-at-index-time" class="common-anchor-header">Example 5: Convert data type at index time<button data-href="#Example-5-Convert-data-type-at-index-time" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1140,16 +1171,16 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>숫자 값이 문자열로 저장된 경우, 인덱스 생성 중에 변환하기 위해 ` <code translate="no">DOUBLE</code> ` 형 변환을 적용한 ` <code translate="no">STRING_TO_DOUBLE</code> `를 사용하십시오.</p>
+    </button></h3><p>When numeric values are stored as strings, use <code translate="no">STRING_TO_DOUBLE</code> with a <code translate="no">DOUBLE</code> cast to convert them during index build.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params.add_index(
     field_name=<span class="hljs-string">&quot;metadata&quot;</span>,
@@ -1249,8 +1280,8 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>변환 및 값 건너뛰기 동작에 대해서는 <a href="#Understand-cast-types">‘캐스트 유형 이해’를</a> 참조하십시오.</p>
-<h3 id="Apply-the-index" class="common-anchor-header">인덱스 적용<button data-href="#Apply-the-index" class="anchor-icon" translate="no">
+<p>For conversion and skipped-value behavior, see <a href="#Understand-cast-types">Understand cast types</a>.</p>
+<h3 id="Apply-the-index" class="common-anchor-header">Apply the index<button data-href="#Apply-the-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1265,16 +1296,16 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>모든 인덱스 매개변수를 추가한 후, 컬렉션에 적용합니다:</p>
+    </button></h3><p>After adding all your index parameters, apply them to your collection:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.create_index(
     collection_name=<span class="hljs-string">&quot;your_collection_name&quot;</span>,
@@ -1348,16 +1379,16 @@ curl --request POST \
     \&quot;indexParams\&quot;: <span class="hljs-variable">$indexParams</span>
   }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>정의 내용을 제출한 후 각 인덱스의 빌드 상태를 확인하세요. ' <code translate="no">state</code> ' 필드는 빌드가 완료되면 ' <code translate="no">Finished</code> '를 표시하며, ' <code translate="no">total_rows</code>', ' <code translate="no">indexed_rows</code>', ' <code translate="no">pending_index_rows</code> '는 진행 상황을 표시합니다:</p>
+<p>After submitting the definitions, check each index’s build state. The <code translate="no">state</code> field reports <code translate="no">Finished</code> when the build is complete; <code translate="no">total_rows</code>, <code translate="no">indexed_rows</code>, and <code translate="no">pending_index_rows</code> report progress:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.describe_index(
     collection_name=<span class="hljs-string">&quot;your_collection_name&quot;</span>,
@@ -1428,7 +1459,7 @@ status = client-&gt;<span class="hljs-built_in">DescribeIndex</span>(describe_re
     &quot;indexName&quot;: &quot;category_index&quot;
   }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>응답 예시:</p>
+<p>Sample response:</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;json_path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;metadata[\&quot;category\&quot;]&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;json_cast_type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;VARCHAR&quot;</span><span class="hljs-punctuation">,</span>
@@ -1441,21 +1472,21 @@ status = client-&gt;<span class="hljs-built_in">DescribeIndex</span>(describe_re
   <span class="hljs-attr">&quot;state&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Finished&quot;</span>
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">state</code> 에서 <code translate="no">Finished</code> 를 반환하면, 호환되는 필터를 사용하는 쿼리를 통해 인덱스를 조회할 수 있습니다.</p>
-<p><code translate="no">AUTOINDEX</code> 항목의 경우, 이 응답의 <code translate="no">index_type</code> 필드는 <code translate="no">AUTOINDEX</code> 로 보고됩니다. 이 응답은 기본 인덱스 레이아웃을 식별하지 않습니다. 선택 규칙에 대해서는 <a href="/docs/ko/scalar_index.md#AUTOINDEX-behavior">AUTOINDEX 동작을</a> 참조하십시오. <a href="#Index-requirements">경로 및 형 변환 요구 사항은</a> 여전히 적용됩니다.</p>
+<p>Once <code translate="no">state</code> reports <code translate="no">Finished</code>, the index is available to queries with compatible filters. For legacy <code translate="no">json_cast_type=JSON</code> definitions, a <code translate="no">Finished</code> report does not indicate a physical index; see <a href="#Legacy-JSON-flat-index-definitions">Legacy JSON flat index definitions</a>.</p>
+<p>For <code translate="no">AUTOINDEX</code> entries, the <code translate="no">index_type</code> field in this response is reported as <code translate="no">AUTOINDEX</code>. The response does not identify the underlying index layout. For the selection rules, see <a href="/docs/ko/scalar_index.md#AUTOINDEX-behavior">AUTOINDEX behavior</a>; the <a href="#Index-requirements">path and cast requirements</a> still apply.</p>
 <p><a id="FAQ"></a></p>
 <p><details id="How-do-I-tune-AUTOINDEXs-BITMAP-vs-STLSORT-threshold">
-<summary><strong>고급: JSON 경로에 대한 자동 선택 조정</strong></summary></p>
-<p>이 예제는 <code translate="no">metadata[&quot;category&quot;]</code> 의 카디널리티 임계값을 변경합니다. 카디널리티 기반 <code translate="no">AUTOINDEX</code> 가 필요하며, 사용하기 전에 <a href="#Index-requirements">인덱스 요구</a> 사항을 확인하십시오. 매개변수 범위, 레이아웃 선택 및 명시적 인덱스 동작에 대해서는 <a href="/docs/ko/scalar_index.md#Cardinality-threshold">카디널리티 임계값을</a> 참조하십시오:</p>
+<summary><strong>Advanced: Tune automatic selection for a JSON path</strong></summary></p>
+<p>This example changes the cardinality threshold for <code translate="no">metadata[&quot;category&quot;]</code>. It requires cardinality-based <code translate="no">AUTOINDEX</code>; check the <a href="#Index-requirements">index requirements</a> before using it. For the parameter range, layout choices, and explicit-index behavior, see <a href="/docs/ko/scalar_index.md#Cardinality-threshold">Cardinality threshold</a>:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params.add_index(
     field_name=<span class="hljs-string">&quot;metadata&quot;</span>,
@@ -1555,5 +1586,5 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>이 정의를 예제 1 대신 적용한 다음, <a href="#Apply-the-index">인덱스를 적용하십시오</a>.</p>
+<p>Apply this definition in place of Example 1, then <a href="#Apply-the-index">apply the index</a>.</p>
 <p></details></p>

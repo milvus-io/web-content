@@ -187,13 +187,20 @@ There are several reasons why you might receive fewer results than the `limit` y
 
 - **Limited Data**: The collection might not have enough entities to fulfill the limit you requested. If the total number of entities in the collection is less than the limit, you will naturally receive fewer results.
 
-- **Duplicate Primary Keys**: Milvus prioritizes specific entities when encountering duplicate primary keys during a search. This behavior varies based on the search type:
-
-- **Query (Exact Match)**: Milvus selects the latest entity with the matching PK.
-ANN Search: Milvus selects the entity with the highest similarity score, even if entities share the same PK.
-This prioritization can result in fewer unique results than the limit if your collection has many duplicate primary keys.
+- **Duplicate primary keys**: Search or query results can contain fewer distinct primary keys than requested when multiple entities share a key. See [How do I identify entities with duplicate primary keys?](#how-do-i-identify-entities-with-duplicate-primary-keys).
 
 - **Insufficient Matches**: Your search filtering expressions might be too strict, resulting in fewer entities meeting the similarity threshold. If the conditions set for the search are too restrictive, not enough entities will match, leading to fewer results than expected.
+
+
+#### How do I identify entities with duplicate primary keys?
+
+Query and vector search results can omit entities that share a primary key. Increasing the search limit or paging through query results with a query iterator can still miss duplicate records.
+
+For a collection-wide audit, use a compatible [Milvus Spark Connector](https://github.com/zilliztech/spark-milvus#version-compatibility). First, test the scan with the same Milvus version, connector version, and storage configuration. Insert two rows that share a primary key and differ in another field, and check that the scan returns both rows.
+
+Scan the target collection into a Spark DataFrame. Group the rows by primary key, keep the keys with a count greater than one, and join those keys back to the same DataFrame to retrieve the matching rows. If you cannot verify that the scan covers the records you want to audit, treat the results as a partial inventory.
+
+For integration examples, see [Use Apache Spark with Milvus](integrate_with_spark.md).
 
 #### `MilvusClient("milvus_demo.db") gives an error: ModuleNotFoundError: No module named 'milvus_lite'`. What causes this and how can it be solved?
 

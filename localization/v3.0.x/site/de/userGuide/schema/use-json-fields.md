@@ -80,11 +80,11 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>Um ein JSON-Feld zu verwenden, definieren Sie es explizit im Sammlungsschema, indem Sie „ <code translate="no">DataType</code> “ als „ <code translate="no">JSON</code> “ angeben.</p>
-<p>Im folgenden Beispiel wird eine Sammlung erstellt, deren Schema folgende Felder enthält:</p>
+<p>Im folgenden Beispiel wird eine Sammlung mit einem Schema erstellt, das folgende Felder enthält:</p>
 <ul>
 <li><p>Der Primärschlüssel (<code translate="no">product_id</code>)</p></li>
 <li><p>Ein Feld „ <code translate="no">vector</code> “ (für jede Sammlung obligatorisch)</p></li>
-<li><p>Ein Feld „ <code translate="no">metadata</code> “ vom Typ „ <code translate="no">JSON</code> “, in dem strukturierte Daten wie einfache Werte, Arrays oder verschachtelte Objekte gespeichert werden können</p></li>
+<li><p>Ein Feld „ <code translate="no">metadata</code> “ vom Typ „ <code translate="no">JSON</code> “, das strukturierte Daten wie einfache Werte, Arrays oder verschachtelte Objekte speichern kann</p></li>
 </ul>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -178,8 +178,8 @@ client.createCollection(requestCreate);
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
     <span class="hljs-string">&quot;context&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -262,7 +262,7 @@ curl --request POST \
 
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Sie können außerdem die Funktion „Dynamisches Feld“ aktivieren, um nicht deklarierte Felder flexibel zu speichern; dies ist jedoch für die Funktion von JSON-Feldern nicht erforderlich. Weitere Informationen finden Sie unter <a href="/docs/de/enable-dynamic-field.md">„Dynamisches Feld</a>“.</p>
+<p>Sie können außerdem die Funktion für dynamische Felder aktivieren, um nicht deklarierte Felder flexibel zu speichern; dies ist jedoch für die Funktion von JSON-Feldern nicht erforderlich. Weitere Informationen finden Sie unter <a href="/docs/de/enable-dynamic-field.md">„Dynamisches Feld</a>“.</p>
 </div>
 <h2 id="Insert-entities-with-JSON-data" class="common-anchor-header">Entitäten mit JSON-Daten einfügen<button data-href="#Insert-entities-with-JSON-data" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -455,7 +455,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Um die skalare Filterung in JSON-Feldern zu beschleunigen, unterstützt Milvus <strong>die JSON-Pfadindizierung</strong>, bei der bestimmte JSON-Pfade mit einem deklarierten Skalar-Typ indiziert werden.</p>
+    </button></h2><p>Um die skalare Filterung in JSON-Feldern zu beschleunigen, unterstützt Milvus <strong>die JSON-Pfadindizierung</strong>, bei der bestimmte JSON-Pfade mit einem deklarierten Skalartyp indiziert werden.</p>
 <div class="alert note">
 <p>Die Indizierung von JSON-Feldern ist <strong>optional</strong>. Sie können auch ohne Index Abfragen oder Filter nach JSON-Pfaden durchführen, was jedoch aufgrund einer Brute-Force-Suche zu einer geringeren Leistung führen kann.</p>
 </div>
@@ -494,7 +494,7 @@ curl --request POST \
 <h4 id="Supported-JSON-cast-types" class="common-anchor-header">Unterstützte JSON-Cast-Typen</h4><p>Bei den Cast-Typen wird die Groß-/Kleinschreibung nicht berücksichtigt. Die folgenden Typen werden unterstützt:</p>
 <table>
    <tr>
-     <th><p>Konvertierungstyp</p></th>
+     <th><p>Cast-Typ</p></th>
      <th><p>Beschreibung</p></th>
      <th><p>Beispiel für einen JSON-Wert</p></th>
    </tr>
@@ -515,12 +515,12 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">array_bool</code></p></td>
-     <td><p>Array aus Booleschen Werten</p></td>
+     <td><p>Array aus booleschen Werten</p></td>
      <td><p><code translate="no">[true, false, true]</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">array_double</code></p></td>
-     <td><p>Array von Zahlen</p></td>
+     <td><p>Zahlenarray</p></td>
      <td><p><code translate="no">[1.2, 3.14, 42]</code></p></td>
    </tr>
    <tr>
@@ -611,13 +611,14 @@ indexParams.add(IndexParam.builder()
 
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
-jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;category&quot;]`</span>)
-    .WithIndexName(<span class="hljs-string">&quot;category_index&quot;</span>)
-jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;array_varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;tags&quot;]`</span>)
-    .WithIndexName(<span class="hljs-string">&quot;tags_array_index&quot;</span>)
+jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;category&quot;]`</span>).
+    WithIndexName(<span class="hljs-string">&quot;category_index&quot;</span>)
+jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;array_varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;tags&quot;]`</span>).
+    WithIndexName(<span class="hljs-string">&quot;tags_array_index&quot;</span>)
 
 indexOpt1 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;product_catalog&quot;</span>, <span class="hljs-string">&quot;metadata&quot;</span>, jsonIndex1)
 indexOpt2 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;product_catalog&quot;</span>, <span class="hljs-string">&quot;metadata&quot;</span>, jsonIndex2)
@@ -643,7 +644,7 @@ indexOpt2 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;p
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h4 id="Use-JSON-cast-functions-for-type-conversion" class="common-anchor-header">Verwenden Sie JSON-Cast-Funktionen zur Typkonvertierung<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.5.14+</span></h4><p>Wenn der Schlüssel Ihres JSON-Feldes Werte in einem falschen Format enthält (z. B. als Zeichenfolgen gespeicherte Zahlen), können Sie Cast-Funktionen verwenden, um Werte während der Indizierung zu konvertieren.</p>
+<h4 id="Use-JSON-cast-functions-for-type-conversion" class="common-anchor-header">Verwenden Sie JSON-Cast-Funktionen für die Typkonvertierung<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.5.14+</span></h4><p>Wenn der Schlüssel Ihres JSON-Feldes Werte in einem falschen Format enthält (z. B. als Zeichenfolgen gespeicherte Zahlen), können Sie Cast-Funktionen verwenden, um Werte während der Indizierung zu konvertieren.</p>
 <h5 id="Supported-cast-functions" class="common-anchor-header">Unterstützte Cast-Funktionen</h5><p>Bei Cast-Funktionen wird die Groß-/Kleinschreibung nicht berücksichtigt. Die folgenden Typen werden unterstützt:</p>
 <table>
    <tr>
@@ -657,7 +658,7 @@ indexOpt2 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;p
      <td><p><code translate="no">"99.99"</code> in <code translate="no">99.99</code></p></td>
    </tr>
 </table>
-<h5 id="Example-Cast-string-numbers-to-double" class="common-anchor-header">Beispiel: Konvertierung von Zeichenfolgen mit Zahlen in „double“</h5><div class="multipleCode">
+<h5 id="Example-Cast-string-numbers-to-double" class="common-anchor-header">Beispiel: Zahlen in Zeichenketten in „double“ umwandeln</h5><div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
  <a href="#javascript">   NodeJS</a>
@@ -721,7 +722,7 @@ indexOpt3 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;p
 <div class="alert note">
 <ul>
 <li><p>Der Parameter „ <code translate="no">json_cast_type</code> “ ist obligatorisch und muss mit dem Ausgabetyp der Konvertierungsfunktion übereinstimmen.</p></li>
-<li><p>Wenn die Konvertierung fehlschlägt (z. B. bei einer nicht-numerischen Zeichenkette), wird der Wert übersprungen und nicht indiziert.</p></li>
+<li><p>Wenn die Konvertierung fehlschlägt (z. B. bei einer nicht-numerischen Zeichenfolge), wird der Wert übersprungen und nicht indiziert.</p></li>
 </ul>
 </div>
 <h3 id="Apply-indexes-to-the-collection" class="common-anchor-header">Indizes auf die Sammlung anwenden<button data-href="#Apply-indexes-to-the-collection" class="anchor-icon" translate="no">
@@ -813,7 +814,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Nach dem Einfügen und Indizieren von JSON-Feldern können Sie diese mithilfe von Standardfilterausdrücken mit JSON-Path-Syntax filtern.</p>
+    </button></h2><p>Nachdem Sie JSON-Felder eingefügt und indiziert haben, können Sie anhand von Standard-Filterausdrücken mit JSON-Path-Syntax nach diesen filtern.</p>
 <p>Beispiel:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -1025,7 +1026,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
         ></path>
       </svg>
     </button></h3><p>Milvus speichert alle indizierten numerischen Werte als Double-Werte.</p>
-<p>Wenn ein numerischer Wert <strong>2^53</strong> überschreitet, kann es zu Genauigkeitsverlusten kommen. Dieser Genauigkeitsverlust kann dazu führen, dass Filterabfragen nicht exakt mit Werten außerhalb des Bereichs übereinstimmen.</p>
+<p>Wenn ein numerischer Wert <strong>2^53</strong> überschreitet, kann es zu Genauigkeitsverlusten kommen. Dieser Genauigkeitsverlust kann dazu führen, dass Filterabfragen Werte außerhalb des Bereichs nicht exakt abgleichen.</p>
 <h3 id="Can-I-create-multiple-indexes-on-the-same-JSON-path-with-different-cast-types" class="common-anchor-header">Kann ich mehrere Indizes auf demselben JSON-Pfad mit unterschiedlichen Datentypen erstellen?<button data-href="#Can-I-create-multiple-indexes-on-the-same-JSON-path-with-different-cast-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

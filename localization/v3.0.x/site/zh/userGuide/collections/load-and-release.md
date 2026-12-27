@@ -1,7 +1,7 @@
 ---
 id: load-and-release.md
 title: 加载与释放
-summary: 加载Collection是进行相似性搜索和在Collection中查询的前提条件。本页重点介绍加载和释放Collection的操作步骤。
+summary: 加载Collection是进行相似性搜索和在Collection中执行查询的前提条件。本页重点介绍加载和释放Collection的操作步骤。
 ---
 <h1 id="Load--Release" class="common-anchor-header">加载与释放<button data-href="#Load--Release" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -18,7 +18,7 @@ summary: 加载Collection是进行相似性搜索和在Collection中查询的前
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>加载Collection是进行Collection内相似性搜索和查询的前提条件。本页面重点介绍加载和释放Collection的操作流程。</p>
+    </button></h1><p>加载Collection是进行Collection内相似性搜索和查询的前提条件。本页重点介绍加载和释放Collection的操作流程。</p>
 <h2 id="Prerequisites" class="common-anchor-header">先决条件<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -53,7 +53,13 @@ summary: 加载Collection是进行相似性搜索和在Collection中查询的前
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>当您加载 Collection 时，Milvus 会将所有字段的索引文件和原始数据加载到内存中，以便快速响应搜索和查询。在 Collection 加载之后插入的实体会自动被索引并加载。</p>
+    </button></h2><p>当您加载 Collection 时，Milvus 会将所有字段的索引文件和原始数据加载到内存中，以便快速响应搜索和查询。Collection 加载后插入的实体会自动被索引并加载。</p>
+<div class="alert note">
+<blockquote>
+<p>重启后，如果元数据和底层数据保持完整，Milvus Standalone 和 Milvus Cluster 会自动重新加载之前已加载的 Collections。对于这些 Collections，您可以跳过再次调用<code translate="no">load_collection()</code> 。重启前已释放的 Collections 将保持未加载状态，直到您显式加载它们为止。</p>
+<p>在Collection重新加载期间，搜索和查询功能可能会暂时不可用。在恢复搜索和查询之前，请使用 `<code translate="no">get_load_state()</code> ` 确认该Collection已处于“<code translate="no">Loaded</code> ”状态。</p>
+</blockquote>
+</div>
 <p>以下代码片段演示了如何加载Collection。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -331,7 +337,7 @@ curl --request POST \
 <div class="alert note">
 <p>部分Collection加载功能目前处于测试阶段，不建议在生产环境中使用。</p>
 </div>
-<p>以下代码片段假设您已创建了一个名为<strong>my_collection 的</strong> Collection，且该 Collection 中包含两个名为<strong>my_id</strong>和<strong>my_vector</strong>的字段。</p>
+<p>以下代码片段假设您已创建了一个名为<strong>my_collection 的</strong> Collection，且该 Collection 中包含两个字段：<strong>my_id</strong>和<strong>my_vector</strong>。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -488,7 +494,7 @@ Console.WriteLine(res.State);
 <button class="copy-code-btn"></button></code></pre>
 <p>如果您选择加载特定字段，请注意：只有包含在 `<code translate="no">load_fields</code> ` 中的字段才能在搜索和查询中用作过滤条件和输出字段。您应始终在 `<code translate="no">load_fields</code>` 中包含主字段的名称以及至少一个向量字段。</p>
 <p>您还可以使用<code translate="no">skip_load_dynamic_field</code> 来确定是否加载 Dynamic Field。 Dynamic Field 是一个名为<strong>$meta</strong>的保留 JSON 字段，它以键值对的形式保存所有未在 Schema 中定义的字段及其值。加载 Dynamic Field 时，该字段中的所有键都会被加载，并可用于过滤和输出。如果 Dynamic Field 中的所有键均不参与元数据过滤和输出，请将<code translate="no">skip_load_dynamic_field</code> 设置为<code translate="no">True</code> 。</p>
-<p>若要在Collection加载完成后加载更多字段，您需要先释放该Collection，以避免因索引变更而引发的潜在错误。</p>
+<p>若要在Collection加载完成后加载更多字段，需先释放该Collection，以避免因索引变更而引发的潜在错误。</p>
 <h2 id="Release-Collection" class="common-anchor-header">Release Collection<button data-href="#Release-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

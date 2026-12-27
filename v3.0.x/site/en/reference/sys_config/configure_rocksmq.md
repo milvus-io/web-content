@@ -33,7 +33,17 @@ kafka:
 
     tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_ssl_cert(), if any
 
+  producer:
+
+    message:
+
+      max:
+
+        bytes: 10485760 # Maximum size of a Kafka producer message in bytes. Requires a restart to take effect.
+
   readTimeout: 10
+
+  queuedmaxkbytes: 100000
 
 
 

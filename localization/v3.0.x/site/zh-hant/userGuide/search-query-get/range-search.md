@@ -41,13 +41,13 @@ summary: 範圍搜尋透過將回傳實體的距離或分數限制在特定範�
    <span>範圍搜尋</span>
   
  </span></p>
-<p>上圖顯示，範圍搜尋請求包含兩個參數：<strong>半徑 (radius)</strong>與<strong>範圍篩選器 (range_filter)</strong>。收到範圍搜尋請求後，Milvus 會執行以下步驟：</p>
+<p>上圖顯示，範圍搜尋請求包含兩個參數：<strong>半徑（radius）</strong> <strong>和範圍篩選器（range_filter）</strong>。收到範圍搜尋請求後，Milvus 會執行以下步驟：</p>
 <ul>
 <li><p>使用指定的度量類型（<strong>COSINE</strong>）找出與查詢向量最相似的所有向量嵌入。</p></li>
 <li><p>篩選那些與查詢向量的<strong>距離或</strong> <strong>分數</strong>落在<strong>radius</strong>和<strong>range_filter</strong>參數所指定範圍內的向量嵌入。</p></li>
 <li><p>從篩選後的結果中返回<strong>前 K</strong>個實體。</p></li>
 </ul>
-<p><strong>radius</strong>和<strong>range_filter</strong>的設定方式會因搜尋的度量類型而異。下表列出了針對不同度量類型設定這兩個參數的要求。</p>
+<p><strong>radius</strong>和<strong>range_filter</strong>的設定方式會因搜尋的度量類型而異。下表列出了不同度量類型下設定這兩個參數的要求。</p>
 <table>
    <tr>
      <th><p>度量類型</p></th>
@@ -61,7 +61,7 @@ summary: 範圍搜尋透過將回傳實體的距離或分數限制在特定範�
    </tr>
    <tr>
      <td><p><code translate="no">IP</code></p></td>
-     <td><p>IP 距離越大，表示相似度越高。</p></td>
+     <td><p>較大的 IP 距離表示相似度較高。</p></td>
      <td><p>若要忽略最相似的向量嵌入，請確保</p><p><code translate="no">radius</code> &lt; 距離 &lt;=<code translate="no">range_filter</code></p></td>
    </tr>
    <tr>
@@ -96,7 +96,7 @@ summary: 範圍搜尋透過將回傳實體的距離或分數限制在特定範�
         ></path>
       </svg>
     </button></h2><p>本節將示範如何進行範圍搜尋。以下程式碼片段中的搜尋請求未指定度量類型，表示將套用預設度量類型<strong>COSINE</strong>。在此情況下，請確保<strong>半徑值</strong>小於<strong>range_filter</strong>的值。</p>
-<p>在以下程式碼片段中，將 `<code translate="no">radius</code> ` 設定為 `<code translate="no">0.4</code> `，並將 `<code translate="no">range_filter</code> ` 設定為 `<code translate="no">0.6</code> `，以便 Milvus 返回所有與查詢向量距離或分數介於<strong>0.4</strong>至<strong>0.6</strong> 之間的實體。</p>
+<p>在以下程式碼片段中，將 `<code translate="no">radius</code> ` 設定為 `<code translate="no">0.4</code> `，並將 `<code translate="no">range_filter</code> ` 設定為 `<code translate="no">0.6</code> `，以便 Milvus 返回所有與查詢向量的距離或分數落在<strong>0.4</strong>至<strong>0.6</strong> 範圍內的實體。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -178,9 +178,9 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/index&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())

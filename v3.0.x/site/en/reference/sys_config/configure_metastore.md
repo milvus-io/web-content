@@ -27,9 +27,9 @@ summary: Learn how to configure metastore for Milvus.
 </table>
 
 
-## `metastore.snapshot.ttl`
+## `metastore.maxEtcdTxnNum`
 
-<table id="metastore.snapshot.ttl">
+<table id="metastore.maxEtcdTxnNum">
   <thead>
     <tr>
       <th class="width80">Description</th>
@@ -38,26 +38,8 @@ summary: Learn how to configure metastore for Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        snapshot ttl in seconds      </td>
-      <td>86400</td>
-    </tr>
-  </tbody>
-</table>
-
-
-## `metastore.snapshot.reserveTime`
-
-<table id="metastore.snapshot.reserveTime">
-  <thead>
-    <tr>
-      <th class="width80">Description</th>
-      <th class="width20">Default Value</th> 
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        snapshot reserve time in seconds      </td>
-      <td>3600</td>
+      <td>        maximum number of operations in a single etcd transaction      </td>
+      <td>64</td>
     </tr>
   </tbody>
 </table>

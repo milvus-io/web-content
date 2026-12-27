@@ -21,7 +21,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>外部コレクションとは、Milvusにおけるデータコレクションの一種であり、AWS S3 や Iceberg などの外部ストレージシステムやデータベーステーブルから、データを Milvus にコピーすることなくアクセスします。これは、データレイク上のクエリ層として機能すると同時に、Milvus のクエリインターフェースとの互換性を維持します。</p>
+    </button></h1><p>外部コレクションとは、Milvusにおけるデータコレクションの一種であり、AWS S3やIcebergなどの外部ストレージシステムやデータベーステーブルから、データをMilvusにコピーすることなくアクセスするものです。これは、Milvusのクエリインターフェースとの互換性を維持しつつ、データレイク上のクエリレイヤーとして機能します。</p>
 <div class="alert note">
 <p>この機能を利用するには、Storage V3が必要です。有効化の手順や互換性に関する注意事項については、「<a href="/docs/ja/storage-v3.md">Storage V3</a>」を参照してください。</p>
 </div>
@@ -52,12 +52,12 @@ beta: Milvus 3.0.x
 <p><span class="img-wrapper">
   
    <img translate="no" src="/docs/v3.0.x/assets/external-collection-bring-compute-to-data.png" alt="Bring compute to data workflow" class="doc-image" id="bring-compute-to-data-workflow" /> 
-   </span>「<span class="img-wrapper"> <span>データをコンピュートに持っていく」ワークフロー</span>
+   </span>「<span class="img-wrapper"> <span>データをコンピュートに持ってくる」ワークフロー</span>
   
  </span></p>
 <p>外部コレクションを作成すると、データに直接アクセスでき、データを保存している場所のまま保持できます。バックグラウンドで、Milvusはマニフェストファイルを作成し、Milvusのメタデータと外部データファイル内の行とのマッピングを記録します。マニフェストファイルの準備が整ったら、他の管理対象コレクションと同様に、外部コレクション内でインデックスを作成できます。</p>
 <p>データが変更された場合、手動で1秒未満の更新をトリガーすることでメタデータが更新され、Milvusは常に最新の状態を維持します。</p>
-<h2 id="Step-1-Create-schema" class="common-anchor-header">ステップ1：スキーマの作成<button data-href="#Step-1-Create-schema" class="anchor-icon" translate="no">
+<h2 id="Step-1-Create-schema" class="common-anchor-header">ステップ 1: スキーマの作成<button data-href="#Step-1-Create-schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -156,12 +156,12 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">format</code></p></td>
-     <td><p>ターゲットとなるソースデータの形式。Parquet ファイルの場合は `<code translate="no">parquet</code> `、Iceberg テーブルの場合は `<code translate="no">iceberg-table</code> ` を使用します。Iceberg の場合、`<code translate="no">external_source</code> ` はテーブルのメタデータ JSON ファイルを指す必要があります。</p></td>
+     <td><p>ターゲットとなるソースデータの形式。Parquet ファイルの場合は<code translate="no">parquet</code> 、Lance データセットディレクトリの場合は<code translate="no">lance-table</code> 、Vortex ファイルの場合は<code translate="no">vortex</code> 、Iceberg テーブルの場合は<code translate="no">iceberg-table</code> を使用します。Iceberg の場合、<code translate="no">external_source</code> はテーブルのメタデータ JSON ファイルを指す必要があります。</p></td>
      <td><p><code translate="no">parquet</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">snapshot_id</code></p></td>
-     <td><p>Iceberg テーブルのメタデータから取得した有効なスナップショット ID。このパラメータは、<code translate="no">format</code> を<code translate="no">iceberg-table</code> に設定した場合にのみ適用されます。</p></td>
+     <td><p>ソーステーブルのメタデータから取得した有効なスナップショット ID。Iceberg（<code translate="no">iceberg-table</code> ）の場合、読み取る Iceberg スナップショットを固定します。Lance（<code translate="no">lance-table</code> ）の場合、特定の Lance データセットのバージョンを固定するため、データセットが上書きされた後も、更新処理ではそのバージョンが読み込まれ続けます。 省略すると、常に最新バージョンが読み込まれます。このパラメータは、<code translate="no">format</code> を<code translate="no">iceberg-table</code> または<code translate="no">lance-table</code> に設定した場合にのみ適用されます。</p></td>
      <td><p><code translate="no">473984310232959286</code></p></td>
    </tr>
    <tr>
@@ -185,8 +185,22 @@ schema := entity.NewSchema().
 <button class="copy-code-btn"></button></code></pre>
 <p>サポートされているストレージプロバイダーおよび Iceberg の制限については、「<a href="/docs/ja/storage-v3.md">Storage V3</a>」を参照してください。</p>
 <p></details></p>
+<p><details summary="Lance dataset example"></p>
+<p>AWS S3上のLanceデータセットディレクトリの場合、<code translate="no">external_source</code> をデータセットディレクトリのURIに、<code translate="no">format</code> を<code translate="no">lance-table</code> に設定します。常に最新のバージョンを読み込むのではなく、特定のデータセットバージョンを固定するには、<code translate="no">snapshot_id</code> に目的のLanceバージョン番号を追加します。</p>
+<pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;lance-table&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;snapshot_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;cloud_provider&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;aws&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;region&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;us-west-2&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;use_iam&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;true&quot;</span>
+    <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+<button class="copy-code-btn"></button></code></pre>
+<p><code translate="no">snapshot_id</code> バージョン番号は、JSON形式の数値または数値文字列（例:<code translate="no">&quot;1&quot;</code> ）として指定できます。コレクションの更新後、クエリによる<code translate="no">count(*)</code> やコレクションの<code translate="no">row_count</code> 統計情報などを通じて行数を比較し、そのバージョンのデータセットの行数と照合することで、固定されたバージョンが読み込まれていることを確認してください。<code translate="no">&quot;v2&quot;</code> のように整数として解析できない値は拒否されます。つまり、コレクションの作成や更新は、最新のバージョンに黙ってフォールバックするのではなく、無効な仕様エラーで失敗します。更新時に最新のバージョンが選択されるのは、<code translate="no">snapshot_id</code> を省略した場合のみです。</p>
+<p></details></p>
 <p><details summary="Authentication Options"></p>
-<p>認証設定を行うには、以下のオプションがあります。</p>
+<p>認証設定を指定するには、以下のオプションがあります：</p>
 <h3 id="Use-AWS-AKSK" class="common-anchor-header">AWS AK/SK を使用する<button data-href="#Use-AWS-AKSK" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -287,7 +301,7 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">extfs.use_iam</code></p></td>
-     <td><p>AWS IAM を使用するかどうか。</p><p>このオプションでは、これを「<code translate="no">"true"</code> 」に設定してください。</p></td>
+     <td><p>AWS IAM を使用するかどうか。</p><p>このオプションでは、これを `<code translate="no">"true"</code> ` に設定してください。</p></td>
      <td><p><code translate="no">true</code></p></td>
    </tr>
    <tr>
@@ -311,7 +325,7 @@ schema := entity.NewSchema().
      <td><p><code translate="no">true</code></p></td>
    </tr>
 </table>
-<h3 id="Use-Milvus-global-credentials" class="common-anchor-header">Milvusのグローバル認証情報の使用<button data-href="#Use-Milvus-global-credentials" class="anchor-icon" translate="no">
+<h3 id="Use-Milvus-global-credentials" class="common-anchor-header">Milvusのグローバル認証情報を使用する<button data-href="#Use-Milvus-global-credentials" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -352,7 +366,7 @@ schema := entity.NewSchema().
     </button></h3><p>このオプションは、組織が Milvus クラスターと、対象のデータファイルを格納するバケットの管理に異なる AWS アカウントを使用している場合に適用されます。</p>
 <p>この場合、バケットの所有者は、以下の条件を満たす IAM ロールを作成する必要があります。</p>
 <ul>
-<li><p><code translate="no">AmazonS3FullAccess</code> 、またはバケットへのアクセスに関するよりきめ細かいポリシーをアタッチします。</p></li>
+<li><p><code translate="no">AmazonS3FullAccess</code> 、またはバケットへのアクセスに関するよりきめ細かなポリシーをアタッチします。</p></li>
 <li><p>ロールのトラストポリシーの [Condition] フィールドに、独自に定義した<code translate="no">sts:ExternalId</code> を含める。</p></li>
 </ul>
 <p>その後、バケットの所有者は、IAM ロールの ARN と外部 ID をあなたに提供する必要があります。これにより、それらの値を使用して<code translate="no">sts:AssumeRole</code> を呼び出し、IAM ロールをアサインすることができます。</p>
@@ -452,10 +466,66 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">extfs.load_frequency</code></p></td>
-     <td><p>Milvusが一時的な認証情報を取得する間隔（秒単位）。</p></td>
+     <td><p>一時認証情報の有効期間（TTL）を秒単位で指定します。</p></td>
      <td><p><code translate="no">900</code></p></td>
    </tr>
 </table>
+<h3 id="Use-a-credential-broker" class="common-anchor-header">認証情報ブローカーの使用<button data-href="#Use-a-credential-broker" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p><code translate="no">external_spec</code> に静的な認証情報を埋め込む代わりに、Milvusに認証情報ブローカーサービスから有効期限付きのストレージ認証情報を取得させることができます。<code translate="no">extfs.credential_endpoint</code> をブローカーのHTTP(S)エンドポイントURLに設定してください。ブローカーから返される認証情報は外部データへのアクセスに使用され、ブローカーのエンドポイント自体はクラスターオペレーターによって許可リストに登録されている必要があります。Milvusはリフレッシュのたびに外部ソースと仕様を再検証するため、エンドポイントが後で<code translate="no">common.security.credentialBrokerAllowedEndpoints</code> から削除された場合、その後のリフレッシュジョブは<code translate="no">external source/spec failed revalidation</code> エラーで失敗します。</p>
+<pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;cloud_provider&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;aws&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;region&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;us-west-2&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;use_iam&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;true&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;credential_endpoint&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://broker.example.com/token?scope=s3&quot;</span>
+    <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>必要な設定はストレージプロバイダーによって異なります：</p>
+<table>
+   <tr>
+      <th><p>プロバイダー</p></th>
+      <th><p>必要な設定と併せて<code translate="no">credential_endpoint</code></p></th>
+      <th><p>無効な設定</p></th>
+   </tr>
+   <tr>
+      <td><p>S3互換（<code translate="no">cloud_provider</code> または<code translate="no">aws</code> 、<code translate="no">aliyun</code> 、<code translate="no">tencent</code> ）</p></td>
+      <td><p><code translate="no">region</code>、および<code translate="no">role_arn</code> （または、ブローカーがロールを引き受ける代わりに独自の IAM アイデンティティを使用させる場合は<code translate="no">use_iam: "true"</code> ）</p></td>
+      <td><p><code translate="no">access_key_id</code>、<code translate="no">access_key_value</code> 、<code translate="no">anonymous</code></p></td>
+   </tr>
+   <tr>
+      <td><p>GCP（<code translate="no">cloud_provider</code> または<code translate="no">gcp</code> ）</p></td>
+      <td><p><code translate="no">use_iam: "true"</code> ブローカー自身のIDを使用する場合、または<code translate="no">gcp_target_service_account</code> を使用してターゲットサービスアカウントになりすます場合</p></td>
+      <td><p><code translate="no">role_arn</code>、<code translate="no">access_key_id</code> 、<code translate="no">access_key_value</code> 、<code translate="no">external_id</code> 、<code translate="no">session_name</code> 、<code translate="no">anonymous</code></p></td>
+   </tr>
+   <tr>
+      <td><p>Azure（<code translate="no">cloud_provider</code> または<code translate="no">azure</code> 、<code translate="no">azure://</code> をソース URI とするもの）</p></td>
+      <td><p><code translate="no">access_key_id</code> にはストレージアカウント名に加え、<code translate="no">azure_client_id</code> 、<code translate="no">azure_tenant_id</code> 、および<code translate="no">region</code> が含まれます。<code translate="no">use_iam: "true"</code> の場合、ソースURIがAzure Storageのオーソリティ（<code translate="no">azure://&lt;authority&gt;/&lt;container&gt;/&lt;path&gt;</code> ）を指定しているときは、ストレージアカウント名のみが必要です。<code translate="no">azure://&lt;container&gt;/&lt;path&gt;</code> 形式の場合、オーソリティを解決するために<code translate="no">region</code> が依然として必要です。</p></td>
+      <td><p><code translate="no">access_key_value</code>、<code translate="no">role_arn</code> 、<code translate="no">gcp_target_service_account</code> 、<code translate="no">anonymous</code> ；ブローカー IAM は<code translate="no">external_id</code> および<code translate="no">session_name</code></p></td>
+   </tr>
+</table>
+<div class="alert note">
+<ul>
+<li>クレデンシャルブローカーはスタンドアロンのクレデンシャルモードではありません。<code translate="no">credential_endpoint</code> と併せて、仕様にはそのプロバイダーのクラウド ID 設定を含める必要があります。S3 互換プロバイダーの場合は<code translate="no">role_arn</code> または<code translate="no">use_iam: &quot;true&quot;</code> 、GCP の場合は<code translate="no">use_iam: &quot;true&quot;</code> または<code translate="no">gcp_target_service_account</code> 、そして前述の Azure 設定です。これらの ID 設定は、互いに排他的であり、静的な AK/SK や<code translate="no">anonymous=true</code> とも排他的です。<code translate="no">external_spec</code> では、これらの中から正確に 1 つだけを使用できます。</li>
+<li>オプションの<code translate="no">load_frequency</code> 設定は、一時的な認証情報の有効期間（TTL）を秒単位で指定するものです。S3互換およびGCPの認証情報ブローカー、ならびにAzureブローカーのIAMについては、900～3600の整数でなければなりません。Azureの非IAMブローカーモードでは、この範囲の制限は適用されません。</li>
+<li>クラスタオペレーターは、<code translate="no">common.security.credentialBrokerAllowedEndpoints</code> にブローカーのエンドポイントを許可リストとして登録する必要があります。この設定のデフォルトは空のリストであり、これはすべての認証情報ブローカーのリクエストが拒否されることを意味します。詳細については、<a href="/docs/ja/configure_common.md#commonsecuritycredentialBrokerAllowedEndpoints">common.security.credentialBrokerAllowedEndpoints</a> を参照してください。</li>
+</ul>
+</div>
 <p></details></p>
 <h2 id="Step-2-Add-fields" class="common-anchor-header">ステップ 2: フィールドの追加<button data-href="#Step-2-Add-fields" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -583,11 +653,58 @@ schema.<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-bui
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
 <ul>
-<li>トップレベルフィールドに加え、外部コレクションには、外部データソース内の Struct または Struct のリストから要素を読み取る StructArray フィールドを含めることができます。詳細については、「<a href="/docs/ja/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">外部コレクションでの StructArray フィールドの使用</a>」を参照してください。</li>
+<li>トップレベルフィールドに加えて、外部コレクションには、外部データソース内の Struct または Struct のリストから要素を読み取る StructArray フィールドを含めることができます。詳細については、「<a href="/docs/ja/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">外部コレクションでの StructArray フィールドの使用</a>」を参照してください。</li>
 <li>動的フィールドは、<code translate="no">milvus-table</code> 形式を使用する外部コレクションでのみ利用可能です。この形式では、非表示の<code translate="no">$meta</code> 列がソーススナップショットから提供されます。他の形式の外部コレクションで動的フィールドを有効化しようとすると失敗します。詳細については、<a href="/docs/ja/enable-dynamic-field.md">「動的フィールドの有効化</a>」を参照してください。</li>
 </ul>
 </div>
-<h2 id="Step-3-Create-a-collection" class="common-anchor-header">ステップ 3: コレクションを作成する<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">
+<h3 id="Map-precomputed-sparse-vectors" class="common-anchor-header">事前計算済みの疎ベクトルのマッピング<button data-href="#Map-precomputed-sparse-vectors" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>外部コレクションでは、ソースデータ内で値が事前計算済みの疎ベクトルフィールドを公開できます。このフィールドを<code translate="no">SPARSE_FLOAT_VECTOR</code> として宣言し、他のフィールドと同様に<code translate="no">external_field</code> を持つソース列にマッピングします。</p>
+<pre><code translate="no" class="language-python">schema.add_field(
+    field_name=<span class="hljs-string">&quot;sparse_vec&quot;</span>,
+    datatype=DataType.SPARSE_FLOAT_VECTOR,
+    external_field=<span class="hljs-string">&quot;sparse_vec&quot;</span> <span class="hljs-comment"># column name in the external data file</span>
+)
+<button class="copy-code-btn"></button></code></pre>
+<p>ソースファイル形式がサポートしている場合、ソース列には以下のいずれかの表現形式で疎ベクトルを格納できます：</p>
+<table>
+<thead>
+<tr><th>表現形式</th><th>説明</th></tr>
+</thead>
+<tbody>
+<tr><td>Arrow<code translate="no">map&lt;index, weight&gt;</code></td><td>整数インデックスと浮動小数点数の重みを持つ Arrow Map 列。</td></tr>
+<tr><td>Arrow<code translate="no">struct&lt;indices: list&lt;I&gt;, values: list&lt;V&gt;&gt;</code></td><td>並列のインデックスリストと重みリストを持つ構造体（Struct）列。子リストは、<code translate="no">list</code> または<code translate="no">large_list</code> のいずれかです。</td></tr>
+<tr><td>バイナリ</td><td>連続する<code translate="no">(uint32, float32)</code> のインデックス-重みペアをエンコードした生のバイト列。別途の<code translate="no">dim</code> は不要です。</td></tr>
+</tbody>
+</table>
+<p>インデックス（<code translate="no">I</code> ）の型は、<code translate="no">int32</code> 、<code translate="no">uint32</code> 、<code translate="no">int64</code> 、または<code translate="no">uint64</code> のいずれかであり、重み（<code translate="no">V</code> ）の型は、<code translate="no">float32</code> または<code translate="no">float64</code> のいずれかです。</p>
+<p>外部データを読み込む際、ソースファイルを変更することなく、行は昇順のインデックスに正規化されます。以下のソース行は拒否されます：</p>
+<ul>
+<li>重複するインデックスを含む行。</li>
+<li>インデックスが範囲<code translate="no">[0, UINT32_MAX)</code> の範囲外にある行。</li>
+<li>負または非有限の重みを持つ行、あるいは float32 に収まらない重みを持つ行。</li>
+<li>完全な<code translate="no">(uint32, float32)</code> ペアを含まないバイナリ行。</li>
+</ul>
+<p>NULLの扱いは、行全体では寛容ですが、行内では厳格です。NULL許容フィールドはNULL行を受け入れ、空の行は空のスパースベクトルのままとなり、2つの子リストが両方ともNULLである非NULLのStructも空のベクトルを表します。ただし、NULLの子リストが1つしかないStruct、またはリスト内のインデックスや重みがNULLであるStructは拒否されます。</p>
+<div class="alert note">
+<ul>
+<li>既に作成済みの外部コレクションにスパースベクトルフィールドを追加する場合は、他のフィールドと同様のスキーマ進化ルールに従います。つまり、<code translate="no">external_field</code> を使用してマッピングし、コレクションを更新します。進化の制限については、「<a href="/docs/ja/alter-external-collection-schema.md">外部コレクションスキーマの変更</a>」を参照してください。</li>
+</ul>
+</div>
+<h2 id="Step-3-Create-a-collection" class="common-anchor-header">ステップ 3: コレクションの作成<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -915,7 +1032,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>コレクションの準備が整ったら、データを更新して、データ用のメタデータとインデックスを作成します。</p>
+    </button></h2><p>コレクションの準備ができたら、データを更新して、データ用のメタデータとインデックスを作成します。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>

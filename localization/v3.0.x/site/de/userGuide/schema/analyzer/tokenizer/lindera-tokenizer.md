@@ -4,8 +4,8 @@ title: Lindera
 summary: >-
   Der Lindera-Tokenizer führt eine wörterbuchbasierte morphologische Analyse
   durch. Er ist für Japanisch und Koreanisch konzipiert – Sprachen, in denen
-  Wörter nicht durch Leerzeichen getrennt sind und grammatikalische Marker
-  (Partikel) direkt an Wörter angehängt werden.
+  Wörter nicht durch Leerzeichen getrennt werden und grammatikalische Marker
+  (Partikel) direkt an die Wörter angehängt werden.
 ---
 <h1 id="Lindera" class="common-anchor-header">Lindera<button data-href="#Lindera" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -24,7 +24,7 @@ summary: >-
       </svg>
     </button></h1><p>Der Tokenizer „ <code translate="no">lindera</code> “ führt eine wörterbuchbasierte morphologische Analyse durch. Er ist für Japanisch und Koreanisch konzipiert – Sprachen, in denen Wörter nicht durch Leerzeichen getrennt sind und grammatikalische Marker (Partikel) direkt an Wörter angehängt werden.</p>
 <div class="alert note">
-<p><strong>Für chinesischen Text</strong>: Obwohl „ <code translate="no">lindera</code> “ Chinesisch über das Wörterbuch „ <code translate="no">cc-cedict</code> “ unterstützt, empfehlen wir stattdessen die Verwendung des <a href="/docs/de/jieba-tokenizer.md"><code translate="no">jieba</code></a> Tokenizer zu verwenden. Jieba wurde speziell für die Wortsegmentierung im Chinesischen entwickelt und liefert bessere Ergebnisse.</p>
+<p><strong>Für chinesischen Text</strong>: Obwohl „ <code translate="no">lindera</code> “ Chinesisch über das Wörterbuch „ <code translate="no">cc-cedict</code> “ unterstützt, empfehlen wir stattdessen die Verwendung des <a href="/docs/de/jieba-tokenizer.md"><code translate="no">jieba</code></a> Tokenizer. Jieba wurde speziell für die Wortsegmentierung im Chinesischen entwickelt und liefert bessere Ergebnisse.</p>
 </div>
 <h2 id="Overview" class="common-anchor-header">Übersicht<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -104,7 +104,7 @@ summary: >-
    <tr>
      <td><p>lindera-ko-dic</p></td>
      <td><p>Koreanisch</p></td>
-     <td><p>Koreanisches Morphologie-Wörterbuch (<a href="https://bitbucket.org/eunjeon/mecab-ko-dic">MeCab Ko-dic</a>)</p></td>
+     <td><p>Koreanisches morphologisches Wörterbuch (<a href="https://bitbucket.org/eunjeon/mecab-ko-dic">MeCab Ko-dic</a>)</p></td>
    </tr>
    <tr>
      <td><p>lindera-ipadic</p></td>
@@ -284,14 +284,105 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">dict_kind</code></p></td>
-     <td><p>Ein Wörterbuch zur Definition des Vokabulars. Mögliche Werte:</p><ul><li><p><code translate="no">ko-dic</code>: Korean – Koreanisches morphologisches Wörterbuch (<a href="https://bitbucket.org/eunjeon/mecab-ko-dic">MeCab Ko-dic</a>)</p></li><li><p><code translate="no">ipadic</code>: Japanisch – Standard-Morphologie-Wörterbuch (<a href="https://taku910.github.io/mecab/">MeCab IPADIC</a>)</p></li><li><p><code translate="no">ipadic-neologd</code>: Japanisch mit Neologismen-Wörterbuch (erweitert) – Enthält neue Wörter und Eigennamen (<a href="https://github.com/neologd/mecab-ipadic-neologd">IPADIC NEologd</a>)</p></li><li><p><code translate="no">unidic</code>: Japanisch UniDic (erweitert) – Akademisches Standardwörterbuch mit detaillierten linguistischen Informationen (<a href="https://clrd.ninjal.ac.jp/unidic/">UniDic</a>)</p></li><li><p><code translate="no">cc-cedict</code>: Mandarin-Chinesisch (traditionell/vereinfacht) – Von der Community gepflegtes Chinesisch-Englisch-Wörterbuch (<a href="https://cc-cedict.org/wiki/">CC-CEDICT</a>)</p></li></ul></td>
+     <td><p>Ein Wörterbuch zur Definition des Wortschatzes. Mögliche Werte:</p><ul><li><p><code translate="no">ko-dic</code>: Korean – Koreanisches morphologisches Wörterbuch (<a href="https://bitbucket.org/eunjeon/mecab-ko-dic">MeCab Ko-dic</a>)</p></li><li><p><code translate="no">ipadic</code>: Japanisch – Standard-Morphologiewörterbuch (<a href="https://taku910.github.io/mecab/">MeCab IPADIC</a>)</p></li><li><p><code translate="no">ipadic-neologd</code>: Japanisch mit Neologismen-Wörterbuch (erweitert) – Enthält neue Wörter und Eigennamen (<a href="https://github.com/neologd/mecab-ipadic-neologd">IPADIC NEologd</a>)</p></li><li><p><code translate="no">unidic</code>: Japanisch UniDic (erweitert) – Akademisches Standardwörterbuch mit detaillierten linguistischen Informationen (<a href="https://clrd.ninjal.ac.jp/unidic/">UniDic</a>)</p></li><li><p><code translate="no">cc-cedict</code>: Mandarin-Chinesisch (traditionell/vereinfacht) – Von der Community gepflegtes Chinesisch-Englisch-Wörterbuch (<a href="https://cc-cedict.org/wiki/">CC-CEDICT</a>)</p></li></ul></td>
    </tr>
    <tr>
      <td><p><code translate="no">filter</code></p></td>
      <td><p>Eine Liste von Filtern auf Tokenizer-Ebene, die nach der Segmentierung angewendet werden sollen. Jeder Filter ist ein Objekt mit:</p><ul><li><p><code translate="no">kind</code>: Dem Filtertyp. Unterstützte Werte:</p><ul><li><p><code translate="no">korean_stop_tags</code>: Entfernt Token, die mit den angegebenen koreanischen POS-Tags übereinstimmen.</p></li><li><p><code translate="no">japanese_stop_tags</code>: Token entfernen, die mit den angegebenen japanischen POS-Tags übereinstimmen.</p></li></ul></li><li><p><code translate="no">tags</code>: Eine Liste der herauszufilternden POS-Tags. Die verfügbaren Tags hängen von der „ <code translate="no">kind</code> “ ab:</p><ul><li><p>Für „ <code translate="no">korean_stop_tags</code> “: Verwenden Sie exakte Tag-Codes (z. B. „ <code translate="no">JKS</code> “, „ <code translate="no">JKO</code> “, „ <code translate="no">SF</code> “). Koreanische Tags erfordern eine exakte Übereinstimmung. Die vollständige Liste basierend auf dem Sejong-Tagset finden Sie in der <a href="https://docs.rs/lindera/latest/src/lindera/token_filter/korean_stop_tags.rs.html">Lindera-Quelle für koreanische Stop-Tags</a>.</p></li><li><p>Für „ <code translate="no">japanese_stop_tags</code> “: Verwenden Sie exakte Tag-Codes (z. B. <code translate="no">助詞,格助詞</code>, <code translate="no">助詞,係助詞</code>, <code translate="no">助動詞</code>). Japanische Tags erfordern eine exakte Übereinstimmung. Die vollständige Liste (IPADIC) finden Sie in <a href="https://github.com/taku910/mecab/blob/master/mecab-ipadic/pos-id.def">der Referenz zu japanischen POS-Tags</a>.</p></li></ul></li></ul></td>
    </tr>
+   <tr>
+     <td><p><code translate="no">sentence_split_chars</code></p></td>
+     <td><p>Eine optionale Liste einzelner Zeichen, die verwendet wird, um den Eingabetext vor der morphologischen Analyse in Sätze zu zerlegen. Jeder Eintrag ist eine Zeichenkette aus einem Zeichen, zum Beispiel <code translate="no">["。", "！"]</code>. Trennzeichen bleiben erhalten, sodass die Token-Offsets mit der Eingabe übereinstimmen. Wird diese Liste weggelassen, gilt der Standardsatz <code translate="no">["。", "、", "\n", "\t"]</code>. Wird ein Zeichen aus dieser Liste entfernt, werden Wörterbucheinträge, die dieses Zeichen enthalten, als einzelnes Token abgeglichen, anstatt aufgeteilt zu werden. Die Werte müssen ein Array aus Zeichenfolgen mit jeweils einem Zeichen sein; eine Zeichenfolge mit mehreren Zeichen wird abgelehnt.</p></td>
+   </tr>
 </table>
-<p>Nachdem Sie die „ <code translate="no">analyzer_params</code> “ definiert haben, können Sie diese bei der Definition eines Sammlungsschemas auf ein „ <code translate="no">VARCHAR</code> “-Feld anwenden. Dadurch kann Milvus den Text in diesem Feld mit dem angegebenen Analysator verarbeiten, um eine effiziente Tokenisierung und Filterung zu gewährleisten. Weitere Informationen finden Sie unter <a href="/docs/de/analyzer-overview.md#Example-use">„Anwendungsbeispiel</a>“.</p>
+<p>Standardmäßig teilt der Tokenizer „ <code translate="no">lindera</code> “ den Eingabetext anhand der Zeichen „ <code translate="no">。</code> “, „ <code translate="no">、</code> “, Zeilenumbruch (<code translate="no">\n</code>) und Tabulator (<code translate="no">\t</code>) in Sätze auf und analysiert anschließend jeden Satz separat. Verwenden Sie „ <code translate="no">sentence_split_chars</code> “, wenn die Standardgrenzen nicht zu Ihren Daten passen – beispielsweise, um Satzzeichen innerhalb von Wörterbucheinträgen beizubehalten. Die folgende Konfiguration ändert die japanischen Satzgrenzen so, dass nur noch Punkte und Ausrufezeichen berücksichtigt werden:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;lindera&quot;</span>,
+        <span class="hljs-string">&quot;dict_kind&quot;</span>: <span class="hljs-string">&quot;ipadic&quot;</span>,
+<span class="highlighted-comment-line">        <span class="hljs-string">&quot;sentence_split_chars&quot;</span>: [<span class="hljs-string">&quot;。&quot;</span>, <span class="hljs-string">&quot;！&quot;</span>, <span class="hljs-string">&quot;？&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span>],</span>
+    }
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+  analyzerParams.put(<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;String, Object&gt;() {{
+      put(<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;lindera&quot;</span>);
+      put(<span class="hljs-string">&quot;dict_kind&quot;</span>, <span class="hljs-string">&quot;ipadic&quot;</span>);
+<span class="highlighted-comment-line">      put(<span class="hljs-string">&quot;sentence_split_chars&quot;</span>, Arrays.asList(<span class="hljs-string">&quot;。&quot;</span>, <span class="hljs-string">&quot;！&quot;</span>, <span class="hljs-string">&quot;？&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span>));</span>
+  }});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]<span class="hljs-keyword">interface</span>{}{
+      <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]<span class="hljs-keyword">interface</span>{}{
+          <span class="hljs-string">&quot;type&quot;</span>:      <span class="hljs-string">&quot;lindera&quot;</span>,
+          <span class="hljs-string">&quot;dict_kind&quot;</span>: <span class="hljs-string">&quot;ipadic&quot;</span>,
+<span class="highlighted-comment-line">          <span class="hljs-string">&quot;sentence_split_chars&quot;</span>: []<span class="hljs-type">string</span>{<span class="hljs-string">&quot;。&quot;</span>, <span class="hljs-string">&quot;！&quot;</span>, <span class="hljs-string">&quot;？&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span>},</span>
+      },
+  }
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">use</span> serde_json::json;
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = json!({
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;lindera&quot;</span>,
+        <span class="hljs-string">&quot;dict_kind&quot;</span>: <span class="hljs-string">&quot;ipadic&quot;</span>,
+<span class="highlighted-comment-line">        <span class="hljs-string">&quot;sentence_split_chars&quot;</span>: [<span class="hljs-string">&quot;。&quot;</span>, <span class="hljs-string">&quot;！&quot;</span>, <span class="hljs-string">&quot;？&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span>],</span>
+    }
+});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {
+    {<span class="hljs-string">&quot;tokenizer&quot;</span>, {
+        {<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;lindera&quot;</span>},
+        {<span class="hljs-string">&quot;dict_kind&quot;</span>, <span class="hljs-string">&quot;ipadic&quot;</span>},
+<span class="highlighted-comment-line">        {<span class="hljs-string">&quot;sentence_split_chars&quot;</span>, {<span class="hljs-string">&quot;。&quot;</span>, <span class="hljs-string">&quot;！&quot;</span>, <span class="hljs-string">&quot;？&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span>}},</span>
+    }}
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;lindera&quot;</span>,
+        <span class="hljs-string">&quot;dict_kind&quot;</span>: <span class="hljs-string">&quot;ipadic&quot;</span>,
+<span class="highlighted-comment-line">        <span class="hljs-string">&quot;sentence_split_chars&quot;</span>: [<span class="hljs-string">&quot;。&quot;</span>, <span class="hljs-string">&quot;！&quot;</span>, <span class="hljs-string">&quot;？&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span>],</span>
+    }
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-keyword">using</span> System.Collections.Generic;
+
+Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; analyzerParams = <span class="hljs-keyword">new</span>()
+{
+    [<span class="hljs-string">&quot;tokenizer&quot;</span>] = <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt;
+    {
+        [<span class="hljs-string">&quot;type&quot;</span>] = <span class="hljs-string">&quot;lindera&quot;</span>,
+        [<span class="hljs-string">&quot;dict_kind&quot;</span>] = <span class="hljs-string">&quot;ipadic&quot;</span>,
+        [<span class="hljs-string">&quot;sentence_split_chars&quot;</span>] = <span class="hljs-keyword">new</span> List&lt;<span class="hljs-built_in">object</span>&gt; { <span class="hljs-string">&quot;。&quot;</span>, <span class="hljs-string">&quot;！&quot;</span>, <span class="hljs-string">&quot;？&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span> }
+    }
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
+<span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
+
+curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/common/run_analyzer&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;analyzerParams&quot;: &quot;{\&quot;tokenizer\&quot;:{\&quot;type\&quot;:\&quot;lindera\&quot;,\&quot;dict_kind\&quot;:\&quot;ipadic\&quot;,\&quot;sentence_split_chars\&quot;:[\&quot;。\&quot;,\&quot;！\&quot;,\&quot;？\&quot;,\&quot;\\n\&quot;]}}&quot;,
+    &quot;text&quot;: [&quot;東京スカイツリーの最寄り駅はとうきょうスカイツリー駅です。&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<div class="alert note">
+<p>Jeder Eintrag in „ <code translate="no">sentence_split_chars</code> “ muss eine Zeichenkette sein, die genau ein Zeichen enthält. Ein Wert, der kein Array ist, ein Eintrag, der keine Zeichenkette ist, oder eine Zeichenkette mit mehreren Zeichen wird beim Erstellen des Analysators mit einem Validierungsfehler abgelehnt.</p>
+</div>
+<p>Nachdem Sie „ <code translate="no">analyzer_params</code> “ definiert haben, können Sie diese bei der Definition eines Sammlungsschemas auf ein Feld vom Typ „ <code translate="no">VARCHAR</code> “ anwenden. Dadurch kann Milvus den Text in diesem Feld mit dem angegebenen Analysator verarbeiten, um eine effiziente Tokenisierung und Filterung zu gewährleisten. Weitere Informationen finden Sie unter <a href="/docs/de/analyzer-overview.md#Example-use">„Anwendungsbeispiel</a>“.</p>
 <h2 id="Examples" class="common-anchor-header">Beispiele<button data-href="#Examples" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -600,7 +691,7 @@ curl --request POST \
 <p><strong>Erwartete Ausgabe</strong>:</p>
 <pre><code translate="no" class="language-plaintext">[&#x27;서울&#x27;, &#x27;맛있&#x27;, &#x27;음식&#x27;, &#x27;먹&#x27;, &#x27;습니다&#x27;]
 <button class="copy-code-btn"></button></code></pre>
-<p>Ohne ` <code translate="no">korean_stop_tags</code>` würde die Ausgabe Partikel wie ` <code translate="no">에서</code> ` (in), ` <code translate="no">는</code> ` (Themenmarker) und ` <code translate="no">을</code> ` (Objektmarker) enthalten, die für die Suche in der Regel nicht nützlich sind.</p>
+<p>Ohne „ <code translate="no">korean_stop_tags</code> “ würde die Ausgabe Partikel wie „ <code translate="no">에서</code> “ (in), „ <code translate="no">는</code> “ (Themenmarker) und „ <code translate="no">을</code> “ (Objektmarker) enthalten, die für die Suche in der Regel nicht nützlich sind.</p>
 <h3 id="Japanese-example" class="common-anchor-header">Beispiel auf Japanisch<button data-href="#Japanese-example" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

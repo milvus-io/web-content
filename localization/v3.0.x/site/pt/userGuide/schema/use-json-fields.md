@@ -83,8 +83,8 @@ summary: >-
 <p>O exemplo abaixo cria uma coleção cujo esquema contém estes campos:</p>
 <ul>
 <li><p>A chave primária (<code translate="no">product_id</code>)</p></li>
-<li><p>Um campo ` <code translate="no">vector</code> ` (obrigatório para cada coleção)</p></li>
-<li><p>Um campo ` <code translate="no">metadata</code> ` do tipo ` <code translate="no">JSON</code>`, que pode armazenar dados estruturados, como valores simples, matrizes ou objetos aninhados</p></li>
+<li><p>Um campo « <code translate="no">vector</code> » (obrigatório para cada coleção)</p></li>
+<li><p>Um campo « <code translate="no">metadata</code> » do tipo « <code translate="no">JSON</code> », que pode armazenar dados estruturados, como valores simples, matrizes ou objetos aninhados</p></li>
 </ul>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -178,8 +178,8 @@ client.createCollection(requestCreate);
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
     <span class="hljs-string">&quot;context&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -476,7 +476,7 @@ curl --request POST \
       </svg>
     </button></h3><p>Para criar um índice de caminho JSON, especifique:</p>
 <ul>
-<li><p><strong>Caminho JSON</strong> (<code translate="no">json_path</code>): O caminho para a chave ou campo aninhado no seu objeto JSON que pretende indexar.</p>
+<li><p><strong>Caminho JSON</strong> (<code translate="no">json_path</code>): O caminho para a chave ou campo aninhado dentro do seu objeto JSON que pretende indexar.</p>
 <ul>
 <li><p>Exemplo:</p>
 <ul>
@@ -611,13 +611,14 @@ indexParams.add(IndexParam.builder()
 
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
-jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;category&quot;]`</span>)
-    .WithIndexName(<span class="hljs-string">&quot;category_index&quot;</span>)
-jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;array_varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;tags&quot;]`</span>)
-    .WithIndexName(<span class="hljs-string">&quot;tags_array_index&quot;</span>)
+jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;category&quot;]`</span>).
+    WithIndexName(<span class="hljs-string">&quot;category_index&quot;</span>)
+jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;array_varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;tags&quot;]`</span>).
+    WithIndexName(<span class="hljs-string">&quot;tags_array_index&quot;</span>)
 
 indexOpt1 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;product_catalog&quot;</span>, <span class="hljs-string">&quot;metadata&quot;</span>, jsonIndex1)
 indexOpt2 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;product_catalog&quot;</span>, <span class="hljs-string">&quot;metadata&quot;</span>, jsonIndex2)
@@ -721,7 +722,7 @@ indexOpt3 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;p
 <div class="alert note">
 <ul>
 <li><p>O parâmetro « <code translate="no">json_cast_type</code> » é obrigatório e deve corresponder ao tipo de saída da função de conversão.</p></li>
-<li><p>Se a conversão falhar (por exemplo, string não numérica), o valor é ignorado e não é indexado.</p></li>
+<li><p>Se a conversão falhar (por exemplo, uma string não numérica), o valor é ignorado e não é indexado.</p></li>
 </ul>
 </div>
 <h3 id="Apply-indexes-to-the-collection" class="common-anchor-header">Aplicar índices à coleção<button data-href="#Apply-indexes-to-the-collection" class="anchor-icon" translate="no">
@@ -739,7 +740,7 @@ indexOpt3 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;p
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Depois de definir os parâmetros do índice, pode aplicá-los à coleção utilizando <code translate="no">create_index()</code>:</p>
+    </button></h3><p>Depois de definir os parâmetros do índice, pode aplicá-los à coleção utilizando ` <code translate="no">create_index()</code>`:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -813,7 +814,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Após inserir e indexar campos JSON, pode filtrá-los utilizando expressões de filtragem padrão com sintaxe de caminho JSON.</p>
+    </button></h2><p>Após inserir e indexar campos JSON, pode filtrá-los utilizando expressões de filtro padrão com sintaxe de caminho JSON.</p>
 <p>Por exemplo:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -942,7 +943,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
         ></path>
       </svg>
     </button></h3><p>Não, os campos JSON não suportam valores predefinidos. No entanto, pode definir « <code translate="no">nullable=True</code> » ao definir o campo para permitir entradas vazias.</p>
-<p>Consulte <a href="/docs/pt/nullable-and-default.md">«Nullable &amp; Padrão</a> » para obter mais detalhes.</p>
+<p>Consulte <a href="/docs/pt/nullable-and-default.md">«Nullable &amp; Default</a> » para obter mais detalhes.</p>
 <h3 id="Are-there-any-naming-conventions-for-JSON-field-keys" class="common-anchor-header">Existem convenções de nomenclatura para as chaves dos campos JSON?<button data-href="#Are-there-any-naming-conventions-for-JSON-field-keys" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1005,7 +1006,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <li><p><strong>Indexação numérica</strong>:</p>
 <p>Se for criado um índice com ` <code translate="no">json_cast_type=&quot;double&quot;</code>`, apenas as condições de filtragem numéricas (por exemplo, ` <code translate="no">&gt;</code>`, ` <code translate="no">&lt;</code>`, ` <code translate="no">== 42</code>`) irão utilizar esse índice. As condições não numéricas poderão recorrer a uma pesquisa por força bruta.</p></li>
 <li><p><strong>Indexação de cadeias de caracteres</strong>:</p>
-<p>Se um índice utilizar <code translate="no">json_cast_type=&quot;varchar&quot;</code>, apenas as condições de filtragem de cadeias de caracteres beneficiarão do índice; outros tipos poderão recorrer a uma pesquisa por força bruta.</p></li>
+<p>Se um índice utilizar « <code translate="no">json_cast_type=&quot;varchar&quot;</code> », apenas as condições de filtragem de cadeias de caracteres beneficiarão do índice; outros tipos poderão recorrer a uma pesquisa por força bruta.</p></li>
 <li><p><strong>Indexação booleana</strong>:</p>
 <p>A indexação booleana comporta-se de forma semelhante à indexação de cadeias de caracteres, sendo o índice utilizado apenas quando a condição corresponde estritamente a «verdadeiro» ou «falso».</p></li>
 </ul>
@@ -1024,7 +1025,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>O Milvus armazena todos os valores numéricos indexados como «double».</p>
+    </button></h3><p>O Milvus armazena todos os valores numéricos indexados como valores do tipo double.</p>
 <p>Se um valor numérico exceder <strong>2^53</strong>, poderá perder precisão. Esta perda de precisão pode fazer com que as consultas de filtragem não correspondam exatamente a valores fora do intervalo.</p>
 <h3 id="Can-I-create-multiple-indexes-on-the-same-JSON-path-with-different-cast-types" class="common-anchor-header">Posso criar vários índices no mesmo caminho JSON com tipos de conversão diferentes?<button data-href="#Can-I-create-multiple-indexes-on-the-same-JSON-path-with-different-cast-types" class="anchor-icon" translate="no">
       <svg translate="no"

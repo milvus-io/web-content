@@ -4,7 +4,7 @@ title: Tokenizzatore standard
 summary: >-
   Il tokenizzatore predefinito di Milvus raggruppa in token le lettere Unicode e
   i caratteri numerici consecutivi, effettuando la suddivisione in presenza di
-  altri caratteri.
+  altri caratteri, con la modalità Unicode UAX n. 29 attivabile su richiesta.
 ---
 <h1 id="Standard-Tokenizer" class="common-anchor-header">Tokenizzatore standard<button data-href="#Standard-Tokenizer" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -53,7 +53,7 @@ summary: >-
 <tr><td><code translate="no">No</code> (<code translate="no">Other_Number</code>)</td><td>Altri caratteri numerici, come numeri cerchiati, apici e frazioni</td><td><code translate="no">①²¾</code></td></tr>
 </tbody>
 </table>
-<p>I caratteri al di fuori di questi insiemi separano i token e vengono scartati. Questi includono spazi, segni di punteggiatura, trattini bassi (<code translate="no">_</code>), trattini (<code translate="no">-</code>), apostrofi (<code translate="no">'</code>) e simboli quali <code translate="no">+</code>, <code translate="no">$</code> e <code translate="no">😀</code>. I separatori consecutivi non producono token vuoti.</p>
+<p>I caratteri che non rientrano in questi insiemi separano i token e vengono scartati. Tra questi figurano spazi bianchi, segni di punteggiatura, trattini bassi (<code translate="no">_</code>), trattini (<code translate="no">-</code>), apostrofi (<code translate="no">'</code>) e simboli quali <code translate="no">+</code>, <code translate="no">$</code> e <code translate="no">😀</code>. I separatori consecutivi non generano token vuoti.</p>
 <p>La classificazione dei caratteri segue quella di Rust <a href="https://doc.rust-lang.org/std/primitive.char.html#method.is_alphanumeric"><code translate="no">char::is_alphanumeric()</code></a>. Per le definizioni delle proprietà, consultare <a href="https://www.unicode.org/reports/tr44/">l’Allegato n. 44 dello standard Unicode</a>. Gli elenchi completi dei caratteri Unicode 17.0 sono disponibili all’indirizzo <a href="https://www.unicode.org/Public/17.0.0/ucd/DerivedCoreProperties.txt"><code translate="no">DerivedCoreProperties.txt</code></a> all’indirizzo <code translate="no">Alphabetic</code> e <a href="https://www.unicode.org/Public/17.0.0/ucd/extracted/DerivedGeneralCategory.txt"><code translate="no">DerivedGeneralCategory.txt</code></a> per <code translate="no">Nd</code>, <code translate="no">Nl</code> e <code translate="no">No</code>. L’appartenenza dei caratteri dipende dai dati Unicode utilizzati dalla versione distribuita.</p>
 <p>Gli esempi seguenti utilizzano <code translate="no">{&quot;tokenizer&quot;: &quot;standard&quot;}</code> senza filtri. Il tokenizer mantiene le maiuscole e le minuscole e non segmenta il testo cinese continuo in singole parole.</p>
 <table>
@@ -67,6 +67,33 @@ summary: >-
 <tr><td><code translate="no">Hello,World!</code></td><td><code translate="no">[&quot;Hello&quot;, &quot;World&quot;]</code></td></tr>
 </tbody>
 </table>
+<h3 id="Optional-UAX-29-word-segmentation" class="common-anchor-header">Segmentazione delle parole opzionale UAX n. 29<button data-href="#Optional-UAX-29-word-segmentation" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>A partire da Milvus 3.0.8, il tokenizer <code translate="no">standard</code> accetta un flag <code translate="no">uax29</code> che imposta i confini dei token in base ai confini delle parole definiti <a href="https://www.unicode.org/reports/tr29/">nell’Allegato n. 29 dello standard Unicode</a>. Il flag è disabilitato per impostazione predefinita, pertanto le configurazioni scritte prima della versione 3.0.8 mantengono i confini descritti sopra.</p>
+<table>
+<thead>
+<tr><th>Configurazione</th><th>Input</th><th>Token in uscita</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">{&quot;tokenizer&quot;: &quot;standard&quot;}</code> (impostazione predefinita)</td><td><code translate="no">dog's 32.3</code></td><td><code translate="no">[&quot;dog&quot;, &quot;s&quot;, &quot;32&quot;, &quot;3&quot;]</code></td></tr>
+<tr><td><code translate="no">{&quot;tokenizer&quot;: {&quot;type&quot;: &quot;standard&quot;, &quot;uax29&quot;: true}}</code></td><td><code translate="no">dog's 32.3</code></td><td><code translate="no">[&quot;dog's&quot;, &quot;32.3&quot;]</code></td></tr>
+</tbody>
+</table>
+<p>La modalità UAX n. 29 mantiene sequenze quali le contrazioni (<code translate="no">dog's</code>) e i numeri decimali (<code translate="no">32.3</code>) come singoli token. I confini dei token determinano le posizioni dei token, che a loro volta influenzano la corrispondenza delle frasi e quella di prossimità. Le impostazioni dell’analizzatore vengono fissate al momento della creazione del campo, pertanto è necessario scegliere la modalità prima di importare i dati. Il parametro ` <code translate="no">uax29</code> ` deve essere un valore booleano; qualsiasi altro valore comporta il fallimento della convalida dello schema.</p>
+<p>Questo parametro si applica al tokenizer <code translate="no">standard</code> in una configurazione di analizzatore personalizzata. <a href="/docs/it/standard-analyzer.md">L’analizzatore</a> integrato <a href="/docs/it/standard-analyzer.md"><code translate="no">standard</code> </a> utilizza sempre i confini predefiniti.</p>
 <h2 id="Configuration" class="common-anchor-header">Configurazione<button data-href="#Configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -82,7 +109,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Per configurare un analizzatore utilizzando il tokenizer <code translate="no">standard</code>, impostare <code translate="no">tokenizer</code> su <code translate="no">standard</code> in <code translate="no">analyzer_params</code>.</p>
+    </button></h2><p>Per configurare un analizzatore utilizzando il tokenizzatore <code translate="no">standard</code>, impostare <code translate="no">tokenizer</code> su <code translate="no">standard</code> in <code translate="no">analyzer_params</code>.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -127,6 +154,75 @@ Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
 analyzerParams=<span class="hljs-string">&#x27;{
   &quot;tokenizer&quot;: &quot;standard&quot;
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>L'esempio sopra riportato utilizza la forma abbreviata della stringa, che impiega sempre i confini predefiniti. Per abilitare la segmentazione delle parole UAX #29, passare il tokenizer come oggetto con <code translate="no">type</code> impostato su <code translate="no">standard</code> e <code translate="no">uax29</code> impostato su <code translate="no">true</code>:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
+        <span class="hljs-string">&quot;uax29&quot;</span>: <span class="hljs-literal">True</span>
+    }
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+analyzerParams.put(<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;String, Object&gt;() {{
+    put(<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;standard&quot;</span>);
+    put(<span class="hljs-string">&quot;uax29&quot;</span>, <span class="hljs-literal">true</span>);
+}});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+        <span class="hljs-string">&quot;type&quot;</span>:  <span class="hljs-string">&quot;standard&quot;</span>,
+        <span class="hljs-string">&quot;uax29&quot;</span>: <span class="hljs-literal">true</span>,
+    },
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = serde_json::json!({
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
+        <span class="hljs-string">&quot;uax29&quot;</span>: <span class="hljs-literal">true</span>
+    }
+});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {
+    {<span class="hljs-string">&quot;tokenizer&quot;</span>, {
+        {<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;standard&quot;</span>},
+        {<span class="hljs-string">&quot;uax29&quot;</span>, <span class="hljs-literal">true</span>}
+    }}
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
+        <span class="hljs-string">&quot;uax29&quot;</span>: <span class="hljs-literal">true</span>,
+    },
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp">Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; analyzerParams = <span class="hljs-keyword">new</span>()
+{
+    [<span class="hljs-string">&quot;tokenizer&quot;</span>] = <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt;
+    {
+        [<span class="hljs-string">&quot;type&quot;</span>] = <span class="hljs-string">&quot;standard&quot;</span>,
+        [<span class="hljs-string">&quot;uax29&quot;</span>] = <span class="hljs-literal">true</span>
+    }
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
+analyzerParams=<span class="hljs-string">&#x27;{
+  &quot;tokenizer&quot;: {
+    &quot;type&quot;: &quot;standard&quot;,
+    &quot;uax29&quot;: true
+  }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Il tokenizer <code translate="no">standard</code> può funzionare in combinazione con uno o più filtri. Ad esempio, il codice seguente definisce un analizzatore che utilizza il tokenizer <code translate="no">standard</code> e il filtro <code translate="no">lowercase</code>:</p>

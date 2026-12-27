@@ -75,7 +75,7 @@ title: Pulsar
       </svg>
     </button></h3><p>Pour déployer un cluster Milvus utilisant Pulsar intégré (au lieu de Woodpecker), installez le chart Helm avec le nœud de streaming activé :</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span> \
@@ -263,7 +263,7 @@ kubectl delete pvc &lt;pulsar-pvc-name&gt; ...
         ></path>
       </svg>
     </button></h2><ul>
-<li><strong>Mise à niveau de la version 2.5.x vers la version 2.6.x :</strong> <strong>limitations de la file d’attente de messages</strong>: lors de la mise à niveau vers Milvus v3.0.7, vous devez conserver votre choix actuel de file d’attente de messages. Le passage d’un système de file d’attente de messages à un autre pendant la mise à niveau n’est pas pris en charge. La prise en charge du changement de système de file d’attente de messages sera disponible dans les versions futures.
+<li><strong>Mise à niveau de la version 2.5.x vers la version 2.6.x :</strong> <strong>limitations de la file d’attente de messages</strong>: lors de la mise à niveau vers Milvus v3.0.8, vous devez conserver votre choix actuel de file d’attente de messages. Le passage d’un système de file d’attente de messages à un autre pendant la mise à niveau n’est pas pris en charge. La prise en charge du changement de système de file d’attente de messages sera disponible dans les versions futures.
 Si vous utilisez Pulsar et souhaitez le conserver, ne modifiez pas la file d’attente de messages pendant la mise à niveau.</li>
 <li><strong>Pulsar v2 → v3 :</strong> consultez la section « <a href="/docs/fr/upgrade-pulsar-v3.md">Mise à niveau de Pulsar de la v2 à la v3</a> » ; pour rester en v2, consultez la section « <a href="/docs/fr/use-pulsar-v2.md">Continuer à utiliser Pulsar v2</a> ».</li>
 </ul>

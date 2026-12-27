@@ -2,9 +2,9 @@
 id: configure_log.md
 related_key: configure
 group: system_configuration.md
-summary: Saiba como configurar o registo para o Milvus.
+summary: Saiba como configurar o registo no Milvus.
 ---
-<h1 id="log-related-Configurations" class="common-anchor-header">Configurações relacionadas com o registo<button data-href="#log-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="log-related-Configurations" class="common-anchor-header">Configurações relacionadas com os registos<button data-href="#log-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -45,8 +45,8 @@ summary: Saiba como configurar o registo para o Milvus.
   <tbody>
     <tr>
       <td>
-        <li>Nível de registo do Milvus. Opção: debug, info, warn, error, panic e fatal. </li>      
-        <li>Recomenda-se a utilização do nível debug em ambientes de teste e desenvolvimento, e do nível info em ambientes de produção.</li>      </td>
+        <li>Nível de registo do Milvus. Opções: trace, debug, info, warn, error, panic e fatal.</li>      
+        <li>Recomenda-se utilizar o nível «debug» em ambientes de teste e desenvolvimento e o nível «info» no ambiente de produção.</li>      </td>
       <td>info</td>
     </tr>
   </tbody>
@@ -76,9 +76,9 @@ summary: Saiba como configurar o registo para o Milvus.
   <tbody>
     <tr>
       <td>
-        <li>Caminho de raiz para os ficheiros de registo.</li>      
-        <li>O valor predefinido é definido como vazio, indicando a saída dos ficheiros de registo para a saída padrão (stdout) e para o erro padrão (stderr).</li>      
-        <li>Se este parâmetro for definido para um caminho local válido, o Milvus escreve e armazena os ficheiros de registo neste caminho.</li>      
+        <li>Caminho raiz para os ficheiros de registo.</li>      
+        <li>O valor predefinido está vazio, indicando que os ficheiros de registo devem ser enviados para a saída padrão (stdout) e para o erro padrão (stderr).</li>      
+        <li>Se este parâmetro for definido com um caminho local válido, o Milvus escreve e armazena os ficheiros de registo nesse caminho.</li>      
         <li>Defina este parâmetro como o caminho para o qual tem permissão de escrita.</li>      </td>
       <td></td>
     </tr>
@@ -103,7 +103,7 @@ summary: Saiba como configurar o registo para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
@@ -132,12 +132,12 @@ summary: Saiba como configurar o registo para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        O tempo máximo de retenção antes de um ficheiro de registo ser automaticamente apagado, unidade: dia. O valor mínimo é 1.  </td>
+      <td>        O tempo máximo de retenção antes de um ficheiro de registo ser automaticamente apagado, unidade: dia. O valor mínimo é 1.      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -161,12 +161,12 @@ summary: Saiba como configurar o registo para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        O número máximo de ficheiros de registo para cópia de segurança, unidade: dia. O valor mínimo é 1.  </td>
+      <td>        O número máximo de ficheiros de registo a incluir na cópia de segurança, unidade: dia. O valor mínimo é 1.      </td>
       <td>20</td>
     </tr>
   </tbody>
@@ -190,12 +190,12 @@ summary: Saiba como configurar o registo para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Formato do registo Milvus. Opção: texto e JSON    </td>
+      <td>        Formato de registo do Milvus. Opções: texto e JSON      </td>
       <td>texto</td>
     </tr>
   </tbody>
@@ -219,13 +219,13 @@ summary: Saiba como configurar o registo para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Ativar ou não o Stdout      </td>
-      <td>verdadeiro</td>
+      <td>        Ativar ou desativar a saída padrão (stdout)      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>

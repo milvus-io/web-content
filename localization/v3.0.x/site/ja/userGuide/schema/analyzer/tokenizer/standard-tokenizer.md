@@ -1,7 +1,9 @@
 ---
 id: standard-tokenizer.md
 title: 標準トークナイザー
-summary: Milvus の標準のトークナイザーは、連続する Unicode 文字や数字をトークンにまとめ、それ以外の文字で分割します。
+summary: >-
+  Milvus の標準トークナイザーは、連続する Unicode 文字および数字をトークンにグループ化し、その他の文字で分割します。また、オプションで
+  Unicode UAX #29 モードを有効にすることもできます。
 ---
 <h1 id="Standard-Tokenizer" class="common-anchor-header">標準トークナイザー<button data-href="#Standard-Tokenizer" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -41,18 +43,18 @@ summary: Milvus の標準のトークナイザーは、連続する Unicode 文�
 </ul>
 <table>
 <thead>
-<tr><th>Unicodeプロパティまたはカテゴリ</th><th>意味</th><th>トークンに保持される文字の例</th></tr>
+<tr><th>Unicode プロパティまたはカテゴリ</th><th>意味</th><th>トークンに保持される文字の例</th></tr>
 </thead>
 <tbody>
 <tr><td><code translate="no">Alphabetic</code></td><td>漢字や日本語の仮名を含む、さまざまな文字体系の文字、および一部の結合記号</td><td><code translate="no">中文测试</code>,<code translate="no">カタカナ</code></td></tr>
 <tr><td><code translate="no">Nd</code> (<code translate="no">Decimal_Number</code>)</td><td>10進数の数字</td><td><code translate="no">٣</code></td></tr>
-<tr><td><code translate="no">Nl</code> (<code translate="no">Letter_Number</code>)</td><td>文字のような数値文字</td><td><code translate="no">Ⅷ</code></td></tr>
+<tr><td><code translate="no">Nl</code> (<code translate="no">Letter_Number</code>)</td><td>文字に似た数値文字</td><td><code translate="no">Ⅷ</code></td></tr>
 <tr><td><code translate="no">No</code> (<code translate="no">Other_Number</code>)</td><td>丸で囲まれた数字、上付き文字、分数などのその他の数値文字</td><td><code translate="no">①²¾</code></td></tr>
 </tbody>
 </table>
 <p>これらのセットに含まれない文字はトークンを区切り、破棄されます。これには、空白、句読点、アンダースコア (<code translate="no">_</code>)、ハイフン (<code translate="no">-</code>)、アポストロフィ (<code translate="no">'</code>)、および<code translate="no">+</code> 、<code translate="no">$</code> 、<code translate="no">😀</code> などの記号が含まれます。連続する区切り文字は、空のトークンを生成しません。</p>
 <p>文字の分類はRustの <a href="https://doc.rust-lang.org/std/primitive.char.html#method.is_alphanumeric"><code translate="no">char::is_alphanumeric()</code></a>に従います。プロパティの定義については、<a href="https://www.unicode.org/reports/tr44/">Unicode標準付属書#44を</a>参照してください。Unicode 17.0の完全な文字リストは <a href="https://www.unicode.org/Public/17.0.0/ucd/DerivedCoreProperties.txt"><code translate="no">DerivedCoreProperties.txt</code></a><code translate="no">Alphabetic</code> および <a href="https://www.unicode.org/Public/17.0.0/ucd/extracted/DerivedGeneralCategory.txt"><code translate="no">DerivedGeneralCategory.txt</code></a><code translate="no">Nd</code> 用、<code translate="no">Nl</code> 用、および<code translate="no">No</code> 用として利用可能です。文字の包含関係は、デプロイされたバージョンで使用されるUnicodeデータに依存します。</p>
-<p>以下の例では、フィルタを適用しない<code translate="no">{&quot;tokenizer&quot;: &quot;standard&quot;}</code> を使用しています。トークナイザーは大文字と小文字を区別し、連続した中国語のテキストを個々の単語に分割しません。</p>
+<p>以下の例では、フィルタを適用しない<code translate="no">{&quot;tokenizer&quot;: &quot;standard&quot;}</code> を使用しています。トークナイザーは大文字と小文字を区別し、連続する中国語のテキストを個々の単語に分割しません。</p>
 <table>
 <thead>
 <tr><th>入力</th><th>出力トークン</th></tr>
@@ -64,6 +66,33 @@ summary: Milvus の標準のトークナイザーは、連続する Unicode 文�
 <tr><td><code translate="no">Hello,World!</code></td><td><code translate="no">[&quot;Hello&quot;, &quot;World&quot;]</code></td></tr>
 </tbody>
 </table>
+<h3 id="Optional-UAX-29-word-segmentation" class="common-anchor-header">オプションの UAX #29 単語分割<button data-href="#Optional-UAX-29-word-segmentation" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Milvus 3.0.8 以降、<code translate="no">standard</code> トークナイザーは、トークン境界を<a href="https://www.unicode.org/reports/tr29/">Unicode 標準付属書 #29</a> で定義された単語境界に切り替える `<code translate="no">uax29</code> ` フラグを受け付けます。このフラグはデフォルトで無効になっているため、3.0.8 より前に作成された設定では、前述の境界が維持されます。</p>
+<table>
+<thead>
+<tr><th>設定</th><th>入力</th><th>出力トークン</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">{&quot;tokenizer&quot;: &quot;standard&quot;}</code> (デフォルト)</td><td><code translate="no">dog's 32.3</code></td><td><code translate="no">[&quot;dog&quot;, &quot;s&quot;, &quot;32&quot;, &quot;3&quot;]</code></td></tr>
+<tr><td><code translate="no">{&quot;tokenizer&quot;: {&quot;type&quot;: &quot;standard&quot;, &quot;uax29&quot;: true}}</code></td><td><code translate="no">dog's 32.3</code></td><td><code translate="no">[&quot;dog's&quot;, &quot;32.3&quot;]</code></td></tr>
+</tbody>
+</table>
+<p>UAX #29 モードでは、短縮形（<code translate="no">dog's</code> ）や小数（<code translate="no">32.3</code> ）などのシーケンスが単一のトークンとして扱われます。トークンの境界によってトークンの位置が決まり、それがフレーズマッチングや近接マッチングに影響を与えます。 アナライザの設定はフィールド作成時に固定されるため、データをインジェストする前にモードを選択してください。<code translate="no">uax29</code> はブール値でなければなりません。それ以外の値はスキーマ検証に失敗します。</p>
+<p>このパラメータは、カスタムアナライザ設定内の「<code translate="no">standard</code> 」トークナイザに適用されます。組み込みの「<a href="/docs/ja/standard-analyzer.md"><code translate="no">standard</code> 」アナライザ</a>は、常にデフォルトの境界を使用します。</p>
 <h2 id="Configuration" class="common-anchor-header">設定<button data-href="#Configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -126,7 +155,76 @@ analyzerParams=<span class="hljs-string">&#x27;{
   &quot;tokenizer&quot;: &quot;standard&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">standard</code> トークナイザーは、1つ以上のフィルターと組み合わせて使用できます。たとえば、次のコードは、<code translate="no">standard</code> トークナイザーと<code translate="no">lowercase</code> フィルターを使用するアナライザーを定義しています。</p>
+<p>上記の例では、常にデフォルトの境界を使用する短縮形式の文字列が使用されています。UAX #29 の単語分割を有効にするには、<code translate="no">type</code> を<code translate="no">standard</code> に、<code translate="no">uax29</code> を<code translate="no">true</code> に設定したオブジェクトとしてトークナイザーを渡してください：</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
+        <span class="hljs-string">&quot;uax29&quot;</span>: <span class="hljs-literal">True</span>
+    }
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+analyzerParams.put(<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;String, Object&gt;() {{
+    put(<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;standard&quot;</span>);
+    put(<span class="hljs-string">&quot;uax29&quot;</span>, <span class="hljs-literal">true</span>);
+}});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+        <span class="hljs-string">&quot;type&quot;</span>:  <span class="hljs-string">&quot;standard&quot;</span>,
+        <span class="hljs-string">&quot;uax29&quot;</span>: <span class="hljs-literal">true</span>,
+    },
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = serde_json::json!({
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
+        <span class="hljs-string">&quot;uax29&quot;</span>: <span class="hljs-literal">true</span>
+    }
+});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {
+    {<span class="hljs-string">&quot;tokenizer&quot;</span>, {
+        {<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;standard&quot;</span>},
+        {<span class="hljs-string">&quot;uax29&quot;</span>, <span class="hljs-literal">true</span>}
+    }}
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
+        <span class="hljs-string">&quot;uax29&quot;</span>: <span class="hljs-literal">true</span>,
+    },
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp">Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; analyzerParams = <span class="hljs-keyword">new</span>()
+{
+    [<span class="hljs-string">&quot;tokenizer&quot;</span>] = <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt;
+    {
+        [<span class="hljs-string">&quot;type&quot;</span>] = <span class="hljs-string">&quot;standard&quot;</span>,
+        [<span class="hljs-string">&quot;uax29&quot;</span>] = <span class="hljs-literal">true</span>
+    }
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
+analyzerParams=<span class="hljs-string">&#x27;{
+  &quot;tokenizer&quot;: {
+    &quot;type&quot;: &quot;standard&quot;,
+    &quot;uax29&quot;: true
+  }
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p><code translate="no">standard</code> トークナイザーは、1つ以上のフィルターと組み合わせて使用できます。たとえば、次のコードは、<code translate="no">standard</code> トークナイザーと<code translate="no">lowercase</code> フィルターを使用するアナライザーを定義しています：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>

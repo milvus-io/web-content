@@ -39,7 +39,7 @@ summary: >-
       </svg>
     </button></h2><p>Sebelum memuat koleksi, pastikan hal-hal berikut:</p>
 <ul>
-<li>Anda setidaknya telah mengindeks semua bidang vektor, dan secara opsional beberapa bidang skalar.</li>
+<li>Anda setidaknya telah mengindeks semua bidang vektor, dan secara opsional bidang skalar tertentu.</li>
 </ul>
 <h2 id="Load-Collection" class="common-anchor-header">Memuat Koleksi<button data-href="#Load-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -56,7 +56,13 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Saat Anda memuat koleksi, Milvus memuat berkas indeks dan data mentah dari semua bidang ke dalam memori untuk respons yang cepat terhadap pencarian dan kueri. Entitas yang dimasukkan setelah pemuatan koleksi akan diindeks dan dimuat secara otomatis.</p>
+    </button></h2><p>Saat Anda memuat koleksi, Milvus memuat berkas indeks dan data mentah dari semua bidang ke dalam memori untuk respons cepat terhadap pencarian dan kueri. Entitas yang dimasukkan setelah pemuatan koleksi akan diindeks dan dimuat secara otomatis.</p>
+<div class="alert note">
+<blockquote>
+<p>Setelah restart, Milvus Standalone dan Milvus Cluster secara otomatis memuat ulang koleksi yang sebelumnya telah dimuat jika metadata dan data dasarnya tetap utuh. Anda dapat melewatkan panggilan ` <code translate="no">load_collection()</code> ` lagi untuk koleksi tersebut. Koleksi yang dilepas sebelum restart tetap tidak dimuat hingga Anda memuatnya secara eksplisit.</p>
+<p>Pencarian dan kueri mungkin sementara tidak tersedia saat koleksi dimuat ulang. Gunakan ` <code translate="no">get_load_state()</code> ` untuk memastikan bahwa koleksi tersebut berada dalam status " <code translate="no">Loaded</code> " sebelum melanjutkan pencarian dan kueri.</p>
+</blockquote>
+</div>
 <p>Potongan kode berikut menunjukkan cara memuat koleksi.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -330,7 +336,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus dapat memuat hanya bidang-bidang yang terlibat dalam pencarian dan kueri, sehingga mengurangi penggunaan memori dan meningkatkan kinerja pencarian.</p>
+    </button></h2><p>Milvus hanya dapat memuat bidang-bidang yang terlibat dalam pencarian dan kueri, sehingga mengurangi penggunaan memori dan meningkatkan kinerja pencarian.</p>
 <div class="alert note">
 <p>Pemuatan koleksi parsial saat ini masih dalam tahap beta dan tidak disarankan untuk penggunaan produksi.</p>
 </div>

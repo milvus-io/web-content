@@ -21,7 +21,7 @@ title: 驗證使用者存取權限
     </button></h1><p>本指南說明如何在 Milvus 中管理使用者驗證，包括啟用驗證、以使用者身分連線，以及修改使用者憑證。</p>
 <div class="alert note">
 <ul>
-<li><p>TLS 與使用者驗證是兩種截然不同的安全機制。若您已在 Milvus 系統中同時啟用使用者驗證與 TLS，則必須提供使用者名稱、密碼及憑證檔案路徑。有關如何啟用 TLS 的資訊，請參閱「<a href="/docs/zh-hant/tls.md">傳輸中加密</a>」。</p></li>
+<li><p>TLS 與使用者驗證是兩種截然不同的安全性方法。若您已在 Milvus 系統中同時啟用使用者驗證與 TLS，則必須提供使用者名稱、密碼及憑證檔案路徑。有關如何啟用 TLS 的資訊，請參閱「<a href="/docs/zh-hant/tls.md">傳輸中加密</a>」。</p></li>
 <li><p>本頁面的程式碼片段使用 `new<a href="https://milvus.io/api-reference/pymilvus/v3.0.x/About.md">MilvusClient</a>`（Python）與 Milvus 進行互動。</p></li>
 </ul>
 </div>
@@ -56,7 +56,7 @@ title: 驗證使用者存取權限
 <button class="copy-code-btn"></button></code></pre>
 </div>
 <div class="filter-helm">
-<p>若要為您的 Milvus 伺服器啟用使用者驗證，請在 Milvus 設定檔<code translate="no">values.yaml</code> 中將 authorizationEnabled 設為 true。有關設定檔的更多資訊，請參閱《<a href="https://milvus.io/docs/configure-helm.md?tab=component">使用 Helm Charts 設定 Milvus</a>》。</p>
+<p>若要為您的 Milvus 伺服器啟用使用者驗證，請在 Milvus 設定檔<code translate="no">values.yaml</code> 中將 authorizationEnabled 設為 true。有關設定的更多資訊，請參閱《<a href="https://milvus.io/docs/configure-helm.md?tab=component">使用 Helm Charts 設定 Milvus</a>》。</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">...</span>
 <span class="hljs-attr">extraConfigFiles:</span>
   <span class="hljs-attr">user.yaml:</span> <span class="hljs-string">|+
@@ -97,7 +97,7 @@ title: 驗證使用者存取權限
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>啟用驗證後，您需要使用使用者名稱和密碼連線至 Milvus。預設情況下，當 Milvus 啟動時，系統會建立名為<code translate="no">root</code> 的使用者，並設定密碼為<code translate="no">Milvus</code> 。以下範例示範如何使用預設的<code translate="no">root</code> 使用者，在啟用驗證的情況下連線至 Milvus：</p>
+    </button></h2><p>啟用身份驗證後，您需要使用使用者名稱和密碼連線至 Milvus。預設情況下，當 Milvus 啟動時，系統會建立名為<code translate="no">root</code> 的使用者，其密碼為<code translate="no">Milvus</code> 。以下範例示範如何使用預設的<code translate="no">root</code> 使用者，在啟用身份驗證的情況下連線至 Milvus：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># use default `root` user to connect to Milvus</span>
 
 <span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
@@ -134,7 +134,7 @@ client = MilvusClient(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>以<code translate="no">root</code> 身分連線時，請使用<code translate="no">create_user()</code> 建立使用者。請選擇 6 至 72 個 UTF-8 位元的密碼，除非您的部署採用自訂<a href="/docs/zh-hant/authenticate.md#Password-requirements">的密碼長度限制</a>。</p>
+    </button></h2><p>以<code translate="no">root</code> 身分連線時，使用<code translate="no">create_user()</code> 建立使用者。請選擇 6 至 72 個 UTF-8 位元的密碼，除非您的部署採用自訂<a href="/docs/zh-hant/authenticate.md#Password-requirements">的密碼長度限制</a>。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># create a user</span>
 client.create_user(
     user_name=<span class="hljs-string">&quot;user_1&quot;</span>,
@@ -223,7 +223,7 @@ client.update_password(
 <pre><code translate="no" class="language-python">client.drop_user(user_name=<span class="hljs-string">&quot;user_1&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-刪除使用者時，您不能是即將被刪除的使用者。否則，系統將拋出錯誤。
+刪除使用者時，您不能是該被刪除的使用者。否則，系統將拋出錯誤。
 </div>
 <h2 id="List-all-users" class="common-anchor-header">列出所有使用者<button data-href="#List-all-users" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -265,8 +265,42 @@ client.list_users()
   <span class="hljs-attr">security:</span>
     <span class="hljs-attr">adminAuthEnabled:</span> <span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>啟用此設定後，健康狀態探測與指標擷取功能仍保持開放。若請求既未攜帶<code translate="no">Origin</code> 標頭，也未攜帶 Fetch Metadata 標頭，則必須包含<code translate="no">X-Milvus-Admin-Request: true</code> 標頭。在啟用此設定之前，請先更新呼叫這些端點的客戶端程式，例如平穩關機與效能分析腳本。 指標埠仍使用純 HTTP 通訊協定，因此僅應在可信賴的網路環境中，或透過 TLS 代理伺服器進行公開。此設定無法透過<code translate="no">/management/config/alter</code> 進行變更。</p>
-<h2 id="Limitations" class="common-anchor-header">限制事項<button data-href="#Limitations" class="anchor-icon" translate="no">
+<p>啟用此設定後，健康狀態探測與指標擷取功能仍保持開放。若請求既未攜帶<code translate="no">Origin</code> 標頭，也未攜帶 Fetch Metadata 標頭，則必須包含<code translate="no">X-Milvus-Admin-Request: true</code> 標頭。在啟用此設定之前，請先更新呼叫這些端點的客戶端程式，例如平穩關機與效能分析腳本。 指標埠仍使用純 HTTP，因此僅應在可信賴的網路環境中或透過 TLS 代理伺服器進行公開。此設定無法透過<code translate="no">/management/config/alter</code> 進行變更。</p>
+<h2 id="Cluster-diagnostics-authorization" class="common-anchor-header">叢集診斷授權<button data-href="#Cluster-diagnostics-authorization" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>指標埠上的某些端點、<code translate="no">GetMetrics</code> gRPC 操作，以及一個 RESTful 配額端點，會回報關於整個叢集的資料：節點位址與硬體、區段、任務，以及每個資料庫中每個集合的大小與列數。</p>
+<table>
+<thead>
+<tr><th>端點或操作</th><th>回傳內容</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">GetMetrics</code> （gRPC），包括<code translate="no">system_info</code> 指標</td><td>透過指標框架回報的叢集與節點資訊</td></tr>
+<tr><td><code translate="no">POST /v2/vectordb/quotacenter/describe</code> (RESTful；伺服器透過內部<code translate="no">GetQuotaMetrics</code> RPC 提供後端支援)</td><td>叢集配額與速率限制指標</td></tr>
+<tr><td>Web 控制台的診斷路徑位於指標埠上，位於<code translate="no">/api/v1</code> 之下：<code translate="no">/api/v1/_cluster/info</code> 、<code translate="no">/api/v1/_qc/*</code> 、<code translate="no">/api/v1/_qn/*</code> 、<code translate="no">/api/v1/_dc/*</code> 、<code translate="no">/api/v1/_dn/*</code> 、<code translate="no">/api/v1/_index/list</code></td><td>QueryCoord、QueryNode、DataCoord 及 DataNode 的分佈、目標、副本、資源群組、區段、任務與索引</td></tr>
+</tbody>
+</table>
+<p>當 `<code translate="no">common.security.authorizationEnabled</code> ` 設定為 `<code translate="no">true</code>` 時，上述所有操作均需具備 cluster-admin 權限。呼叫者可使用以下任一使用者身分進行操作：</p>
+<ul>
+<li><code translate="no">root</code> 使用者。</li>
+<li>屬於內建的<code translate="no">ClusterAdmin</code> 權限群組，該群組具備<code translate="no">ManageOwnership</code> 權限。</li>
+<li>任何已全球授予<code translate="no">ManageOwnership</code> 權限的角色。</li>
+</ul>
+<p>即使<code translate="no">adminAuthEnabled</code> 設定為<code translate="no">false</code> ，此檢查仍會執行。當管理閘門關閉時，指標埠會對任何已設定的使用者進行驗證：未攜帶有效使用者憑證的請求，將在埠的驗證層以 HTTP 401 狀態碼被拒絕；而通過驗證但未持有 cluster-admin 授權的請求，則會由此檢查以 HTTP 403 狀態碼被拒絕。 若啟用「<code translate="no">adminAuthEnabled</code> 」，只有<code translate="no">root</code> 會首先通過管理閘門，此類請求隨後才會通過此檢查。當授權功能停用時，情況則維持不變。</p>
+<p>Web 控制台的診斷功能與 Prometheus 抓取功能是分開的：無論此設定為何，針對指標埠的健康探測與指標抓取仍會保持開啟。</p>
+<h2 id="Limitations" class="common-anchor-header">限制<button data-href="#Limitations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -296,7 +330,7 @@ client.list_users()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>使用者名稱不得為空，且長度不得超過 32 個字元。使用者名稱必須以字母或底線開頭，且僅能包含字母、數字、底線（<code translate="no">_</code> ），以及在<code translate="no">proxy.nameValidation.allowedChars</code> 中配置的任何額外字元（預設為<code translate="no">$</code> ）。</p>
+    </button></h3><p>使用者名稱不得為空，亦不得超過 32 個字元。使用者名稱必須以字母或底線開頭，且僅能包含字母、數字、底線（<code translate="no">_</code> ），以及在<code translate="no">proxy.nameValidation.allowedChars</code> 中配置的任何額外字元（預設為<code translate="no">$</code> ）。</p>
 <h3 id="Password-requirements" class="common-anchor-header">密碼要求<button data-href="#Password-requirements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -336,7 +370,7 @@ client.list_users()
 </ul></li>
 <li>若您已準備好在雲端部署叢集：
 <ul>
-<li>了解如何<a href="/docs/zh-hant/eks.md">使用 Terraform 在 Amazon EKS 上部署 Milvus</a></li>
+<li>瞭解如何<a href="/docs/zh-hant/eks.md">使用 Terraform 在 Amazon EKS 上部署 Milvus</a></li>
 <li>了解如何<a href="/docs/zh-hant/gcp.md">使用 Kubernetes 在 GCP 上部署 Milvus 叢集</a></li>
 <li>了解如何<a href="/docs/zh-hant/azure.md">透過 Kubernetes 在 Microsoft Azure 上部署 Milvus</a></li>
 </ul></li>

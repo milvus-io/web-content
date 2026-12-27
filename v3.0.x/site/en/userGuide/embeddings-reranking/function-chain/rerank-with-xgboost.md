@@ -77,7 +77,7 @@ booster.save_model("product_ranker.ubj")
 
 Upload `product_ranker.ubj` to the object store bucket used by Milvus, then register the object key with `add_file_resource()`.
 
-Replace the MinIO endpoint, credentials, bucket name, and `remote_path` prefix (`file/...`) to match your deployment's object-storage configuration (see [Manage File Resources](manage-file-resources.md) for object-key prefix rules):
+Replace the MinIO endpoint, credentials, bucket name, and `remote_path` prefix to match your deployment's object-storage configuration. The object key must be a complete key starting with the `file_resource` subdirectory of your configured `rootPath` — for a deployment with `rootPath: file`, that means `file/file_resource/...` — and the model file must not exceed the 64 MiB registration cap (`common.fileResource.maxFileSize`). See [Manage File Resources](manage-file-resources.md) for the full object-key prefix rules:
 
 ```python
 from pathlib import Path
@@ -92,7 +92,7 @@ minio_client = Minio(
     secure=False,
 )
 bucket_name = "milvus-bucket"
-remote_path = "file/xgboost/product_ranker.ubj"
+remote_path = "file/file_resource/xgboost/product_ranker.ubj"
 
 minio_client.fput_object(bucket_name, remote_path, str(Path("product_ranker.ubj")))
 

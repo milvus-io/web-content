@@ -2,9 +2,9 @@
 id: configure_querycoord.md
 related_key: configure
 group: system_configuration.md
-summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
+summary: Milvus용 queryCoord를 구성하는 방법을 알아보세요.
 ---
-<h1 id="queryCoord-related-Configurations" class="common-anchor-header">쿼리코드 관련 구성<button data-href="#queryCoord-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="queryCoord-related-Configurations" class="common-anchor-header">queryCoord 관련 구성<button data-href="#queryCoord-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,7 +19,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>쿼리 노드의 토폴로지 및 로드 밸런싱을 관리하고 성장하는 세그먼트에서 봉인된 세그먼트로 핸드오프하는 데 사용되는 queryCoord의 관련 구성입니다.</p>
+    </button></h1><p>쿼리 노드의 토폴로지 및 부하 분산을 관리하고, 성장 중인 세그먼트에서 봉인된 세그먼트로의 핸드오프를 처리하는 데 사용되는 queryCoord의 관련 구성입니다.</p>
 <h2 id="queryCoordautoHandoff" class="common-anchor-header"><code translate="no">queryCoord.autoHandoff</code><button data-href="#queryCoordautoHandoff" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -45,8 +45,8 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   <tbody>
     <tr>
       <td>
-        <li>증가하는 세그먼트가 봉인 임계값에 도달할 때 증가하는 세그먼트를 해당 인덱싱된 봉인 세그먼트로 자동 대체할지 여부를 제어하는 스위치 값입니다.</li>      
-        <li>이 매개변수를 false로 설정하면 Milvus는 단순히 무차별 대입으로 성장하는 세그먼트를 검색합니다.</li>      </td>
+        <li>이 값을 설정하여, 성장 중인 세그먼트가 씰링 임계값에 도달했을 때 해당 인덱싱된 씰링된 세그먼트로 자동으로 대체할지 여부를 제어합니다.</li>      
+        <li>이 매개 변수가 false로 설정된 경우, Milvus는 단순히 성장 중인 세그먼트를 무차별 대입 방식으로 검색합니다.</li>      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -75,7 +75,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        세그먼트 로딩 및 해제 작업을 균등하게 분배하여 쿼리 노드 간의 메모리 사용량 균형을 자동으로 조정할지 여부를 제어하는 스위치 값입니다.      </td>
+      <td>        세그먼트 로딩 및 해제 작업을 균등하게 분배하여 쿼리 노드 간의 메모리 사용량을 자동으로 균형 조정할지 여부를 제어하는 스위치 값입니다.      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -104,7 +104,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        자동 밸런스 채널 활성화      </td>
+      <td>        채널 자동 균형 조정 활성화      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -133,8 +133,8 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        쿼리 노드의 세그먼트에 사용되는 자동 밸런서입니다.      </td>
-      <td>점수 기반 밸런서</td>
+      <td>        쿼리 노드의 세그먼트에 사용되는 자동 밸런서      </td>
+      <td>채널 수준 점수 균형 조정기</td>
     </tr>
   </tbody>
 </table>
@@ -162,7 +162,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        쿼리 노드 간 세그먼트의 균형을 맞출 때 사용되는 가중치입니다.      </td>
+      <td>        쿼리 노드 간 세그먼트 부하 분산 시 사용되는 가중치      </td>
       <td>0.1</td>
     </tr>
   </tbody>
@@ -191,7 +191,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        밸런싱을 수행할 때 출발 노드와 도착 노드 간의 불균형 범위에 대한 최소값입니다.      </td>
+      <td>        균형 조정 시 from 노드와 to 노드 간의 불균형 범위에 대한 최소값      </td>
       <td>0.05</td>
     </tr>
   </tbody>
@@ -220,7 +220,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        밸런스 수행 후 노드 간 불균형 범위의 최대값입니다.      </td>
+      <td>        균형 조정 후 from 노드와 to 노드 간의 불균형 범위에 대한 최대값      </td>
       <td>1.3</td>
     </tr>
   </tbody>
@@ -249,7 +249,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        봉인된 세그먼트 밸런싱을 트리거하기 위한 쿼리 노드의 메모리 사용량 임계값(백분율)입니다.      </td>
+      <td>        쿼리 노드에서 메모리 사용량이 특정 임계값(백분율)에 도달했을 때 봉인된 세그먼트 균형 조정이 트리거되도록 하는 임계값입니다.      </td>
       <td>90</td>
     </tr>
   </tbody>
@@ -278,7 +278,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        쿼리 코드가 쿼리 노드 간의 메모리 사용량 균형을 맞추는 간격입니다.      </td>
+      <td>        쿼리 코디네이터가 쿼리 노드 간 메모리 사용량을 균형 조정하는 간격입니다.      </td>
       <td>60</td>
     </tr>
   </tbody>
@@ -307,7 +307,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        봉인된 세그먼트 밸런싱을 트리거하기 위한 두 쿼리 노드 간의 메모리 사용량 차이 임계값(백분율)입니다.      </td>
+      <td>        봉인된 세그먼트 균형 조정을 트리거하기 위한 두 쿼리 노드 간의 메모리 사용량 차이 임계값(백분율).      </td>
       <td>30</td>
     </tr>
   </tbody>
@@ -336,7 +336,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        쿼리 노드 간에 세그먼트 밸런싱을 수행할 때 사용되는 행 수 가중치입니다.      </td>
+      <td>        쿼리 노드 간 세그먼트 균형 조정을 수행할 때 사용되는 행 수 가중치      </td>
       <td>0.4</td>
     </tr>
   </tbody>
@@ -365,7 +365,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        쿼리 노드 간 세그먼트 밸런싱 시 사용되는 세그먼트 수 가중치입니다.      </td>
+      <td>        쿼리 노드 간에 세그먼트를 분배할 때 사용되는 세그먼트 수 가중치      </td>
       <td>0.4</td>
     </tr>
   </tbody>
@@ -394,7 +394,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        쿼리 노드 간 세그먼트 밸런싱 시 사용되는 세그먼트 수 가중치입니다.      </td>
+      <td>        쿼리 노드 간에 세그먼트를 분배할 때 사용되는 세그먼트 수 가중치      </td>
       <td>0.1</td>
     </tr>
   </tbody>
@@ -424,8 +424,8 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   <tbody>
     <tr>
       <td>
-        <li>쿼리 노드 간 채널 밸런싱을 수행할 때 사용되는 채널 수 가중치입니다, </li>      
-        <li>        값이 클수록 동일한 컬렉션의 채널을 동일한 쿼리 노드에 할당할 가능성이 줄어듭니다. 이 기능을 사용하지 않으려면 1로 설정합니다.</li>      </td>
+        <li>쿼리 노드 간 채널 분배 시 사용되는 채널 수 가중치,</li>      
+        <li>        값이 높을수록 동일한 컬렉션의 채널이 동일한 쿼리 노드에 할당될 가능성이 줄어듭니다. 이 기능을 비활성화하려면 1로 설정하십시오.</li>      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -454,7 +454,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        세그먼트 수 기반 계획 생성기 최대 단계      </td>
+      <td>        세그먼트 수 기반 계획 생성기의 최대 단계 수      </td>
       <td>50</td>
     </tr>
   </tbody>
@@ -483,7 +483,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        세그먼트 수 기반 계획 생성기 최대 단계      </td>
+      <td>        세그먼트 수 기반 계획 생성기의 최대 단계 수      </td>
       <td>50</td>
     </tr>
   </tbody>
@@ -512,7 +512,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        세그먼트 수 기반 계획 생성기 최대 단계      </td>
+      <td>        세그먼트 수 기반 계획 생성기의 최대 단계 수      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -541,7 +541,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        세그먼트 행 수 증가에 따른 메모리 가중치      </td>
+      <td>        증가하는 세그먼트 행 수에 대한 메모리 가중치      </td>
       <td>4</td>
     </tr>
   </tbody>
@@ -570,7 +570,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        델리게이터 과부하 메모리 계수      </td>
+      <td>        위임자가 과부하된 메모리의 비율      </td>
       <td>0.1</td>
     </tr>
   </tbody>
@@ -599,8 +599,37 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        밸런스 비용의 임계값으로, 밸런스 계획 실행 후 클러스터의 비용 차이가 이 값보다 작으면 계획이 실행되지 않습니다.      </td>
+      <td>        밸런스 비용의 임계값. 밸런스 계획을 실행한 후 클러스터 비용의 차이가 이 값보다 작으면 계획이 실행되지 않습니다.      </td>
       <td>0.001</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoBalanceInterval" class="common-anchor-header"><code translate="no">queryCoord.autoBalanceInterval</code><button data-href="#queryCoordautoBalanceInterval" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoBalanceInterval">
+  <thead>
+    <tr>
+      <th class="width80">설명</th>
+      <th class="width20">기본값</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        자동 균형 조정을 트리거하는 간격      </td>
+      <td>3000</td>
     </tr>
   </tbody>
 </table>
@@ -628,8 +657,8 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        1분    </td>
-      <td>60000</td>
+      <td>        2분      </td>
+      <td>120000</td>
     </tr>
   </tbody>
 </table>
@@ -657,8 +686,8 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        2분    </td>
-      <td>120000</td>
+      <td>        5분      </td>
+      <td>300,000</td>
     </tr>
   </tbody>
 </table>
@@ -686,8 +715,8 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        10초, 기간 내에 하트비트를 가져온 쿼리노드만 사용할 수 있습니다.      </td>
-      <td>10000</td>
+      <td>        10초, 해당 기간 내에 하트비트를 수신한 QueryNodes만 사용할 수 있습니다.      </td>
+      <td>10,000</td>
     </tr>
   </tbody>
 </table>
@@ -715,7 +744,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        쿼리노드에서 데이터 분포를 가져오는 쿼리코드의 요청 시간 제한(밀리초 단위)      </td>
+      <td>        querycoord가 쿼리 노드에서 데이터 분배를 가져오는 데 걸리는 요청 타임아웃(밀리초 단위)      </td>
       <td>5000</td>
     </tr>
   </tbody>
@@ -744,8 +773,37 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        마지막 히트 비트가 너무 오래되었을 때 쿼리코드 보고서 경고의 지연 값(밀리초)      </td>
+      <td>        마지막 하트비트가 너무 오래된 경우 querycoord가 경고를 보고하는 지연 시간(밀리초 단위)      </td>
       <td>5000</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordenableDataDistributionDelta" class="common-anchor-header"><code translate="no">queryCoord.enableDataDistributionDelta</code><button data-href="#queryCoordenableDataDistributionDelta" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.enableDataDistributionDelta">
+  <thead>
+    <tr>
+      <th class="width80">설명</th>
+      <th class="width20">기본값</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        querycoord가 querynodes로부터 델타 데이터 배포 보고서를 요청할지 여부      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -773,7 +831,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        3초, 쿼리 코디가 쿼리 노드의 상태를 확인하려고 시도하는 간격      </td>
+      <td>        3초, 쿼리 코디네이터가 쿼리 노드의 상태를 확인하려고 시도하는 간격      </td>
       <td>3000</td>
     </tr>
   </tbody>
@@ -802,7 +860,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        100ms, 쿼리 노드에 대한 상태 확인 RPC의 타임아웃 시간      </td>
+      <td>        100ms, 쿼리 노드에 대한 상태 확인 RPC의 타임아웃      </td>
       <td>2000</td>
     </tr>
   </tbody>
@@ -831,7 +889,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        5000ms, 쿼리코드 브로커 RPC 타임아웃      </td>
+      <td>        5000ms, querycoord 브로커 RPC 타임아웃      </td>
       <td>5000</td>
     </tr>
   </tbody>
@@ -860,7 +918,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        로딩 상태에서 수집 복구 시간이 한계에 도달하면 해제합니다.      </td>
+      <td>        로딩 상태에서 컬렉션 복구 시간이 제한에 도달하면 해제합니다.      </td>
       <td>3</td>
     </tr>
   </tbody>
@@ -889,7 +947,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        병렬 옵저버 디스패처 작업 번호      </td>
+      <td>        병렬 관찰자 디스패처 작업 번호      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -918,7 +976,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        자동 밸런스 구성 확인 간격      </td>
+      <td>        자동 균형 조정 구성 확인 간격      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -976,7 +1034,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        초. 유예 없이 노드를 강제 종료합니다.      </td>
+      <td>        초. 그레이스풀 정지 없이 노드를 강제 정지합니다.      </td>
       <td>5</td>
     </tr>
   </tbody>
@@ -1005,8 +1063,37 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        잔액 정지 활성화 여부      </td>
+      <td>        균형 중지 기능을 활성화할지 여부      </td>
       <td>true</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordstoppingBalanceAssignPolicy" class="common-anchor-header"><code translate="no">queryCoord.stoppingBalanceAssignPolicy</code><button data-href="#queryCoordstoppingBalanceAssignPolicy" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.stoppingBalanceAssignPolicy">
+  <thead>
+    <tr>
+      <th class="width80">설명</th>
+      <th class="width20">기본값</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        균형 분산을 중지하기 위한 정책 할당, 옵션: RoundRobin, RowCount, ScoreBased      </td>
+      <td>ScoreBased</td>
     </tr>
   </tbody>
 </table>
@@ -1034,8 +1121,8 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        채널 전용 모드 활성화를 위한 최소 노드 수입니다.      </td>
-      <td>4</td>
+      <td>        채널 전용 모드를 활성화하는 데 필요한 채널당 최소 RW 쿼리 노드 수      </td>
+      <td>3</td>
     </tr>
   </tbody>
 </table>
@@ -1063,37 +1150,8 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        수집 옵저버의 간격      </td>
+      <td>        수집 관찰자의 간격      </td>
       <td>200</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="queryCoordcheckExecutedFlagInterval" class="common-anchor-header"><code translate="no">queryCoord.checkExecutedFlagInterval</code><button data-href="#queryCoordcheckExecutedFlagInterval" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="queryCoord.checkExecutedFlagInterval">
-  <thead>
-    <tr>
-      <th class="width80">설명</th>
-      <th class="width20">기본값</th> 
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        강제로 dist를 가져올 체크 실행 플래그의 간격입니다.      </td>
-      <td>100</td>
     </tr>
   </tbody>
 </table>
@@ -1121,8 +1179,214 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        5분, 상태 확인을 위해 컬렉션 로드 상태를 업데이트하는 최대 간격입니다.      </td>
+      <td>        5분, 상태 점검을 위한 컬렉션 로드 상태 업데이트의 최대 간격      </td>
       <td>5</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordchannelTaskCapFraction" class="common-anchor-header"><code translate="no">queryCoord.channelTaskCapFraction</code><button data-href="#queryCoordchannelTaskCapFraction" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.channelTaskCapFraction">
+  <thead>
+    <tr>
+      <th class="width80">설명</th>
+      <th class="width20">기본값</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        노드당 채널 작업에 할당되는 전체 작업 실행 용량의 비율 (0.0-1.0)      </td>
+      <td>0.3</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordresourceExhaustionPenaltyDuration" class="common-anchor-header"><code translate="no">queryCoord.resourceExhaustionPenaltyDuration</code><button data-href="#queryCoordresourceExhaustionPenaltyDuration" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.resourceExhaustionPenaltyDuration">
+  <thead>
+    <tr>
+      <th class="width80">설명</th>
+      <th class="width20">기본값</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>리소스 한도에 도달한 후 쿼리 노드가 리소스 소진 상태로 표시되는 기간(초 단위).</li>      
+        <li>이 기간 동안 노드는 리소스를 부담할 새로운 작업을 수신하지 않습니다.</li>      
+        <li>페널티 기간을 비활성화하려면 0으로 설정하십시오.</li>      </td>
+      <td>30</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordresourceExhaustionCleanupInterval" class="common-anchor-header"><code translate="no">queryCoord.resourceExhaustionCleanupInterval</code><button data-href="#queryCoordresourceExhaustionCleanupInterval" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.resourceExhaustionCleanupInterval">
+  <thead>
+    <tr>
+      <th class="width80">설명</th>
+      <th class="width20">기본값</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        쿼리 노드에서 만료된 리소스 소진 표시를 정리하는 간격(초 단위).      </td>
+      <td>10</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoscaleprecheckEnabled" class="common-anchor-header"><code translate="no">queryCoord.autoscale.precheckEnabled</code><button data-href="#queryCoordautoscaleprecheckEnabled" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoscale.precheckEnabled">
+  <thead>
+    <tr>
+      <th class="width80">설명</th>
+      <th class="width20">기본값</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        QueryCoord가 로드 구성 변경 사항을 커밋하기 전에 리소스 사전 검사를 수행하고, 브로드캐스트가 성공한 후 수요 카운터를 게시할지 여부입니다. 계층형 제거가 활성화된 경우, 수요 추정만 수행되며 용량 검사는 건너뜁니다.      </td>
+      <td>false</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoscaleenabled" class="common-anchor-header"><code translate="no">queryCoord.autoscale.enabled</code><button data-href="#queryCoordautoscaleenabled" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoscale.enabled">
+  <thead>
+    <tr>
+      <th class="width80">설명</th>
+      <th class="width20">기본값</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        현재 QueryNode 용량이 부족한 경우, QueryCoord 로드 리소스 사전 검사가 자동 확장 상한값을 사용하여 로드 요청을 허용할 수 있는지 여부입니다. 이 설정은 precheckEnabled가 true이고 계층형 제거가 비활성화된 경우에만 적용됩니다.      </td>
+      <td>false</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoscalemaxMemoryLimit" class="common-anchor-header"><code translate="no">queryCoord.autoscale.maxMemoryLimit</code><button data-href="#queryCoordautoscalemaxMemoryLimit" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoscale.maxMemoryLimit">
+  <thead>
+    <tr>
+      <th class="width80">설명</th>
+      <th class="width20">기본값</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        오토스케일 후 최대 전역 QueryNode 메모리 용량, 단위: GiB (1 GiB = 1024^3 바이트). 0은 오토스케일이 메모리 용량을 추가할 수 없음을 의미합니다.      </td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoscalemaxDiskLimit" class="common-anchor-header"><code translate="no">queryCoord.autoscale.maxDiskLimit</code><button data-href="#queryCoordautoscalemaxDiskLimit" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoscale.maxDiskLimit">
+  <thead>
+    <tr>
+      <th class="width80">설명</th>
+      <th class="width20">기본값</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        오토스케일 후 Worker QueryNode의 LOCAL_STORAGE_SIZE 최대 합계, 단위: GiB (1 GiB = 1024^3 바이트). 0은 오토스케일이 디스크 용량을 추가할 수 없음을 의미합니다.      </td>
+      <td>0</td>
     </tr>
   </tbody>
 </table>
@@ -1150,7 +1414,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        유효하지 않은 데이터를 필터링하는 데 사용되는 클린 파이프라인 제외 세그먼트의 기간(초)      </td>
+      <td>        무효 데이터를 필터링하는 데 사용되는 클린 파이프라인 제외 세그먼트의 지속 시간(초 단위)      </td>
       <td>60</td>
     </tr>
   </tbody>
@@ -1179,7 +1443,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        queryCoord의 TCP/IP 주소입니다. 지정하지 않으면 첫 번째 유니캐스트 가능한 주소를 사용합니다.      </td>
+      <td>        queryCoord의 TCP/IP 주소입니다. 지정되지 않은 경우, 첫 번째 유니캐스트 가능한 주소를 사용합니다.      </td>
       <td></td>
     </tr>
   </tbody>
@@ -1237,7 +1501,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        쿼리코드가 전송할 수 있는 각 RPC 요청의 최대 크기, 단위: 바이트      </td>
+      <td>        queryCoord가 전송할 수 있는 각 RPC 요청의 최대 크기, 단위: 바이트      </td>
       <td>536870912</td>
     </tr>
   </tbody>
@@ -1266,7 +1530,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        쿼리코드가 수신할 수 있는 각 RPC 요청의 최대 크기, 단위: 바이트      </td>
+      <td>        queryCoord가 수신할 수 있는 각 RPC 요청의 최대 크기, 단위: 바이트      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -1295,7 +1559,7 @@ summary: Milvus용 쿼리코드 구성 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        쿼리코드에 있는 클라이언트가 보낼 수 있는 각 RPC 요청의 최대 크기, 단위: 바이트      </td>
+      <td>        queryCoord의 클라이언트가 보낼 수 있는 각 RPC 요청의 최대 크기, 단위: 바이트      </td>
       <td>268435456</td>
     </tr>
   </tbody>

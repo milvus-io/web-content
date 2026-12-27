@@ -76,7 +76,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><a href="https://en.wikipedia.org/wiki/MinHash">O MinHash</a> é uma técnica probabilística que oferece uma forma eficiente de estimar a semelhança de Jaccard. Funciona transformando cada conjunto num <strong>vetor de assinatura</strong> compacto, preservando informação suficiente para aproximar a semelhança entre conjuntos de forma eficiente.</p>
+    </button></h3><p><a href="https://en.wikipedia.org/wiki/MinHash">O MinHash</a> é uma técnica probabilística que oferece uma forma eficiente de estimar a similaridade de Jaccard. Funciona transformando cada conjunto num <strong>vetor de assinatura</strong> compacto, preservando informação suficiente para aproximar a similaridade entre conjuntos de forma eficiente.</p>
 <p><strong>A ideia central</strong>:</p>
 <p>Quanto mais semelhantes forem os dois conjuntos, mais provável é que as suas assinaturas MinHash coincidam nas mesmas posições. Esta propriedade permite que o MinHash aproxime a similaridade de Jaccard entre conjuntos.</p>
 <p>Esta propriedade permite que o MinHash <strong>aproxime a similaridade de Jaccard</strong> entre conjuntos sem necessidade de comparar diretamente os conjuntos completos.</p>
@@ -111,7 +111,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Embora as assinaturas MinHash reduzam significativamente o custo de calcular a similaridade exata de Jaccard entre documentos, a comparação exaustiva de cada par de vetores de assinatura continua a ser ineficiente em grande escala.</p>
+    </button></h3><p>Embora as assinaturas MinHash reduzam significativamente o custo de calcular a similaridade exata de Jaccard entre documentos, a comparação exaustiva de todos os pares de vetores de assinatura continua a ser ineficiente em grande escala.</p>
 <p>Para resolver isto, utiliza-se <a href="https://zilliz.com/learn/Local-Sensitivity-Hashing-A-Comprehensive-Guide">o LSH</a>. O LSH permite uma pesquisa rápida de similaridade aproximada, garantindo que itens semelhantes sejam armazenados no mesmo «bucket» com elevada probabilidade — evitando a necessidade de comparar diretamente cada par.</p>
 <p>O processo envolve:</p>
 <ol>
@@ -147,7 +147,7 @@ summary: >-
    <span>Fluxo de Trabalho 2 do LSH</span>
   
  </span></p>
-<p>Em seguida, cada banda é submetida a um processo de hash, sendo distribuída por diferentes compartimentos através de uma função de hash. Os pares de documentos que partilham os mesmos compartimentos são selecionados como candidatos à semelhança. No exemplo abaixo, o Documento A e o Documento B são selecionados como candidatos à semelhança, uma vez que os seus resultados de hash colidem na <strong>Banda 0</strong>:</p>
+<p>Em seguida, cada banda é submetida a um processo de hash, sendo distribuída por diferentes compartimentos através de uma função de hash. Os pares de documentos que partilham os mesmos compartimentos são selecionados como candidatos a semelhança. No exemplo abaixo, o Documento A e o Documento B são selecionados como candidatos a semelhança, uma vez que os seus resultados de hash colidem na <strong>Banda 0</strong>:</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="/docs/v3.0.x/assets/lsh-workflow-3.png" alt="Lsh Workflow 3" class="doc-image" id="lsh-workflow-3" /> 
@@ -1409,19 +1409,31 @@ curl --request POST \
      <td><p><code translate="no">mh_lsh_code_in_mem</code></p></td>
      <td><p>Se deve armazenar os códigos hash LSH na memória anónima (<code translate="no">true</code>) ou utilizar o mapeamento de memória (<code translate="no">false</code>).</p></td>
      <td><p>true, false</p></td>
-     <td><p>Utilize <code translate="no">false</code> para conjuntos de dados de grande dimensão (&gt;1 milhão de conjuntos) para reduzir o consumo de memória. Utilize <code translate="no">true</code> para conjuntos de dados mais pequenos que exijam a máxima velocidade de pesquisa.</p></td>
+     <td><p>Utilize <code translate="no">false</code> para conjuntos de dados de grande dimensão (&gt;1M conjuntos) para reduzir o consumo de memória. Utilize <code translate="no">true</code> para conjuntos de dados mais pequenos que exijam a máxima velocidade de pesquisa.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">mh_lsh_shared_bloom_filter</code></p></td>
+     <td><p>Se todas as bandas LSH partilham um único filtro de Bloom (<code translate="no">true</code>) em vez de um filtro de Bloom por banda (<code translate="no">false</code>). A partilha de um único filtro reduz a memória utilizada pelos filtros de Bloom proporcionalmente ao número de bandas. Entra em vigor quando o índice é carregado.</p></td>
+     <td><p>true, false<p><strong>Valor predefinido</strong>: <code translate="no">false</code></p></td>
+     <td><p>Defina como <code translate="no">true</code> para conjuntos de dados grandes com muitas bandas, a fim de reduzir a memória utilizada pelos filtros de Bloom. Mantenha o valor predefinido <code translate="no">false</code> para uma menor sobrecarga de pesquisa em conjuntos de dados mais pequenos.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">mh_lsh_aligned_block_size</code></p></td>
+     <td><p>Tamanho do bloco (em bytes) utilizado para organizar os dados das bandas LSH ao escrever ficheiros de índice. Determina o formato dos dados do índice no disco.</p></td>
+     <td><p>[4096, <em>int_max</em>]<p><strong>Valor predefinido</strong>: <code translate="no">4096</code></p></td>
+     <td><p>Mantenha o valor predefinido <code translate="no">4096</code>, que alinha os ficheiros de índice ao tamanho da página de armazenamento de 4 KB. Valores maiores podem reduzir as leituras parciais de páginas, mas resultam em ficheiros de índice maiores.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">with_raw_data</code></p></td>
-     <td><p>Se deve armazenar assinaturas MinHash originais juntamente com os códigos LSH para refinamento.</p></td>
+     <td><p>Se as assinaturas MinHash originais devem ser armazenadas juntamente com os códigos LSH para refinamento.</p></td>
      <td><p>true, false</p></td>
-     <td><p>Utilize <code translate="no">true</code> quando for necessária alta precisão e o custo de armazenamento for aceitável. Utilize <code translate="no">false</code> para minimizar a sobrecarga de armazenamento com uma ligeira redução da precisão.</p></td>
+     <td><p>Utilize « <code translate="no">true</code> » quando for necessária alta precisão e o custo de armazenamento for aceitável. Utilize « <code translate="no">false</code> » para minimizar a sobrecarga de armazenamento com uma ligeira redução da precisão.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_bloom_false_positive_prob</code></p></td>
      <td><p>Probabilidade de falso positivo para o filtro de Bloom utilizado na otimização dos buckets LSH.</p></td>
-     <td><p>[0,001; 0,1]</p></td>
-     <td><p>Utilize <code translate="no">0.01</code> para um equilíbrio entre utilização de memória e precisão. Valores mais baixos (<code translate="no">0.001</code>) reduzem os falsos positivos, mas aumentam a utilização de memória. Valores mais elevados (<code translate="no">0.05</code>) poupam memória, mas podem reduzir a precisão.</p></td>
+     <td><p>[0,0; 1,0]<p><strong>Valor predefinido</strong>: <code translate="no">0.01</code></p></td>
+     <td><p>Utilize « <code translate="no">0.01</code> » para um equilíbrio entre utilização de memória e precisão. Valores mais baixos (<code translate="no">0.001</code>) reduzem os falsos positivos, mas aumentam a utilização de memória. Valores mais elevados (<code translate="no">0.05</code>) poupam memória, mas podem reduzir a precisão.</p></td>
    </tr>
 </table>
 <h3 id="Index-specific-search-params" class="common-anchor-header">Parâmetros de pesquisa específicos do índice<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
@@ -1456,13 +1468,13 @@ curl --request POST \
    <tr>
      <td><p><code translate="no">refine_k</code></p></td>
      <td><p>Número de candidatos a recuperar antes do refinamento de Jaccard. Apenas eficaz quando <code translate="no">mh_search_with_jaccard</code> é <code translate="no">true</code>.</p></td>
-     <td><p>[<em>top_k</em>, <em>top_k &amp;ast; 10</em>]</p></td>
+     <td><p>[1, <em>int_max</em>]<p><strong>Valor predefinido</strong>: <code translate="no">1</code></p></td>
      <td><p>Defina para 2 a 5 vezes o valor <em>top_k</em> pretendido, para obter um bom equilíbrio entre recall e desempenho. Valores mais elevados melhoram o recall, mas aumentam o custo computacional.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_batch_search</code></p></td>
      <td><p>Se deve ativar a otimização em lote para várias consultas simultâneas.</p></td>
      <td><p>true, false</p></td>
-     <td><p>Utilize <code translate="no">true</code> ao pesquisar com várias consultas em simultâneo para obter um melhor rendimento. Utilize <code translate="no">false</code> em cenários de consulta única para reduzir a sobrecarga de memória.</p></td>
+     <td><p>Utilize « <code translate="no">true</code> » ao efetuar pesquisas com várias consultas em simultâneo para obter um melhor rendimento. Utilize « <code translate="no">false</code> » em cenários de consulta única para reduzir a sobrecarga de memória.</p></td>
    </tr>
 </table>

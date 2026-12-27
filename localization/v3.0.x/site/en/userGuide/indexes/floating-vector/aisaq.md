@@ -135,10 +135,11 @@ beta: Milvus 2.6.4+
       <span class="hljs-attr">pq_code_budget_gb_ratio:</span> <span class="hljs-number">0.125</span> <span class="hljs-comment"># Controls the size of the PQ codes (compressed representations of data points) compared to the size of the uncompressed data</span>
       <span class="hljs-attr">disk_pq_code_budget_gb_ratio:</span> <span class="hljs-number">0.25</span> <span class="hljs-comment"># Controls the size of the PQ codes of the high precision vectors stored in the index (used for re-ranking), compared to the size of the uncompressed data</span>
       <span class="hljs-attr">pq_cache_size:</span> <span class="hljs-number">0</span> <span class="hljs-comment"># PQ vectors cache size in DRAM (bytes). The PQ vectors cache is loaded during Index load and used during search to reduce IOs (ignored in performance mode)</span>
+      <span class="hljs-attr">pq_read_io_engine:</span> <span class="hljs-string">aio</span> <span class="hljs-comment"># IO engine used to read PQ vectors from disk; one of {aio, uring} (only the default aio engine is currently active)</span>
       <span class="hljs-attr">search_cache_budget_gb_ratio:</span> <span class="hljs-number">0</span> <span class="hljs-comment"># Controls the amount of DRAM to be used for caching frequently accessed index nodes. This cache is loaded during index load and used during search to reduce IOs</span>
     <span class="hljs-attr">search:</span>
       <span class="hljs-attr">search_list:</span> <span class="hljs-number">16</span> <span class="hljs-comment"># During a search operation, this parameter determines the size of the candidate pool that the algorithm maintains as it traverses the graph. A larger value increases the chances of finding the true nearest neighbors (higher recall) but also increases search latency</span>
-      <span class="hljs-attr">beamwidth:</span> <span class="hljs-number">8</span> <span class="hljs-comment"># Controls the degree of parallelism during search by determining the maximum number of parallel disk I/O requests to read the index nodes</span>
+      <span class="hljs-attr">beamwidth:</span> <span class="hljs-number">2</span> <span class="hljs-comment"># Controls the degree of parallelism during search by determining the maximum number of parallel disk I/O requests to read the index nodes</span>
       <span class="hljs-attr">vectors_beamwidth:</span> <span class="hljs-number">1</span> <span class="hljs-comment"># Controls the degree of parallelism during search by determining the maximum number of parallel disk I/O requests to read groups of neighboring PQ vectors (ignored in performance mode)</span>
       <span class="hljs-attr">pq_read_page_cache_size:</span> <span class="hljs-number">5242880</span> <span class="hljs-string">(5MiB)</span> <span class="hljs-comment"># PQ read cache size in DRAM per search thread (bytes). It caches frequently accessed data pages containing PQ vectors (ignored in performance mode and applicable only when rearrange is true). The PQ read cache memory is reused across all AISAQ segments</span>
 <button class="copy-code-btn"></button></code></pre>
@@ -158,6 +159,7 @@ beta: Milvus 2.6.4+
         ></path>
       </svg>
     </button></h2><p>AISAQ inherits some parameters from DISKANN - <code translate="no">max_degree</code>, <code translate="no">search_list_size</code>, and <code translate="no">pq_code_budget_gb_ratio</code>.</p>
+<p>Unlike DiskANN, AISAQ supports only PQ navigation and does not support the RABITQ navigation codec that DiskANN offers.</p>
 <h3 id="Index-building-params" class="common-anchor-header">Index-building params<button data-href="#Index-building-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -230,6 +232,12 @@ beta: Milvus 2.6.4+
      <td><p>Larger cache improves query performance but increases DRAM usage.</p></td>
    </tr>
    <tr>
+     <td><p><code translate="no">pq_read_io_engine</code></p></td>
+     <td><p>The I/O engine used to read PQ vectors from disk. The setting is applied when the index is loaded.</p></td>
+     <td><p><strong>Type</strong>: String</p><p><strong>Options</strong>: <code translate="no">aio</code>, <code translate="no">uring</code></p><p><strong>Default value</strong>: <code translate="no">aio</code></p></td>
+     <td><p>Keep the default value (<code translate="no">aio</code>). Only the default <code translate="no">aio</code> engine is currently active; <code translate="no">uring</code> is reserved for future use.</p></td>
+   </tr>
+   <tr>
      <td><p><code translate="no">search_cache_budget_gb_ratio</code></p></td>
      <td><p>Controls the amount of DRAM to be used for caching frequently accessed index nodes</p><p>This cache is loaded during index load and used during search to reduce IOs.</p></td>
      <td><p><strong>Type</strong>: Float</p><p><strong>Range</strong>: [0.0, 0.3)</p><p><strong>Default value</strong>: <code translate="no">0</code></p></td>
@@ -268,7 +276,7 @@ beta: Milvus 2.6.4+
    <tr>
      <td><p><code translate="no">beamwidth</code></p></td>
      <td><p>Controls the degree of parallelism during search by determining the maximum number of parallel disk I/O requests to read the index nodes.</p></td>
-     <td><p><strong>Type</strong>: Integer</p><p><strong>Range</strong>: [1, 16]</p><p><strong>Default value</strong>: <code translate="no">8</code></p></td>
+     <td><p><strong>Type</strong>: Integer</p><p><strong>Range</strong>: [1, 16]</p><p><strong>Default value</strong>: <code translate="no">2</code></p></td>
      <td><p>Higher values increase parallelism, which can speed up search on systems with powerful CPUs and SSDs. However, setting it too high might lead to excessive resource contention.</p><p>In most cases, we recommend you set a value of 2.</p></td>
    </tr>
    <tr>

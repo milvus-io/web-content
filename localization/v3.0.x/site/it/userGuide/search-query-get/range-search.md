@@ -45,7 +45,7 @@ summary: >-
    <span>Ricerca per intervallo</span>
   
  </span></p>
-<p>Il diagramma sopra riportato mostra che una richiesta di ricerca per intervallo comporta due parametri: <strong>radius</strong> e <strong>range_filter</strong>. Alla ricezione di una richiesta di ricerca per intervallo, Milvus esegue le seguenti operazioni:</p>
+<p>Il diagramma sopra riportato mostra che una richiesta di ricerca per intervallo comporta due parametri: <strong>raggio</strong> e <strong>range_filter</strong>. Alla ricezione di una richiesta di ricerca per intervallo, Milvus esegue le seguenti operazioni:</p>
 <ul>
 <li><p>Utilizza il tipo di metrica specificato (<strong>COSINE</strong>) per individuare tutte le rappresentazioni vettoriali più simili al vettore di query.</p></li>
 <li><p>Filtra le rappresentazioni vettoriali le cui <strong>distanze</strong> o <strong>punteggi</strong> rispetto al vettore di query rientrano nell’intervallo specificato dai parametri <strong>radius</strong> e <strong>range_filter</strong>.</p></li>
@@ -80,7 +80,7 @@ summary: >-
    </tr>
    <tr>
      <td><p><code translate="no">HAMMING</code></p></td>
-     <td><p>Una distanza di Hamming minore indica una maggiore somiglianza.</p></td>
+     <td><p>Una distanza di Hamming più piccola indica una maggiore somiglianza.</p></td>
      <td><p>Per ignorare gli embedding vettoriali più simili, assicurarsi che</p><p><code translate="no">range_filter</code> &lt;= distanza &lt; <code translate="no">radius</code></p></td>
    </tr>
 </table>
@@ -182,9 +182,9 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/index&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())

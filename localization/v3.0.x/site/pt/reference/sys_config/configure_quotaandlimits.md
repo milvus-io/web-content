@@ -20,20 +20,20 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
         ></path>
       </svg>
     </button></h1><p>QuotaConfig, configurações de quotas e limites do Milvus.</p>
-<p>Por defeito, activamos:</p>
+<p>Por predefinição, ativamos:</p>
 <ol>
-<li><p>Proteção de TT;</p></li>
+<li><p>Proteção TT;</p></li>
 <li><p>Proteção de memória.</p></li>
 <li><p>Proteção de quota de disco.</p></li>
 </ol>
-<p>É possível ativar:</p>
+<p>Pode ativar:</p>
 <ol>
-<li><p>Limitação da taxa de transferência DML;</p></li>
-<li><p>Limitação DDL, DQL qps/rps;</p></li>
-<li><p>Proteção do comprimento/latência da fila DQL;</p></li>
+<li><p>Limitação da taxa de transferência de DML;</p></li>
+<li><p>Limitação de qps/rps para DDL e DQL;</p></li>
+<li><p>Proteção do comprimento da fila e da latência de DQL;</p></li>
 <li><p>Proteção da taxa de resultados DQL;</p></li>
 </ol>
-<p>Se necessário, também é possível forçar manualmente a recusa de pedidos RW.</p>
+<p>Se necessário, também pode forçar manualmente a recusa de pedidos de leitura/gravação (RW).</p>
 <h2 id="quotaAndLimitsenabled" class="common-anchor-header"><code translate="no">quotaAndLimits.enabled</code><button data-href="#quotaAndLimitsenabled" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -53,13 +53,13 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>        `true` para ativar quotas e limites, `false` para desativar.      </td>
-      <td>falso</td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -82,16 +82,77 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
-        <li>quotaCenterCollectInterval é o intervalo de tempo que o quotaCenter</li>      
-        <li>recolhe métricas de Proxies, Cluster de consulta e Cluster de dados.</li>      
+        <li>quotaCenterCollectInterval é o intervalo de tempo em que o quotaCenter</li>      
+        <li>recolhe métricas dos proxies, do cluster de consultas e do cluster de dados.</li>      
         <li>segundos, (0 ~ 65536)</li>      </td>
       <td>3</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="quotaAndLimitsfactorChangeThreshold" class="common-anchor-header"><code translate="no">quotaAndLimits.factorChangeThreshold</code><button data-href="#quotaAndLimitsfactorChangeThreshold" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="quotaAndLimits.factorChangeThreshold">
+  <thead>
+    <tr>
+      <th class="width80">Descrição</th>
+      <th class="width20">Valor predefinido</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>FactorChangeThreshold define a variação relativa mínima no fator necessária para desencadear uma atualização.</li>      
+        <li>Se a variação do fator for inferior a este limiar (por exemplo, 5%), a atualização é ignorada</li>      
+        <li>para reduzir atualizações desnecessárias do proxy. Intervalo: (0, 1]</li>      </td>
+      <td>0,05</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="quotaAndLimitsforceDenyAllDDL" class="common-anchor-header"><code translate="no">quotaAndLimits.forceDenyAllDDL</code><button data-href="#quotaAndLimitsforceDenyAllDDL" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="quotaAndLimits.forceDenyAllDDL">
+  <thead>
+    <tr>
+      <th class="width80">Descrição</th>
+      <th class="width20">Valor predefinido</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        true para forçar a recusa de todos os pedidos DDL, false para permitir.      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -119,7 +180,7 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        tempos de repetição quando a atribuição de eliminação de dados de reencaminhamento do limite de taxa falhou      </td>
+      <td>        número de tentativas de repetição quando a eliminação de dados de alocação de encaminhamento falhar devido ao limite de taxa      </td>
       <td>15</td>
     </tr>
   </tbody>
@@ -143,12 +204,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        duração do tempo de espera da repetição quando a taxa de transmissão de dados da atribuição falhou, em milissegundos      </td>
+      <td>        Duração da espera entre tentativas quando a eliminação de dados de alocação e encaminhamento falhar, em milissegundos      </td>
       <td>1000</td>
     </tr>
   </tbody>
@@ -172,12 +233,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        se a eliminação complexa verifica os dados de envio através de um limitador      </td>
+      <td>        se a verificação complexa de eliminação deve verificar os dados de encaminhamento através do limitador      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -201,12 +262,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Número máximo de colecções por base de dados.      </td>
+      <td>        Número máximo de coleções por base de dados.      </td>
       <td>65536</td>
     </tr>
   </tbody>
@@ -230,12 +291,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        tamanho máximo de um único pedido de inserção, em bytes, -1 significa que não há limite      </td>
+      <td>        tamanho máximo de um único pedido de inserção, em bytes; -1 significa que não há limite      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -259,7 +320,7 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
@@ -288,12 +349,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        tamanho máximo de um único grupo quando se efectua uma pesquisa agrupada por   </td>
+      <td>        tamanho máximo para um único grupo ao efetuar uma pesquisa por grupo      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -317,13 +378,13 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Se a limitação dos pedidos DDL está activada.      </td>
-      <td>falso</td>
+      <td>        Se a limitação de pedidos DDL está ativada.      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -346,15 +407,15 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
-        <li>Número máximo de pedidos DDL relacionados com a coleção por segundo.</li>      
-        <li>Definir este item como 10 indica que o Milvus não processa mais de 10 pedidos DDL relacionados com a coleção por segundo, incluindo pedidos de criação de colecções, pedidos de eliminação de colecções, pedidos de carregamento de colecções e pedidos de libertação de colecções.</li>      
-        <li>Para usar essa configuração, defina quotaAndLimits.ddl.enabled como true ao mesmo tempo.</li>      </td>
+        <li>Número máximo de pedidos DDL relacionados com coleções por segundo.</li>      
+        <li>Definir este parâmetro para 10 indica que o Milvus processa, no máximo, 10 pedidos DDL relacionados com coleções por segundo, incluindo pedidos de criação, eliminação, carregamento e libertação de coleções.</li>      
+        <li>Para utilizar esta configuração, defina quotaAndLimits.ddl.enabled como «true» ao mesmo tempo.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -384,9 +445,9 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <tbody>
     <tr>
       <td>
-        <li>Número máximo de solicitações DDL relacionadas à partição por segundo.</li>      
-        <li>Definir este item como 10 indica que o Milvus não processa mais do que 10 pedidos relacionados com a partição por segundo, incluindo pedidos de criação de partições, pedidos de eliminação de partições, pedidos de carregamento de partições e pedidos de libertação de partições.</li>      
-        <li>Para usar essa configuração, defina quotaAndLimits.ddl.enabled como true ao mesmo tempo.</li>      </td>
+        <li>Número máximo de pedidos DDL relacionados com partições por segundo.</li>      
+        <li>Definir este parâmetro como 10 indica que o Milvus processa, no máximo, 10 pedidos relacionados com partições por segundo, incluindo pedidos de criação de partições, pedidos de eliminação de partições, pedidos de carregamento de partições e pedidos de libertação de partições.</li>      
+        <li>Para utilizar esta configuração, defina quotaAndLimits.ddl.enabled como «true» ao mesmo tempo.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -410,12 +471,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor predefinido</th> 
+      <th class="width20">Valor por predefinição</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        qps do nível db , predefinição sem limite, taxa para CreateCollection, DropCollection, LoadCollection, ReleaseCollection      </td>
+      <td>        qps ao nível da base de dados, por predefinição sem limite, taxa para CreateCollection, DropCollection, LoadCollection, ReleaseCollection      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -439,12 +500,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        qps do nível da base de dados, predefinição sem limite, taxa para CreatePartition, DropPartition, LoadPartition, ReleasePartition      </td>
+      <td>        qps ao nível da base de dados, por predefinição sem limite, taxa para CreatePartition, DropPartition, LoadPartition, ReleasePartition      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -468,13 +529,13 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Se a limitação de pedidos relacionados com o índice está activada.      </td>
-      <td>falso</td>
+      <td>        Se a limitação de pedidos relacionados com índices está ativada.      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -503,9 +564,9 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <tbody>
     <tr>
       <td>
-        <li>Número máximo de pedidos relacionados com o índice por segundo.</li>      
-        <li>Definir este item como 10 indica que o Milvus não processa mais de 10 pedidos relacionados com a partição por segundo, incluindo pedidos de criação de índices e pedidos de eliminação de índices.</li>      
-        <li>Para utilizar esta definição, defina quotaAndLimits.indexRate.enabled para true ao mesmo tempo.</li>      </td>
+        <li>Número máximo de pedidos relacionados com índices por segundo.</li>      
+        <li>Definir este parâmetro como 10 indica que o Milvus processa, no máximo, 10 pedidos relacionados com partições por segundo, incluindo pedidos de criação de índices e pedidos de eliminação de índices.</li>      
+        <li>Para utilizar esta configuração, defina quotaAndLimits.indexRate.enabled como «true» ao mesmo tempo.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -534,7 +595,7 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        qps do nível db, predefinição sem limite, taxa para CreateIndex, DropIndex      </td>
+      <td>        qps ao nível da base de dados, por predefinição sem limite, taxa para CreateIndex e DropIndex      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -558,13 +619,13 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Se a limitação dos pedidos de descarga está activada.      </td>
-      <td>verdadeiro</td>
+      <td>        Se a limitação de pedidos de flush está ativada.      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -587,15 +648,15 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
-        <li>Número máximo de pedidos de descarga por segundo.</li>      
-        <li>Se este item for definido como 10, indica que o Milvus não processa mais de 10 pedidos de descarga por segundo.</li>      
-        <li>Para usar esta definição, defina quotaAndLimits.flushRate.enabled para true ao mesmo tempo.</li>      </td>
+        <li>Número máximo de pedidos de limpeza por segundo.</li>      
+        <li>Definir este parâmetro como 10 indica que o Milvus processa, no máximo, 10 pedidos de esvaziamento por segundo.</li>      
+        <li>Para utilizar esta configuração, defina quotaAndLimits.flushRate.enabled como «true» ao mesmo tempo.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -619,13 +680,13 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        qps, predefinição sem limite, taxa de descarga ao nível da coleção.      </td>
-      <td>0.1</td>
+      <td>        qps, por predefinição sem limite, taxa de esvaziamento ao nível da coleção.      </td>
+      <td>0,1</td>
     </tr>
   </tbody>
 </table>
@@ -648,12 +709,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        qps do nível db, predefinição sem limite, taxa de descarga      </td>
+      <td>        qps ao nível da base de dados, por predefinição sem limite, taxa de atualização      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -677,13 +738,13 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Se a limitação manual dos pedidos de compactação está activada.      </td>
-      <td>falso</td>
+      <td>        Se a limitação das solicitações de compactação manual está ativada.      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -706,15 +767,15 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
         <li>Número máximo de pedidos de compactação manual por segundo.</li>      
-        <li>Definir este item como 10 indica que o Milvus não processa mais de 10 pedidos de compactação manual por segundo.</li>      
-        <li>Para usar essa configuração, defina quotaAndLimits.compaction.enabled como true ao mesmo tempo.</li>      </td>
+        <li>Definir este parâmetro como 10 indica que o Milvus processa, no máximo, 10 pedidos de compactação manual por segundo.</li>      
+        <li>Para utilizar esta configuração, defina quotaAndLimits.compaction.enabled como «true» ao mesmo tempo.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -743,7 +804,69 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        qps do nível db, predefinição sem limite, taxa para manualCompaction      </td>
+      <td>        qps ao nível da base de dados, por predefinição sem limite, taxa para manualCompaction      </td>
+      <td>-1</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="quotaAndLimitsdbRateenabled" class="common-anchor-header"><code translate="no">quotaAndLimits.dbRate.enabled</code><button data-href="#quotaAndLimitsdbRateenabled" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="quotaAndLimits.dbRate.enabled">
+  <thead>
+    <tr>
+      <th class="width80">Descrição</th>
+      <th class="width20">Valor predefinido</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Se a limitação de pedidos ao banco de dados está ativada      </td>
+      <td>false</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="quotaAndLimitsdbRatemax" class="common-anchor-header"><code translate="no">quotaAndLimits.dbRate.max</code><button data-href="#quotaAndLimitsdbRatemax" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="quotaAndLimits.dbRate.max">
+  <thead>
+    <tr>
+      <th class="width80">Descrição</th>
+      <th class="width20">Valor predefinido</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>Número máximo de pedidos relacionados com a base de dados por segundo.</li>      
+        <li>Definir este parâmetro para 10 indica que o Milvus processa, no máximo, 10 pedidos relacionados com a base de dados por segundo, incluindo pedidos de criação, eliminação e alteração da base de dados.</li>      
+        <li>Para utilizar esta configuração, defina quotaAndLimits.dbRate.enabled como «true» ao mesmo tempo.</li>      
+        <li>        </li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -767,12 +890,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Se a limitação dos pedidos DML está activada.      </td>
+      <td>        Se a limitação de pedidos DML está ativada.      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -796,15 +919,15 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
         <li>Taxa máxima de inserção de dados por segundo.</li>      
-        <li>Definir este item como 5 indica que o Milvus só permite a inserção de dados a uma velocidade de 5 MB/s.</li>      
-        <li>Para utilizar esta definição, defina quotaAndLimits.dml.enabled para true ao mesmo tempo.</li>      </td>
+        <li>Definir este parâmetro para 5 indica que o Milvus só permite a inserção de dados a uma taxa de 5 MB/s.</li>      
+        <li>Para utilizar esta configuração, defina quotaAndLimits.dml.enabled como «true» ao mesmo tempo.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -828,12 +951,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor por predefinição</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        MB/s, predefinição sem limite      </td>
+      <td>        MB/s, por predefinição sem limite      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -857,15 +980,15 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
-        <li>Taxa máxima de inserção de dados por coleção e por segundo.</li>      
-        <li>Definir este item como 5 indica que o Milvus só permite a inserção de dados em qualquer coleção a uma velocidade de 5 MB/s.</li>      
-        <li>Para utilizar esta definição, defina ao mesmo tempo quotaAndLimits.dml.enabled para true.</li>      </td>
+        <li>Taxa máxima de inserção de dados por coleção por segundo.</li>      
+        <li>Definir este parâmetro para 5 indica que o Milvus só permite a inserção de dados em qualquer coleção a uma taxa de 5 MB/s.</li>      
+        <li>Para utilizar esta configuração, defina quotaAndLimits.dml.enabled como «true» ao mesmo tempo.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -889,128 +1012,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        MB/s, predefinição sem limite      </td>
-      <td>-1</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="quotaAndLimitsdmlupsertRatemax" class="common-anchor-header"><code translate="no">quotaAndLimits.dml.upsertRate.max</code><button data-href="#quotaAndLimitsdmlupsertRatemax" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="quotaAndLimits.dml.upsertRate.max">
-  <thead>
-    <tr>
-      <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        MB/s, predefinição sem limite      </td>
-      <td>-1</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="quotaAndLimitsdmlupsertRatedbmax" class="common-anchor-header"><code translate="no">quotaAndLimits.dml.upsertRate.db.max</code><button data-href="#quotaAndLimitsdmlupsertRatedbmax" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="quotaAndLimits.dml.upsertRate.db.max">
-  <thead>
-    <tr>
-      <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        MB/s, predefinição sem limite      </td>
-      <td>-1</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="quotaAndLimitsdmlupsertRatecollectionmax" class="common-anchor-header"><code translate="no">quotaAndLimits.dml.upsertRate.collection.max</code><button data-href="#quotaAndLimitsdmlupsertRatecollectionmax" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="quotaAndLimits.dml.upsertRate.collection.max">
-  <thead>
-    <tr>
-      <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        MB/s, predefinição sem limite      </td>
-      <td>-1</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="quotaAndLimitsdmlupsertRatepartitionmax" class="common-anchor-header"><code translate="no">quotaAndLimits.dml.upsertRate.partition.max</code><button data-href="#quotaAndLimitsdmlupsertRatepartitionmax" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="quotaAndLimits.dml.upsertRate.partition.max">
-  <thead>
-    <tr>
-      <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        MB/s, predefinição sem limite      </td>
+      <td>        MB/s, por predefinição sem limite      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1034,15 +1041,15 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
         <li>Taxa máxima de eliminação de dados por segundo.</li>      
-        <li>Definir este item como 0,1 indica que o Milvus só permite a eliminação de dados a uma velocidade de 0,1 MB/s.</li>      
-        <li>Para usar essa configuração, defina quotaAndLimits.dml.enabled como true ao mesmo tempo.</li>      </td>
+        <li>Definir este parâmetro como 0,1 indica que o Milvus só permite a eliminação de dados a uma taxa de 0,1 MB/s.</li>      
+        <li>Para utilizar esta configuração, defina simultaneamente quotaAndLimits.dml.enabled como «true».</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1066,12 +1073,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        MB/s, predefinição sem limite      </td>
+      <td>        MB/s, por predefinição sem limite      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1095,15 +1102,15 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
         <li>Taxa máxima de eliminação de dados por segundo.</li>      
-        <li>Definir este item como 0,1 indica que o Milvus só permite a eliminação de dados de qualquer coleção a uma taxa de 0,1 MB/s.</li>      
-        <li>Para usar esta configuração, defina quotaAndLimits.dml.enabled para true ao mesmo tempo.</li>      </td>
+        <li>Definir este parâmetro para 0,1 indica que o Milvus só permite a eliminação de dados de qualquer coleção a uma taxa de 0,1 MB/s.</li>      
+        <li>Para utilizar esta configuração, defina quotaAndLimits.dml.enabled como «true» ao mesmo tempo.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1132,7 +1139,7 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        MB/s, predefinição sem limite      </td>
+      <td>        MB/s, por predefinição sem limite      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1156,12 +1163,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        MB/s, predefinição sem limite, ainda não suportado. TODO: limitar a taxa de bulkLoad      </td>
+      <td>        MB/s, por predefinição sem limite, ainda não suportado. A fazer: limitar a taxa de bulkLoad      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1185,12 +1192,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        MB/s, por defeito sem limite, ainda não suportado. TODO: limitar db bulkLoad rate    </td>
+      <td>        MB/s, por predefinição sem limite, ainda não suportado. A fazer: limitar a taxa de carregamento em massa da base de dados      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1214,12 +1221,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        MB/s, predefinição sem limite, ainda não suportado. TODO: limitar a taxa de bulkLoad da coleção      </td>
+      <td>        MB/s, por predefinição sem limite, ainda não suportado. A fazer: limitar a taxa de carregamento em massa de coleções      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1243,12 +1250,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        MB/s, predefinição sem limite, ainda não suportado. TODO: limitar a taxa de bulkLoad da partição      </td>
+      <td>        MB/s, por predefinição sem limite, ainda não suportado. A fazer: limitar a taxa de bulkLoad por partição      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1272,13 +1279,13 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Se a limitação de pedidos DQL está activada.      </td>
-      <td>falso</td>
+      <td>        Indica se a limitação de pedidos DQL está ativada.      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -1301,15 +1308,15 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
-        <li>Número máximo de vectores a pesquisar por segundo.</li>      
-        <li>Definir este item como 100 indica que o Milvus só permite a pesquisa de 100 vectores por segundo, independentemente de estes 100 vectores estarem todos numa única pesquisa ou dispersos por várias pesquisas.</li>      
-        <li>Para usar esta configuração, defina quotaAndLimits.dql.enabled para true ao mesmo tempo.</li>      </td>
+        <li>Número máximo de vetores a pesquisar por segundo.</li>      
+        <li>Definir este parâmetro para 100 indica que o Milvus só permite a pesquisa de 100 vetores por segundo, independentemente de esses 100 vetores estarem todos numa única pesquisa ou distribuídos por várias pesquisas.</li>      
+        <li>Para utilizar esta configuração, defina quotaAndLimits.dql.enabled como «true» ao mesmo tempo.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1338,7 +1345,7 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        vps (vectores por segundo), predefinição sem limite      </td>
+      <td>        vps (vetores por segundo), por predefinição sem limite      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1362,15 +1369,15 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
-        <li>Número máximo de vectores a pesquisar por coleção e por segundo.</li>      
-        <li>Definir este item para 100 indica que o Milvus apenas permite a pesquisa de 100 vectores por segundo por coleção, independentemente de estes 100 vectores estarem todos numa única pesquisa ou dispersos por várias pesquisas.</li>      
-        <li>Para utilizar esta definição, defina quotaAndLimits.dql.enabled para true ao mesmo tempo.</li>      </td>
+        <li>Número máximo de vetores a pesquisar por coleção por segundo.</li>      
+        <li>Definir este parâmetro para 100 indica que o Milvus só permite pesquisar 100 vetores por segundo por coleção, independentemente de esses 100 vetores estarem todos numa única pesquisa ou distribuídos por várias pesquisas.</li>      
+        <li>Para utilizar esta configuração, defina quotaAndLimits.dql.enabled como «true» ao mesmo tempo.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1394,12 +1401,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor predefinido</th> 
+      <th class="width20">Valor por predefinição</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        vps (vectores por segundo), predefinição sem limite      </td>
+      <td>        vps (vetores por segundo), por predefinição sem limite      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1423,15 +1430,15 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
         <li>Número máximo de consultas por segundo.</li>      
-        <li>Definir este item como 100 indica que o Milvus só permite 100 consultas por segundo.</li>      
-        <li>Para usar essa configuração, defina quotaAndLimits.dql.enabled como true ao mesmo tempo.</li>      </td>
+        <li>Definir este parâmetro para 100 indica que o Milvus só permite 100 consultas por segundo.</li>      
+        <li>Para utilizar esta configuração, defina quotaAndLimits.dql.enabled como «true» ao mesmo tempo.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1455,12 +1462,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        qps, predefinição sem limite      </td>
+      <td>        qps, por predefinição sem limite      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1484,15 +1491,15 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
         <li>Número máximo de consultas por coleção por segundo.</li>      
-        <li>Se este item for definido como 100, indica que o Milvus só permite 100 consultas por coleção por segundo.</li>      
-        <li>Para usar essa configuração, defina quotaAndLimits.dql.enabled como true ao mesmo tempo.</li>      </td>
+        <li>Definir este parâmetro como 100 indica que o Milvus só permite 100 consultas por coleção por segundo.</li>      
+        <li>Para utilizar esta configuração, defina quotaAndLimits.dql.enabled como «true» ao mesmo tempo.</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1516,12 +1523,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor por predefinição</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        qps, predefinição sem limite      </td>
+      <td>        qps, por predefinição sem limite      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1545,14 +1552,14 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
-        <li>forceDeny false significa que os pedidos dml são permitidos (exceto para algumas</li>      
-        <li>condições específicas, como a memória dos nós para o marcador de água), true significa que rejeita sempre todos os pedidos dml.</li>      </td>
+        <li>forceDeny false significa que os pedidos DML são permitidos (exceto em algumas</li>      
+        <li>condições específicas, tais como a memória dos nós atingir o marcador de nível mínimo), «true» significa rejeitar sempre todas as solicitações DML.</li>      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -1576,17 +1583,17 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor por predefinição</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
-        <li>maxTimeTickDelay indica a contrapressão para as operações DML.</li>      
-        <li>As taxas de DML seriam reduzidas de acordo com o rácio entre o tempo de atraso do tique-taque e o maxTimeTickDelay,</li>      
-        <li>Se o atraso do tique-taque for superior ao maxTimeTickDelay, todos os pedidos DML serão rejeitados.</li>      
+        <li>maxTimeTickDelay indica a contrapressão para operações DML.</li>      
+        <li>As taxas de DML seriam reduzidas de acordo com a relação entre o atraso do tick de tempo e o maxTimeTickDelay;</li>      
+        <li>se o atraso do tick de tempo for superior a maxTimeTickDelay, todos os pedidos DML serão rejeitados.</li>      
         <li>segundos</li>      </td>
-      <td>300</td>
+      <td>1200</td>
     </tr>
   </tbody>
 </table>
@@ -1609,16 +1616,16 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
-        <li>Quando o uso de memória &gt; memoryHighWaterLevel, todos os pedidos dml serão rejeitados;</li>      
-        <li>Quando memoryLowWaterLevel &lt; memory usage &lt; memoryHighWaterLevel, reduz a taxa de dml;</li>      
-        <li>Quando o uso de memória &lt; memoryLowWaterLevel, nenhuma ação.</li>      </td>
-      <td>verdadeiro</td>
+        <li>Quando a utilização da memória for superior a memoryHighWaterLevel, todas as solicitações DML serão rejeitadas;</li>      
+        <li>Quando o nível-baixo-de-memória &lt; utilização de memória &lt; nível-máximo-de-memória, reduzir a taxa de DML;</li>      
+        <li>Quando a utilização da memória for inferior a memoryLowWaterLevel, não é tomada qualquer medida.</li>      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -1646,8 +1653,8 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        (0, 1], memoryLowWaterLevel em DataNodes      </td>
-      <td>0.85</td>
+      <td>        (0, 1], nívelMínimoDeMemória nos DataNodes      </td>
+      <td>0,85</td>
     </tr>
   </tbody>
 </table>
@@ -1670,13 +1677,13 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        (0, 1], memoryHighWaterLevel em nós de dados     </td>
-      <td>0.95</td>
+      <td>        (0, 1], nível máximo de memória nos DataNodes      </td>
+      <td>0,95</td>
     </tr>
   </tbody>
 </table>
@@ -1699,13 +1706,13 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        (0, 1], memoryLowWaterLevel em QueryNodes      </td>
-      <td>0.85</td>
+      <td>        (0, 1], nívelMínimoDeMemória nos QueryNodes      </td>
+      <td>0,85</td>
     </tr>
   </tbody>
 </table>
@@ -1728,13 +1735,80 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>        (0, 1], memoryHighWaterLevel em QueryNodes      </td>
-      <td>0.95</td>
+      <td>0,95</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="quotaAndLimitslimitWritingmemProtectionqueryNodeMemoryAvgLowWaterLevel" class="common-anchor-header"><code translate="no">quotaAndLimits.limitWriting.memProtection.queryNodeMemoryAvgLowWaterLevel</code><button data-href="#quotaAndLimitslimitWritingmemProtectionqueryNodeMemoryAvgLowWaterLevel" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="quotaAndLimits.limitWriting.memProtection.queryNodeMemoryAvgLowWaterLevel">
+  <thead>
+    <tr>
+      <th class="width80">Descrição</th>
+      <th class="width20">Valor predefinido</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>(0, 1], nível mínimo de utilização média de memória nos QueryNodes que servem uma coleção, ponderado pela capacidade de memória dos nós (memória total utilizada dividida pela capacidade total de memória desses nós).</li>
+        <li>Acima deste nível, a taxa de DML dessa coleção é reduzida proporcionalmente; igual ou inferior a este nível, não é tomada qualquer medida relativamente à verificação da média.</li>
+        <li>Os limiares por nó <code translate="no">queryNodeMemoryLowWaterLevel</code>/<code translate="no">queryNodeMemoryHighWaterLevel</code> continuam a aplicar-se a todos os QueryNodes em paralelo; para cada coleção, prevalece o fator mais restritivo (valor mais baixo).</li>
+        <li>Requer <code translate="no">memProtection.enabled</code>.</li>
+      </td>
+      <td>0,85</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="quotaAndLimitslimitWritingmemProtectionqueryNodeMemoryAvgHighWaterLevel" class="common-anchor-header"><code translate="no">quotaAndLimits.limitWriting.memProtection.queryNodeMemoryAvgHighWaterLevel</code><button data-href="#quotaAndLimitslimitWritingmemProtectionqueryNodeMemoryAvgHighWaterLevel" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="quotaAndLimits.limitWriting.memProtection.queryNodeMemoryAvgHighWaterLevel">
+  <thead>
+    <tr>
+      <th class="width80">Descrição</th>
+      <th class="width20">Valor predefinido</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>(0, 1], nível máximo de utilização média de memória nos QueryNodes que servem uma coleção.</li>
+        <li>Quando a média ponderada pela capacidade atinge este nível, todos os pedidos DML para essa coleção são rejeitados, mesmo que nenhum QueryNode individual tenha atingido o seu próprio nível máximo.</li>
+        <li>Requer ` <code translate="no">memProtection.enabled</code>`.</li>
+      </td>
+      <td>0,95</td>
     </tr>
   </tbody>
 </table>
@@ -1757,16 +1831,16 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor por predefinição</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
-        <li>Não será tomada qualquer ação se o tamanho dos segmentos em crescimento for inferior à marca de água baixa.</li>      
-        <li>Quando o tamanho dos segmentos crescentes excede a marca de água baixa, a taxa dml será reduzida,</li>      
+        <li>Não será tomada nenhuma ação se o tamanho dos segmentos em crescimento for inferior ao limite mínimo.</li>      
+        <li>Quando o tamanho dos segmentos em crescimento exceder o limite mínimo, a taxa de DML será reduzida,</li>      
         <li>mas a taxa não será inferior a minRateRatio * dmlRate.</li>      </td>
-      <td>falso</td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -1794,7 +1868,7 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Quando o tamanho total do ficheiro do armazenamento de objectos for superior a `diskQuota`, todos os pedidos dml serão rejeitados;      </td>
+      <td>        Quando o tamanho total dos ficheiros no armazenamento de objetos for superior a `diskQuota`, todos os pedidos de DML serão rejeitados;      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -1818,12 +1892,41 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor por predefinição</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        MB, (0, +inf), predefinição sem limite      </td>
+      <td>        MB, (0, +inf), por predefinição sem limite      </td>
+      <td>-1</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="quotaAndLimitslimitWritingdiskProtectionloadedDiskQuota" class="common-anchor-header"><code translate="no">quotaAndLimits.limitWriting.diskProtection.loadedDiskQuota</code><button data-href="#quotaAndLimitslimitWritingdiskProtectionloadedDiskQuota" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="quotaAndLimits.limitWriting.diskProtection.loadedDiskQuota">
+  <thead>
+    <tr>
+      <th class="width80">Descrição</th>
+      <th class="width20">Valor por predefinição</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        MB, (0, +inf), por predefinição sem limite      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1847,12 +1950,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor por predefinição</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        MB, (0, +inf), predefinição sem limite      </td>
+      <td>        MB, (0, +inf), por predefinição sem limite      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1876,12 +1979,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor por predefinição</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        MB, (0, +inf), predefinição sem limite      </td>
+      <td>        MB, (0, +inf), por predefinição sem limite      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1905,12 +2008,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor por predefinição</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        MB, (0, +inf), predefinição sem limite      </td>
+      <td>        MB, (0, +inf), por predefinição sem limite      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -1934,13 +2037,13 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor por predefinição</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        para ativar a quota de contagem de linhas do segmento l0  </td>
-      <td>falso</td>
+      <td>        opção para ativar a quota de contagem de linhas do segmento l0      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -1963,12 +2066,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        quota de contagem de linhas do segmento l0, nível de água baixo     </td>
+      <td>        Quota de contagem de linhas do segmento l0, nível mínimo      </td>
       <td>30000000</td>
     </tr>
   </tbody>
@@ -1992,13 +2095,13 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        quota de contagem de linhas do segmento l0, nível de água elevado      </td>
-      <td>50000000</td>
+      <td>        Quota de contagem de linhas do segmento l0, nível máximo      </td>
+      <td>50 000 000</td>
     </tr>
   </tbody>
 </table>
@@ -2021,13 +2124,13 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        ativar a quota de contagem de linhas da memória intermédia de eliminação      </td>
-      <td>falso</td>
+      <td>        opção para ativar a quota de contagem de linhas do buffer de eliminação      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -2050,12 +2153,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        eliminar quota de contagem de linhas da memória intermédia, nível de água baixo     </td>
+      <td>        quota de contagem de linhas do buffer de eliminação, nível mínimo      </td>
       <td>32768</td>
     </tr>
   </tbody>
@@ -2079,12 +2182,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        eliminar quota de contagem de linhas da memória intermédia, nível de água elevado      </td>
+      <td>        quota de contagem de linhas do buffer de eliminação, nível máximo      </td>
       <td>65536</td>
     </tr>
   </tbody>
@@ -2108,13 +2211,13 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        comutador para ativar a quota de tamanho da memória intermédia de eliminação      </td>
-      <td>falso</td>
+      <td>        opção para ativar a quota do tamanho do buffer de eliminação      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -2137,12 +2240,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        eliminar a quota de tamanho da memória intermédia, nível de água baixo     </td>
+      <td>        quota do tamanho do buffer de eliminação, nível mínimo      </td>
       <td>134217728</td>
     </tr>
   </tbody>
@@ -2166,12 +2269,12 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        eliminar quota de tamanho da memória intermédia, nível de água elevado      </td>
+      <td>        quota do tamanho do buffer de eliminação, nível máximo      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -2195,14 +2298,14 @@ summary: Saiba como configurar o quotaAndLimits para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
-        <li>forceDeny false significa que os pedidos dql são permitidos (exceto para algumas</li>      
-        <li>condições específicas, como a recolha ter sido abandonada), true significa que rejeita sempre todos os pedidos dql.</li>      </td>
+        <li>forceDeny false significa que os pedidos DQL são permitidos (exceto em algumas</li>      
+        <li>condições específicas, como o caso de uma coleção ter sido eliminada); «true» significa que todas as solicitações DQL são sempre rejeitadas.</li>      </td>
       <td>false</td>
     </tr>
   </tbody>

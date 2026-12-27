@@ -42,7 +42,7 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h2><p>일반적인 AI 데이터 파이프라인에서 사용자는 이미 AWS S3와 같은 스토리지 시스템에 Parquet 또는 기타 형식으로 데이터를 저장해 놓은 경우가 많습니다. Milvus가 이러한 외부 저장 데이터를 활용할 수 있도록 하려면, 사용자는 일반적으로 ETL(Extract-Transform-Load) 파이프라인을 사용하여 해당 데이터를 Milvus 자체 스토리지로 가져와야 합니다.</p>
-<p>이러한 ‘데이터를 Milvus로 가져오기’ 워크플로는 동기화하기 어려운 중복 데이터를 생성하며, 데이터 일관성을 보장하기 위한 엔지니어링 유지 관리 부담을 가중시킵니다.</p>
+<p>이러한 ‘데이터를 Milvus로 가져오기’ 워크플로우는 동기화하기 어려운 중복 데이터를 생성하며, 데이터 일관성을 보장하기 위한 엔지니어링 유지 관리 부담을 가중시킵니다.</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="/docs/v3.0.x/assets/external-collection-bring-data-to-compute.png" alt="Bring data to compute workflow" class="doc-image" id="bring-data-to-compute-workflow" /> 
@@ -157,23 +157,23 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">format</code></p></td>
-     <td><p>대상 소스 데이터의 형식. Parquet 파일의 경우 <code translate="no">parquet</code> 을, Iceberg 테이블의 경우 <code translate="no">iceberg-table</code> 을 사용합니다. Iceberg의 경우, <code translate="no">external_source</code> 은 해당 테이블의 메타데이터 JSON 파일을 가리켜야 합니다.</p></td>
+     <td><p>대상 소스 데이터의 형식. Parquet 파일의 경우 <code translate="no">parquet</code>, Lance 데이터셋 디렉터리의 경우 <code translate="no">lance-table</code>, Vortex 파일의 경우 <code translate="no">vortex</code>, Iceberg 테이블의 경우 <code translate="no">iceberg-table</code> 을 사용합니다. Iceberg의 경우, <code translate="no">external_source</code> 는 해당 테이블의 메타데이터 JSON 파일을 가리켜야 합니다.</p></td>
      <td><p><code translate="no">parquet</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">snapshot_id</code></p></td>
-     <td><p>Iceberg 테이블 메타데이터의 유효한 스냅샷 ID입니다. 이 매개변수는 <code translate="no">format</code> 을 <code translate="no">iceberg-table</code> 로 설정했을 때만 적용됩니다.</p></td>
+     <td><p>소스 테이블 메타데이터의 유효한 스냅샷 ID입니다. Iceberg(<code translate="no">iceberg-table</code>)의 경우, 읽을 Iceberg 스냅샷을 고정합니다. Lance(<code translate="no">lance-table</code>)의 경우, 특정 Lance 데이터셋 버전을 고정하므로, 데이터셋이 덮어쓰여진 후에도 새로 고침 시 해당 버전을 계속 읽게 됩니다. 항상 최신 버전을 읽으려면 이 매개변수를 생략하십시오. 이 매개변수는 <code translate="no">format</code> 를 <code translate="no">iceberg-table</code> 또는 <code translate="no">lance-table</code> 로 설정했을 때만 적용됩니다.</p></td>
      <td><p><code translate="no">473984310232959286</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">extfs</code></p></td>
-     <td><p>문자열로 변환된 JSON 구조의 외부 파일 시스템 설정.</p></td>
+     <td><p>문자열로 변환된 JSON 구조의 외부 파일 시스템 설정입니다.</p></td>
      <td><p>--</p></td>
    </tr>
 </table>
 <p><details summary="Iceberg table example"></p>
-<p>AWS S3에 있는 Iceberg 테이블의 경우, 다음 <code translate="no">external_spec</code> 는 IAM 인증을 사용합니다. Milvus 배포 환경은 이미 메타데이터 JSON 및 해당 메타데이터가 참조하는 매니페스트 및 데이터 파일에 대한 액세스 권한을 가지고 있어야 합니다.</p>
-<p><code translate="no">external_source</code> 을 <code translate="no">s3://s3.us-west-2.amazonaws.com/my-bucket/my-table/metadata/v1.metadata.json</code> 과 같은 메타데이터 파일로 설정하십시오. <code translate="no">snapshot_id</code> 을 해당 파일의 기존 스냅샷 ID로 대체하고, <code translate="no">extfs</code> 을 사용 중인 스토리지 환경에 맞게 조정하십시오.</p>
+<p>AWS S3의 Iceberg 테이블의 경우, 다음 <code translate="no">external_spec</code> 는 IAM 인증을 사용합니다. Milvus 배포 환경은 이미 메타데이터 JSON 및 해당 파일이 참조하는 매니페스트와 데이터 파일에 대한 액세스 권한을 가지고 있어야 합니다.</p>
+<p><code translate="no">external_source</code> 를 <code translate="no">s3://s3.us-west-2.amazonaws.com/my-bucket/my-table/metadata/v1.metadata.json</code> 와 같은 메타데이터 파일로 설정하십시오. <code translate="no">snapshot_id</code> 을 해당 파일에 있는 기존 스냅샷 ID로 대체하고, <code translate="no">extfs</code> 를 사용 중인 스토리지 환경에 맞게 조정하십시오.</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;iceberg-table&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;snapshot_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;473984310232959286&quot;</span><span class="hljs-punctuation">,</span>
@@ -186,8 +186,22 @@ schema := entity.NewSchema().
 <button class="copy-code-btn"></button></code></pre>
 <p>지원되는 스토리지 제공업체 및 Iceberg 제한 사항에 대해서는 <a href="/docs/ko/storage-v3.md">Storage V3를</a> 참조하십시오.</p>
 <p></details></p>
+<p><details summary="Lance dataset example"></p>
+<p>AWS S3에 있는 Lance 데이터셋 디렉터리의 경우, <code translate="no">external_source</code> 을 데이터셋 디렉터리 URI로, <code translate="no">format</code> 을 <code translate="no">lance-table</code> 으로 설정하십시오. 항상 최신 버전을 읽는 대신 고정된 데이터셋 버전을 고정하려면, 대상 Lance 버전 번호를 포함한 <code translate="no">snapshot_id</code> 을 추가하십시오.</p>
+<pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;lance-table&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;snapshot_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;cloud_provider&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;aws&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;region&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;us-west-2&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;use_iam&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;true&quot;</span>
+    <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+<button class="copy-code-btn"></button></code></pre>
+<p><code translate="no">snapshot_id</code> 버전 번호는 JSON 숫자 또는 <code translate="no">&quot;1&quot;</code> 과 같은 숫자 문자열로 허용됩니다. 컬렉션을 새로 고친 후, 쿼리를 통해 <code translate="no">count(*)</code> 를 확인하거나 컬렉션의 <code translate="no">row_count</code> 통계를 확인하여 행 수를 해당 데이터셋 버전의 행 수와 비교함으로써 고정된 버전이 읽히고 있는지 확인하십시오. <code translate="no">&quot;v2&quot;</code> 와 같이 정수로 파싱할 수 없는 값은 거부됩니다. 즉, 컬렉션 생성이나 새로 고침 시 최신 버전으로 자동 전환되지 않고, 'invalid-spec' 오류가 발생하여 실패합니다. 새로 고침 시 최신 버전을 선택하려면 <code translate="no">snapshot_id</code> 를 생략해야만 합니다.</p>
+<p></details></p>
 <p><details summary="Authentication Options"></p>
-<p>인증 설정을 구성하려면 다음 옵션을 사용할 수 있습니다.</p>
+<p>인증 설정을 지정하려면 다음 옵션을 사용할 수 있습니다:</p>
 <h3 id="Use-AWS-AKSK" class="common-anchor-header">AWS AK/SK 사용<button data-href="#Use-AWS-AKSK" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -203,7 +217,7 @@ schema := entity.NewSchema().
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>이 옵션은 자체 호스팅 MinIO 또는 업무용으로 AK/SK를 보유하고 있는 경우에 적용됩니다.</p>
+    </button></h3><p>이 옵션은 자체 호스팅 MinIO 또는 업무용으로 AK/SK를 보유하고 있는 시나리오에 적용됩니다.</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -354,7 +368,7 @@ schema := entity.NewSchema().
 <p>이 경우, 버킷 소유자는 다음을 수행하는 IAM 역할을 생성해야 합니다.</p>
 <ul>
 <li><p><code translate="no">AmazonS3FullAccess</code> 또는 버킷 액세스를 위한 보다 세분화된 정책을 연결해야 합니다.</p></li>
-<li><p>역할의 신뢰 정책(Trust Policy)의 조건(Condition) 필드에 자체 정의한 <code translate="no">sts:ExternalId</code> 을 포함합니다.</p></li>
+<li><p>역할의 신뢰 정책(Trust Policy)의 조건(Condition) 필드에 자체 정의한 <code translate="no">sts:ExternalId</code> 를 포함합니다.</p></li>
 </ul>
 <p>그런 다음, 버킷 소유자는 귀하에게 IAM 역할 ARN과 외부 ID를 제공해야 하며, 귀하는 해당 값을 사용하여 <code translate="no">sts:AssumeRole</code> 를 호출함으로써 IAM 역할을 인수할 수 있습니다.</p>
 <p>다음은 허용된 권한이 포함된 IAM 역할에 첨부할 권한 정책의 예시입니다. 요구 사항에 맞게 조정할 수 있습니다.</p>
@@ -438,7 +452,7 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">extfs.use_iam</code></p></td>
-     <td><p>AWS IAM을 사용할지 여부.</p><p>이 옵션을 선택하려면 이 값을 <code translate="no">"true"</code> 로 설정하십시오.</p></td>
+     <td><p>AWS IAM을 사용할지 여부.</p><p>이 옵션의 경우 이 값을 <code translate="no">"true"</code> 로 설정하십시오.</p></td>
      <td><p><code translate="no">true</code></p></td>
    </tr>
    <tr>
@@ -453,10 +467,66 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">extfs.load_frequency</code></p></td>
-     <td><p>Milvus가 임시 인증 자격 증명을 가져오는 간격(초 단위).</p></td>
+     <td><p>임시 자격 증명의 요청된 유효 기간(TTL)을 초 단위로 지정합니다.</p></td>
      <td><p><code translate="no">900</code></p></td>
    </tr>
 </table>
+<h3 id="Use-a-credential-broker" class="common-anchor-header">자격 증명 브로커 사용<button data-href="#Use-a-credential-broker" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p><code translate="no">external_spec</code> 에 정적 자격 증명을 직접 포함시키는 대신, Milvus가 자격 증명 브로커 서비스에서 유효 기간이 제한된 스토리지 자격 증명을 가져오도록 설정할 수 있습니다. <code translate="no">extfs.credential_endpoint</code> 를 브로커의 HTTP(S) 엔드포인트 URL로 설정하십시오. 브로커가 반환하는 자격 증명은 외부 데이터에 액세스하는 데 사용되며, 브로커 엔드포인트 자체는 클러스터 운영자가 허용 목록에 포함시켜야 합니다. Milvus는 리프레시할 때마다 외부 소스와 사양을 다시 검증하므로, 나중에 엔드포인트가 <code translate="no">common.security.credentialBrokerAllowedEndpoints</code> 에서 제거되면 이후 리프레시 작업은 <code translate="no">external source/spec failed revalidation</code> 오류와 함께 실패합니다.</p>
+<pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;cloud_provider&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;aws&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;region&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;us-west-2&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;use_iam&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;true&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;credential_endpoint&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://broker.example.com/token?scope=s3&quot;</span>
+    <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>필요한 설정은 스토리지 제공업체에 따라 다릅니다:</p>
+<table>
+   <tr>
+      <th><p>제공업체</p></th>
+      <th><p>함께 필요한 설정 <code translate="no">credential_endpoint</code></p></th>
+      <th><p>허용되지 않는 설정</p></th>
+   </tr>
+   <tr>
+      <td><p>S3 호환 (<code translate="no">cloud_provider</code>, <code translate="no">aws</code>, <code translate="no">aliyun</code> 또는 <code translate="no">tencent</code>)</p></td>
+      <td><p><code translate="no">region</code>, 그리고 <code translate="no">role_arn</code> (또는 <code translate="no">use_iam: "true"</code> — 이 경우 브로커가 역할을 인수하는 대신 자체 IAM 신원을 사용하도록 설정)</p></td>
+      <td><p><code translate="no">access_key_id</code>, <code translate="no">access_key_value</code>, <code translate="no">anonymous</code></p></td>
+   </tr>
+   <tr>
+      <td><p>GCP (<code translate="no">cloud_provider</code> 또는 <code translate="no">gcp</code>)</p></td>
+      <td><p><code translate="no">use_iam: "true"</code> 브로커의 자체 신원을 사용하려면, 또는 대상 서비스 계정을 사칭하려면 <code translate="no">gcp_target_service_account</code> </p></td>
+      <td><p><code translate="no">role_arn</code>, <code translate="no">access_key_id</code>, <code translate="no">access_key_value</code>, <code translate="no">external_id</code>, <code translate="no">session_name</code>, <code translate="no">anonymous</code></p></td>
+   </tr>
+   <tr>
+      <td><p>Azure (<code translate="no">cloud_provider</code> 또는 <code translate="no">azure</code>, <code translate="no">azure://</code> 소스 URI 포함)</p></td>
+      <td><p><code translate="no">access_key_id</code> 여기에는 스토리지 계정 이름이 포함되며, <code translate="no">azure_client_id</code>, <code translate="no">azure_tenant_id</code> 및 <code translate="no">region</code> 도 포함됩니다. <code translate="no">use_iam: "true"</code> 의 경우, 소스 URI가 Azure Storage 권한(<code translate="no">azure://&lt;authority&gt;/&lt;container&gt;/&lt;path&gt;</code>)을 명시할 때 스토리지 계정 이름만 필요합니다. <code translate="no">azure://&lt;container&gt;/&lt;path&gt;</code> 형식의 경우, 권한을 확인할 수 있도록 <code translate="no">region</code> 이 여전히 필요합니다.</p></td>
+      <td><p><code translate="no">access_key_value</code>, <code translate="no">role_arn</code>, <code translate="no">gcp_target_service_account</code>, <code translate="no">anonymous</code>; 브로커 IAM은 또한 <code translate="no">external_id</code> 및 <code translate="no">session_name</code></p></td>
+   </tr>
+</table>
+<div class="alert note">
+<ul>
+<li>자격 증명 브로커는 독립형 자격 증명 모드가 아닙니다. <code translate="no">credential_endpoint</code> 와 함께, 사양에는 해당 공급자에 대한 클라우드 ID 설정이 반드시 포함되어야 합니다. S3 호환 공급자의 경우 <code translate="no">role_arn</code> 또는 <code translate="no">use_iam: &quot;true&quot;</code>, GCP의 경우 <code translate="no">use_iam: &quot;true&quot;</code> 또는 <code translate="no">gcp_target_service_account</code>, 그리고 앞서 언급한 Azure 설정이 해당됩니다. 이러한 ID 설정은 서로 배타적이며, 정적 AK/SK 및 <code translate="no">anonymous=true</code> 와도 배타적입니다. 즉, <code translate="no">external_spec</code> 는 이 중 정확히 하나만 사용할 수 있습니다.</li>
+<li>선택 사항인 <code translate="no">load_frequency</code> 설정은 임시 자격 증명의 유효 기간(TTL)을 초 단위로 지정하는 것입니다. S3 호환 및 GCP 자격 증명 브로커와 Azure 브로커 IAM의 경우 900에서 3600 사이의 정수여야 하며, Azure 비-IAM 브로커 모드에서는 이 범위를 강제하지 않습니다.</li>
+<li>클러스터 운영자는 <code translate="no">common.security.credentialBrokerAllowedEndpoints</code> 에 브로커 엔드포인트를 허용 목록에 추가해야 합니다. 이 구성의 기본값은 빈 목록이므로, 모든 자격 증명 브로커 요청이 거부됩니다. 자세한 내용은 <a href="/docs/ko/configure_common.md#commonsecuritycredentialBrokerAllowedEndpoints">common.security.credentialBrokerAllowedEndpoints를</a> 참조하십시오.</li>
+</ul>
+</div>
 <p></details></p>
 <h2 id="Step-2-Add-fields" class="common-anchor-header">2단계: 필드 추가<button data-href="#Step-2-Add-fields" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -584,8 +654,55 @@ schema.<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-bui
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
 <ul>
-<li>최상위 필드 외에도, 외부 컬렉션에는 외부 데이터 소스의 Struct 또는 Struct 목록 열에서 요소를 읽어오는 StructArray 필드를 포함할 수 있습니다. 자세한 내용은 <a href="/docs/ko/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">'외부 컬렉션에서 StructArray 필드 사용하기'를</a> 참조하십시오.</li>
-<li>동적 필드는 ‘ <code translate="no">milvus-table</code> ’ 형식을 사용하는 외부 컬렉션에서만 사용할 수 있으며, 이 경우 숨겨진 ‘ <code translate="no">$meta</code> ’ 열은 소스 스냅샷에서 제공됩니다. 다른 형식을 사용하는 외부 컬렉션에서 동적 필드를 활성화하면 실패합니다. 자세한 내용은 <a href="/docs/ko/enable-dynamic-field.md">‘동적 필드 활성화’를</a> 참조하십시오.</li>
+<li>최상위 필드 외에도, 외부 컬렉션에는 외부 데이터 소스의 Struct 또는 Struct 목록 열에서 요소를 읽어오는 StructArray 필드를 포함할 수 있습니다. 자세한 내용은 <a href="/docs/ko/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">외부 컬렉션에서 StructArray 필드 사용을</a> 참조하십시오.</li>
+<li>동적 필드는 ‘ <code translate="no">milvus-table</code> ’ 형식을 사용하는 외부 컬렉션에서만 사용할 수 있으며, 이 경우 소스 스냅샷에서 숨겨진 ‘ <code translate="no">$meta</code> ’ 열이 제공됩니다. 다른 형식을 사용하는 외부 컬렉션에서 동적 필드를 활성화하면 실패합니다. 자세한 내용은 <a href="/docs/ko/enable-dynamic-field.md">‘동적 필드 활성화’를</a> 참조하십시오.</li>
+</ul>
+</div>
+<h3 id="Map-precomputed-sparse-vectors" class="common-anchor-header">사전 계산된 스파스 벡터 매핑<button data-href="#Map-precomputed-sparse-vectors" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>외부 컬렉션은 소스 데이터에서 값이 미리 계산된 스파스 벡터 필드를 노출할 수 있습니다. 해당 필드를 <code translate="no">SPARSE_FLOAT_VECTOR</code> 로 선언하고, 다른 필드와 마찬가지로 <code translate="no">external_field</code> 가 포함된 소스 열에 매핑하십시오:</p>
+<pre><code translate="no" class="language-python">schema.add_field(
+    field_name=<span class="hljs-string">&quot;sparse_vec&quot;</span>,
+    datatype=DataType.SPARSE_FLOAT_VECTOR,
+    external_field=<span class="hljs-string">&quot;sparse_vec&quot;</span> <span class="hljs-comment"># column name in the external data file</span>
+)
+<button class="copy-code-btn"></button></code></pre>
+<p>소스 파일 형식이 지원하는 경우, 소스 열은 다음 표현 방식 중 하나로 스파스 벡터를 저장할 수 있습니다:</p>
+<table>
+<thead>
+<tr><th>표현 방식</th><th>설명</th></tr>
+</thead>
+<tbody>
+<tr><td>Arrow <code translate="no">map&lt;index, weight&gt;</code></td><td>정수 인덱스와 부동 소수점 가중치를 갖는 Arrow Map 열입니다.</td></tr>
+<tr><td>Arrow <code translate="no">struct&lt;indices: list&lt;I&gt;, values: list&lt;V&gt;&gt;</code></td><td>병렬 인덱스 및 가중치 목록을 가진 구조체(Struct) 열입니다. 하위 목록은 ` <code translate="no">list</code> ` 또는 ` <code translate="no">large_list</code>`일 수 있습니다.</td></tr>
+<tr><td>이진</td><td>연속된 <code translate="no">(uint32, float32)</code> 인덱스-가중치 쌍을 인코딩한 원시 바이트. 별도의 <code translate="no">dim</code> 는 필요하지 않습니다.</td></tr>
+</tbody>
+</table>
+<p>인덱스(<code translate="no">I</code>)의 데이터 유형은 <code translate="no">int32</code>, <code translate="no">uint32</code>, <code translate="no">int64</code> 또는 <code translate="no">uint64</code> 일 수 있으며, 가중치(<code translate="no">V</code>)의 데이터 유형은 <code translate="no">float32</code> 또는 <code translate="no">float64</code> 일 수 있습니다.</p>
+<p>외부 데이터를 읽을 때, 소스 파일을 수정하지 않고 행을 오름차순 인덱스로 정규화합니다. 다음 소스 행은 거부됩니다:</p>
+<ul>
+<li>중복된 인덱스를 포함하는 행.</li>
+<li><code translate="no">[0, UINT32_MAX)</code> 범위를 벗어난 인덱스를 가진 행.</li>
+<li>음수이거나 유한하지 않은 가중치를 갖거나, float32에 맞지 않는 가중치를 가진 행.</li>
+<li>완전한 <code translate="no">(uint32, float32)</code> 쌍을 포함하지 않는 이진 행.</li>
+</ul>
+<p>전체 행에 대해서는 null 처리가 관대하지만, 행 내부에서는 엄격하게 적용됩니다. null 허용 필드는 null 행을 허용하고, 빈 행은 빈 스파스 벡터로 유지되며, 두 자식 리스트가 모두 null인 null이 아닌 Struct도 빈 벡터를 나타냅니다. 그러나 자식 리스트 중 하나만 null이거나, 리스트 내부에 null 인덱스나 가중치가 포함된 Struct는 거부됩니다.</p>
+<div class="alert note">
+<ul>
+<li>이미 생성된 외부 컬렉션에 스파스 벡터 필드를 추가하는 것은 다른 필드와 동일한 스키마 진화 규칙을 따릅니다. 즉, <code translate="no">external_field</code> 를 사용하여 매핑하고 컬렉션을 새로 고침해야 합니다. 진화 제한 사항에 대해서는 <a href="/docs/ko/alter-external-collection-schema.md">‘외부 컬렉션 스키마 변경’을</a> 참조하십시오.</li>
 </ul>
 </div>
 <h2 id="Step-3-Create-a-collection" class="common-anchor-header">3단계: 컬렉션 생성<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">
@@ -603,7 +720,7 @@ schema.<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-bui
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>스키마에 모든 필드를 추가한 후 외부 컬렉션을 생성할 수 있습니다.</p>
+    </button></h2><p>스키마에 모든 필드를 추가한 후, 외부 컬렉션을 생성할 수 있습니다.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -1070,7 +1187,7 @@ status = client-&gt;<span class="hljs-built_in">RefreshExternalCollection</span>
 <p>새로 고침 작업은 비동기적으로 수행되므로 진행 상황을 모니터링하기 위해 반복 처리를 설정해야 합니다.</p>
 <div class="alert note">
 <ul>
-<li><p>갱신 작업은 데이터 파일의 메타데이터를 스캔하고 이에 따라 매니페스트 파일을 생성합니다. 일반적으로 150~250ms가 소요됩니다.</p></li>
+<li><p>갱신 작업은 데이터 파일의 메타데이터를 스캔하고 그에 따라 매니페스트 파일을 생성합니다. 일반적으로 150~250ms가 소요됩니다.</p></li>
 <li><p>매니페스트 파일은 Milvus의 메타데이터와 외부 파일의 행 간의 매핑 관계를 기록합니다.</p></li>
 <li><p>소스 데이터가 업데이트된 경우, Milvus를 최신 상태로 유지하려면 수동으로 새로고침 작업을 다시 호출해야 합니다.</p></li>
 <li><p>삽입 작업 없이 모든 활성 메타데이터를 제거해야 하는 새로고침 요청은 거부됩니다.</p></li>

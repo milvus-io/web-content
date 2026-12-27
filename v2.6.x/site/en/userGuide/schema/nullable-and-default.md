@@ -643,7 +643,7 @@ In this search:
 
 The previous examples focus on vector fields. This section describes how NULL values behave in **scalar filter expressions**.
 
-Scalar fields can be defined with `nullable=True` and follow the same ingestion rules as vector fields. However, **NULL scalar values always evaluate to false in filter expressions**.
+Scalar fields can be defined with `nullable=True` and follow the same ingestion rules as vector fields. However, **NULL scalar values evaluate to UNKNOWN in filter expressions**. Milvus filter expressions follow SQL three-valued logic: a predicate evaluates to TRUE, FALSE, or UNKNOWN, and a comparison against a NULL value — or against a JSON key that is missing — evaluates to UNKNOWN. In the final filtering stage, only entities whose predicate evaluates to TRUE are returned; both FALSE and UNKNOWN are excluded.
 
 For example, given a nullable scalar field `age`, the following filter selects entities whose age is greater than 18:
 
@@ -676,7 +676,7 @@ filter := "age > 18"
 # "filter": "age > 18"
 ```
 
-Entities where `age` is NULL are excluded from the results because a NULL value does not satisfy the filter condition.
+Entities where `age` is NULL are excluded from the results because the comparison evaluates to UNKNOWN rather than TRUE.
 
 Similarly, equality checks do not match NULL values. For example:
 
@@ -709,6 +709,14 @@ filter := `status == "active"`
 ```
 
 Entities where `status` is NULL are excluded from the results.
+
+Negating a predicate does not make NULL values match. `NOT UNKNOWN` still evaluates to UNKNOWN, so negated predicates such as `!=` and `not in` do not return entities whose value is NULL or whose JSON key is missing. For example, the filter `metadata["k"] not in ["a", "b"]` does not match an entity whose `metadata` field lacks the key `k`: the membership check evaluates to UNKNOWN, and negating UNKNOWN leaves UNKNOWN.
+
+<div class="alert note">
+
+Filter expressions follow SQL three-valued logic since Milvus v2.6.20, which aligned NULL and missing JSON path handling with UNKNOWN semantics ([milvus-io/milvus#50702](https://github.com/milvus-io/milvus/pull/50702), backported to the 2.6 line in [#50723](https://github.com/milvus-io/milvus/pull/50723)). In 2.6 releases earlier than v2.6.20, a negated predicate such as `!=` or `not in` matched entities whose value was NULL or whose JSON key was missing.
+
+</div>
 
 ## Nullable fields and default values
 

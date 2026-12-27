@@ -39,13 +39,13 @@ Yes. Insert operations and query operations are handled by two separate modules 
 
 #### Can vectors with duplicate primary keys be inserted into Milvus?
 
-Yes. Milvus does not check if vector primary keys are duplicates.
+Yes. A standard [insert](insert-update-delete.md) does not check whether a primary key already exists. Inserting an entity with an existing key can create another entity with the same key.
 
 #### When vectors with duplicate primary keys are inserted, does Milvus treat it as an update operation?
 
-No. Milvus does not currently support update operations and does not check if entity primary keys are duplicates. You are responsible for ensuring entity primary keys are unique, and if they aren't Milvus may contain multiple entities with duplicate primary keys.
+A standard insert adds a new entity. To update an existing entity by primary key, use [upsert](upsert-entities.md).
 
-If this occurs, which data copy will return when queried remains an unknown behavior. This limitation will be fixed in future releases.
+To investigate duplicate keys already in a collection, see [How do I identify entities with duplicate primary keys?](operational_faq.md#how-do-i-identify-entities-with-duplicate-primary-keys).
 
 #### What is the maximum length of self-defined entity primary keys?
 

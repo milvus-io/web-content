@@ -2,7 +2,7 @@
 id: hnsw-prq.md
 title: HNSW_PRQ
 summary: >-
-  HNSW_PRQ 结合了分层可导航小世界（HNSW）图与产品残差量化（PRQ）技术，提供了一种先进的向量索引方法，可让您精细调整索引大小与准确度之间的权衡。
+  HNSW_PRQ 结合了分层可导航小世界（HNSW）图与产品残差量化（PRQ）技术，提供了一种先进的向量索引方法，可让您精细调整索引大小与准确性之间的权衡。
   PRQ 通过引入残差量化（RQ）步骤来捕获更多信息，从而超越了传统的产物量化（PQ），与纯 PQ
   方法相比，可实现更高的精度或更紧凑的索引。然而，这些额外步骤可能会导致索引构建和搜索过程中的计算开销增加。
 ---
@@ -21,7 +21,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><strong>HNSW_PRQ</strong>结合了分层可导航小世界（HNSW）图与产品残差量化（PRQ）技术，提供了一种先进的向量索引方法，可让您精细调整索引大小与准确性之间的权衡。 PRQ 通过引入残差量化（RQ）步骤来捕获更多信息，从而超越了传统的产物量化（PQ），与纯 PQ 方法相比，可实现更高的精度或更紧凑的索引。然而，这些额外步骤可能会导致索引构建和搜索过程中的计算开销增加。</p>
+    </button></h1><p><strong>HNSW_PRQ</strong>结合了分层可导航小世界（HNSW）图与产品残差量化（PRQ）技术，提供了一种先进的向量索引方法，可让您精细调整索引大小与准确度之间的权衡。 PRQ 通过引入残差量化（RQ）步骤来捕获更多信息，从而超越了传统的产物量化（PQ），与纯 PQ 方法相比，可实现更高的精度或更紧凑的索引。然而，这些额外步骤可能会导致索引构建和搜索过程中的计算开销增加。</p>
 <h2 id="Overview" class="common-anchor-header">概述<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -53,7 +53,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>HNSW 构建了一个多层图，其中每个节点对应数据集中的一个向量。在此图中，节点基于其相似度相互连接，从而能够快速遍历数据空间。其分层结构使搜索算法能够缩小候选邻居的范围，从而在高维空间中显著加速搜索过程。</p>
+    </button></h3><p>HNSW 构建了一个多层图，其中每个节点对应数据集中的一个向量。在此图中，节点基于其相似性相互连接，从而能够快速遍历数据空间。其分层结构使搜索算法能够缩小候选邻居的范围，从而显著加速高维空间中的搜索过程。</p>
 <p>更多信息，请参阅<a href="/docs/zh/hnsw.md">HNSW</a>。</p>
 <h3 id="PRQ" class="common-anchor-header">PRQ<button data-href="#PRQ" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -85,7 +85,7 @@ summary: >-
 <p>在 PQ 阶段之后，RQ 会使用额外的码本对残差（即原始向量与其基于 PQ 的近似值之间的差值）进行量化。由于该残差通常要小得多，因此可以在不大幅增加存储空间的情况下对其进行更精确的编码。</p>
 <p>参数<code translate="no">nrq</code> 决定该残差被迭代量化的次数，从而允许您在压缩效率与精度之间进行精细调整。</p></li>
 <li><p><strong>最终压缩表示</strong></p>
-<p>一旦 RQ 完成对残差的量化，PQ 和 RQ 生成的整数码将合并为一个压缩索引。通过捕捉仅靠 PQ 可能遗漏的精细细节，RQ 在不显著增加存储空间的情况下提升了精度。PQ 与 RQ 之间的这种协同作用正是 PRQ 的核心所在。</p></li>
+<p>当 RQ 完成残差的量化后，PQ 和 RQ 生成的整数码将合并为一个压缩索引。通过捕捉仅靠 PQ 可能遗漏的精细细节，RQ 在不显著增加存储空间的情况下提升了精度。PQ 与 RQ 之间的这种协同作用正是 PRQ 的核心所在。</p></li>
 </ol>
 <h3 id="HNSW-+-PRQ" class="common-anchor-header">HNSW + PRQ<button data-href="#HNSW-+-PRQ" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -107,14 +107,14 @@ summary: >-
 <li><p><strong>数据压缩：</strong>每个向量首先通过 PQ 转换为粗略表示，然后通过 RQ 对残差进行量化以进一步细化。最终得到一组代表每个向量的紧凑编码。</p></li>
 <li><p><strong>图构建：</strong>压缩后的向量（包括 PQ 和 RQ 编码）构成了构建 HNSW 图的基础。由于数据以紧凑形式存储，该图所需的内存更少，且在图中导航的速度也得到了提升。</p></li>
 <li><p><strong>候选项检索：</strong>在搜索过程中，HNSW利用压缩表示遍历图并检索出一组候选项。这极大地减少了需要考虑的向量数量。</p></li>
-<li><p><strong>（可选）结果精化：</strong>可基于以下参数对初始候选结果进行精化，以提高准确性：</p>
+<li><p><strong>（可选）结果精炼：</strong>为了提高准确性，可以基于以下参数对初始候选结果进行精炼：</p>
 <ul>
-<li><p><code translate="no">refine</code>: 控制是否启用此精炼步骤。当设置为<code translate="no">true</code> 时，系统将使用更高精度或未压缩的表示形式重新计算距离。</p></li>
-<li><p><code translate="no">refine_type</code>: 指定精炼过程中使用的数据精度级别（例如，SQ6、SQ8、BF16）。选择更高精度的选项（如<code translate="no">FP32</code> ）可获得更准确的结果，但需要更多内存。该精度必须比原始压缩数据集的精度高<code translate="no">sq_type</code> 。</p></li>
+<li><p><code translate="no">refine</code>：控制是否启用此精化步骤。当设置为<code translate="no">true</code> 时，系统将使用更高精度或未压缩的表示形式重新计算距离。</p></li>
+<li><p><code translate="no">refine_type</code>: 指定精简过程中使用的数据精度级别（例如，SQ6、SQ8、BF16）。选择更高精度（如<code translate="no">FP32</code> ）可获得更准确的结果，但需要更多内存。该精度必须比原始压缩数据集的精度高出<code translate="no">sq_type</code> 。</p></li>
 <li><p><code translate="no">refine_k</code>: 作为放大因子。例如，如果您的前<em>k 项</em>为 100，且<code translate="no">refine_k</code> 为 2，系统将对前 200 个候选项进行重新排序并返回最佳的 100 个，从而提高整体准确率。</p></li>
 </ul></li>
 </ol>
-<p>有关参数和有效值的完整列表，请参阅<a href="/docs/zh/hnsw-prq.md#Index-params">“索引参数</a>”。</p>
+<p>有关参数和有效值的完整列表，请参阅<a href="/docs/zh/hnsw-prq.md#Index-params">索引参数</a>。</p>
 <h2 id="Build-index" class="common-anchor-header">构建索引<button data-href="#Build-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -154,8 +154,8 @@ index_params.add_index(
 <button class="copy-code-btn"></button></code></pre>
 <p>在此配置中：</p>
 <ul>
-<li><p><code translate="no">index_type</code>: 要构建的索引类型。在此示例中，将值设置为<code translate="no">HNSW_PQ</code> 。</p></li>
-<li><p><code translate="no">metric_type</code>: 用于计算向量之间距离的方法。支持的值包括<code translate="no">COSINE</code> 、<code translate="no">L2</code> 和<code translate="no">IP</code> 。有关详细信息，请参阅《<a href="/docs/zh/metric.md">度量类型</a>》。</p></li>
+<li><p><code translate="no">index_type</code>: 要构建的索引类型。在此示例中，将值设置为<code translate="no">HNSW_PRQ</code> 。</p></li>
+<li><p><code translate="no">metric_type</code>: 用于计算向量之间距离的方法。支持的值包括<code translate="no">COSINE</code> 、<code translate="no">L2</code> 和<code translate="no">IP</code> 。有关详细信息，请参阅<a href="/docs/zh/metric.md">“度量类型”</a>。</p></li>
 <li><p><code translate="no">params</code>: 用于构建索引的其他配置选项。详情请参阅<a href="/docs/zh/hnsw-prq.md#Index-building-params">“索引构建参数</a>”。</p></li>
 </ul>
 <p>配置好索引参数后，您可以直接使用<code translate="no">create_index()</code> 方法创建索引，或在<code translate="no">create_collection</code> 方法中传入索引参数。详情请参阅<a href="/docs/zh/create-collection.md">“创建Collection”</a>。</p>
@@ -237,7 +237,7 @@ res = MilvusClient.search(
    <tr>
      <td><p>HNSW</p></td>
      <td><p><code translate="no">M</code></p></td>
-     <td><p>图中每个节点可拥有的最大连接数（或边数），包括出边和入边。
+     <td><p>每个节点在图中可拥有的最大连接数（或边数），包括出边和入边。
  该参数直接影响索引构建和搜索。</p></td>
      <td><p><strong>类型</strong>：整数
 <strong>范围</strong>：[2, 2048]</p>
@@ -245,7 +245,7 @@ res = MilvusClient.search(
      <td><p>较大的<code translate="no">M</code> 通常能<strong>提高准确率</strong>，但<strong>会增加内存开销</strong>，并<strong>减慢索引构建和搜索的速度</strong>。
 对于高维数据集，或者当高召回率至关重要时，请考虑增加<code translate="no">M</code> 。</p>
 <p>当内存使用和搜索速度是主要考虑因素时，请考虑降低<code translate="no">M</code> 。</p>
-<p>在大多数情况下，我们建议您将该值设置在 [5, 100] 范围内。</p></td>
+<p>在大多数情况下，建议将该值设置在 [5, 100] 范围内。</p></td>
    </tr>
    <tr>
      <td></td>
@@ -256,14 +256,14 @@ res = MilvusClient.search(
 <strong>范围</strong>：[1,<em>int_max</em>]</p>
 <p><strong>默认值</strong>：<code translate="no">360</code></p></td>
      <td><p>较高的<code translate="no">efConstruction</code> 通常会生成<strong>更精确的索引，</strong>因为会探索更多的潜在连接。但这也会导致<strong>索引构建时间延长，并增加</strong>构建过程中的<strong>内存占用</strong>。
- 建议提高<code translate="no">efConstruction</code> 以提升精度，特别是在索引构建时间不是关键因素的情况下。</p>
+ 若需提高精度，建议增加<code translate="no">efConstruction</code> ，特别是在索引构建时间不是关键因素的情况下。</p>
 <p>当资源受限时，可考虑降低<code translate="no">efConstruction</code> 以加快索引构建速度。</p>
 <p>在大多数情况下，建议将该值设置在 [50, 500] 范围内。</p></td>
    </tr>
    <tr>
      <td><p>PRQ</p></td>
      <td><p><code translate="no">m</code></p></td>
-     <td><p>量化过程中，将每个高维向量划分为若干子向量（用于量化）的数量。</p></td>
+     <td><p>在量化过程中，将每个高维向量划分为若干子向量（用于量化）的数量。</p></td>
      <td><p><strong>类型</strong>：整数
 <strong>范围</strong>：[1, 65536]</p>
 <p><strong>默认值</strong>：无</p></td>
@@ -275,12 +275,12 @@ res = MilvusClient.search(
      <td></td>
      <td><p><code translate="no">nbits</code></p></td>
      <td><p>用于在压缩形式中表示每个子向量质心索引的位数。它直接决定了每个码本的大小。
- 每个码本将包含<sup>2n 位</sup>聚类中心。例如，如果将<code translate="no">nbits</code> 设置为 8，则每个子向量将由一个 8 位的聚类中心索引表示。这意味着该子向量在码本中可能有<sup>2⁸</sup>（即 256）个聚类中心。</p></td>
+ 每个码本将包含<sup>2n 位</sup>聚类中心。例如，若将<code translate="no">nbits</code> 设为 8，则每个子向量将由一个 8 位的聚类中心索引表示。这意味着该子向量在码本中可能有<sup>2⁸</sup>（即 256）个聚类中心。</p></td>
      <td><p><strong>类型</strong>：整数
 <strong>范围</strong>：[1, 24]</p>
 <p><strong>默认值</strong>：<code translate="no">8</code></p></td>
-     <td><p><code translate="no">nbits</code> 值越高，编码本就越大，这可能导致对原始向量的表示更加精确。但这也意味着需要使用更多位来存储每个索引，从而导致压缩率降低。
-在大多数情况下，我们建议您将该值设置在 [1, 16] 范围内。</p></td>
+     <td><p><code translate="no">nbits</code> 值越高，编码本的规模越大，可能对原始向量的表示更为精确。但这也意味着需要使用更多位来存储每个索引，从而导致压缩率降低。
+在大多数情况下，建议将该值设置在此范围内：[1, 16]。</p></td>
    </tr>
    <tr>
      <td></td>
@@ -294,7 +294,7 @@ res = MilvusClient.search(
    <tr>
      <td></td>
      <td><p><code translate="no">refine</code></p></td>
-     <td><p>一个布尔标志，用于控制搜索过程中是否应用精化步骤。精化涉及通过计算查询向量与候选向量之间的精确距离，对初始结果进行重新排序。</p></td>
+     <td><p>一个布尔标志，用于控制在搜索过程中是否应用精化步骤。精化涉及通过计算查询向量与候选向量之间的精确距离，对初始结果进行重新排序。</p></td>
      <td><p><strong>类型</strong>：布尔型
 <strong>范围</strong>：[<code translate="no">true</code>,<code translate="no">false</code>]</p>
 <p><strong>默认值</strong>：<code translate="no">false</code></p></td>
@@ -306,12 +306,12 @@ res = MilvusClient.search(
      <td><p>确定在精化过程中所用数据的精度。
 该精度必须高于压缩向量的精度（由<code translate="no">m</code> 和<code translate="no">nbits</code> 参数设定）。</p></td>
      <td><p><strong>类型</strong>：字符串
-<strong>取值范围</strong>：[<code translate="no">SQ6</code>,<code translate="no">SQ8</code>,<code translate="no">BF16</code>,<code translate="no">FP16</code>,<code translate="no">FP32</code> ]</p>
+<strong>范围</strong>：[<code translate="no">SQ6</code>,<code translate="no">SQ8</code>,<code translate="no">BF16</code>,<code translate="no">FP16</code>,<code translate="no">FP32</code> ]</p>
 <p><strong>默认值</strong>：无</p></td>
      <td><p>若需最高精度（但会消耗更多内存），请使用<code translate="no">FP32</code> ；若需更好的压缩效果，请使用<code translate="no">SQ6</code> 或<code translate="no">SQ8</code> 。<code translate="no">BF16</code> 和<code translate="no">FP16</code> 则提供了折中方案。</p></td>
    </tr>
 </table>
-<h3 id="Index-specific-search-params" class="common-anchor-header">索引特定的搜索参数<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
+<h3 id="Index-specific-search-params" class="common-anchor-header">索引特定搜索参数<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -343,10 +343,10 @@ res = MilvusClient.search(
      <td><p><strong>类型</strong>：整数
 <strong>范围</strong>：[1,<em>int_max</em>]</p>
 <p><strong>默认值</strong>：<em>limit</em>（要返回的前K个最近邻）</p></td>
-     <td><p>通常，更大的<code translate="no">ef</code> 值会带来<strong>更高的搜索准确率</strong>，因为会考虑更多的潜在邻居。但这也会<strong>增加搜索时间</strong>。
-当实现高召回率至关重要，且搜索速度不是主要考虑因素时，可考虑增加<code translate="no">ef</code> 值。</p>
+     <td><p>通常，更大的<code translate="no">ef</code> 会带来<strong>更高的搜索准确率，</strong>因为会考虑更多的潜在邻居。但这也会<strong>增加搜索时间</strong>。
+当实现高召回率至关重要且搜索速度不是主要考虑因素时，可考虑增加<code translate="no">ef</code> 。</p>
 <p>若需优先保证搜索速度，特别是当允许精度略有降低时，请考虑降低<code translate="no">ef</code> 。</p>
-<p>在大多数情况下，建议您将该值设置在 [K, 10K] 范围内。</p></td>
+<p>在大多数情况下，建议将该值设置在 [K, 10K] 范围内。</p></td>
    </tr>
    <tr>
      <td><p>PRQ</p></td>
@@ -355,6 +355,6 @@ res = MilvusClient.search(
      <td><p><strong>类型</strong>：浮点数
 <strong>范围</strong>：[1,<em>float_max</em>)</p>
 <p><strong>默认值</strong>：1</p></td>
-     <td><p><code translate="no">refine_k</code> 的值越高，召回率和准确率就越高，但搜索时间和资源消耗也会随之增加。值为 1 表示优化过程仅考虑最初的前 K 个结果。</p></td>
+     <td><p><code translate="no">refine_k</code> 的值越大，召回率和准确率越高，但搜索时间和资源消耗也会增加。值为 1 表示优化过程仅考虑最初的前 K 个结果。</p></td>
    </tr>
 </table>

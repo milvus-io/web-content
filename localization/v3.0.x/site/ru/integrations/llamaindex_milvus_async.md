@@ -5,10 +5,10 @@ related_key: LlamaIndex
 summary: >-
   В этом руководстве показано, как использовать LlamaIndex вместе с Milvus для
   построения конвейера асинхронной обработки документов для RAG. LlamaIndex
-  позволяет обрабатывать документы и сохранять их в векторной базе данных, такой
+  позволяет обрабатывать документы и хранить их в векторной базе данных, такой
   как Milvus. Используя асинхронный API LlamaIndex и библиотеку клиента Milvus
-  для Python, мы можем повысить пропускную способность конвейера, что позволит
-  эффективно обрабатывать и индексировать большие объёмы данных.
+  для Python, мы можем повысить пропускную способность конвейера для эффективной
+  обработки и индексирования больших объемов данных.
 ---
 <h1 id="RAG-with-Milvus-and-LlamaIndex-Async-API" class="common-anchor-header">RAG с использованием Milvus и асинхронного API LlamaIndex<button data-href="#RAG-with-Milvus-and-LlamaIndex-Async-API" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -32,7 +32,7 @@ summary: >-
 <img translate="no" src="https://img.shields.io/badge/View%20on%20GitHub-555555?style=flat&logo=github&logoColor=white" alt="GitHub Repository"/>
 </a></p>
 <p>В этом руководстве показано, как использовать <a href="https://www.llamaindex.ai/">LlamaIndex</a> вместе с <a href="https://milvus.io/">Milvus</a> для построения конвейера асинхронной обработки документов для RAG. LlamaIndex позволяет обрабатывать документы и хранить их в векторной базе данных, такой как Milvus. Используя асинхронный API LlamaIndex и библиотеку клиента Milvus для Python, мы можем повысить пропускную способность конвейера для эффективной обработки и индексирования больших объемов данных.</p>
-<p>В этом руководстве мы сначала в общих чертах рассмотрим использование асинхронных методов для построения RAG с помощью LlamaIndex и Milvus, а затем перейдём к низкоуровневым методам и сравнению производительности синхронного и асинхронного подходов.</p>
+<p>В этом руководстве мы сначала в общих чертах расскажем об использовании асинхронных методов для создания RAG с помощью LlamaIndex и Milvus, а затем рассмотрим применение низкоуровневых методов и сравним производительность синхронного и асинхронного подходов.</p>
 <h2 id="Before-you-begin" class="common-anchor-header">Перед началом<button data-href="#Before-you-begin" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -81,8 +81,8 @@ nest_asyncio.apply()
       </svg>
     </button></h3><p>Вы можете скачать пример данных с помощью следующих команд:</p>
 <pre><code translate="no" class="language-bash">$ <span class="hljs-built_in">mkdir</span> -p <span class="hljs-string">&#x27;data/&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Build-RAG-with-Asynchronous-Processing" class="common-anchor-header">Создание RAG с асинхронной обработкой<button data-href="#Build-RAG-with-Asynchronous-Processing" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -115,7 +115,7 @@ DIM = <span class="hljs-number">768</span>
 <div class="alert note">
 <ul>
 <li>Если у вас большой объем данных, вы можете настроить высокопроизводительный сервер Milvus на <a href="https://milvus.io/docs/quickstart.md">Docker или Kubernetes</a>. В этой конфигурации в качестве параметра <code translate="no">uri</code> используйте URI сервера, например<code translate="no">http://localhost:19530</code>.</li>
-<li>Если вы хотите использовать <a href="https://zilliz.com/cloud">Zilliz Cloud</a> — полностью управляемый облачный сервис для Milvus — настройте параметры <code translate="no">uri</code> и <code translate="no">token</code>, которые соответствуют <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">публичной конечной</a> точке <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">и ключу API</a> в Zilliz Cloud.</li>
+<li>Если вы хотите использовать <a href="https://zilliz.com/cloud">Zilliz Cloud</a> — полностью управляемый облачный сервис для Milvus — настройте параметры <code translate="no">uri</code> и <code translate="no">token</code>, которые соответствуют <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">публичной конечной</a> точке ( <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">Public Endpoint) и ключу API</a> в Zilliz Cloud.</li>
 <li>В случае сложных систем (таких как сетевая коммуникация) асинхронная обработка может обеспечить повышение производительности по сравнению с синхронной. Поэтому мы считаем, что Milvus-Lite не подходит для использования асинхронных интерфейсов, поскольку сценарии его применения не подходят для этого.</li>
 </ul>
 </div>
@@ -150,14 +150,14 @@ documents = SimpleDirectoryReader(
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no">Document ID: 41a6f99c-489f-49ff-9821-14e2561140eb
 </code></pre>
-<p>Создайте экземпляр модели встраивания Hugging Face локально. Использование локальной модели позволяет избежать риска достижения лимитов скорости API во время асинхронной вставки данных, так как одновременные запросы к API могут быстро накапливаться и исчерпать ваш бюджет в публичном API. Однако, если у вас высокий лимит скорости, вы можете вместо этого использовать удалённый сервис модели.</p>
+<p>Создайте экземпляр модели встраивания Hugging Face локально. Использование локальной модели позволяет избежать риска достижения лимитов скорости API во время асинхронной вставки данных, так как одновременные запросы к API могут быстро накапливаться и исчерпать ваш бюджет в публичном API. Однако, если у вас высокий лимит скорости, вы можете вместо этого использовать удаленную службу модели.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_index.embeddings.huggingface <span class="hljs-keyword">import</span> HuggingFaceEmbedding
 
 
 embed_model = HuggingFaceEmbedding(model_name=<span class="hljs-string">&quot;BAAI/bge-base-en-v1.5&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
 <p>Создайте индекс и вставьте документ.</p>
-<p>Мы устанавливаем значение параметра ` <code translate="no">use_async</code> ` равным ` <code translate="no">True</code> `, чтобы включить режим асинхронной вставки.</p>
+<p>Мы устанавливаем параметр ` <code translate="no">use_async</code> ` в значение ` <code translate="no">True</code> `, чтобы включить режим асинхронной вставки.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Create an index over the documents</span>
 <span class="hljs-keyword">from</span> llama_index.core <span class="hljs-keyword">import</span> VectorStoreIndex, StorageContext
 
@@ -174,7 +174,7 @@ index = VectorStoreIndex.from_documents(
 
 llm = OpenAI(model=<span class="hljs-string">&quot;gpt-3.5-turbo&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
-<p>При создании механизма запросов вы также можете установить для параметра <code translate="no">use_async</code> значение <code translate="no">True</code>, чтобы включить асинхронный поиск.</p>
+<p>При создании механизма запросов вы также можете установить параметр <code translate="no">use_async</code> в значение <code translate="no">True</code>, чтобы включить асинхронный поиск.</p>
 <pre><code translate="no" class="language-python">query_engine = index.as_query_engine(use_async=<span class="hljs-literal">True</span>, llm=llm)
 response = <span class="hljs-keyword">await</span> query_engine.aquery(<span class="hljs-string">&quot;What did the author learn?&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
@@ -213,7 +213,7 @@ response = <span class="hljs-keyword">await</span> query_engine.aquery(<span cla
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Повторно инициализируем векторное хранилище.</p>
+    </button></h3><p>Повторно инициализируем хранилище векторов.</p>
 <pre><code translate="no" class="language-python">vector_store = init_vector_store()
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no">2025-01-24 20:07:38,727 [DEBUG][_create_connection]: Created new connection using: 5e0d130f3b644555ad7ea6b8df5f1fc2 (async_milvus_client.py:600)
@@ -292,7 +292,7 @@ Async add for 1000 took 3.22 seconds
 Sync add for 100 took 5.85 seconds
 Sync add for 1000 took 62.91 seconds
 </code></pre>
-<p>Результаты показывают, что процесс синхронного добавления значительно медленнее, чем асинхронного.</p>
+<p>Результаты показывают, что процесс синхронного добавления происходит значительно медленнее, чем асинхронного.</p>
 <h3 id="Async-search" class="common-anchor-header">Асинхронный поиск<button data-href="#Async-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -308,7 +308,7 @@ Sync add for 1000 took 62.91 seconds
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Перед запуском поиска переинициализируем векторное хранилище и добавим несколько документов.</p>
+    </button></h3><p>Перед запуском поиска переинициализируем векторное хранилище и добавляем несколько документов.</p>
 <pre><code translate="no" class="language-python">vector_store = init_vector_store()
 node_list = produce_nodes(num_adding=<span class="hljs-number">1000</span>)
 inserted_ids = vector_store.add(node_list)
@@ -364,4 +364,4 @@ Async search for 1000 queries took 8.81 seconds
 Sync search for 100 queries took 30.80 seconds
 Sync search for 1000 queries took 308.80 seconds
 </code></pre>
-<p>Результат показывает, что процесс синхронного поиска значительно медленнее, чем асинхронного.</p>
+<p>Результаты показывают, что процесс синхронного поиска значительно медленнее, чем асинхронного.</p>

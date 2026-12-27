@@ -964,7 +964,7 @@ curl --request POST \
 
 ## Filter by JSON field values
 
-After inserting and indexing JSON fields, you can filter on them using standard filter expressions with JSON path syntax.
+After inserting and indexing JSON fields, you can filter on them using standard filter expressions with JSON path syntax. Membership filters follow a special rule: if a JSON key is missing from an entity, both `in` and `not in` evaluate to UNKNOWN under SQL three-valued logic, and the entity is not returned — `metadata["k"] not in ["a", "b"]` does not match entities whose `metadata` field lacks the key `k`. For details, refer to [Nullable Fields](nullable-and-default.md).
 
 For example:
 

@@ -1,14 +1,14 @@
 ---
 id: grant_roles.md
-title: Предоставление ролей пользователям
+title: Присвоение ролей пользователям
 summary: >-
-  После создания роли и предоставления ей привилегий вы можете предоставить роль
+  После создания роли и предоставления ей прав вы можете присвоить эту роль
   пользователям, чтобы они могли получать доступ к ресурсам и выполнять
-  действия, определенные ролью. Вы можете предоставить несколько ролей одному
-  пользователю или предоставить одну роль нескольким пользователям. В этом
-  руководстве описано, как предоставлять роли пользователям.
+  действия, определенные данной ролью. Одному пользователю можно присвоить
+  несколько ролей, а одну роль — нескольким пользователям. В данном руководстве
+  описано, как присваивать роли пользователям.
 ---
-<h1 id="Grant-Roles-to-Users" class="common-anchor-header">Предоставление ролей пользователям<button data-href="#Grant-Roles-to-Users" class="anchor-icon" translate="no">
+<h1 id="Grant-Roles-to-Users" class="common-anchor-header">Присвоение ролей пользователям<button data-href="#Grant-Roles-to-Users" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -23,9 +23,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>После создания роли и предоставления ей привилегий вы можете предоставить роль пользователям, чтобы они могли получать доступ к ресурсам и выполнять действия, определенные ролью. Вы можете предоставить несколько ролей одному пользователю или предоставить одну роль нескольким пользователям. В этом руководстве описано, как назначать роли пользователям.</p>
-<p>Встроенному пользователю <code translate="no">root</code> в Milvus уже присвоена роль <code translate="no">admin</code>, которая обладает всеми привилегиями. Вам не нужно назначать ему другие роли.</p>
-<h2 id="Grant-a-role-to-a-user" class="common-anchor-header">Предоставление роли пользователю<button data-href="#Grant-a-role-to-a-user" class="anchor-icon" translate="no">
+    </button></h1><p>После создания роли и предоставления ей привилегий вы можете присвоить эту роль пользователям, чтобы они могли получать доступ к ресурсам и выполнять действия, определенные этой ролью. Вы можете присвоить одну роль нескольким пользователям или одну роль нескольким пользователям. В данном руководстве описано, как присваивать роли пользователям.</p>
+<p>Встроенному пользователю <code translate="no">root</code> в Milvus уже присвоена роль « <code translate="no">admin</code> », обладающая всеми привилегиями. Ему не нужно назначать никаких других ролей.</p>
+<h2 id="Grant-a-role-to-a-user" class="common-anchor-header">Присвоение роли пользователю<button data-href="#Grant-a-role-to-a-user" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -40,9 +40,14 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>В следующем примере показано, как предоставить роль <code translate="no">role_a</code> пользователю <code translate="no">user_1</code>.</p>
+    </button></h2><p>В следующем примере показано, как присвоить роль <code translate="no">role_a</code> пользователю <code translate="no">user_1</code>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#go">Go</a> <a href="#javascript">NodeJS</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(
@@ -76,7 +81,7 @@ client.grantRole(grantRoleReq);
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -122,7 +127,7 @@ curl --request POST \
     &quot;userName&quot;: &quot;user_1&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Describe-user" class="common-anchor-header">Описать пользователя<button data-href="#Describe-user" class="anchor-icon" translate="no">
+<h2 id="Describe-user" class="common-anchor-header">Описание пользователя<button data-href="#Describe-user" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -137,10 +142,15 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>После предоставления роли пользователю вы можете проверить, успешно ли прошла операция предоставления, с помощью метода <code translate="no">describe_user()</code>.</p>
-<p>Следующий пример демонстрирует, как проверить роль(и) пользователя <code translate="no">user_1</code>.</p>
+    </button></h2><p>После присвоения роли пользователю вы можете проверить, удалась ли операция присвоения, с помощью метода ` <code translate="no">describe_user()</code> `.</p>
+<p>В следующем примере показано, как проверить роль (или роли) пользователя <code translate="no">user_1</code>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#go">Go</a> <a href="#javascript">NodeJS</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client.describe_user(user_name=<span class="hljs-string">&quot;user_1&quot;</span>)
@@ -173,7 +183,7 @@ client.describe_user(user_name=<span class="hljs-string">&quot;user_1&quot;</spa
 <p>Ниже приведен пример вывода.</p>
 <pre><code translate="no" class="language-bash">{<span class="hljs-string">&#x27;user_name&#x27;</span>: <span class="hljs-string">&#x27;user_1&#x27;</span>, <span class="hljs-string">&#x27;roles&#x27;</span>: <span class="hljs-string">&#x27;role_a&#x27;</span>}
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Revoke-a-role" class="common-anchor-header">Отмена роли<button data-href="#Revoke-a-role" class="anchor-icon" translate="no">
+<h2 id="Revoke-a-role" class="common-anchor-header">Отзыв роли<button data-href="#Revoke-a-role" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -188,10 +198,15 @@ client.describe_user(user_name=<span class="hljs-string">&quot;user_1&quot;</spa
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Вы также можете отозвать роль, которая была назначена пользователю.</p>
+    </button></h2><p>Вы также можете отозвать роль, назначенную пользователю.</p>
 <p>В следующем примере показано, как отозвать роль <code translate="no">role_a</code>, назначенную пользователю <code translate="no">user_1</code>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#go">Go</a> <a href="#javascript">NodeJS</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client.revoke_role(

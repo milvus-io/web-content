@@ -256,5 +256,11 @@
   "删除 API Key": "delete-api-key",
   "查看成员角色": "list-member-roles",
   "向成员授予角色": "grant-role-to-member",
-  "移除成员角色": "revoke-role-from-member"
+  "移除成员角色": "revoke-role-from-member",
+  "列出 Customer Managed Encryption Key": "list-customer-managed-encryption-keys",
+  "查看 Customer Managed Encryption Key": "describe-customer-managed-encryption-key",
+  "创建 Customer Managed Encryption Key 配置": "create-customer-managed-encryption-key-configuration",
+  "删除 Customer Managed Encryption Key 配置": "delete-customer-managed-encryption-key-configuration",
+  "生成 Customer Managed Encryption Key 授权材料": "prepare-customer-managed-encryption-key-authorization-materials",
+  "校验 Customer Managed Encryption Key 配置": "validate-customer-managed-encryption-key-configuration"
 }
