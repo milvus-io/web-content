@@ -79,7 +79,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Предположим, у вас есть поле с именем <code translate="no">status</code>, и вы хотите найти все сущности, для которых значение <code translate="no">status</code> равно «active». Для этого можно использовать оператор равенства <code translate="no">==</code>:</p>
+    </button></h3><p>Предположим, у вас есть поле с именем <code translate="no">status</code>, и вы хотите найти все сущности, у которых <code translate="no">status</code> имеет значение «active». Для этого можно использовать оператор равенства <code translate="no">==</code>:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -121,7 +121,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Чтобы найти сущности, у которых <code translate="no">status</code> не равно «inactive»:</p>
+    </button></h3><p>Чтобы найти сущности, для которых <code translate="no">status</code> не равно «inactive»:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -148,7 +148,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;status != &quot;inactive&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-3-Filtering-with-greater-than-" class="common-anchor-header">Пример 3: Фильтрация по условию «больше» (<code translate="no">&gt;</code>)<button data-href="#Example-3-Filtering-with-greater-than-" class="anchor-icon" translate="no">
+<h3 id="Example-3-Filtering-with-greater-than-" class="common-anchor-header">Пример 3: Фильтрация по условию «больше, чем» (<code translate="no">&gt;</code>)<button data-href="#Example-3-Filtering-with-greater-than-" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -289,7 +289,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Чтобы найти объекты, у которых <code translate="no">discount</code> меньше или равно 10%:</p>
+    </button></h3><p>Чтобы найти сущности, у которых <code translate="no">discount</code> меньше или равно 10%:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -359,6 +359,35 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;color in [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;]&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
+<p>Если левая часть выражения представляет собой ключ JSON, отсутствующий в сущности, то как выражение « <code translate="no">in</code> », так и « <code translate="no">not in</code> » в рамках трёхзначной логики SQL оцениваются как UNKNOWN, и сущность не возвращается — выражение « <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> » не соответствует сущностям, в поле « <code translate="no">metadata</code> » которых отсутствует ключ « <code translate="no">k</code> ». Подробности см. в разделе <a href="/docs/ru/nullable-and-default.md">«Поля, допускающие нулевые значения</a>».</p>
+<p>Чтобы найти сущности, у которых отсутствует ключ, а также сущности, значение ключа которых не входит в список, объедините проверку наличия ключа с оператором ` <code translate="no">not in</code>`:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-type">String</span> <span class="hljs-variable">filter</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">filter := <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">filter</span> = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> filter = <span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-built_in">string</span> filter = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Оператор ` <code translate="no">exists</code> ` проверяет, присутствует ли ключ JSON в сущности, поэтому этот фильтр находит сущности, в поле ` <code translate="no">metadata</code> ` которых отсутствует ключ ` <code translate="no">k</code>`, а также сущности, значение ` <code translate="no">k</code> ` которых не входит в список.</p>
 <h2 id="Pattern-matching-operators" class="common-anchor-header">Операторы сопоставления шаблонов<button data-href="#Pattern-matching-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -407,7 +436,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;name LIKE &quot;Prod%&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Чтобы найти сущности, у которых <code translate="no">code</code> содержит код ошибки, например <code translate="no">E1001</code>:</p>
+<p>Чтобы найти объекты, у которых <code translate="no">code</code> содержит код ошибки, например <code translate="no">E1001</code>:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -588,7 +617,7 @@ summary: >-
 <div class="alert note">
 <p>Арифметические операторы поддерживают только выражения, содержащие <strong>одно поле и константу</strong>. Выражения, в которых два поля объединяются арифметически (например, <code translate="no">price * quantity &gt; 100</code> ), в настоящее время не поддерживаются и приводят к ошибке. Если вам нужно выполнить фильтрацию по производной величине, вычисленной на основе нескольких полей, рассмотрите возможность сохранения предварительно вычисленного значения в виде отдельного скалярного поля при вставке данных.</p>
 </div>
-<h2 id="Bitwise-operators" class="common-anchor-header">Побитовые операторы<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Bitwise-operators" class="anchor-icon" translate="no">
+<h2 id="Bitwise-operators" class="common-anchor-header">Битовые операторы<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Bitwise-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -657,7 +686,7 @@ summary: >-
 <tr><td><code translate="no">ADMIN</code></td><td><code translate="no">8</code></td></tr>
 </tbody>
 </table>
-<p>Например, значение <code translate="no">permissions = 5</code> означает, что установлены биты <code translate="no">READ</code> и <code translate="no">SHARE</code>, поскольку <code translate="no">5 = 1 + 4</code>.</p>
+<p>Например, значение « <code translate="no">permissions = 5</code> » означает, что установлены биты « <code translate="no">READ</code> » и « <code translate="no">SHARE</code> », поскольку <code translate="no">5 = 1 + 4</code>.</p>
 <p>Чтобы найти объекты, у которых установлен бит <code translate="no">SHARE</code>, используйте побитовое AND (<code translate="no">&amp;</code>):</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -685,7 +714,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;(permissions &amp; 4) == 4&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Чтобы найти объекты, для которых установка бита « <code translate="no">WRITE</code> » приводит к набору прав доступа « <code translate="no">READ + WRITE + SHARE</code> », используйте битовое «ИЛИ» (<code translate="no">|</code>):</p>
+<p>Чтобы найти объекты, для которых установка бита « <code translate="no">WRITE</code> » приводит к набору прав доступа « <code translate="no">READ + WRITE + SHARE</code> », используйте битовое ИЛИ (<code translate="no">|</code>):</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -740,7 +769,7 @@ summary: >-
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;(permissions ^ 7) == 2&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Всегда заключайте битовую операцию в скобки перед сравнением результата, например <code translate="no">(permissions &amp; 4) == 4</code>. Milvus поддерживает операторы <code translate="no">&amp;</code>, <code translate="no">|</code> и <code translate="no">^</code> в выражениях фильтров. Битовый NOT (<code translate="no">~</code>) и операторы сдвига (<code translate="no">&lt;&lt;</code> и <code translate="no">&gt;&gt;</code>) не поддерживаются.</p>
+<p>Всегда заключайте битовую операцию в скобки перед сравнением результата, например <code translate="no">(permissions &amp; 4) == 4</code>. Milvus поддерживает <code translate="no">&amp;</code>, <code translate="no">|</code> и <code translate="no">^</code> в выражениях фильтров. Битовый NOT (<code translate="no">~</code>) и операторы сдвига (<code translate="no">&lt;&lt;</code> и <code translate="no">&gt;&gt;</code>) не поддерживаются.</p>
 </div>
 <h2 id="Logical-operators" class="common-anchor-header">Логические операторы<button data-href="#Logical-operators" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -838,7 +867,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Чтобы найти все товары, у которых <code translate="no">color</code> равно либо «red», либо «blue»:</p>
+    </button></h3><p>Чтобы найти все товары, у которых <code translate="no">color</code> равен либо «red», либо «blue»:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -922,7 +951,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Используйте операторы ` <code translate="no">IS NULL</code> ` и ` <code translate="no">IS NOT NULL</code> ` для поиска объектов с отсутствующими или имеющимися значениями полей. Например, можно найти товары без категории или объекты, встроенные данные которых готовы к поиску. Оба оператора работают с поддерживаемыми скалярными и векторными полями и имеют одинаковое значение:</p>
+    </button></h2><p>Используйте операторы ` <code translate="no">IS NULL</code> ` и ` <code translate="no">IS NOT NULL</code> ` для поиска сущностей с отсутствующими или доступными значениями полей. Например, вы можете найти товары без категории или сущности, вложения которых готовы к поиску. Оба оператора работают с поддерживаемыми скалярными и векторными полями и имеют одинаковое значение:</p>
 <table>
 <thead>
 <tr><th>Оператор</th><th>Соответствует</th></tr>
@@ -934,7 +963,7 @@ summary: >-
 </table>
 <p>К поддерживаемым скалярным полям относятся поля типа Boolean, numeric, <code translate="no">VARCHAR</code>, <code translate="no">JSON</code> и <code translate="no">ARRAY</code>. Эти операторы не поддерживают <a href="/docs/ru/text.md">поля типа TEXT</a>.</p>
 <p>Начиная с версии Milvus 3.0.3, операторы также поддерживают обычные векторные поля: <code translate="no">FLOAT_VECTOR</code>, <code translate="no">BINARY_VECTOR</code>, <code translate="no">FLOAT16_VECTOR</code>, <code translate="no">BFLOAT16_VECTOR</code>, <code translate="no">SPARSE_FLOAT_VECTOR</code> и <code translate="no">INT8_VECTOR</code>.</p>
-<p>Операторы нечувствительны к регистру: <code translate="no">IS NULL</code> и <code translate="no">is null</code> эквивалентны, как и <code translate="no">IS NOT NULL</code> и <code translate="no">is not null</code>.</p>
+<p>Операторы нечувствительны к регистру: <code translate="no">IS NULL</code> и <code translate="no">is null</code> являются эквивалентными, как и <code translate="no">IS NOT NULL</code> и <code translate="no">is not null</code>.</p>
 <p><a id="Example-Find-entities-with-missing-or-available-values"></a></p>
 <h3 id="Example-Find-entities-with-missing-vectors" class="common-anchor-header">Пример: поиск сущностей с отсутствующими векторами<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.3</span><button data-href="#Example-Find-entities-with-missing-vectors" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -951,7 +980,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Предположим, что вы добавляете продукты в коллекцию до генерации их векторов. В этом примере коллекция <code translate="no">products</code> проиндексирована и загружена. Она имеет первичный ключ <code translate="no">INT64</code> с именем <code translate="no">id</code>, поле <code translate="no">VARCHAR</code> с возможностью принятия значения NULL и именем <code translate="no">category</code>, а также трехмерное поле <code translate="no">FLOAT_VECTOR</code> с возможностью принятия значения NULL и именем <code translate="no">embedding</code>. В следующей таблице показано, для каких продуктов имеется вектор.</p>
+    </button></h3><p>Предположим, что вы добавляете продукты в коллекцию до генерации их векторов. В этом примере коллекция <code translate="no">products</code> проиндексирована и загружена. Она имеет первичный ключ <code translate="no">INT64</code> с именем <code translate="no">id</code>, поле <code translate="no">VARCHAR</code>, допускающее значение NULL, с именем <code translate="no">category</code>, а также трехмерное поле <code translate="no">FLOAT_VECTOR</code>, допускающее значение NULL, с именем <code translate="no">embedding</code>. В следующей таблице показано, для каких продуктов имеется вектор.</p>
 <table>
 <thead>
 <tr><th><code translate="no">id</code></th><th><code translate="no">category</code></th><th><code translate="no">embedding</code></th></tr>
@@ -1135,17 +1164,17 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
     &quot;limit&quot;: 10
   }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Замените <code translate="no">filter</code> в том же запросе, чтобы проверить любое поле или объединить условия:</p>
+<p>Замените <code translate="no">filter</code> в том же запросе, чтобы проверить одно из полей или объединить условия:</p>
 <table>
 <thead>
 <tr><th>Выражение фильтра</th><th>Соответствующие ID</th><th>Цель</th></tr>
 </thead>
 <tbody>
 <tr><td><code translate="no">category IS NULL</code></td><td><code translate="no">2</code></td><td>Найти сущности без категории</td></tr>
-<tr><td><code translate="no">category IS NOT NULL</code></td><td><code translate="no">1</code>, <code translate="no">3</code></td><td>Найти сущности с категорией</td></tr>
+<tr><td><code translate="no">category IS NOT NULL</code></td><td><code translate="no">1</code>, <code translate="no">3</code></td><td>Найти объекты с категорией</td></tr>
 <tr><td><code translate="no">embedding IS NULL</code></td><td><code translate="no">3</code></td><td>Найти объекты без вложения</td></tr>
 <tr><td><code translate="no">embedding IS NOT NULL</code></td><td><code translate="no">1</code>, <code translate="no">2</code></td><td>Найти объекты с вложением</td></tr>
-<tr><td><code translate="no">category IS NOT NULL AND embedding IS NOT NULL</code></td><td><code translate="no">1</code></td><td>Поиск сущностей, имеющих оба значения</td></tr>
+<tr><td><code translate="no">category IS NOT NULL AND embedding IS NOT NULL</code></td><td><code translate="no">1</code></td><td>Поиск сущностей с обоими значениями</td></tr>
 </tbody>
 </table>
 <p>Если каждый продукт имеет несколько фрагментов, и каждый фрагмент хранит свой собственный вектор, используйте <a href="/docs/ru/struct-array-operators.md#Find-entities-with-missing-vectors-in-StructArray-elements">фильтр StructArray для поиска продуктов с отсутствующим вектором фрагмента</a>.</p>
@@ -1179,7 +1208,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
 <tr><td>Обычные векторные типы</td><td>NULL означает отсутствие значения вектора. Вектор, компоненты которого равны нулю, не является NULL.</td></tr>
 </tbody>
 </table>
-<p>Для поддерживаемого поля, определённого с помощью <code translate="no">nullable=False</code>, выражение <code translate="no">IS NULL</code> не соответствует ни одной сущности, а выражение <code translate="no">IS NOT NULL</code> соответствует всем видимым сущностям. Остальные условия фильтра по-прежнему применяются.</p>
+<p>Для поддерживаемого поля, определённого с помощью <code translate="no">nullable=False</code>, условие <code translate="no">IS NULL</code> не соответствует ни одной сущности, а условие <code translate="no">IS NOT NULL</code> соответствует всем видимым сущностям. Остальные условия фильтра по-прежнему применяются.</p>
 <div class="alert note">
 <p>Скалярные фильтры NULL используют информацию о допустимости из подходящего индекса или данных поля; они не требуют конкретного типа скалярного индекса. Поле, допускающее нулевые значения, может давать постоянный результат.</p>
 </div>
@@ -1198,7 +1227,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Те же операторы можно использовать в фильтрах поиска, но для участия в поиске по схожести сущность также должна иметь вектор в поле, по которому осуществляется поиск.</p>
+    </button></h3><p>Те же операторы можно использовать в фильтрах поиска, но для участия в поиске по схожести объект также должен иметь вектор в поле, по которому осуществляется поиск.</p>
 <p>Используя приведенные выше примерные данные, рассмотрим поиск с помощью выражения « <code translate="no">anns_field=&quot;embedding&quot;</code> »:</p>
 <table>
 <thead>
@@ -1226,7 +1255,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Ссылайтесь на ключ JSON или элемент ARRAY напрямую в выражении. Например, чтобы отфильтровать ключ <code translate="no">price</code> в поле JSON с именем <code translate="no">product</code>:</p>
+    </button></h2><p>Ссылайтесь на ключ JSON или элемент ARRAY непосредственно в выражении. Например, чтобы отфильтровать ключ <code translate="no">price</code> в поле JSON с именем <code translate="no">product</code>:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -1253,7 +1282,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;product[&quot;price&quot;] &gt; 1000&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Чтобы найти записи, в которых первая температура в массиве зарегистрированных значений температуры превышает определённое значение, используйте:</p>
+<p>Чтобы найти записи, в которых первая температура в массиве зафиксированных значений температуры превышает определённое значение, используйте:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>

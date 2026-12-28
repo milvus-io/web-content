@@ -18,7 +18,7 @@ summary: 設定可為空欄位及其預設值，包括模式、插入、索引�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus 支援可為空欄位，這使得欄位值可以為空，或明確設定為 NULL。可為空性是在資料結構層級定義的，並會一致地套用至資料匯入、建立索引、搜尋及查詢等各項操作中。</p>
+    </button></h1><p>Milvus 支援可為空欄位，這使得欄位值可以為空，或明確設定為 NULL。可為空性是在資料結構層級定義的，並會一致地套用至資料匯入、建立索引、搜尋及查詢等操作中。</p>
 <p>在以下情況下應使用可為空欄位：</p>
 <ul>
 <li>從允許缺失值的外部系統匯入資料時。</li>
@@ -41,8 +41,8 @@ summary: 設定可為空欄位及其預設值，包括模式、插入、索引�
         ></path>
       </svg>
     </button></h2><ul>
-<li><p>自 Milvus 3.0.0 起，父級<a href="/docs/zh-hant/array-of-structs.md">StructArray</a>欄位可設定為可為空。請將 `<code translate="no">nullable=True</code> ` 設定於父級 StructArray 欄位，而非個別子欄位。NULL 適用於整個 StructArray 欄位，而非單一 Struct 元素，且 Milvus 會於內部將父級的可為空性傳遞至其子欄位。 新增至現有集合的 StructArray 欄位必須為可為空，以便現有實體能針對新欄位返回 NULL。 自 Milvus 3.0.6 起，子欄位可額外允許個別 Struct 元素具有 NULL 值：對標量或向量子欄位設定 `<code translate="no">nullable=True</code> `，對陣列子欄位設定 `<code translate="no">element_nullable=True</code> `；但 Struct 元素本身仍不可為 NULL。詳細資訊請參閱《<a href="/docs/zh-hant/structarray-limits.md#Nullable-and-dynamic-schema-limits">StructArray 限制</a>》。</p></li>
-<li><p>可為空屬性是在建立欄位時定義的，之後無法修改。您無法針對現有欄位啟用或停用可為空功能。</p></li>
+<li><p>自 Milvus 3.0.0 起，父級<a href="/docs/zh-hant/array-of-structs.md">StructArray</a>欄位可設定為可為空。請將 `<code translate="no">nullable=True</code> ` 設定於父級 StructArray 欄位，而非個別子欄位。NULL 適用於整個 StructArray 欄位，而非單一 Struct 元素，且 Milvus 會於內部將父級的可為空性傳遞至其子欄位。 新增至現有集合的 StructArray 欄位必須為可為空，以便現有實體能針對新欄位返回 NULL。 自 Milvus 3.0.6 起，子欄位可額外允許個別 Struct 元素具有 NULL 值：對標量或向量子欄位設定 `<code translate="no">nullable=True</code> `，對陣列子欄位設定 `<code translate="no">element_nullable=True</code> `；但 Struct 元素本身仍不可為 NULL。詳情請參閱《<a href="/docs/zh-hant/structarray-limits.md#Nullable-and-dynamic-schema-limits">StructArray 限制</a>》。</p></li>
+<li><p><code translate="no">nullable</code> 和<code translate="no">element_nullable</code> 屬性是在建立欄位時定義的，事後無法修改。您無法針對現有欄位啟用或停用列級或元素級的空值允許性。</p></li>
 <li><p>標記為可為空的欄位無法用作分區鍵。分區鍵欄位必須始終包含有效且非空的值。如需更多資訊，請參閱《<a href="/docs/zh-hant/use-partition-key.md">使用分區鍵</a>》。</p></li>
 </ul>
 <h2 id="What-is-a-nullable-field" class="common-anchor-header">何謂可為空欄位？<button data-href="#What-is-a-nullable-field" class="anchor-icon" translate="no">
@@ -61,13 +61,13 @@ summary: 設定可為空欄位及其預設值，包括模式、插入、索引�
         ></path>
       </svg>
     </button></h2><p>在 Milvus 中，欄位是否允許儲存 NULL 值，是由名為 `<code translate="no">nullable</code>` 的模式層級欄位屬性所控制。</p>
-<p>當欄位定義時指定 `<code translate="no">nullable=True</code>` 時，Milvus 允許該欄位在資料導入過程中值為空。實際上，Milvus 會將以下兩種輸入視為等同，並將欄位值儲存為 `NULL`：</p>
+<p>當欄位定義為<code translate="no">nullable=True</code> 時，Milvus 允許該欄位在資料導入過程中值為缺失。實際上，Milvus 會將以下兩種輸入視為等同，並將欄位值儲存為 NULL：</p>
 <ul>
-<li>輸入實體中省略該欄位。</li>
+<li>輸入實體中省略了該欄位。</li>
 <li>該欄位被明確設定為 NULL（例如，在 Python 中使用<code translate="no">None</code> ）。</li>
 </ul>
 <p>若未將欄位定義為可為空（此為預設行為），則每個實體都必須為該欄位提供有效值。省略該欄位或明確賦予 NULL 值，都會導致插入或匯入操作失敗。</p>
-<p>集合模式中的<strong>標量欄位和向量欄位均</strong>支援 nullable 屬性。自 Milvus 3.0.0 起，此屬性亦支援於父級 StructArray 欄位。 請勿獨立將 Struct 子欄位設定為「行級可為 NULL」；應在 StructArray 父欄位上定義行級可為 NULL 設定，Milvus 會將此設定內部傳播至其子欄位。 若要允許個別 Struct 元素內的子欄位值為 NULL（元素層級的空值），請在 Milvus 3.0.6 及後續版本中，針對標量或向量子欄位設定 `<code translate="no">nullable=True</code> `，或針對陣列子欄位設定 `<code translate="no">element_nullable=True</code> `；請參閱「<a href="/docs/zh-hant/create-structarray-field.md#allow-null-values-in-struct-elements--milvus-306">建立 StructArray 欄位」</a>。</p>
+<p>集合模式中的<strong>標量欄位和向量欄位均</strong>支援 nullable 屬性。自 Milvus 3.0.0 起，此屬性亦支援於父級 StructArray 欄位。 請勿獨立將 Struct 子欄位設定為「行級可為 NULL」；應在 StructArray 父欄位上定義行級可為 NULL 設定，Milvus 會將此設定內部傳遞至其子欄位。 若要允許個別 Struct 元素內的子欄位值為 NULL（元素層級的空值），請在 Milvus 3.0.6 及後續版本中，針對標量或向量子欄位設定 `<code translate="no">nullable=True</code> `，或針對陣列子欄位設定 `<code translate="no">element_nullable=True</code> `；請參閱「<a href="/docs/zh-hant/create-structarray-field.md#allow-null-values-in-struct-elements--milvus-306">建立 StructArray 欄位」</a>。</p>
 <div class="alert note">
 <p>可為空性決定欄位值是否可能缺失；它並未定義當欄位缺失時會使用何種值。</p>
 <ul>
@@ -90,8 +90,8 @@ summary: 設定可為空欄位及其預設值，包括模式、插入、索引�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>若要使用可為空欄位，您必須在定義集合模式時啟用「可為空」屬性。</p>
-<p>在此範例中，集合模式定義了一個名為 `<code translate="no">embedding</code> ` 的向量欄位，其 `<code translate="no">nullable=True</code>`。這允許集合中的實體在資料導入時省略向量值，或明確將其設定為 `NULL`。</p>
+    </button></h2><p>若要使用可為空欄位，您必須在定義集合模式時啟用 `nullable` 屬性。</p>
+<p>在此範例中，集合模式定義了一個名為 `<code translate="no">embedding</code> ` 的向量欄位，其 `<code translate="no">nullable=True</code>`。這允許集合中的實體在資料導入時省略向量值，或將其明確設定為 `NULL`。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -765,7 +765,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>當您對可為空欄位執行搜尋操作時，Milvus 僅會評估該搜尋欄位值不為空的實體。向量欄位為 NULL 的實體會自動被跳過。</p>
+    </button></h2><p>當您對可為空欄位執行搜尋操作時，Milvus 僅會評估該搜尋欄位值不為空的實體。向量欄位為 NULL 的實體會被自動跳過。</p>
 <p>以本例中的<code translate="no">embedding</code> 為例，此為可為 NULL 的向量欄位：</p>
 <ul>
 <li>僅會評估並對具有有效向量值的實體進行排序。</li>
@@ -936,8 +936,8 @@ Console.WriteLine(res);
 <p>若要查找<code translate="no">embedding</code> 欄位為 NULL 的實體，請在<code translate="no">query()</code> 中使用篩選條件<code translate="no">embedding IS NULL</code> 。此篩選條件在<code translate="no">search()</code> 中同樣有效。然而，若在<code translate="no">embedding</code> 中使用此篩選條件進行搜尋，將不會返回任何結果：沒有<code translate="no">embedding</code> 值的實體沒有向量可供與查詢向量進行比對。</p>
 <p>有關支援的類型、語法及範例，請參閱<a href="/docs/zh-hant/basic-operators.md#IS-NULL-and-IS-NOT-NULL-operators">IS NULL 和 IS NOT NULL 運算子</a>。</p>
 </div>
-<p>對於使用 `<code translate="no">nullable=True</code>` 定義的標量欄位，諸如 `<code translate="no">age &gt; 18</code> ` 或 `<code translate="no">status == &quot;active&quot;</code> ` 之類的比較條件，不會匹配該比較欄位為 `NULL` 的實體。</p>
-<p>例如，假設有一個可為 NULL 的標量欄位<code translate="no">age</code> ，以下篩選條件會選取年齡大於 18 歲的實體：</p>
+<p>對於使用 `<code translate="no">nullable=True</code>` 定義的標量欄位，諸如 `<code translate="no">age &gt; 18</code> ` 或 `<code translate="no">status == &quot;active&quot;</code> ` 之類的比較條件，不會匹配該比較欄位為 `NULL` 的實體。 Milvus 篩選表達式遵循 SQL 三值邏輯：謂詞的評估結果為 TRUE、FALSE 或 UNKNOWN，而與 NULL 值（或缺失的 JSON 鍵）進行比較時，評估結果為 UNKNOWN。 在最終的篩選階段，僅會回傳敘述子評估結果為 TRUE 的實體；FALSE 和 UNKNOWN 皆會被排除。</p>
+<p>例如，假設有一個可為 NULL 的標量欄位 `<code translate="no">age</code>`，以下篩選條件會選取年齡大於 18 歲的實體：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -972,7 +972,7 @@ Console.WriteLine(res);
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># Use in query/search filter parameter, for example:</span>
 <span class="hljs-comment"># &quot;filter&quot;: &quot;age &gt; 18&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>由於 NULL 值不符合篩選條件，因此<code translate="no">age</code> 為 NULL 的實體將被排除在結果之外。</p>
+<p>由於比較結果為 UNKNOWN 而非 TRUE，因此<code translate="no">age</code> 為 NULL 的實體將被排除在結果之外。</p>
 <p>同樣地，等值檢查也不會與 NULL 值匹配。例如：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -1007,8 +1007,10 @@ Console.WriteLine(res);
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># &quot;filter&quot;: &quot;status == \&quot;active\&quot;&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">status</code> 為 NULL 的實體將從結果中排除。</p>
-<h2 id="Nullable-fields-and-default-values" class="common-anchor-header">可為 NULL 的欄位與預設值<button data-href="#Nullable-fields-and-default-values" class="anchor-icon" translate="no">
+<p><code translate="no">status</code> 為 NULL 的實體將被排除在結果之外。</p>
+<p>否定一個謂詞並不會使 NULL 值符合條件。<code translate="no">NOT UNKNOWN</code> 的評估結果仍為 UNKNOWN，因此諸如<code translate="no">!=</code> 和<code translate="no">not in</code> 之類的否定謂詞，不會回傳值為 NULL 或缺少 JSON 鍵的實體。 例如，篩選條件<code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> 不會匹配其<code translate="no">metadata</code> 欄位缺少<code translate="no">k</code> 鍵的實體：成員資格檢查的評估結果為 UNKNOWN，而將 UNKNOWN 取反後仍為 UNKNOWN。</p>
+<p>UNKNOWN 的適用範圍不僅限於可為空的標量欄位：《<a href="/docs/zh-hant/array_data_type.md#Nullable-elements-in-ARRAY-fields">ARRAY 欄位中的可為空元素</a>》與《<a href="/docs/zh-hant/struct-array-operators.md#Null-values-in-element-level-predicates--Milvus-306">元素層級判別式中的 Null 值</a>》說明了如何評估為空的 ARRAY 元素以及為空的 StructArray 子欄位值。</p>
+<h2 id="Element-level-nullability-for-ARRAY-fields" class="common-anchor-header">ARRAY 欄位的元素層級可空性<button data-href="#Element-level-nullability-for-ARRAY-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1023,7 +1025,20 @@ Console.WriteLine(res);
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>當某個欄位同時配置了<code translate="no">nullable</code> 和<code translate="no">default_value</code> 時，以下規則將決定 Milvus 在插入過程中如何處理 NULL 輸入或缺失的欄位值。</p>
+    </button></h2><p>自 Milvus v3.0.8 起，除了行層級的 `<code translate="no">nullable</code>` 之外，頂層單層標量 `<code translate="no">ARRAY</code> ` 欄位可設定 `<code translate="no">element_nullable=True</code> `（在 PyMilvus v3.0.3 及後續版本中為 `<code translate="no">element_nullable=True</code> `，在 Go SDK 中為 `<code translate="no">WithElementNullable(true)</code> `，在 RESTful API v2 中為 `<code translate="no">&quot;elementNullable&quot;: true</code> `），以允許非空陣列內的個別元素為 `<code translate="no">NULL</code>`。</p>
+<p><code translate="no">nullable</code> 且<code translate="no">element_nullable</code> 會獨立進行設定：</p>
+<table>
+<thead>
+<tr><th><code translate="no">nullable</code></th><th><code translate="no">element_nullable</code></th><th>行為</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">True</code></td><td><code translate="no">False</code></td><td>整個陣列欄位可以是<code translate="no">NULL</code> 或省略；非空陣列中的元素不能是<code translate="no">NULL</code> 。</td></tr>
+<tr><td><code translate="no">False</code></td><td><code translate="no">True</code></td><td>每個實體都必須提供一個非空陣列，且陣列內的個別元素可以是「<code translate="no">NULL</code> 」（例如：<code translate="no">[10, None, 30]</code> ）。</td></tr>
+<tr><td><code translate="no">True</code></td><td><code translate="no">True</code></td><td>整個陣列欄位以及非空陣列中的個別元素皆可為<code translate="no">NULL</code> 。</td></tr>
+</tbody>
+</table>
+<p>當<code translate="no">element_nullable=True</code> 時，空值列（<code translate="no">None</code> /<code translate="no">null</code> ）、空陣列（<code translate="no">[]</code> ）以及包含空值元素的陣列（<code translate="no">[None]</code> /<code translate="no">[null]</code> ）屬於不同的狀態，且<code translate="no">max_capacity</code> 會將所有邏輯槽（包括空值元素）都計入其中。<code translate="no">ARRAY_APPEND</code> /<code translate="no">ARRAY_REMOVE</code> 部分更新運算子不支援用於<code translate="no">element_nullable=True</code> 陣列欄位，且這些欄位亦不支援標量索引（針對這些欄位的元素層級篩選器始終會根據原始資料進行評估）。有關模式範例、<code translate="no">PATH_REPLACE</code> 、篩選語義、批量匯入及限制，請參閱「<a href="/docs/zh-hant/array_data_type.md#Nullable-elements-in-ARRAY-fields">ARRAY 欄位中的可為空元素</a>」。</p>
+<p>當某個欄位同時配置了<code translate="no">nullable</code> 與<code translate="no">default_value</code> 時，以下規則將決定 Milvus 在插入過程中如何處理 NULL 輸入或缺失的欄位值。</p>
 <table>
 <thead>
 <tr><th>啟用可為 NULL 設定</th><th>預設值</th><th>使用者輸入（NULL 或未填寫）</th><th>結果</th></tr>

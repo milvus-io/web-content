@@ -110,7 +110,7 @@ client = MilvusClient(
 <div class="alert note">
 Wenn Sie bei der Verbindung mit Milvus bei aktivierter Authentifizierung kein gültiges Token angeben, erhalten Sie einen gRPC-Fehler.
 </div>
-<p>Milvus verwendet die Einstellung „ <code translate="no">common.security.defaultRootPassword</code> “ ausschließlich dazu, den Benutzer „ <code translate="no">root</code> “ anzulegen, wenn noch kein Benutzer „ <code translate="no">root</code> “ existiert. Eine spätere Änderung dieser Einstellung hat keine Auswirkungen auf das Passwort eines bereits vorhandenen „ <code translate="no">root</code> “-Benutzers. Um das Passwort für „ <code translate="no">root</code> “ zu ändern, rufen Sie „ <code translate="no">update_password()</code> “ auf, während Sie als „ <code translate="no">root</code> “ verbunden sind:</p>
+<p>Milvus verwendet die Einstellung „ <code translate="no">common.security.defaultRootPassword</code> “ ausschließlich dazu, den Benutzer „ <code translate="no">root</code> “ anzulegen, wenn noch kein Benutzer „ <code translate="no">root</code> “ existiert. Eine spätere Änderung dieser Einstellung hat keinen Einfluss auf das Passwort eines bereits vorhandenen Benutzers „ <code translate="no">root</code> “. Um das Passwort für „ <code translate="no">root</code> “ zu ändern, rufen Sie „ <code translate="no">update_password()</code> “ auf, während Sie als „ <code translate="no">root</code> “ verbunden sind:</p>
 <pre><code translate="no" class="language-python">client.update_password(
     user_name=<span class="hljs-string">&quot;root&quot;</span>,
     old_password=<span class="hljs-string">&quot;Milvus&quot;</span>,
@@ -118,7 +118,7 @@ Wenn Sie bei der Verbindung mit Milvus bei aktivierter Authentifizierung kein g�
     reset_connection=<span class="hljs-literal">True</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>Mit „ <code translate="no">reset_connection=True</code> “ verwendet der Client das neue Passwort für nachfolgende Anfragen.</p>
+<p>Mit dem Befehl „ <code translate="no">reset_connection=True</code> “ verwendet der Client das neue Passwort für nachfolgende Anfragen.</p>
 <h2 id="Create-a-new-user" class="common-anchor-header">Neuen Benutzer anlegen<button data-href="#Create-a-new-user" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -292,13 +292,14 @@ client.list_users()
 <tr><td>Diagnose-Routen der Webkonsole am Metrik-Port unter <code translate="no">/api/v1</code>: <code translate="no">/api/v1/_cluster/info</code>, <code translate="no">/api/v1/_qc/*</code>, <code translate="no">/api/v1/_qn/*</code>, <code translate="no">/api/v1/_dc/*</code>, <code translate="no">/api/v1/_dn/*</code>, <code translate="no">/api/v1/_index/list</code></td><td>QueryCoord-, QueryNode-, DataCoord- und DataNode-Verteilungen, Ziele, Replikate, Ressourcengruppen, Segmente, Aufgaben und Indizes</td></tr>
 </tbody>
 </table>
-<p>Wenn „ <code translate="no">common.security.authorizationEnabled</code> “ auf „ <code translate="no">true</code> “ gesetzt ist, erfordern alle oben genannten Elemente Cluster-Admin-Rechte. Ein Aufrufer übergibt einen der folgenden Benutzer:</p>
+<p>Ab Milvus v3.0.8 sind für alle oben genannten Elemente Cluster-Admin-Rechte erforderlich, wenn „ <code translate="no">common.security.authorizationEnabled</code> “ auf „ <code translate="no">true</code> “ gesetzt ist. Ein Aufrufer übergibt in einem der folgenden Fälle:</p>
 <ul>
-<li>Den Benutzer „ <code translate="no">root</code> “.</li>
-<li>Die Mitgliedschaft in der integrierten Berechtigungsgruppe „ <code translate="no">ClusterAdmin</code> “, die die Berechtigung „ <code translate="no">ManageOwnership</code> “ beinhaltet.</li>
-<li>Jede Rolle, der global „ <code translate="no">ManageOwnership</code> “ zugewiesen wurde.</li>
+<li>Der Aufrufer ist „ <code translate="no">root</code> “ (mit dem Standardwert „ <code translate="no">common.security.rootShouldBindRole: false</code> “).</li>
+<li>Der Aufrufer verfügt über die integrierte Rolle „ <code translate="no">admin</code> “.</li>
+<li>Der Aufrufer verfügt über eine Rolle, der die Berechtigungsgruppe „ <code translate="no">ClusterAdmin</code> “ oder die Berechtigung „ <code translate="no">ManageOwnership</code> “ zugewiesen wurde, wobei sowohl „ <code translate="no">db_name</code> “ als auch „ <code translate="no">collection_name</code> “ auf „ <code translate="no">*</code> “ gesetzt sind.</li>
 </ul>
-<p>Diese Prüfung wird auch dann durchgeführt, wenn „ <code translate="no">adminAuthEnabled</code> “ auf „ <code translate="no">false</code> “ gesetzt ist. Bei deaktiviertem Management-Gate authentifiziert der Metrik-Port jeden konfigurierten Benutzer: Eine Anfrage ohne gültige Benutzeranmeldedaten wird auf der Authentifizierungsebene des Ports mit einem HTTP-401-Fehler abgelehnt, und eine Anfrage, die zwar authentifiziert ist, aber nicht über die „cluster-admin“-Berechtigung verfügt, wird durch diese Prüfung mit einem HTTP-403-Fehler abgelehnt. Wenn „ <code translate="no">adminAuthEnabled</code> “ aktiviert ist, passieren zunächst nur Anfragen an <code translate="no">root</code> das Management-Gate, und solche Anfragen durchlaufen anschließend diese Prüfung. Wenn die Autorisierung deaktiviert ist, ändert sich nichts.</p>
+<p>Diese Prüfung umfasst nur die oben aufgeführten Endpunkte.</p>
+<p>Diese Prüfung wird auch dann ausgeführt, wenn <code translate="no">adminAuthEnabled</code> auf <code translate="no">false</code> gesetzt ist. Bei deaktiviertem Management-Gate authentifiziert die Webkonsole-API (<code translate="no">/api/v1/_*</code>) am Metrik-Port jeden konfigurierten Benutzer: Eine Anfrage ohne gültige Benutzeranmeldedaten wird mit einem HTTP-401-Fehler auf der Authentifizierungsebene des Ports abgelehnt, und eine Anfrage, die zwar authentifiziert ist, aber nicht über die Berechtigung „cluster-admin“ verfügt, wird von dieser Überprüfung mit einem HTTP-403-Fehler abgelehnt. Ist „ <code translate="no">adminAuthEnabled</code> “ aktiviert, passieren zunächst nur Anfragen an <code translate="no">root</code> das Management-Gate, und solche Anfragen durchlaufen anschließend diese Prüfung. Wenn die Autorisierung deaktiviert ist, ändert sich nichts.</p>
 <p>Die Diagnosen der Webkonsole sind vom Prometheus-Scraping getrennt: Health-Probes und das Abrufen von Metriken über den Metrik-Port bleiben unabhängig von dieser Einstellung aktiv.</p>
 <h2 id="Limitations" class="common-anchor-header">Einschränkungen<button data-href="#Limitations" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -330,7 +331,7 @@ client.list_users()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Benutzernamen dürfen nicht leer sein und nicht mehr als 32 Zeichen umfassen. Sie müssen mit einem Buchstaben oder einem Unterstrich beginnen und dürfen nur Buchstaben, Zahlen, Unterstriche (<code translate="no">_</code>) sowie alle zusätzlichen Zeichen enthalten, die unter „ <code translate="no">proxy.nameValidation.allowedChars</code> “ konfiguriert sind (standardmäßig<code translate="no">$</code> ).</p>
+    </button></h3><p>Benutzernamen dürfen nicht leer sein und nicht mehr als 32 Zeichen umfassen. Sie müssen mit einem Buchstaben oder einem Unterstrich beginnen und dürfen nur Buchstaben, Zahlen, Unterstriche (<code translate="no">_</code>) sowie zusätzliche Zeichen enthalten, die unter „ <code translate="no">proxy.nameValidation.allowedChars</code> “ konfiguriert wurden (standardmäßig „<code translate="no">$</code> “).</p>
 <h3 id="Password-requirements" class="common-anchor-header">Anforderungen an Passwörter<button data-href="#Password-requirements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

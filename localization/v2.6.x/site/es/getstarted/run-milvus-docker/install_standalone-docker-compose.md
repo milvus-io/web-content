@@ -57,7 +57,7 @@ title: Ejecutar Milvus con Docker Compose (Linux)
       </svg>
     </button></h2><p>Milvus proporciona un archivo de configuración de Docker Compose en el repositorio de Milvus. Para instalar Milvus mediante Docker Compose, basta con ejecutar</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_"># </span><span class="language-bash">Download the configuration file</span>
-<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v2.6.27/milvus-standalone-docker-compose.yml -O docker-compose.yml</span>
+<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v2.6.28/milvus-standalone-docker-compose.yml -O docker-compose.yml</span>
 <span class="hljs-meta prompt_">
 # </span><span class="language-bash">Start Milvus</span>
 <span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose up -d</span>
@@ -67,13 +67,13 @@ Creating milvus-minio ... done
 Creating milvus-standalone ... done
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p><strong>Novedades de la versión 2.6.27:</strong></p>
+<p><strong>Novedades de la versión 2.6.28:</strong></p>
 <ul>
 <li><strong>Arquitectura mejorada</strong>: incluye el nuevo nodo de streaming y componentes optimizados</li>
 <li><strong>Dependencias actualizadas</strong>: incluye las últimas versiones de MinIO y etcd</li>
 <li><strong>Configuración mejorada</strong>: ajustes optimizados para un mejor rendimiento</li>
 </ul>
-<p>Descarga siempre la configuración más reciente de Docker Compose para garantizar la compatibilidad con las funciones de la v2.6.27.</p>
+<p>Descarga siempre la configuración más reciente de Docker Compose para garantizar la compatibilidad con las funciones de la v2.6.28.</p>
 <ul>
 <li><p>Si no has podido ejecutar el comando anterior, comprueba si tu sistema tiene instalada la versión 1 de Docker Compose. Si es así, te recomendamos que migres a la versión 2 de Docker Compose debido a las notas que figuran en <a href="https://docs.docker.com/compose/">esta página</a>.</p></li>
 <li><p>Si tienes algún problema al descargar la imagen, ponte en contacto con nosotros en <a href="mailto:community@zilliz.com">community@zilliz.com</a> con los detalles del problema y te proporcionaremos la asistencia necesaria.</p></li>
@@ -85,7 +85,7 @@ Creating milvus-standalone ... done
 <ul>
 <li>El contenedor <strong>«milvus-etcd»</strong> no expone ningún puerto al host y asigna sus datos a <strong>«volumes/etcd»</strong> en la carpeta actual.</li>
 <li>El contenedor <strong>«milvus-minio»</strong> atiende los puertos <strong>9090</strong> y <strong>9091</strong> localmente con las credenciales de autenticación predeterminadas y asigna sus datos a <strong>«volumes/minio»</strong> en la carpeta actual.</li>
-<li>El contenedor <strong>«milvus-standalone»</strong> atiende los puertos <strong>19530</strong> de forma local con la configuración predeterminada y asigna sus datos a <strong>la carpeta «volumes/milvus»</strong> de la carpeta actual.</li>
+<li>El contenedor <strong>«milvus-standalone»</strong> atiende los puertos <strong>19530</strong> localmente con la configuración predeterminada y asigna sus datos a <strong>«volumes/milvus»</strong> en la carpeta actual.</li>
 </ul></li>
 </ul>
 <p>Puedes comprobar si los contenedores están en funcionamiento mediante el siguiente comando:</p>
@@ -119,7 +119,7 @@ milvus-standalone   /tini -- milvus run standalone   Up             0.0.0.0:1953
 <pre><code translate="no" class="language-shell">docker exec -it milvus-standalone bash
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>Añade configuraciones adicionales para anular las predeterminadas.
-A continuación se da por supuesto que necesitas anular la configuración predeterminada de <code translate="no">proxy.healthCheckTimeout</code>. Para conocer los elementos de configuración aplicables, consulta <a href="/docs/es/v2.6.x/system_configuration.md">«Configuración del sistema</a>».</p>
+A continuación se da por hecho que necesitas anular el archivo <code translate="no">proxy.healthCheckTimeout</code> predeterminado. Para conocer los elementos de configuración aplicables, consulta <a href="/docs/es/v2.6.x/system_configuration.md">«Configuración del sistema</a>».</p>
 <pre><code translate="no" class="language-shell">cat &lt;&lt; EOF &gt; /milvus/configs/user.yaml
 <span class="hljs-meta prompt_"># </span><span class="language-bash">Extra config to override default milvus.yaml</span>
 proxy:
@@ -175,7 +175,7 @@ EOF
 <li><a href="/docs/es/v2.6.x/manage_databases.md">Gestionar bases de datos</a></li>
 <li><a href="/docs/es/v2.6.x/manage-collections.md">Gestionar colecciones</a></li>
 <li><a href="/docs/es/v2.6.x/manage-partitions.md">Gestionar particiones</a></li>
-<li><a href="/docs/es/v2.6.x/insert-update-delete.md">Insertar, actualizar o insertar y eliminar</a></li>
+<li><a href="/docs/es/v2.6.x/insert-update-delete.md">Insertar, actualizar o eliminar</a></li>
 <li><a href="/docs/es/v2.6.x/single-vector-search.md">Búsqueda de un solo vector</a></li>
 <li><a href="/docs/es/v2.6.x/multi-vector-search.md">Búsqueda híbrida</a></li>
 </ul></li>

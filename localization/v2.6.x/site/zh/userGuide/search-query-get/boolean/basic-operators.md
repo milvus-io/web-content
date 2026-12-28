@@ -20,7 +20,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus 提供了一套丰富的基础操作符，可帮助您高效地过滤和查询数据。借助这些操作符，您可以基于标量字段、数值计算、逻辑条件等来优化搜索条件。掌握这些操作符的使用方法，对于构建精准的查询并最大限度地提高搜索效率至关重要。</p>
+    </button></h1><p>Milvus 提供了一套丰富的基础操作符，可帮助您高效地过滤和查询数据。这些操作符允许您基于标量字段、数值计算、逻辑条件等来优化搜索条件。掌握这些操作符的使用方法，对于构建精确的查询并最大限度地提高搜索效率至关重要。</p>
 <h2 id="Comparison-operators" class="common-anchor-header">比较操作符<button data-href="#Comparison-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -93,7 +93,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>要查找<code translate="no">status</code> 不是“inactive”的实体：</p>
+    </button></h3><p>要查找<code translate="no">status</code> 值不为“inactive”的实体：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;status != &quot;inactive&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="Example-3-Filtering-with-Greater-Than-" class="common-anchor-header">示例 3：使用“大于”条件进行筛选（<code translate="no">&gt;</code> ）<button data-href="#Example-3-Filtering-with-Greater-Than-" class="anchor-icon" translate="no">
@@ -111,7 +111,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>若要查找所有<code translate="no">age</code> 大于 30 的实体：</p>
+    </button></h3><p>若要查找所有<code translate="no">age</code> 值大于 30 的实体：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;age &gt; 30&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="Example-4-Filtering-with-Less-Than" class="common-anchor-header">示例 4：使用“小于”进行筛选<button data-href="#Example-4-Filtering-with-Less-Than" class="anchor-icon" translate="no">
@@ -201,7 +201,7 @@ summary: >-
       </svg>
     </button></h3><ul>
 <li><p><code translate="no">IN</code>：用于匹配特定集合或范围内的值。</p></li>
-<li><p><code translate="no">LIKE</code> <code translate="no">NGRAM</code>: 用于匹配模式（主要用于文本字段）。Milvus 允许您在 VARCHAR 或 JSON 字段上构建 N-gram 索引，以加速文本查询。详情请参阅<a href="/docs/zh/v2.6.x/ngram.md">NGRAM</a>。</p></li>
+<li><p><code translate="no">LIKE</code>: 用于匹配模式（主要用于文本字段）。Milvus 允许您在 VARCHAR 或 JSON 字段上构建<code translate="no">NGRAM</code> 索引，以加速文本查询。详情请参阅<a href="/docs/zh/v2.6.x/ngram.md">NGRAM</a>。</p></li>
 </ul>
 <h3 id="Example-1-Using-IN-to-Match-Multiple-Values" class="common-anchor-header">示例 1：使用<code translate="no">IN</code> 匹配多个值<button data-href="#Example-1-Using-IN-to-Match-Multiple-Values" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -222,6 +222,7 @@ summary: >-
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;color in [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;]&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>当需要检查是否属于一组值时，此方法非常有用。</p>
+<p>如果左侧是一个 JSON 键，而该键在实体中不存在，那么在 SQL 三值逻辑下，<code translate="no">in</code> 和<code translate="no">not in</code> 都会被评估为 UNKNOWN，且该实体不会被返回——<code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> 不会匹配那些<code translate="no">metadata</code> 字段中缺少键<code translate="no">k</code> 的实体。有关详细信息，请参阅《<a href="/docs/zh/v2.6.x/nullable-and-default.md">可为空字段</a>》。</p>
 <h3 id="Example-2-Using-LIKE-for-Pattern-Matching" class="common-anchor-header">示例 2：使用<code translate="no">LIKE</code> 进行模式匹配<button data-href="#Example-2-Using-LIKE-for-Pattern-Matching" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -237,7 +238,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">LIKE</code> 操作符用于字符串字段中的模式匹配。它可匹配文本中不同位置的子字符串：作为<strong>前缀</strong>、<strong>中缀或</strong> <strong>后缀</strong>。<code translate="no">LIKE</code> 操作符使用<code translate="no">%</code> 符号作为通配符，可匹配任意数量的字符（包括零个）。</p>
+    </button></h3><p><code translate="no">LIKE</code> 操作符用于字符串字段中的模式匹配。它可匹配文本中不同位置的子字符串：作为<strong>前缀</strong>、<strong>中缀或</strong> <strong>后缀</strong>。<code translate="no">LIKE</code> 操作符将<code translate="no">%</code> 符号用作通配符，可匹配任意数量的字符（包括零个）。</p>
 <div class="alert note">
 <p>在大多数情况下，<strong>中缀或</strong> <strong>后缀</strong>匹配的速度远低于前缀匹配。如果性能至关重要，请谨慎使用这些匹配方式。</p>
 </div>
@@ -294,7 +295,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>要执行<strong>中缀</strong>匹配（即模式可出现在字符串的任意位置），可在模式的开头和结尾均放置<code translate="no">%</code> 符号。例如，要查找所有<code translate="no">name</code> 中包含“Pro”一词的产品：</p>
+    </button></h3><p>要执行<strong>中缀</strong>匹配（即模式可出现在字符串的任意位置），可在模式的开头和结尾都放置<code translate="no">%</code> 符号。例如，要查找所有<code translate="no">name</code> 中包含“Pro”一词的产品：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;name LIKE &quot;%Pro%&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>这将匹配名称中包含子字符串“Pro”的任何产品，例如“Product”、“ProLine”或“SuperPro”。</p>
@@ -370,7 +371,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>查找满足<code translate="no">price</code> 的2次幂大于1000的实体：</p>
+    </button></h3><p>查找满足“<code translate="no">price</code> ”的2次幂大于1000的实体：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;price ** 2 &gt; 1000&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
@@ -391,7 +392,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>逻辑运算符用于将多个条件组合成更复杂的筛选表达式。这些操作符包括<code translate="no">AND</code> 、<code translate="no">OR</code> 和<code translate="no">NOT</code> 。</p>
+    </button></h2><p>逻辑运算符用于将多个条件组合成更复杂的筛选表达式。这些运算符包括<code translate="no">AND</code> 、<code translate="no">OR</code> 和<code translate="no">NOT</code> 。</p>
 <h3 id="Supported-Logical-Operators" class="common-anchor-header">支持的逻辑操作符：<button data-href="#Supported-Logical-Operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -506,7 +507,7 @@ summary: >-
       </svg>
     </button></h3><p>Milvus 允许对包含空值的常规标量字段（如字符串或数字）进行过滤。</p>
 <div class="alert note">
-<p>对于<code translate="no">VARCHAR</code> 字段，空字符串<code translate="no">&quot;&quot;</code> 不会被视为空值。</p>
+<p>对于<code translate="no">VARCHAR</code> 字段，空字符串<code translate="no">&quot;&quot;</code> 不被视为空值。</p>
 </div>
 <p>要检索<code translate="no">description</code> 字段为空的实体：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;description IS NULL&#x27;</span>
@@ -540,7 +541,7 @@ summary: >-
 <div class="alert note">
 <p>如果 JSON 对象中的某些元素为 null（例如单个键），则该字段仍被视为非 null。例如，<code translate="no">\{&quot;metadata&quot;: \{&quot;category&quot;: None, &quot;price&quot;: 99.99}}</code> 不会被视为 null，即使<code translate="no">category</code> 键为 null。</p>
 </div>
-<p>为进一步说明 Milvus 如何处理包含 null 值的 JSON 字段，请参考以下包含 JSON 字段<code translate="no">metadata</code> 的示例数据：</p>
+<p>为进一步说明 Milvus 如何处理具有 null 值的 JSON 字段，请参考以下包含 JSON 字段<code translate="no">metadata</code> 的示例数据：</p>
 <pre><code translate="no" class="language-python">data = [
   {
       <span class="hljs-string">&quot;metadata&quot;</span>: {<span class="hljs-string">&quot;category&quot;</span>: <span class="hljs-string">&quot;electronics&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>: <span class="hljs-number">99.99</span>, <span class="hljs-string">&quot;brand&quot;</span>: <span class="hljs-string">&quot;BrandA&quot;</span>},
@@ -574,7 +575,7 @@ summary: >-
 <span class="hljs-comment"># ]</span>
 <button class="copy-code-btn"></button></code></pre>
 <p><strong>示例 2：检索元数据不为 null 的实体</strong></p>
-<p>要查找 `<code translate="no">metadata</code> ` 字段不为 `null` 的实体：</p>
+<p>要查找 `<code translate="no">metadata</code> ` 字段不为空的实体：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;metadata IS NOT NULL&#x27;</span>
 
 <span class="hljs-comment"># Example output:</span>
@@ -628,7 +629,7 @@ summary: >-
 ]
 <button class="copy-code-btn"></button></code></pre>
 <p><strong>示例 1：检索 `tags` 为空的实体</strong></p>
-<p>要检索<code translate="no">tags</code> 字段缺失或显式设置为<code translate="no">None</code> 的实体：</p>
+<p>要检索<code translate="no">tags</code> 字段缺失或被显式设置为<code translate="no">None</code> 的实体：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;tags IS NULL&#x27;</span>
 
 <span class="hljs-comment"># Example output:</span>
@@ -662,11 +663,11 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>虽然 Milvus 中的基本操作符用途广泛，可应用于标量字段，但它们也能有效地与 JSON 和 ARRAY 字段中的键和索引结合使用。</p>
+    </button></h2><p>虽然 Milvus 中的基本操作符用途广泛且可应用于标量字段，但它们也可与 JSON 和 ARRAY 字段中的键和索引有效配合使用。</p>
 <p>例如，如果有一个<code translate="no">product</code> 字段包含多个键，如<code translate="no">price</code> 、<code translate="no">model</code> 和<code translate="no">tags</code> ，请始终直接引用该键：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;product[&quot;price&quot;] &gt; 1000&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>若要查找记录温度数组中第一个温度超过特定值的记录，请使用：</p>
+<p>若要查找记录中温度数组的首个温度值超过特定阈值的记录，请使用：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;history_temperatures[0] &gt; 30&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Conclusion" class="common-anchor-header">结论<button data-href="#Conclusion" class="anchor-icon" translate="no">
@@ -700,6 +701,6 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><strong>过滤条件中的匹配值列表长度是否有上限（例如：filter=’color in ["red", "green", “blue”]’）？如果列表过长该怎么办？</strong></p>
+    </button></h2><p><strong>过滤条件中的匹配值列表（例如 filter=’color in ["red", "green", “blue”]’）是否有长度限制？如果列表过长该怎么办？</strong></p>
 <p>Zilliz Cloud 并未对过滤条件中的匹配值列表长度设置限制。但是，过长的列表会显著影响查询性能。
 如果您的过滤条件包含冗长的匹配值列表或包含多个元素的复杂表达式，建议使用<a href="/docs/zh/v2.6.x/filtering-templating.md">“过滤模板”功能</a>来提升查询性能。</p>

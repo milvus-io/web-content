@@ -121,7 +121,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>للعثور على الكيانات التي لا يكون فيها <code translate="no">status</code> «غير نشط»:</p>
+    </button></h3><p>للعثور على الكيانات التي لا تكون فيها <code translate="no">status</code> «غير نشطة»:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -289,7 +289,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>للعثور على الكيانات التي تبلغ نسبة " <code translate="no">discount</code> " فيها أقل من أو تساوي 10%:</p>
+    </button></h3><p>للعثور على الكيانات التي تبلغ نسبة <code translate="no">discount</code> فيها أقل من أو تساوي 10%:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -332,7 +332,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>تساعد عوامل النطاق في تصفية البيانات بناءً على مجموعة محددة من القيم. يدعم Milvus <code translate="no">IN</code> للتحقق من الانتماء إلى المجموعة.</p>
-<p>إذا كنت تريد العثور على جميع الكيانات التي يكون فيها مؤشر " <code translate="no">color</code> " إما "red" أو "green" أو "blue":</p>
+<p>إذا كنت تريد العثور على جميع الكيانات التي يكون فيها <code translate="no">color</code> إما "red" أو "green" أو "blue":</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -359,7 +359,36 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;color in [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;]&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Pattern-matching-operators" class="common-anchor-header">عوامل مطابقة الأنماط<button data-href="#Pattern-matching-operators" class="anchor-icon" translate="no">
+<p>إذا كان الجانب الأيسر عبارة عن مفتاح JSON مفقود من أحد الكيانات، فإن كل من <code translate="no">in</code> و <code translate="no">not in</code> يُقيَّمان بقيمة UNKNOWN وفقًا للمنطق ثلاثي القيم في SQL، ولا يتم إرجاع الكيان — لا تتطابق <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> مع الكيانات التي يفتقر حقل <code translate="no">metadata</code> الخاص بها إلى المفتاح <code translate="no">k</code>. لمزيد من التفاصيل، راجع <a href="/docs/ar/nullable-and-default.md">الحقول القابلة للقيمة الفارغة (Nullable Fields)</a>.</p>
+<p>لمطابقة الكيانات التي تفتقر إلى المفتاح وكذلك الكيانات التي تقع قيمة مفتاحها خارج القائمة، اجمع بين فحص وجود المفتاح و <code translate="no">not in</code>:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-type">String</span> <span class="hljs-variable">filter</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">filter := <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">filter</span> = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> filter = <span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-built_in">string</span> filter = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>يقوم عامل التشغيل <code translate="no">exists</code> باختبار ما إذا كان مفتاح JSON موجودًا في كيان ما، لذا فإن هذا المرشح يطابق الكيانات التي يفتقر حقل <code translate="no">metadata</code> الخاص بها إلى المفتاح <code translate="no">k</code> ، بالإضافة إلى الكيانات التي لا توجد قيمة <code translate="no">k</code> الخاصة بها في القائمة.</p>
+<h2 id="Pattern-matching-operators" class="common-anchor-header">مشغلات مطابقة الأنماط<button data-href="#Pattern-matching-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -374,10 +403,10 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>تساعد عوامل مطابقة الأنماط في تصفية قيم السلاسل بناءً على أنماط أحرف البدل أو التعبيرات العادية.</p>
+    </button></h2><p>تساعد عوامل التشغيل الخاصة بمطابقة الأنماط في تصفية قيم السلاسل بناءً على أنماط أحرف البدل أو التعبيرات العادية.</p>
 <ul>
-<li><p><code translate="no">LIKE</code>: تُستخدم لمطابقة أنماط أحرف البدل البسيطة على قيم السلاسل. على سبيل المثال، يطابق <code translate="no">name LIKE &quot;Prod%&quot;</code> القيم التي تبدأ بـ <code translate="no">Prod</code>.</p></li>
-<li><p><code translate="no">=~</code>: تُستخدم لمطابقة قيمة سلسلة مع تعبير عادي RE2. على سبيل المثال، <code translate="no">code =~ &quot;E[0-9]{4}&quot;</code> تتطابق مع القيم التي تحتوي على رمز خطأ مثل <code translate="no">E1001</code>.</p></li>
+<li><p><code translate="no">LIKE</code>: تُستخدم لمطابقة أنماط أحرف البدل البسيطة على قيم السلاسل. على سبيل المثال، تتطابق <code translate="no">name LIKE &quot;Prod%&quot;</code> مع القيم التي تبدأ بـ <code translate="no">Prod</code>.</p></li>
+<li><p><code translate="no">=~</code>: تُستخدم لمطابقة قيمة سلسلة مع تعبير عادي RE2. على سبيل المثال، تتطابق <code translate="no">code =~ &quot;E[0-9]{4}&quot;</code> مع القيم التي تحتوي على رمز خطأ مثل <code translate="no">E1001</code>.</p></li>
 <li><p><code translate="no">!~</code>: يُستخدم لاستبعاد قيم السلاسل التي تتطابق مع تعبير عادي RE2. وهذا يعادل <code translate="no">NOT (field =~ &quot;pattern&quot;)</code>.</p></li>
 </ul>
 <p>للعثور على الكيانات التي تبدأ فيها <code translate="no">name</code> بـ <code translate="no">Prod</code>:</p>
@@ -461,7 +490,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;message !~ &quot;^DEBUG&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>للاطلاع على خيارات بناء الجملة، والهروب، ودعم الحقول، وخيارات التسريع مثل <code translate="no">NGRAM</code> ، انظر <a href="/docs/ar/pattern-matching.md">مطابقة الأنماط</a>.</p>
+<p>للاطلاع على خيارات بناء الجملة، والهروب، ودعم الحقول، وخيارات التسريع مثل <code translate="no">NGRAM</code> ، راجع <a href="/docs/ar/pattern-matching.md">مطابقة الأنماط</a>.</p>
 <h2 id="Arithmetic-operators" class="common-anchor-header">المُشغِّلات الحسابية<button data-href="#Arithmetic-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -498,7 +527,7 @@ summary: >-
 <li><p><code translate="no">-</code> (الطرح)</p></li>
 <li><p><code translate="no">*</code> (الضرب)</p></li>
 <li><p><code translate="no">/</code> (القسمة)</p></li>
-<li><p><code translate="no">%</code> (المعامل)</p></li>
+<li><p><code translate="no">%</code> (الجزء الصحيح)</p></li>
 <li><p><code translate="no">**</code> (الرفع إلى القوة)</p></li>
 </ul>
 <h3 id="Example-1-Using-modulus-" class="common-anchor-header">المثال 1: استخدام المودولوس (<code translate="no">%</code>)<button data-href="#Example-1-Using-modulus-" class="anchor-icon" translate="no">
@@ -586,7 +615,7 @@ summary: >-
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;price ** 2 &gt; 1000&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>لا تدعم العوامل الحسابية سوى التعبيرات التي تتضمن <strong>حقلًا واحدًا وثابتًا</strong>. التعبيرات التي تجمع بين حقلين حسابيًا — مثل <code translate="no">price * quantity &gt; 100</code> — غير مدعومة حاليًا وستُرجع خطأً. إذا كنت بحاجة إلى التصفية بناءً على قيمة مشتقة محسوبة من حقول متعددة، ففكر في تخزين القيمة المحسوبة مسبقًا كحقل قياسي منفصل عند الإدراج.</p>
+<p>تدعم العوامل الحسابية فقط التعبيرات التي تتضمن <strong>حقلًا واحدًا وثابتًا</strong>. التعبيرات التي تجمع بين حقلين حسابيًا — مثل <code translate="no">price * quantity &gt; 100</code> — غير مدعومة حاليًا وستُرجع خطأً. إذا كنت بحاجة إلى التصفية بناءً على قيمة مشتقة تم حسابها من حقول متعددة، ففكر في تخزين القيمة المحسوبة مسبقًا كحقل قياسي منفصل عند الإدراج.</p>
 </div>
 <h2 id="Bitwise-operators" class="common-anchor-header">المُشغِّلات البتية<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Bitwise-operators" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -627,7 +656,7 @@ summary: >-
 <tbody>
 <tr><td><code translate="no">&amp;</code></td><td>العمليّة "AND" على مستوى البتات</td><td>التحقق مما إذا كانت بتات معينة محددة أم لا.</td></tr>
 <tr><td><code translate="no">|</code></td><td>العمليات الحسابية على مستوى البتات OR</td><td>دمج البتات قبل المقارنة.</td></tr>
-<tr><td><code translate="no">^</code></td><td>العمليات المنطقية XOR</td><td>قارن الاختلافات في البتات بين قيمتين.</td></tr>
+<tr><td><code translate="no">^</code></td><td>العمليات الحسابية على مستوى البتات XOR</td><td>قارن الاختلافات في البتات بين قيمتين.</td></tr>
 </tbody>
 </table>
 <h3 id="Example-Filtering-by-permission-bits" class="common-anchor-header">مثال: التصفية حسب بتات الأذونات<button data-href="#Example-Filtering-by-permission-bits" class="anchor-icon" translate="no">
@@ -658,7 +687,7 @@ summary: >-
 </tbody>
 </table>
 <p>على سبيل المثال، <code translate="no">permissions = 5</code> يعني أن بتتي <code translate="no">READ</code> و <code translate="no">SHARE</code> محددان، لأن <code translate="no">5 = 1 + 4</code>.</p>
-<p>للعثور على الكيانات التي تم تعيين بت <code translate="no">SHARE</code> فيها، استخدم عملية AND على مستوى البتات (<code translate="no">&amp;</code>):</p>
+<p>للعثور على الكيانات التي تم تعيين بت <code translate="no">SHARE</code> فيها، استخدم عملية «AND» على مستوى البتات (<code translate="no">&amp;</code>):</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -712,7 +741,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;(permissions | 2) == 7&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>للعثور على الكيانات التي تختلف بتات أذوناتها عن <code translate="no">READ + WRITE + SHARE</code> فقط في بت <code translate="no">WRITE</code> ، استخدم عملية XOR على مستوى البتات (<code translate="no">^</code>):</p>
+<p>للعثور على الكيانات التي تختلف بتات أذوناتها عن <code translate="no">READ + WRITE + SHARE</code> في بت <code translate="no">WRITE</code> فقط، استخدم عملية XOR على مستوى البتات (<code translate="no">^</code>):</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -740,7 +769,7 @@ summary: >-
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;(permissions ^ 7) == 2&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>احرص دائمًا على وضع العملية على مستوى البتات بين قوسين قبل مقارنة النتيجة، مثل <code translate="no">(permissions &amp; 4) == 4</code>. يدعم Milvus <code translate="no">&amp;</code> و <code translate="no">|</code> و <code translate="no">^</code> في تعبيرات التصفية. لا يتم دعم عملية NOT على مستوى البتات (<code translate="no">~</code>) وعوامل الإزاحة (<code translate="no">&lt;&lt;</code> و <code translate="no">&gt;&gt;</code>).</p>
+<p>احرص دائمًا على وضع العملية على مستوى البتات بين قوسين قبل مقارنة النتيجة، مثل <code translate="no">(permissions &amp; 4) == 4</code>. يدعم Milvus <code translate="no">&amp;</code> و <code translate="no">|</code> و <code translate="no">^</code> في تعبيرات التصفية. لا يتم دعم عملية NOT على مستوى البتات (<code translate="no">~</code>) ومشغلات الإزاحة (<code translate="no">&lt;&lt;</code> و <code translate="no">&gt;&gt;</code>).</p>
 </div>
 <h2 id="Logical-operators" class="common-anchor-header">المشغلات المنطقية<button data-href="#Logical-operators" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -778,7 +807,7 @@ summary: >-
       </svg>
     </button></h3><ul>
 <li><p><code translate="no">AND</code>: يجمع بين شروط متعددة يجب أن تكون جميعها صحيحة.</p></li>
-<li><p><code translate="no">OR</code>: يجمع بين الشروط بحيث يجب أن يكون واحد منها على الأقل صحيحًا.</p></li>
+<li><p><code translate="no">OR</code>: يجمع بين الشروط التي يجب أن يكون أحدها على الأقل صحيحًا.</p></li>
 <li><p><code translate="no">NOT</code>: ينفي شرطًا.</p></li>
 </ul>
 <h3 id="Example-1-Using-AND-to-combine-conditions" class="common-anchor-header">المثال 1: استخدام " <code translate="no">AND</code> " لدمج الشروط<button data-href="#Example-1-Using-AND-to-combine-conditions" class="anchor-icon" translate="no">
@@ -922,14 +951,14 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>استخدم " <code translate="no">IS NULL</code> " و" <code translate="no">IS NOT NULL</code> " للعثور على الكيانات التي تحتوي على قيم حقول مفقودة أو متوفرة. على سبيل المثال، يمكنك العثور على المنتجات التي لا تحتوي على فئة أو الكيانات التي تكون تضميناتها جاهزة للبحث. يعمل كلا المشغلين على الحقول القياسية والمتجهة المدعومة، بنفس المعنى:</p>
+    </button></h2><p>استخدم <code translate="no">IS NULL</code> و <code translate="no">IS NOT NULL</code> للعثور على الكيانات التي تحتوي على قيم حقول مفقودة أو متوفرة. على سبيل المثال، يمكنك العثور على المنتجات التي لا تحتوي على فئة أو الكيانات التي تكون تضميناتها جاهزة للبحث. يعمل كلا المشغلين على الحقول القياسية والمتجهة المدعومة، بنفس المعنى:</p>
 <table>
 <thead>
 <tr><th>المُشغِّل</th><th>يتطابق مع</th></tr>
 </thead>
 <tbody>
 <tr><td><code translate="no">&lt;field&gt; IS NULL</code></td><td>الكيانات التي تحتوي الحقول المحددة فيها على قيمة NULL</td></tr>
-<tr><td><code translate="no">&lt;field&gt; IS NOT NULL</code></td><td>الكيانات التي تحتوي الحقول المحددة فيها على قيمة غير NULL</td></tr>
+<tr><td><code translate="no">&lt;field&gt; IS NOT NULL</code></td><td>الكيانات التي يحتوي الحقل المحدد فيها على قيمة غير NULL</td></tr>
 </tbody>
 </table>
 <p>تشمل الحقول القياسية المدعومة الحقول المنطقية (Boolean) والرقمية و <code translate="no">VARCHAR</code> و <code translate="no">JSON</code> و <code translate="no">ARRAY</code>. لا تدعم هذه العوامل <a href="/docs/ar/text.md">الحقول النصية (TEXT)</a>.</p>
@@ -951,7 +980,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>لنفترض أنك أضفت منتجات إلى مجموعة قبل إنشاء متجهاتها. في هذا المثال، تم فهرسة مجموعة <code translate="no">products</code> وتحميلها. وتحتوي على مفتاح أساسي <code translate="no">INT64</code> باسم <code translate="no">id</code> ، وحقل <code translate="no">VARCHAR</code> قابل للقيمة الفارغة باسم <code translate="no">category</code> ، وحقل <code translate="no">FLOAT_VECTOR</code> ثلاثي الأبعاد قابل للقيمة الفارغة باسم <code translate="no">embedding</code>. يوضح الجدول التالي المنتجات التي تحتوي على متجه.</p>
+    </button></h3><p>لنفترض أنك أضفت منتجات إلى مجموعة قبل إنشاء متجهاتها. في هذا المثال، تم فهرسة مجموعة <code translate="no">products</code> وتحميلها. وتحتوي على مفتاح أساسي <code translate="no">INT64</code> يُسمى <code translate="no">id</code> ، وحقل <code translate="no">VARCHAR</code> قابل للقيمة الفارغة يُسمى <code translate="no">category</code> ، وحقل <code translate="no">FLOAT_VECTOR</code> ثلاثي الأبعاد قابل للقيمة الفارغة يُسمى <code translate="no">embedding</code>. يوضح الجدول التالي المنتجات التي تحتوي على متجه.</p>
 <table>
 <thead>
 <tr><th><code translate="no">id</code></th><th><code translate="no">category</code></th><th><code translate="no">embedding</code></th></tr>
@@ -1167,19 +1196,19 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>تتحقق العوامل من قيمة الحقل المخزنة. بالنسبة للحقل القابل للقيمة الفارغة الذي لا يحتوي على قيمة افتراضية، فإن حذف الحقل أثناء الإدراج أو تعيينه صراحةً إلى NULL يؤدي إلى تخزين NULL. يمكن أن تؤدي القيمة الافتراضية المُعدة مسبقًا إلى تغيير ما يتم تخزينه. لمزيد من التفاصيل، راجع <a href="/docs/ar/nullable-and-default.md">الحقول القابلة للقيمة الفارغة</a> <a href="/docs/ar/default-values.md">والقيم الافتراضية</a>.</p>
+    </button></h3><p>تتحقق العوامل من قيمة الحقل المخزنة. بالنسبة للحقل القابل للقيمة الفارغة (nullable) الذي لا يحتوي على قيمة افتراضية، فإن حذف الحقل أثناء الإدراج أو تعيينه صراحةً إلى NULL يؤدي إلى تخزين NULL. يمكن للقيمة الافتراضية المُعدة مسبقًا تغيير ما يتم تخزينه. لمزيد من التفاصيل، راجع <a href="/docs/ar/nullable-and-default.md">الحقول القابلة للقيمة الفارغة</a> <a href="/docs/ar/default-values.md">والقيم الافتراضية</a>.</p>
 <table>
 <thead>
 <tr><th>نوع الحقل</th><th>سلوك NULL</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">VARCHAR</code></td><td>تُعتبر السلسلة الفارغة <code translate="no">&quot;&quot;</code> قيمة غير NULL.</td></tr>
-<tr><td><code translate="no">JSON</code></td><td>تتطابق القيمة NULL للحقل بأكمله مع <code translate="no">IS NULL</code>. يُعد كائن JSON مثل <code translate="no">{&quot;category&quot;: null}</code> غير NULL، حتى لو كانت إحدى القيم بداخله NULL.</td></tr>
+<tr><td><code translate="no">VARCHAR</code></td><td>تعتبر السلسلة الفارغة <code translate="no">&quot;&quot;</code> قيمة غير NULL.</td></tr>
+<tr><td><code translate="no">JSON</code></td><td>تتطابق القيمة NULL للحقل بأكمله مع <code translate="no">IS NULL</code>. يُعد كائن JSON مثل <code translate="no">{&quot;category&quot;: null}</code> غير NULL، حتى وإن كانت إحدى القيم بداخله NULL.</td></tr>
 <tr><td><code translate="no">ARRAY</code></td><td>تتطابق القيمة NULL للحقل بأكمله مع <code translate="no">IS NULL</code>. لا يمكن أن تكون العناصر الفردية NULL، ولا يدعم كل من <code translate="no">IS NULL</code> و <code translate="no">IS NOT NULL</code> الوصول إلى عناصر المصفوفة مثل <code translate="no">tags[0]</code>. انظر <a href="/docs/ar/array_data_type.md">حقل المصفوفة</a>.</td></tr>
-<tr><td>أنواع المتجهات العادية</td><td>تعني NULL أن قيمة المتجه غير موجودة. المتجه الذي تكون مكوناته صفرًا ليس NULL.</td></tr>
+<tr><td>أنواع المتجهات العادية</td><td>تعني القيمة NULL أن قيمة المتجه غير موجودة. المتجه الذي تكون مكوناته صفرًا ليس NULL.</td></tr>
 </tbody>
 </table>
-<p>بالنسبة للحقل المدعوم المُعرَّف باستخدام <code translate="no">nullable=False</code> ، فإن <code translate="no">IS NULL</code> لا يطابق أي كيانات، بينما يطابق <code translate="no">IS NOT NULL</code> جميع الكيانات المرئية. ولا تزال الشروط الأخرى في المرشح سارية.</p>
+<p>بالنسبة للحقل المدعوم المُعرَّف باستخدام <code translate="no">nullable=False</code> ، فإن <code translate="no">IS NULL</code> لا يطابق أي كيانات، بينما يطابق <code translate="no">IS NOT NULL</code> جميع الكيانات المرئية. ولا تزال الشروط الأخرى في عامل التصفية سارية.</p>
 <div class="alert note">
 <p>تستخدم عوامل تصفية القيم العددية NULL معلومات الصلاحية من فهرس مؤهل أو بيانات الحقل؛ ولا تتطلب نوعًا معينًا من الفهارس العددية. يمكن أن ينتج عن الحقل غير القابل للقيمة NULL نتيجة ثابتة.</p>
 </div>
@@ -1210,7 +1239,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
 <tr><td><code translate="no">embedding IS NOT NULL</code></td><td><code translate="no">1</code>، <code translate="no">2</code></td><td>يحتوي كلا الكيانين على متجه <code translate="no">embedding</code>.</td></tr>
 </tbody>
 </table>
-<p>لاسترداد التضمينات المفقودة، استخدم <code translate="no">query()</code> ؛ ويُعد البحث في <code translate="no">embedding</code> باستخدام <code translate="no">embedding IS NULL</code> صحيحًا، لكنه لا يُرجع أي نتائج. يتخطى البحث المتجهي بالفعل التضمينات ذات القيمة NULL، لذا فإن <code translate="no">embedding IS NOT NULL</code> لا يضيق نطاق المرشحين أكثر من ذلك. ولا يزال الترتيب، والمرشحات الأخرى، وحد البحث يحددون النتائج المُرجعة.</p>
+<p>لاسترداد التضمينات المفقودة، استخدم <code translate="no">query()</code> ؛ ويُعد البحث في <code translate="no">embedding</code> باستخدام <code translate="no">embedding IS NULL</code> صحيحًا، لكنه لا يُرجع أي نتائج. يتخطى البحث المتجهي بالفعل التضمينات ذات القيمة NULL، لذا فإن <code translate="no">embedding IS NOT NULL</code> لا يضيق نطاق المرشحين أكثر من ذلك. ولا يزال الترتيب، والمرشحات الأخرى، وحد البحث يحددون النتائج التي يتم إرجاعها.</p>
 <h2 id="Tips-on-using-basic-operators-with-JSON-and-ARRAY-fields" class="common-anchor-header">نصائح حول استخدام العوامل الأساسية مع حقول JSON وARRAY<button data-href="#Tips-on-using-basic-operators-with-JSON-and-ARRAY-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

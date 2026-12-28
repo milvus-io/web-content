@@ -262,7 +262,7 @@ curl --request POST \
 
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Вы также можете включить функцию динамических полей для гибкого хранения недекларированных полей, но это не является обязательным условием для работы полей JSON. Дополнительную информацию см. в разделе <a href="/docs/ru/enable-dynamic-field.md">«Динамические поля</a>».</p>
+<p>Вы также можете включить функцию динамических полей для гибкого хранения не объявленных полей, но это не является обязательным условием для работы полей JSON. Дополнительную информацию см. в разделе <a href="/docs/ru/enable-dynamic-field.md">«Динамические поля</a>».</p>
 </div>
 <h2 id="Insert-entities-with-JSON-data" class="common-anchor-header">Вставка сущностей с данными JSON<button data-href="#Insert-entities-with-JSON-data" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -457,7 +457,7 @@ curl --request POST \
       </svg>
     </button></h2><p>Для ускорения скалярной фильтрации по полям JSON Milvus поддерживает <strong>индексирование по путям JSON</strong>, при котором индексируются определенные пути JSON с объявленным скалярным типом.</p>
 <div class="alert note">
-<p>Индексирование полей JSON <strong>не</strong> является <strong>обязательным</strong>. Вы по-прежнему можете выполнять запросы или фильтрацию по путям JSON без индекса, но это может привести к снижению производительности из-за поиска методом перебора.</p>
+<p>Индексирование полей JSON <strong>не</strong> является <strong>обязательным</strong>. Вы по-прежнему можете выполнять запросы или фильтрацию по путям JSON без индекса, однако это может привести к снижению производительности из-за поиска методом перебора.</p>
 </div>
 <h3 id="JSON-path-indexing" class="common-anchor-header">Индексирование по JSON-путям<button data-href="#JSON-path-indexing" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -487,7 +487,7 @@ curl --request POST \
 </ul></li>
 <li><p><strong>Тип преобразования JSON</strong> (<code translate="no">json_cast_type</code>): Тип данных, который Milvus должен использовать при интерпретации и индексировании значения по указанному пути.</p>
 <ul>
-<li><p>Этот тип должен совпадать с фактическим типом данных индексируемого поля. Если вы хотите преобразовать тип данных в другой во время индексирования, рассмотрите <a href="/docs/ru/use-json-fields.md#Use-JSON-cast-functions-for-type-conversion--Milvus-2514">возможность использования функции преобразования</a>.</p></li>
+<li><p>Этот тип должен соответствовать фактическому типу данных индексируемого поля. Если вы хотите преобразовать тип данных в другой во время индексирования, рассмотрите <a href="/docs/ru/use-json-fields.md#Use-JSON-cast-functions-for-type-conversion--Milvus-2514">возможность использования функции преобразования</a>.</p></li>
 <li><p>Полный список см. <a href="/docs/ru/use-json-fields.md#Supported-JSON-cast-types">ниже</a>.</p></li>
 </ul></li>
 </ul>
@@ -644,7 +644,7 @@ indexOpt2 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;p
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h4 id="Use-JSON-cast-functions-for-type-conversion" class="common-anchor-header">Используйте функции преобразования JSON для преобразования типов<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.5.14+</span></h4><p>Если ключ поля JSON содержит значения в некорректном формате (например, числа, хранящиеся в виде строк), можно использовать функции преобразования типов для преобразования значений во время индексирования.</p>
+<h4 id="Use-JSON-cast-functions-for-type-conversion" class="common-anchor-header">Используйте функции преобразования JSON для преобразования типов<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.5.14+</span></h4><p>Если ключ поля JSON содержит значения в некорректном формате (например, числа, хранящиеся в виде строк), можно использовать функции преобразования для преобразования значений во время индексирования.</p>
 <h5 id="Supported-cast-functions" class="common-anchor-header">Поддерживаемые функции преобразования</h5><p>Функции преобразования нечувствительны к регистру. Поддерживаются следующие типы:</p>
 <table>
    <tr>
@@ -721,7 +721,7 @@ indexOpt3 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;p
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
 <ul>
-<li><p>Параметр <code translate="no">json_cast_type</code> является обязательным и должен совпадать с типом вывода функции преобразования.</p></li>
+<li><p>Параметр <code translate="no">json_cast_type</code> является обязательным и должен совпадать с типом выходных данных функции преобразования.</p></li>
 <li><p>Если преобразование завершилось неудачно (например, строка содержит нечисловые символы), значение пропускается и не индексируется.</p></li>
 </ul>
 </div>
@@ -814,7 +814,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>После добавления и индексирования полей JSON вы можете фильтровать по ним, используя стандартные выражения фильтрации с синтаксисом JSON-путей.</p>
+    </button></h2><p>После добавления и индексирования полей JSON вы можете фильтровать по ним, используя стандартные выражения фильтрации с синтаксисом JSON-путей. Фильтры членства подчиняются особому правилу: если ключ JSON отсутствует в сущности, выражения <code translate="no">in</code> и <code translate="no">not in</code> в соответствии с тройной логикой SQL оцениваются как UNKNOWN, и сущность не возвращается — выражение <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> не соответствует сущностям, в поле <code translate="no">metadata</code> которых отсутствует ключ <code translate="no">k</code>. Подробнее см. в разделе <a href="/docs/ru/nullable-and-default.md">«Поля, допускающие значение null</a>».</p>
 <p>Например:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -846,7 +846,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <button class="copy-code-btn"></button></code></pre>
 <p>Чтобы использовать эти выражения в поиске или запросе, убедитесь, что:</p>
 <ul>
-<li><p>Вы создали индекс для каждого векторного поля.</p></li>
+<li><p>Вы создали индекс для каждого поля вектора.</p></li>
 <li><p>Коллекция загружена в память.</p></li>
 </ul>
 <p>Полный список поддерживаемых операторов и выражений см. в разделе <a href="/docs/ru/json-operators.md">«Операторы JSON</a>».</p>

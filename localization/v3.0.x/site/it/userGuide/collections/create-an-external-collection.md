@@ -58,7 +58,7 @@ beta: Milvus 3.0.x
    <span>Flusso di lavoro "Porta l’elaborazione ai dati</span> </span>" <span class="img-wrapper">
   
  </span></p>
-<p>Una volta creata, una raccolta esterna può accedere direttamente ai dati e conservarli nello stesso luogo in cui sono archiviati. In background, Milvus crea file di manifesto per registrare le mappature tra i metadati di Milvus e le righe nei file di dati esterni. Una volta pronti i file di manifesto, è possibile creare indici nella raccolta esterna come si farebbe in qualsiasi raccolta gestita.</p>
+<p>Una volta creata, una raccolta esterna può accedere direttamente ai dati e mantenerli nella stessa posizione in cui sono archiviati. In background, Milvus crea file di manifesto per registrare le mappature tra i metadati di Milvus e le righe nei file di dati esterni. Una volta pronti i file di manifesto, è possibile creare indici nella raccolta esterna come si farebbe in qualsiasi raccolta gestita.</p>
 <p>Quando i dati cambiano, l’attivazione manuale di un aggiornamento in meno di un secondo aggiorna i metadati, mantenendo Milvus sempre aggiornato.</p>
 <h2 id="Step-1-Create-schema" class="common-anchor-header">Passaggio 1: Creazione dello schema<button data-href="#Step-1-Create-schema" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -75,7 +75,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Come per la creazione di una raccolta gestita, anche prima di creare una raccolta esterna è necessario creare uno schema. Tuttavia, lo schema è leggermente diverso da quello di una raccolta gestita.</p>
+    </button></h2><p>Come per la creazione di una collezione gestita, anche prima di creare una collezione esterna è necessario creare uno schema. Tuttavia, lo schema è leggermente diverso da quello di una collezione gestita.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -164,7 +164,7 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">snapshot_id</code></p></td>
-     <td><p>Un ID snapshot valido tratto dai metadati della tabella di origine. Per Iceberg (<code translate="no">iceberg-table</code>), fissa lo snapshot di Iceberg da leggere. Per Lance (<code translate="no">lance-table</code>), fissa una versione specifica del dataset Lance, in modo che gli aggiornamenti continuino a leggere quella versione anche dopo che il dataset è stato sovrascritto. Omettilo per leggere sempre l’ultima versione. Questo parametro si applica solo quando si imposta ` <code translate="no">format</code> ` su ` <code translate="no">iceberg-table</code> ` o ` <code translate="no">lance-table</code>`.</p></td>
+     <td><p>Un ID snapshot valido tratto dai metadati della tabella di origine. Per Iceberg (<code translate="no">iceberg-table</code>), fissa lo snapshot di Iceberg da leggere: omettendolo, viene letto lo snapshot corrente del file JSON dei metadati a cui punta <code translate="no">external_source</code>, e gli snapshot scritti dopo quel file non vengono rilevati automaticamente. Per Lance (<code translate="no">lance-table</code>), fissa una versione specifica del dataset Lance, in modo che gli aggiornamenti continuino a leggere quella versione anche dopo che il dataset è stato sovrascritto: omettendolo, si legge sempre l’ultima versione di Lance. Questo parametro si applica solo quando si imposta <code translate="no">format</code> su <code translate="no">iceberg-table</code> o <code translate="no">lance-table</code>.</p></td>
      <td><p><code translate="no">473984310232959286</code></p></td>
    </tr>
    <tr>
@@ -174,8 +174,8 @@ schema := entity.NewSchema().
    </tr>
 </table>
 <p><details summary="Iceberg table example"></p>
-<p>Per una tabella Iceberg su AWS S3, il seguente <code translate="no">external_spec</code> utilizza l’autenticazione IAM. La distribuzione Milvus deve già avere accesso al JSON dei metadati e ai file di manifesto e dati a cui fa riferimento.</p>
-<p>Impostare ` <code translate="no">external_source</code> ` sul proprio file di metadati, ad esempio ` <code translate="no">s3://s3.us-west-2.amazonaws.com/my-bucket/my-table/metadata/v1.metadata.json</code>`. Sostituire ` <code translate="no">snapshot_id</code> ` con un ID di snapshot esistente presente in quel file e adattare ` <code translate="no">extfs</code> ` al proprio ambiente di archiviazione.</p>
+<p>Per una tabella Iceberg su AWS S3, il seguente <code translate="no">external_spec</code> utilizza l’autenticazione IAM. L’implementazione di Milvus deve già avere accesso al JSON dei metadati e ai file di manifesto e dati a cui fa riferimento.</p>
+<p>Impostare <code translate="no">external_source</code> sul proprio file di metadati, ad esempio <code translate="no">s3://s3.us-west-2.amazonaws.com/my-bucket/my-table/metadata/v1.metadata.json</code>. Sostituire <code translate="no">snapshot_id</code> con un ID di snapshot esistente presente in quel file e adattare <code translate="no">extfs</code> al proprio ambiente di archiviazione. Se si omette <code translate="no">snapshot_id</code>, viene letto lo snapshot corrente di quel file di metadati: l’aggiornamento con <code translate="no">v1.metadata.json</code> non rileva automaticamente un nuovo <code translate="no">v2.metadata.json</code>. Per passare a uno snapshot più recente, puntare <code translate="no">external_source</code> al file di metadati più recente e aggiornare nuovamente.</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;iceberg-table&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;snapshot_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;473984310232959286&quot;</span><span class="hljs-punctuation">,</span>
@@ -186,10 +186,10 @@ schema := entity.NewSchema().
     <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Per i provider di archiviazione supportati e le restrizioni relative a Iceberg, consultare <a href="/docs/it/storage-v3.md">Archiviazione V3</a>.</p>
+<p>Per i provider di archiviazione supportati e le restrizioni di Iceberg, consultare <a href="/docs/it/storage-v3.md">Storage V3</a>.</p>
 <p></details></p>
 <p><details summary="Lance dataset example"></p>
-<p>Per una directory di set di dati Lance su AWS S3, imposta <code translate="no">external_source</code> sull'URI della directory del set di dati e <code translate="no">format</code> su <code translate="no">lance-table</code>. Per fissare una versione specifica del set di dati invece di leggere sempre quella più recente, aggiungi <code translate="no">snapshot_id</code> con il numero di versione Lance desiderato.</p>
+<p>Per una directory di dataset Lance su AWS S3, impostare <code translate="no">external_source</code> sull’URI della directory del dataset e <code translate="no">format</code> su <code translate="no">lance-table</code>. Per fissare una versione specifica del dataset invece di leggere sempre quella più recente, aggiungere <code translate="no">snapshot_id</code> con il numero di versione Lance desiderato.</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;lance-table&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;snapshot_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
@@ -200,7 +200,7 @@ schema := entity.NewSchema().
     <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">snapshot_id</code> Accetta il numero di versione come numero JSON o come stringa numerica, ad esempio <code translate="no">&quot;1&quot;</code>. Dopo aver aggiornato la raccolta, verificare che venga letta la versione fissata confrontando il numero di righe — ad esempio, <code translate="no">count(*)</code> tramite una query o la statistica <code translate="no">row_count</code> della raccolta — con il numero di righe presente in quella versione del set di dati. Un valore che non può essere analizzato come numero intero, ad esempio <code translate="no">&quot;v2&quot;</code>, viene rifiutato: la creazione o l’aggiornamento della raccolta fallisce con un errore di specifica non valida, anziché ricorrere silenziosamente all’ultima versione. Solo omettendo <code translate="no">snapshot_id</code> viene selezionata l’ultima versione al momento dell’aggiornamento.</p>
+<p><code translate="no">snapshot_id</code> Accetta il numero di versione come numero JSON o come stringa numerica, ad esempio <code translate="no">&quot;1&quot;</code>. Dopo aver aggiornato la raccolta, verificare che venga letta la versione fissata confrontando il numero di righe — ad esempio, <code translate="no">count(*)</code> tramite una query o la statistica <code translate="no">row_count</code> della raccolta — con il numero di righe presente in quella versione del set di dati. Un valore che non può essere analizzato come numero intero, ad esempio <code translate="no">&quot;v2&quot;</code>, viene rifiutato: la creazione o l’aggiornamento della raccolta fallisce con un errore di specifica non valida, anziché ricorrere silenziosamente all’ultima versione. Ometti <code translate="no">snapshot_id</code> per leggere l’ultima versione di Lance: anche <code translate="no">0</code> e <code translate="no">-1</code> vengono trattati come l’ultima versione.</p>
 <p></details></p>
 <p><details summary="Authentication Options"></p>
 <p>Sono disponibili le seguenti opzioni per configurare le impostazioni di autenticazione:</p>
@@ -488,7 +488,7 @@ schema := entity.NewSchema().
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Invece di incorporare credenziali statiche in <code translate="no">external_spec</code>, è possibile fare in modo che Milvus recuperi credenziali di archiviazione a durata limitata da un servizio di broker di credenziali. Impostare ` <code translate="no">extfs.credential_endpoint</code> ` sull'URL dell'endpoint HTTP(S) del broker; le credenziali restituite vengono utilizzate per accedere ai dati esterni e l'endpoint del broker stesso deve essere inserito nell'elenco delle fonti autorizzate dall'operatore del cluster. Milvus convalida nuovamente la fonte esterna e le specifiche ad ogni aggiornamento, quindi se l'endpoint viene successivamente rimosso da ` <code translate="no">common.security.credentialBrokerAllowedEndpoints</code>`, i successivi processi di aggiornamento falliscono con un errore di tipo " <code translate="no">external source/spec failed revalidation</code> ".</p>
+    </button></h3><p>Invece di incorporare credenziali statiche in <code translate="no">external_spec</code>, è possibile fare in modo che Milvus recuperi credenziali di archiviazione a durata limitata da un servizio di broker di credenziali. Impostare <code translate="no">extfs.credential_endpoint</code> sull'URL dell'endpoint HTTP(S) del broker; le credenziali restituite vengono utilizzate per accedere ai dati esterni e l'endpoint del broker stesso deve essere inserito nell'elenco delle origini autorizzate dall'operatore del cluster. Milvus rivalida la fonte esterna e le specifiche ad ogni aggiornamento. Dopo che l’operatore ha rimosso l’endpoint da <code translate="no">common.security.credentialBrokerAllowedEndpoints</code> e ha riavviato tutti i componenti di Milvus, i processi di aggiornamento che riutilizzano l’endpoint salvato falliscono la rivalidazione con un errore « <code translate="no">external source/spec failed revalidation</code> ».</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -524,9 +524,9 @@ schema := entity.NewSchema().
 </table>
 <div class="alert note">
 <ul>
-<li>Un broker di credenziali non è una modalità di credenziali autonoma: oltre a <code translate="no">credential_endpoint</code>, la specifica deve contenere le impostazioni di identità cloud relative al proprio provider — <code translate="no">role_arn</code> o <code translate="no">use_iam: &quot;true&quot;</code> per i provider compatibili con S3, <code translate="no">use_iam: &quot;true&quot;</code> o <code translate="no">gcp_target_service_account</code> per GCP e le impostazioni Azure sopra indicate. Tali impostazioni di identità rimangono mutuamente esclusive tra loro e con AK/SK statici e <code translate="no">anonymous=true</code>: un <code translate="no">external_spec</code> può utilizzarne esattamente una sola.</li>
+<li>Un broker di credenziali non è una modalità di credenziali autonoma: oltre a <code translate="no">credential_endpoint</code>, la specifica deve contenere le impostazioni di identità cloud del proprio provider — <code translate="no">role_arn</code> o <code translate="no">use_iam: &quot;true&quot;</code> per i provider compatibili con S3, <code translate="no">use_iam: &quot;true&quot;</code> o <code translate="no">gcp_target_service_account</code> per GCP e le impostazioni Azure sopra indicate. Tali impostazioni di identità rimangono mutuamente esclusive tra loro e con AK/SK statici e <code translate="no">anonymous=true</code>: un <code translate="no">external_spec</code> può utilizzarne esattamente una sola.</li>
 <li>L’impostazione opzionale <code translate="no">load_frequency</code> indica la durata richiesta (TTL) delle credenziali temporanee, espressa in secondi. Deve essere un numero intero compreso tra 900 e 3600 per i broker di credenziali compatibili con S3 e GCP e per il broker IAM di Azure; la modalità broker non IAM di Azure non impone questo intervallo.</li>
-<li>L’operatore del cluster deve inserire l’endpoint del broker nell’elenco consentito in ` <code translate="no">common.security.credentialBrokerAllowedEndpoints</code>`. Per impostazione predefinita, questa configurazione prevede un elenco vuoto, il che significa che tutte le richieste dei broker di credenziali vengono rifiutate. Per ulteriori dettagli, consultare <a href="/docs/it/configure_common.md#commonsecuritycredentialBrokerAllowedEndpoints">`common.security.credentialBrokerAllowedEndpoints`</a>.</li>
+<li>L’operatore del cluster deve inserire l’endpoint del broker nell’elenco dei permessi in ` <code translate="no">common.security.credentialBrokerAllowedEndpoints</code>`. Per impostazione predefinita, questa configurazione è un elenco vuoto, il che significa che tutte le richieste dei broker di credenziali vengono rifiutate. Per ulteriori dettagli, consultare <a href="/docs/it/configure_common.md#commonsecuritycredentialBrokerAllowedEndpoints">`common.security.credentialBrokerAllowedEndpoints</a>`.</li>
 </ul>
 </div>
 <p></details></p>
@@ -701,13 +701,13 @@ schema.<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-bui
 <li>Righe con un peso negativo o non finito, oppure con un peso che non rientra nel formato float32.</li>
 <li>Righe binarie che non contengono coppie complete <code translate="no">(uint32, float32)</code>.</li>
 </ul>
-<p>La gestione dei valori null è permissiva a livello di intere righe ma rigorosa al loro interno: i campi nullabili accettano righe null, le righe vuote rimangono vettori sparsi vuoti e una Struct non nulla i cui due elenchi figli sono entrambi null rappresenta anch’essa un vettore vuoto. Tuttavia, una Struct con un solo elenco figlio null, o con indici o pesi null all’interno di un elenco, viene scartata.</p>
+<p>La gestione dei valori null è permissiva a livello di intere righe ma rigorosa al loro interno: i campi nullabili accettano righe null, le righe vuote rimangono vettori sparsi vuoti e una Struct non null i cui due elenchi figli sono entrambi null rappresenta anch’essa un vettore vuoto. Tuttavia, una Struct con un solo elenco figlio null, oppure con indici o pesi null all’interno di un elenco, viene scartata.</p>
 <div class="alert note">
 <ul>
 <li>L’aggiunta di un campo vettore sparso a una raccolta esterna già creata segue le stesse regole di evoluzione dello schema degli altri campi: mapparlo con <code translate="no">external_field</code> e aggiornare la raccolta. Per i limiti di evoluzione, fare riferimento a <a href="/docs/it/alter-external-collection-schema.md">Modifica dello schema di una raccolta esterna</a>.</li>
 </ul>
 </div>
-<h2 id="Step-3-Create-a-collection" class="common-anchor-header">Passaggio 3: Creare una collezione<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">
+<h2 id="Step-3-Create-a-collection" class="common-anchor-header">Passaggio 3: Creare una raccolta<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1210,6 +1210,6 @@ status = client-&gt;<span class="hljs-built_in">RefreshExternalCollection</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Una volta aggiornata la raccolta esterna, è possibile caricare e rilasciare la raccolta ed eseguire ricerche di similarità e query nella raccolta esterna come si farebbe in qualsiasi raccolta gestita, con l’unica eccezione che le raccolte in un database per l’elaborazione on-demand devono essere collegate a un cluster on-demand per le ricerche e le query.</p>
+    </button></h2><p>Una volta aggiornata la raccolta esterna, è possibile caricarla e rilasciarla, nonché eseguire ricerche di similarità e query nella raccolta esterna come si farebbe in qualsiasi raccolta gestita; l’unica differenza è che le raccolte in un database per l’elaborazione on-demand devono essere collegate a un cluster on-demand per le ricerche e le query.</p>
 <p>Prima di eseguire operazioni DQL, quali ricerca, query, get e ricerca ibrida, è necessario creare una sessione per collegare le risorse di calcolo di un cluster on-demand.</p>
 <p>Se in seguito l’origine dati esterna dovesse contenere un altro campo che si desidera esporre in Milvus, aggiungere un campo allo schema della raccolta esterna e aggiornare nuovamente la raccolta esterna. Per ulteriori dettagli, consultare <a href="/docs/it/alter-external-collection-schema.md">Modifica dello schema della raccolta esterna</a>.</p>

@@ -73,7 +73,7 @@ summary: Découvrez comment configurer un proxy pour Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Nombre maximal d’arbres d’analyse d’expressions et d’erreurs d’analyse mis en cache par processus. Les valeurs non positives ou non valides utilisent la valeur 1024. Les entrées conservent la durée de vie (TTL) existante de 10 minutes. Capturées lors de la première analyse d’expression ; initialisez la table de paramètres avec la configuration souhaitée avant l’analyse. Redémarrage requis.      </td>
+      <td>        Nombre maximal d’arbres d’analyse d’expressions et d’erreurs d’analyse mis en cache par processus. Les valeurs non positives ou non valides utilisent la valeur 1024. Les entrées conservent la durée de vie (TTL) existante de 10 minutes. Capturées lors de la première analyse de l’expression ; initialisez la table de paramètres avec la configuration souhaitée avant l’analyse. Redémarrage requis.      </td>
       <td>1024</td>
     </tr>
   </tbody>
@@ -131,7 +131,7 @@ summary: Découvrez comment configurer un proxy pour Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Coût maximal estimé en octets conservés pour une seule entrée du cache d’analyse d’expression. Les valeurs non positives ou non valides utilisent 8 388 608 (8 Mio), plafonné à proxy.exprParseCache.maxBytes. Les expressions plus volumineuses continuent d’être analysées normalement sans être mises en cache. Redémarrage requis.      </td>
+      <td>        Coût maximal estimé en octets conservés pour une seule entrée du cache d’analyse d’expression. Les valeurs non positives ou non valides utilisent 8388608 (8 Mio), plafonné à proxy.exprParseCache.maxBytes. Les expressions plus volumineuses continuent d’être analysées normalement sans être mises en cache. Redémarrage requis.      </td>
       <td>8388608</td>
     </tr>
   </tbody>
@@ -392,7 +392,7 @@ summary: Découvrez comment configurer un proxy pour Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Taille maximale en octets du corps d’un filtre membership_match pré-construit par le client et accepté par le proxy (l’en-tête fixe MBF1/MRB1 de 32 octets est autorisé en tête). Le blob est intégré au plan de requête et réparti vers chaque QueryNode, ce qui limite l’amplification mémoire/réseau par filtre d’appartenance. Ne doit pas dépasser la limite de format (128 Mio). Les corps SBBF de type Bloom sont des puissances de deux ; la valeur par défaut autorise donc des corps allant jusqu’à 64 Mio : environ 48,6 millions de membres de type int64 avec un fpr par défaut de 0,005, et environ 55,4 millions avec un fpr de 0,01. Pour augmenter le nombre de membres au-delà d’une limite de niveau, il faut également augmenter la valeur de fpr, et pas seulement cette limite. Les filtres « roaring » restent limités indépendamment à 262 144 conteneurs de haut niveau et à une estimation de mémoire décodée de 64 Mio par filtre. Veillez à ce que la valeur de proxy.grpc.serverMaxRecvSize reste supérieure à cette valeur, plus le reste de la requête.      </td>
+      <td>        Taille maximale en octets du corps d’un filtre membership_match pré-construit par le client et accepté par le proxy (l’en-tête fixe MBF1/MRB1 de 32 octets est autorisé en tête). Le blob est intégré au plan de requête et réparti vers chaque QueryNode, ce qui limite l’amplification mémoire/réseau par filtre d’appartenance. Ne doit pas dépasser la limite de format (128 Mio). Les corps SBBF de type Bloom étant des puissances de deux, la valeur par défaut autorise des corps allant jusqu’à 64 Mio : environ 48,6 millions de membres int64 avec un fpr par défaut de 0,005, et environ 55,4 millions avec un fpr de 0,01. Pour augmenter le nombre de membres au-delà d’une limite de niveau, il faut également augmenter la valeur de fpr, et pas seulement cette limite. Les filtres « roaring » restent limités indépendamment à 262 144 conteneurs de haut niveau et à une estimation de mémoire décodée de 64 Mio par filtre. Veillez à ce que la valeur de proxy.grpc.serverMaxRecvSize reste supérieure à cette valeur, plus le reste de la requête.      </td>
       <td>67 108 864</td>
     </tr>
   </tbody>
@@ -481,7 +481,7 @@ summary: Découvrez comment configurer un proxy pour Milvus.
     <tr>
       <td>
         <li>Indique s'il faut générer des journaux Gin.\n</li>      
-        <li>Veuillez ajuster dans Milvus intégré : false</li>      </td>
+        <li>à ajuster dans Milvus intégré : false</li>      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -714,7 +714,7 @@ summary: Découvrez comment configurer un proxy pour Milvus.
   <tbody>
     <tr>
       <td>
-        <li>Politique de sélection des répliques dans le cadre de l’équilibrage de charge entre plusieurs répliques : <code translate="no">round_robin</code>, <code translate="no">look_aside</code> ou <code translate="no">latency_weighted</code>.</li>
+        <li>Politique de sélection des répliques dans le cadre de l'équilibrage de charge entre plusieurs répliques : <code translate="no">round_robin</code>, <code translate="no">look_aside</code> ou <code translate="no">latency_weighted</code>.</li>
         <li><code translate="no">latency_weighted</code> Répartit les lectures entre les répliques éligibles de manière inversement proportionnelle à leur latence récente (ou pénalité de défaillance) et au nombre de requêtes en cours, en conservant au moins <code translate="no">proxy.latencyWeighted.minShare</code> sur chaque réplique afin que les répliques lentes ou défaillantes reçoivent une part de trafic décroissante tout en continuant à être interrogées.</li>
         <li>Modifié de <code translate="no">look_aside</code> à <code translate="no">latency_weighted</code> dans la version 3.0.8.</li>
         <li>Les modifications en temps réel s’appliquent aux nouvelles requêtes de canal.</li>
@@ -747,7 +747,7 @@ summary: Découvrez comment configurer un proxy pour Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Constante de temps de décroissance des statistiques de latence conservées par canal, classe de requêtes et réplique : un échantillon de latence et une pénalité de défaillance ont un poids de 1/e au bout de ce délai.      </td>
+      <td>        Constante de temps de décroissance des statistiques de latence conservées par canal, classe de requêtes et réplique : un échantillon de latence et une pénalité de défaillance pèsent 1/e après ce délai.      </td>
       <td>10 s</td>
     </tr>
   </tbody>
@@ -806,9 +806,9 @@ summary: Découvrez comment configurer un proxy pour Milvus.
   <tbody>
     <tr>
       <td>
-        <li>Active les tentatives de recherche/requête avec couverture entre les répliques, indépendamment de ` <code translate="no">proxy.replicaSelectionPolicy</code>`. La valeur par défaut est passée de ` <code translate="no">false</code> ` à ` <code translate="no">true</code> ` dans Milvus 3.0.8.</li>
-        <li>Lorsqu’une requête de canal a attendu plus longtemps que le délai de couverture (voir <code translate="no">proxy.hedging.minDelay</code>) et qu’une réplique alternative éligible existe, le proxy lui envoie au maximum une tentative supplémentaire ; la première tentative de publication d’un résultat l’emporte et l’autre est rejetée.</li>
-        <li>Cette seule tentative de « hedge » est comptabilisée sur l’ensemble des cycles de réessai de la requête de canal. Lorsque les hedges récents l’emportent rarement (taux de réussite inférieur à 30 %), les hedges sont supprimés, à l’exception d’un taux de sondage de 10 %, de sorte que le trafic normal ne subit qu’une faible surcharge ; les requêtes en queue de file qui ont déjà attendu plus longtemps que <code translate="no">max(minDelay, p99)</code> continuent d’être couvertes par un hedge. Les canaux disposant d’une seule réplique empruntent un chemin rapide sans temporisateur de hedge.</li>
+        <li>Active les tentatives de recherche/requête avec couverture entre les répliques, indépendamment de <code translate="no">proxy.replicaSelectionPolicy</code>. La valeur par défaut est passée de <code translate="no">false</code> à <code translate="no">true</code> dans Milvus 3.0.8.</li>
+        <li>Lorsqu’une requête de canal a attendu plus longtemps que le délai de couverture (voir <code translate="no">proxy.hedging.minDelay</code>) et qu’une réplique alternative éligible existe, le proxy lui envoie au maximum une tentative supplémentaire ; la première tentative à publier un résultat l’emporte et l’autre est ignorée.</li>
+        <li>Cette seule « hedge » est comptabilisée sur l’ensemble des cycles de réessai de la requête de canal. Lorsque les « hedges » récentes l’emportent rarement (taux de réussite inférieur à 30 %), elles sont supprimées, à l’exception d’un taux de sondage de 10 %, de sorte que le trafic normal ne subit qu’une faible surcharge. Les canaux disposant d’une seule réplique empruntent une voie rapide sans temporisateur de « hedge ».</li>
       </td>
       <td>true</td>
     </tr>
@@ -838,7 +838,7 @@ summary: Découvrez comment configurer un proxy pour Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Délai d’attente minimum avant l’envoi d’une tentative avec mécanisme de protection ; le délai réel est égal à max(minDelay, la latence p99 récente du même canal et de la même classe de requête).      </td>
+      <td>        Délai d’attente minimum avant d’envoyer une tentative avec protection ; le délai réel est égal à max(minDelay, la latence p99 récente du même canal et de la même classe de requête).      </td>
       <td>200 ms</td>
     </tr>
   </tbody>
@@ -897,7 +897,7 @@ summary: Découvrez comment configurer un proxy pour Milvus.
   <tbody>
     <tr>
       <td>        Commutateur permettant de déterminer si le proxy doit résoudre l’alias en nom de collection réel lors des vérifications de privilèges RBAC      </td>
-      <td>true</td>
+      <td>vrai</td>
     </tr>
   </tbody>
 </table>
@@ -1513,7 +1513,7 @@ summary: Découvrez comment configurer un proxy pour Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Taux de données minimum requis pour renvoyer un résultat de recherche partiel au lieu d’échouer. La valeur par défaut ( <code translate="no">1</code> ) désactive les résultats partiels : une recherche échoue lorsque la distribution des shards n’est pas entièrement opérationnelle. Toute valeur inférieure à 1, y compris <code translate="no">0</code>, active les résultats partiels. Lorsque cette valeur est inférieure à 1, les recherches n’attendent pas que les dernières données en flux soient visibles et lisent plutôt celles correspondant à l’horodatage actuel. La couverture est vérifiée par rapport au nombre de lignes de segments scellés chargés en deux étapes : l’admission des shards exige que le taux de chargement à l’échelle du canal atteigne cette valeur ; lorsque les sous-tâches de recherche de segments échouent ou que les segments scellés requis sont hors ligne ou encore en cours de chargement, un résultat partiel est renvoyé si les segments requis, après filtrage et élagage des partitions, respectent ce ratio (évalué par sous-requête dans le cadre d’une recherche hybride). Une recherche portant uniquement sur des segments en cours de croissance échoue toujours, même à <code translate="no">0</code>. Malgré le préfixe « <code translate="no">proxy.</code> », ce paramètre est défini dans la configuration du QueryNode et lu par les QueryNodes ; il peut être mis à jour à chaud.      </td>
+      <td>        Taux de données minimum requis pour renvoyer un résultat de recherche partiel au lieu d’échouer. La valeur par défaut, <code translate="no">1</code>, désactive les résultats partiels : une recherche échoue lorsque la distribution des shards n’est pas entièrement opérationnelle. Toute valeur inférieure à 1, y compris « <code translate="no">0</code> », active les résultats partiels. Lorsque cette valeur est inférieure à 1, les recherches n’attendent pas que les dernières données en flux soient visibles et lisent plutôt celles correspondant à l’horodatage actuel. La couverture est vérifiée par rapport au nombre de lignes de segments scellés chargés en deux étapes : l’admission des shards exige que le taux de chargement à l’échelle du canal atteigne cette valeur ; lorsque les sous-tâches de recherche de segments échouent ou que les segments scellés requis sont hors ligne ou encore en cours de chargement, un résultat partiel est renvoyé si les segments requis, après filtrage et élagage des partitions, respectent ce ratio (évalué par sous-requête dans le cadre d’une recherche hybride). Une recherche portant uniquement sur des segments en cours de croissance échoue toujours, même à <code translate="no">0</code>. Malgré le préfixe « <code translate="no">proxy.</code> », ce paramètre est défini dans la configuration du QueryNode et lu par les QueryNodes ; il peut être mis à jour à chaud.      </td>
       <td>1</td>
     </tr>
   </tbody>
@@ -1692,7 +1692,7 @@ summary: Découvrez comment configurer un proxy pour Milvus.
   <tbody>
     <tr>
       <td>
-        <li>API REST de haut niveau : rétablit le traitement des valeurs des versions antérieures à la validation d’insertion REST</li>      
+        <li>API REST de haut niveau : rétablit le traitement des valeurs des versions antérieures à la validation d'insertion REST</li>      
         <li>. Lorsque cette option est activée (true), le serveur conserve le comportement tolérant précédent : un champ non nul manquant ou nul est</li>      
         <li>stocké comme une valeur vide ; les entiers hors plage sont bouclés au lieu d’être rejetés ; les nombres atteignent les champs VarChar et JSON</li>      
         <li>grâce à leur rendu en float64, et les entiers trop grands pour le moteur JSON deviennent 0. Il s'agit d'une solution de secours temporaire</li>      
@@ -1728,7 +1728,7 @@ summary: Découvrez comment configurer un proxy pour Milvus.
       <td>
         <li>API RESTful de haut niveau, le niveau d’imbrication le plus profond qu’un paramètre de modèle d’expression puisse utiliser. La conversion d’un</li>      
         <li>paramètre parcourt ses tableaux et ses objets de manière récursive ; la profondeur que l’appelant peut envoyer doit donc être limitée ; les requêtes dépassant cette</li>      
-        <li>limite sont rejetées comme non valides plutôt que traitées. Les valeurs supérieures à 1024 sont interprétées comme 1024, car au-delà de cette valeur, la récursion</li>      
+        <li>limite sont rejetées comme non valides plutôt que traitées. Les valeurs supérieures à 1024 sont interprétées comme 1024, car au-delà de ce seuil, la récursion</li>      
         <li>elle-même constitue le risque que ce paramètre est censé éliminer ; les valeurs inférieures à 1 sont considérées comme égales à 1.</li>      </td>
       <td>100</td>
     </tr>
@@ -1824,7 +1824,7 @@ summary: Découvrez comment configurer un proxy pour Milvus.
       <td>
         <li>API RESTful de haut niveau : rejette une requête de recherche/interrogation avec un code HTTP 429 lorsque la file d’attente de la tâche DQL du proxy</li>      
         <li>est pleine, avant que le corps de la requête ne soit décodé. Le planificateur rejette de toute façon une telle requête avec la même</li>      
-        <li>erreur « TooManyRequests » de toute façon, mais seulement après le décodage du corps ; l’admission applique la même décision avant cette</li>      
+        <li>erreur « TooManyRequests » de toute façon, mais seulement après le décodage du corps ; le contrôle d’admission applique la même décision avant cette</li>      
         <li>. La désactivation rétablit l’ancien comportement consistant à toujours décoder le corps de la requête.</li>      </td>
       <td>true</td>
     </tr>

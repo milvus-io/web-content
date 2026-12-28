@@ -90,7 +90,7 @@ title: إدارة مجموعات الموارد
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>جميع أمثلة الكود في هذه الصفحة مكتوبة بلغة PyMilvus 2.6.18. قم بترقية إصدار PyMilvus المثبت لديك قبل تشغيلها.</p>
+<p>جميع أمثلة الكود في هذه الصفحة مكتوبة بلغة PyMilvus 2.6.19. قم بترقية إصدار PyMilvus المثبت لديك قبل تشغيلها.</p>
 </div>
 <ol>
 <li><p>إنشاء مجموعة موارد.</p>
@@ -138,7 +138,7 @@ node_num = <span class="hljs-number">0</span>
 <li><p>نقل العقد بين مجموعات الموارد.</p>
 <p>قد تلاحظ أن مجموعة الموارد الموصوفة لا تحتوي على أي عقدة استعلام حتى الآن. انقل بعض العقد من مجموعة الموارد الافتراضية إلى المجموعة التي أنشأتها على النحو التالي:
 بافتراض وجود عقدة استعلام واحدة حاليًا في <strong>__default_resource_group</strong> الخاصة بالمجموعة، ونريد نقل عقدة واحدة إلى <strong>مجموعة الموارد</strong> التي تم إنشاؤها.
-يضمن الأمر<code translate="no">update_resource_groups</code> الترابطية للتغييرات المتعددة في التكوين، لذا لن تظهر أي حالات وسيطة لـ Milvus.</p>
+يضمن الأمر<code translate="no">update_resource_groups</code> التزامن التام لتغييرات التكوين المتعددة، وبالتالي لن تظهر أي حالات وسيطة لـ Milvus.</p>
 <pre><code translate="no" class="language-python">source = <span class="hljs-string">&#x27;__default_resource_group&#x27;</span>
 target = <span class="hljs-string">&#x27;rg&#x27;</span>
 expected_num_nodes_in_default = <span class="hljs-number">0</span>
@@ -216,7 +216,7 @@ except Exception:
 </span><button class="copy-code-btn"></button></code></pre></li>
 </ol>
 <p>لمزيد من التفاصيل، يرجى الرجوع إلى <a href="https://github.com/milvus-io/pymilvus/blob/v2.4.3/examples/resource_group_declarative_api.py">الأمثلة ذات الصلة في pymilvus</a></p>
-<h2 id="A-good-practice-to-manage-cluster-scaling" class="common-anchor-header">ممارسة جيدة لإدارة توسيع نطاق الكتلة<button data-href="#A-good-practice-to-manage-cluster-scaling" class="anchor-icon" translate="no">
+<h2 id="A-good-practice-to-manage-cluster-scaling" class="common-anchor-header">ممارسة جيدة لإدارة توسيع نطاق المجموعة<button data-href="#A-good-practice-to-manage-cluster-scaling" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -235,7 +235,7 @@ except Exception:
 فيما يلي ممارسة جيدة لإدارة عقد الاستعلام (QueryNodes) في بيئة سحابية:</p>
 <ol>
 <li><p>بشكل افتراضي، يقوم Milvus بإنشاء <strong>__default_resource_group</strong>. لا يمكن حذف مجموعة الموارد هذه، كما أنها تعمل كمجموعة الموارد الافتراضية للتحميل لجميع المجموعات، ويتم تخصيص عقد الاستعلام الزائدة لها دائمًا. لذلك، يمكننا إنشاء مجموعة موارد معلقة لاحتواء موارد «QueryNode» غير المستخدمة، مما يمنع احتلال موارد «QueryNode» من قبل مجموعة <strong> الموارد __default_resource_group</strong>.</p>
-<p>بالإضافة إلى ذلك، إذا قمنا بفرض القيد <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code> بصرامة، فيمكننا التحكم بدقة في تخصيص عقدات الاستعلام (QueryNodes) في المجموعة. لنفترض أن هناك حاليًا عقدة استعلام واحدة فقط في المجموعة، ثم نقوم بتهيئة المجموعة.
+<p>بالإضافة إلى ذلك، إذا قمنا بفرض القيد <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code> بصرامة، فيمكننا التحكم بدقة في تخصيص عقد الاستعلام (QueryNodes) في المجموعة. لنفترض أن هناك حاليًا عقدة استعلام واحدة فقط في المجموعة، ثم نقوم بتهيئة المجموعة.
 فيما يلي مثال على الإعداد:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.client.types <span class="hljs-keyword">import</span> ResourceGroupConfig
 
@@ -333,7 +333,7 @@ scale_to(<span class="hljs-number">4</span>)
       </svg>
     </button></h2><ul>
 <li>ترتبط النسخ المتماثلة لمجموعة واحدة ومجموعات الموارد بعلاقة N-إلى-N.</li>
-<li>عندما يتم تحميل نسخ متماثلة متعددة لمجموعة واحدة في مجموعة موارد واحدة، يتم توزيع عقد الاستعلام (QueryNodes) لتلك المجموعة بالتساوي بين النسخ المتماثلة، مما يضمن ألا يتجاوز الفرق في عدد عقد الاستعلام لكل نسخة متماثلة 1.</li>
+<li>عند تحميل نسخ متعددة لمجموعة واحدة في مجموعة موارد واحدة، يتم توزيع عقد الاستعلام (QueryNodes) لتلك المجموعة بالتساوي بين النسخ، مما يضمن ألا يتجاوز الفرق في عدد عقد الاستعلام لكل نسخة 1.</li>
 </ul>
 <h1 id="Whats-next" class="common-anchor-header">الخطوة التالية<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"

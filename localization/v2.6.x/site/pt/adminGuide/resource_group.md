@@ -90,7 +90,7 @@ title: Gerir grupos de recursos
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>Todos os exemplos de código nesta página estão na versão PyMilvus 2.6.18. Atualize a sua instalação do PyMilvus antes de os executar.</p>
+<p>Todos os exemplos de código nesta página estão na versão 2.6.19 do PyMilvus. Atualize a sua instalação do PyMilvus antes de os executar.</p>
 </div>
 <ol>
 <li><p>Crie um grupo de recursos.</p>
@@ -112,7 +112,7 @@ node_num = <span class="hljs-number">0</span>
     <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Failed to create the resource group.&quot;</span>)
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>Listar grupos de recursos.</p>
-<p>Depois de criar um grupo de recursos, poderá visualizá-lo na lista de grupos de recursos.</p>
+<p>Depois de criar um grupo de recursos, poderá vê-lo na lista de grupos de recursos.</p>
 <p>Para visualizar a lista de grupos de recursos numa instância do Milvus, proceda da seguinte forma:</p>
 <pre><code translate="no" class="language-python">rgs = milvus_client.list_resource_groups()
 <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Resource group list: <span class="hljs-subst">{rgs}</span>&quot;</span>)
@@ -175,7 +175,7 @@ milvus_client.load_collection(collection_name, replica_number=<span class="hljs-
 resource_groups = [<span class="hljs-string">&#x27;rg&#x27;</span>]
 milvus_client.load_collection(replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups) 
 <button class="copy-code-btn"></button></code></pre>
-<p>Além disso, pode simplesmente carregar uma partição num grupo de recursos e distribuir as suas réplicas por vários grupos de recursos. O código a seguir pressupõe que já existe uma coleção chamada <code translate="no">Books</code> e que esta possui uma partição chamada <code translate="no">Novels</code>.</p>
+<p>Além disso, pode simplesmente carregar uma partição num grupo de recursos e distribuir as suas réplicas por vários grupos de recursos. O código a seguir pressupõe que já existe uma coleção chamada « <code translate="no">Books</code> » e que esta possui uma partição chamada « <code translate="no">Novels</code> ».</p>
 <pre><code translate="no" class="language-python">collection = <span class="hljs-string">&quot;Books&quot;</span>
 partition = <span class="hljs-string">&quot;Novels&quot;</span>
 
@@ -231,10 +231,10 @@ except Exception:
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Atualmente, o Milvus não consegue escalar para cima ou para baixo de forma independente em ambientes nativos da nuvem. No entanto, ao utilizar a <strong>API Declarative Resource Group</strong> em conjunto com a orquestração de contentores, o Milvus consegue facilmente alcançar o isolamento e a gestão de recursos para os QueryNodes.
+    </button></h2><p>Atualmente, o Milvus não consegue escalar para mais ou para menos de forma independente em ambientes nativos da nuvem. No entanto, ao utilizar a <strong>API Declarative Resource Group</strong> em conjunto com a orquestração de contentores, o Milvus consegue facilmente alcançar o isolamento e a gestão de recursos para os QueryNodes.
 Eis uma boa prática para gerir os QueryNodes num ambiente de nuvem:</p>
 <ol>
-<li><p>Por predefinição, o Milvus cria um <strong>__default_resource_group</strong>. Este grupo de recursos não pode ser eliminado e também funciona como o grupo de recursos de carregamento predefinido para todas as coleções, sendo-lhe sempre atribuídos QueryNodes redundantes. Por conseguinte, podemos criar um grupo de recursos pendente para albergar os recursos de QueryNode não utilizados, impedindo que os recursos de QueryNode sejam ocupados pelo <strong>__default_resource_group</strong>.</p>
+<li><p>Por predefinição, o Milvus cria um <strong>__default_resource_group</strong>. Este grupo de recursos não pode ser eliminado e também funciona como o grupo de recursos de carregamento predefinido para todas as coleções, sendo-lhe sempre atribuídos QueryNodes redundantes. Por conseguinte, podemos criar um grupo de recursos pendente para alojar recursos de QueryNode não utilizados, impedindo que esses recursos sejam ocupados pelo <strong>__default_resource_group</strong>.</p>
 <p>Além disso, se aplicarmos rigorosamente a restrição <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code>, podemos controlar com precisão a atribuição de QueryNodes no cluster. Vamos supor que existe atualmente apenas um QueryNode no cluster e inicializar o cluster.
 Eis um exemplo de configuração:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.client.types <span class="hljs-keyword">import</span> ResourceGroupConfig
@@ -300,7 +300,7 @@ scale_to(<span class="hljs-number">5</span>)
 <span class="hljs-comment"># rg1 has 3 nodes, rg2 has 1 node, __default_resource_group has 1 node.</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>Redução da escala do cluster</p>
-<p>Da mesma forma, podemos estabelecer regras de redução de escala que priorizem a seleção de QueryNodes do grupo de recursos <strong>__pending_nodes</strong>. Esta informação pode ser obtida através da API <code translate="no">describe_resource_group</code>. Alcançar o objetivo de reduzir a escala de um grupo de recursos específico.</p>
+<p>Da mesma forma, podemos estabelecer regras de redução de escala que priorizem a seleção de QueryNodes do grupo de recursos <strong>__pending_nodes</strong>. Esta informação pode ser obtida através da API <code translate="no">describe_resource_group</code>. Alcançando o objetivo de reduzir a escala do grupo de recursos especificado.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># scale rg1 from 3 nodes into 2 nodes</span>
 milvus_client.update_resource_groups({
     <span class="hljs-string">&quot;rg1&quot;</span>: ResourceGroupConfig(

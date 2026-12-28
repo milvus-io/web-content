@@ -61,7 +61,7 @@ title: Установка Python SDK для Milvus
 <div class="alert note">
 Рекомендуется установить версию PyMilvus, соответствующую версии установленного сервера Milvus. Дополнительную информацию см. в <a href="/docs/ru/v2.6.x/release_notes.md">«Примечаниях к выпуску</a>».
 </div>
-<pre><code translate="no"><span class="hljs-variable">$ </span>python3 -m pip install pymilvus==<span class="hljs-number">2.6</span>.<span class="hljs-number">18</span>
+<pre><code translate="no"><span class="hljs-variable">$ </span>python3 -m pip install pymilvus==<span class="hljs-number">2.6</span>.<span class="hljs-number">19</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Verify-installation" class="common-anchor-header">Проверка установки<button data-href="#Verify-installation" class="anchor-icon" translate="no">
       <svg translate="no"

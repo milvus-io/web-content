@@ -22,7 +22,7 @@ summary: Docker Compose または Helm を使用してメッセージストレ�
     </button></h1><p>Milvus は、最近の変更履歴のログ管理、ストリームログの出力、およびログのサブスクリプションの提供に Pulsar または Kafka を使用します。Pulsar がデフォルトのメッセージストレージシステムです。このトピックでは、Docker Compose または Helm を使用したメッセージストレージの設定方法について説明します。</p>
 <p>Pulsar は<a href="https://docs.docker.com/get-started/overview/">Docker Compose</a>または K8s 上で設定でき、Kafka は K8s 上で設定できます。</p>
 <div class="alert note">
-<p><strong>メッセージキューの制限事項</strong>：Milvus v2.6.27 へのアップグレード時には、現在のメッセージキューの選択を維持する必要があります。アップグレード中に異なるメッセージキューシステムへ切り替えることはサポートされていません。メッセージキューシステムの変更機能は、将来のバージョンで提供される予定です。</p>
+<p><strong>メッセージキューの制限事項</strong>：Milvus v2.6.28 へのアップグレード時には、現在のメッセージキューの選択を維持する必要があります。アップグレード中に異なるメッセージキューシステムへ切り替えることはサポートされていません。メッセージキューシステムの変更機能は、将来のバージョンで提供される予定です。</p>
 </div>
 <h2 id="Configure-Pulsar-with-Docker-Compose" class="common-anchor-header">Docker Compose を使用した Pulsar の設定<button data-href="#Configure-Pulsar-with-Docker-Compose" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -205,7 +205,7 @@ summary: Docker Compose または Helm を使用してメッセージストレ�
         rootPath: /var/lib/milvus/woodpecker # The root path of the storage provider.    
 </span><button class="copy-code-btn"></button></code></pre>
 <ol start="2">
-<li>前述のセクションを設定し、<code translate="no">values.yaml</code> ファイルを保存した後、以下のコマンドを実行して、Woodpeckerの設定を使用するMilvusをインストールします。</li>
+<li>前述のセクションを設定し、<code translate="no">values.yaml</code> ファイルを保存した後、以下のコマンドを実行して、Woodpeckerの設定を使用したMilvusをインストールします。</li>
 </ol>
 <pre><code translate="no" class="language-shell">helm install &lt;your_release_name&gt; milvus/milvus -f values.yaml
 <button class="copy-code-btn"></button></code></pre>

@@ -22,7 +22,7 @@ summary: Docker Compose 또는 Helm을 사용하여 메시지 저장소를 구�
     </button></h1><p>Milvus는 최근 변경 내역의 로그 관리, 스트림 로그 출력 및 로그 구독 제공을 위해 Pulsar 또는 Kafka를 사용합니다. Pulsar는 기본 메시지 저장소 시스템입니다. 이 항목에서는 Docker Compose 또는 Helm을 사용하여 메시지 저장소를 구성하는 방법을 소개합니다.</p>
 <p>Pulsar는 <a href="https://docs.docker.com/get-started/overview/">Docker Compose</a> 또는 K8s에서 구성할 수 있으며, Kafka는 K8s에서 구성할 수 있습니다.</p>
 <div class="alert note">
-<p><strong>메시지 큐 제한 사항</strong>: Milvus v2.6.27로 업그레이드할 때는 현재 사용 중인 메시지 큐를 그대로 유지해야 합니다. 업그레이드 과정에서 다른 메시지 큐 시스템으로 전환하는 것은 지원되지 않습니다. 메시지 큐 시스템 변경에 대한 지원은 향후 버전에서 제공될 예정입니다.</p>
+<p><strong>메시지 큐 제한 사항</strong>: Milvus v2.6.28로 업그레이드할 때는 현재 사용 중인 메시지 큐를 그대로 유지해야 합니다. 업그레이드 과정에서 다른 메시지 큐 시스템으로 전환하는 것은 지원되지 않습니다. 메시지 큐 시스템 변경에 대한 지원은 향후 버전에서 제공될 예정입니다.</p>
 </div>
 <h2 id="Configure-Pulsar-with-Docker-Compose" class="common-anchor-header">Docker Compose를 사용하여 Pulsar 구성<button data-href="#Configure-Pulsar-with-Docker-Compose" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -146,7 +146,7 @@ summary: Docker Compose 또는 Helm을 사용하여 메시지 저장소를 구�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>K8s상의 Milvus 클러스터의 경우, Milvus를 시작하는 동일한 명령어에서 Woodpecker를 구성할 수 있습니다. 또는 Milvus를 시작하기 전에 <a href="https://github.com/milvus-io/milvus-helm">milvus-helm</a> 저장소의 /charts/milvus 경로에 있는 <code translate="no">values.yml</code> 파일을 사용하여 Woodpecker를 구성할 수도 있습니다.</p>
+    </button></h2><p>K8s상의 Milvus 클러스터의 경우, Milvus를 시작하는 동일한 명령어를 통해 Woodpecker를 구성할 수 있습니다. 또는 Milvus를 시작하기 전에 <a href="https://github.com/milvus-io/milvus-helm">milvus-helm</a> 저장소의 /charts/milvus 경로에 있는 <code translate="no">values.yml</code> 파일을 사용하여 Woodpecker를 구성할 수도 있습니다.</p>
 <p>Helm을 사용하여 Milvus를 구성하는 방법에 대한 자세한 내용은 <a href="/docs/ko/v2.6.x/configure-helm.md">Helm 차트를 사용하여 Milvus 구성하기를</a> 참조하십시오. Woodpecker 관련 구성 항목에 대한 자세한 내용은 <a href="/docs/ko/v2.6.x/use-woodpecker.md">woodpecker 관련 구성을</a> 참조하십시오.
 |</p>
 <h3 id="Using-the-YAML-file" class="common-anchor-header">YAML 파일 사용<button data-href="#Using-the-YAML-file" class="anchor-icon" translate="no">
@@ -315,6 +315,6 @@ summary: Docker Compose 또는 Helm을 사용하여 메시지 저장소를 구�
       </svg>
     </button></h2><p>Docker Compose 또는 Helm을 사용하여 다른 Milvus 종속성을 구성하는 방법을 알아보세요:</p>
 <ul>
-<li><a href="/docs/ko/v2.6.x/deploy_s3.md">Docker Compose 또는 Helm을 사용하여 객체 스토리지 구성</a></li>
-<li><a href="/docs/ko/v2.6.x/deploy_etcd.md">Docker Compose 또는 Helm을 사용하여 메타 스토어 구성</a></li>
+<li><a href="/docs/ko/v2.6.x/deploy_s3.md">Docker Compose 또는 Helm을 사용하여 오브젝트 스토리지 구성</a></li>
+<li><a href="/docs/ko/v2.6.x/deploy_etcd.md">Docker Compose 또는 Helm을 사용하여 메타 스토리지 구성</a></li>
 </ul>

@@ -813,8 +813,8 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>JSONフィールドの挿入とインデックス作成が完了したら、JSONパス構文を使用した標準のフィルタ式で、それらのフィールドに基づいてフィルタリングできます。</p>
-<p>例:</p>
+    </button></h2><p>JSONフィールドの挿入とインデックス作成が完了したら、JSONパス構文を使用した標準のフィルタ式でそれらに基づいてフィルタリングできます。 メンバーシップフィルターには特別なルールがあります。エンティティにJSONキーが存在しない場合、<code translate="no">in</code> および<code translate="no">not in</code> は、SQLの3値論理の下でUNKNOWNと評価され、そのエンティティは返されません。つまり、<code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> は、<code translate="no">metadata</code> フィールドにキー<code translate="no">k</code> が存在しないエンティティとは一致しません。詳細については、<a href="/docs/ja/nullable-and-default.md">「Nullable Fields</a>」を参照してください。</p>
+<p>例：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -843,7 +843,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <span class="hljs-built_in">export</span> filterPrice=<span class="hljs-string">&#x27;metadata[&quot;price&quot;] &gt; 50&#x27;</span>
 <span class="hljs-built_in">export</span> filterTags=<span class="hljs-string">&#x27;json_contains(metadata[&quot;tags&quot;], &quot;featured&quot;)&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>検索やクエリでこれらの式を使用するには、以下の点を確認してください:</p>
+<p>検索やクエリでこれらの式を使用するには、次の点を確認してください：</p>
 <ul>
 <li><p>各ベクトルフィールドに対してインデックスを作成していること。</p></li>
 <li><p>コレクションがメモリに読み込まれていること。</p></li>
@@ -962,7 +962,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <ul>
 <li><p>JSONキーには、英字、数字、およびアンダースコアのみを使用してください。</p></li>
 <li><p>特殊文字、スペース、ドット（<code translate="no">.</code> 、<code translate="no">/</code> など）の使用は避けてください。</p></li>
-<li><p>互換性のないキーを使用すると、フィルタ式で解析上の問題が発生する可能性があります。</p></li>
+<li><p>互換性のないキーを使用すると、フィルター式で解析上の問題が発生する可能性があります。</p></li>
 </ul>
 <h3 id="How-does-Milvus-handle-string-values-in-JSON-fields" class="common-anchor-header">MilvusはJSONフィールド内の文字列値をどのように処理しますか？<button data-href="#How-does-Milvus-handle-string-values-in-JSON-fields" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -979,7 +979,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Milvus は、JSON 入力に記述されているとおりに、意味的な変換を行うことなく文字列値をそのまま保存します。引用符が適切に指定されていない文字列は、解析中にエラーを引き起こす可能性があります。</p>
+    </button></h3><p>Milvus は、JSON 入力に記述されているとおりに、意味的な変換を行うことなく文字列値を保存します。引用符が適切に指定されていない文字列は、解析中にエラーを引き起こす可能性があります。</p>
 <p><strong>有効な文字列の例</strong>：</p>
 <pre><code translate="no" class="language-plaintext">&quot;a\&quot;b&quot;, &quot;a&#x27;b&quot;, &quot;a\\b&quot;
 <button class="copy-code-btn"></button></code></pre>
@@ -1057,7 +1057,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>エンティティ間で型が不一致の場合、<strong>部分的なインデックス作成</strong>につながる可能性があります。たとえば、<code translate="no">metadata[&quot;price&quot;]</code> が数値（<code translate="no">99.99</code> ）と文字列（<code translate="no">&quot;99.99&quot;</code> ）の両方の形式で格納されており、インデックスが<code translate="no">json_cast_type=&quot;double&quot;</code> で定義されている場合、数値のみがインデックス化されます。文字列形式のエントリはスキップされ、フィルタ結果には表示されません。</p>
+    </button></h3><p>エンティティ間で型が不一致の場合、<strong>部分的なインデックス作成</strong>につながる可能性があります。たとえば、<code translate="no">metadata[&quot;price&quot;]</code> が数値（<code translate="no">99.99</code> ）と文字列（<code translate="no">&quot;99.99&quot;</code> ）の両方の形式で保存されており、インデックスが<code translate="no">json_cast_type=&quot;double&quot;</code> で定義されている場合、数値のみがインデックス化されます。文字列形式のエントリはスキップされ、フィルタ結果には表示されません。</p>
 <h3 id="Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="common-anchor-header">インデックスのキャスト型とは異なる型のフィルターを使用することはできますか？<button data-href="#Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

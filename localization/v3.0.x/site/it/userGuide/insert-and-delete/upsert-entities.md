@@ -132,13 +132,17 @@ summary: >-
 </ul>
 <ul>
 <li><p><strong>Upsert an</strong> <code translate="no">ARRAY</code> <strong>field.</strong></p>
-<p>By default, an <code translate="no">ARRAY</code> field in merge mode follows <strong>REPLACE</strong> semantics: the value carried in the request overwrites the existing array. For finer-grained updates, Milvus v2.6.17 and later also supports two operators:</p>
+<p>By default, an <code translate="no">ARRAY</code> field in merge mode follows <strong>REPLACE</strong> semantics: the value carried in the request overwrites the existing array, while omitting the field preserves its existing value (including null element slots on <code translate="no">element_nullable=True</code> arrays). For finer-grained updates:</p>
 <ul>
-<li><p><code translate="no">ARRAY_APPEND</code> appends the elements in the request payload to the existing array.</p></li>
-<li><p><code translate="no">ARRAY_REMOVE</code> removes every element from the existing array that matches a value in the request payload.</p></li>
+<li><p><code translate="no">ARRAY_APPEND</code> (Milvus v2.6.17 and later) appends the elements in the request payload to the existing array. Not supported on <code translate="no">element_nullable=True</code> arrays.</p></li>
+<li><p><code translate="no">ARRAY_REMOVE</code> (Milvus v2.6.17 and later) removes every element from the existing array that matches a value in the request payload. Not supported on <code translate="no">element_nullable=True</code> arrays.</p></li>
 </ul>
 <p>For operator syntax, supported element types, and other constraints, see <a href="/docs/it/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode--Milvus-2617">Upsert ARRAY fields in merge mode</a>.</p></li>
 </ul>
+<pre><code translate="no">- `PATH_REPLACE` replaces a single logical element slot at path `[index]` with a one-slot operand. On `element_nullable=True` scalar arrays, `PATH_REPLACE` can change a slot from a value to `null` (`[None]` / `[null]`) and back.
+
+For operator syntax, supported element types, and other constraints, see [Upsert ARRAY fields in merge mode](upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode) and [Nullable elements in ARRAY fields](array_data_type.md#Nullable-elements-in-ARRAY-fields).
+</code></pre>
 <ul>
 <li><p><strong>Upsert a StructArray field.</strong></p>
 <p>Upserting a StructArray field in an entity overwrites the field value. To do so, you need to provide a list of dictionaries, each of which contains all subfields defined in the struct schema, even when you perform the upsert in merge mode. Starting in Milvus 3.0.6, you can omit element-nullable subfields; Milvus stores null for them in that Struct element.</p>
@@ -842,10 +846,7 @@ curl -X POST <span class="hljs-string">&quot;http://localhost:19530/v2/vectordb/
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><!-- Conditional upserts: milvus-io/milvus#55589 (shipped in Milvus v3.0.7, commit 8cc69fe18).
-     PyMilvus support: milvus-io/pymilvus#3952 (shipped in PyMilvus v3.0.4).
-     Go SDK support: milvus-io/milvus#56109 (on 3.0 branch; add Go tab once client/v3.0.2+ is tagged). -->
-<p>A conditional upsert is a partial update that writes each row only when the version value carried in the request passes a comparison against the stored version of that row. Use it to apply updates that can arrive out of order: a row carrying a stale business version is skipped instead of overwriting newer data.</p>
+    </button></h2><p>A conditional upsert is a partial update that writes each row only when the version value carried in the request passes a comparison against the stored version of that row. Use it to apply updates that can arrive out of order: a row carrying a stale business version is skipped instead of overwriting newer data.</p>
 <p>Adding a write condition to an upsert request turns it into a partial update: fields omitted from the request retain their stored values, so you do not need to set <code translate="no">partial_update</code> (REST: <code translate="no">partialUpdate</code>).</p>
 <table>
 <thead>
@@ -877,8 +878,8 @@ curl -X POST <span class="hljs-string">&quot;http://localhost:19530/v2/vectordb/
 <li>The version column must be replaced as a whole: you cannot apply the <code translate="no">ARRAY_APPEND</code> or <code translate="no">ARRAY_REMOVE</code> operators to it. With <code translate="no">gte</code>, every field in the request must use <code translate="no">REPLACE</code>; with <code translate="no">gt</code>, the other fields may also use the operators described in <a href="/docs/it/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode--Milvus-2617">Upsert ARRAY fields in merge mode</a>.</li>
 <li>All rows in the request must carry the same set of fields, as in merge mode.</li>
 <li>Each request must contain unique primary keys.</li>
-<li>The comparison covers the partition that the request targets. Rows with the same primary key in other partitions are not protected.</li>
-<li>Deleted rows lose their version history: a later insert of the same primary key accepts any version. Under the default <code translate="no">insert</code> policy, such a request recreates the deleted row; set <code translate="no">on_missing</code> to <code translate="no">skip</code> if deleted rows should stay deleted.</li>
+<li>On a collection without a partition key, the comparison covers only the partition that the request targets: rows with the same primary key in other partitions are not protected. On a collection with a partition key, the version lookup spans all partitions, and the delete issued for a qualifying update also spans all partitions: <code translate="no">gt</code> skips an incoming version of 5 when the same primary key already carries version 10 in another partition.</li>
+<li>Deleted rows lose their version history: a later insert of the same primary key accepts any version. Under the default <code translate="no">insert</code> policy, such a request recreates the deleted row. Recreating requires the request to include every field required for insertion, and on a collection with <code translate="no">autoID</code> enabled, Milvus allocates a new primary key for the recreated row instead of reusing the primary key in the request. Set <code translate="no">on_missing</code> to <code translate="no">skip</code> if deleted rows should stay deleted.</li>
 </ul>
 <p>The following example updates <code translate="no">my_collection</code>, which stores an integer <code translate="no">version</code> column. Before running it, the collection contains <code translate="no">id=1</code> with <code translate="no">version=3</code> and <code translate="no">id=2</code> with <code translate="no">version=9</code>. The row with <code translate="no">id=1</code> carries a newer version and is written; the row with <code translate="no">id=2</code> carries a stale version and is skipped.</p>
 <div class="multipleCode">
@@ -962,7 +963,7 @@ curl --request POST \
       </svg>
     </button></h3><ul>
 <li>Invalid conditions fail before any write (client-side validation error in PyMilvus, or server code <code translate="no">1100</code> invalid parameter): unknown field, excluded or non-integer field, an incoming version of <code translate="no">NULL</code> without a default, a request without the version column, duplicate primary keys, or <code translate="no">on_missing</code> (REST: <code translate="no">onMissing</code>) set to <code translate="no">error</code> on a nonexistent primary key.</li>
-<li>Code <code translate="no">112</code> (conditional upsert execution failed) reports a failure that may have partially committed. Do not automatically replay such a request: query the affected rows to determine the outcome.</li>
+<li>Code <code translate="no">112</code> (conditional upsert execution failed) reports a failure that may have partially committed. Do not automatically replay such a request: query the affected rows to determine the outcome. If the response is lost while <code translate="no">on_missing</code> is <code translate="no">insert</code>, a lookup by the original primary key can return no row even after a successful insert, because a collection with <code translate="no">autoID</code> enabled stores the missing row under a newly allocated primary key. Replaying the request in this state inserts a duplicate under another new primary key.</li>
 </ul>
 <div class="alert warning">
 <p>Every serving Milvus proxy must support conditional upserts before you send them: a proxy older than Milvus 3.0.7 silently ignores the write condition and performs an unconditional upsert, which can overwrite newer data with older data. Do not send conditional upserts during a mixed-version upgrade, and stop sending them before downgrading.</p>
@@ -1284,6 +1285,8 @@ status = client-&gt;<span class="hljs-built_in">Upsert</span>(milvus::<span clas
 <li>In Milvus v2.6.17 and later, <code translate="no">ARRAY_APPEND</code> and <code translate="no">ARRAY_REMOVE</code> support <code translate="no">ARRAY</code> fields whose <code translate="no">element_type</code> is <code translate="no">BOOL</code>, <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code>, or <code translate="no">VARCHAR</code>.</li>
 </ul>
 <ul>
+<li><p>In Milvus v2.6.17 and later, <code translate="no">ARRAY_APPEND</code> and <code translate="no">ARRAY_REMOVE</code> support non-element-nullable <code translate="no">ARRAY</code> fields whose <code translate="no">element_type</code> is <code translate="no">BOOL</code>, <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code>, or <code translate="no">VARCHAR</code>.</p></li>
+<li><p><code translate="no">ARRAY_APPEND</code> and <code translate="no">ARRAY_REMOVE</code> are not supported on <code translate="no">ARRAY</code> fields with <code translate="no">element_nullable=True</code>. For element-nullable scalar <code translate="no">ARRAY</code> fields, use <code translate="no">PATH_REPLACE</code> (with path <code translate="no">[index]</code> and a single-slot operand such as <code translate="no">[None]</code> / <code translate="no">[null]</code> or <code translate="no">[value]</code>) to replace one logical element, or replace the entire array field. <code translate="no">PATH_REPLACE</code> returns an error if the target array row is <code translate="no">NULL</code>, if <code translate="no">[index]</code> is out of range, or if the operand does not contain exactly one slot. See <a href="/docs/it/array_data_type.md#Nullable-elements-in-ARRAY-fields">Nullable elements in ARRAY fields</a>.</p></li>
 <li><p>After an <code translate="no">ARRAY_APPEND</code> operation, the resulting array length must not exceed the field’s <code translate="no">max_capacity</code>.</p></li>
 <li><p>Concurrent upserts to the same entity are not atomic across requests. If two requests update the same <code translate="no">ARRAY</code> field at the same time, the later write can overwrite the earlier one. Use application-level coordination if you need to preserve all concurrent changes.</p></li>
 </ul>

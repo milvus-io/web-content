@@ -812,7 +812,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>JSON 필드를 삽입하고 인덱싱한 후에는 JSON 경로 구문을 사용하는 표준 필터 표현식을 통해 해당 필드를 기준으로 필터링할 수 있습니다.</p>
+    </button></h2><p>JSON 필드를 삽입하고 인덱싱한 후에는 JSON 경로 구문을 사용하는 표준 필터 표현식을 통해 해당 필드를 기준으로 필터링할 수 있습니다. 멤버십 필터는 특별한 규칙을 따릅니다. 엔티티에서 JSON 키가 누락된 경우, <code translate="no">in</code> 와 <code translate="no">not in</code> 모두 SQL 3치 논리에서 UNKNOWN으로 평가되며, 해당 엔티티는 반환되지 않습니다. 즉, <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> 는 <code translate="no">metadata</code> 필드에 <code translate="no">k</code> 키가 없는 엔티티와는 일치하지 않습니다. 자세한 내용은 <a href="/docs/ko/nullable-and-default.md">'Nullable Fields'를</a> 참조하십시오.</p>
 <p>예:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -844,7 +844,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <button class="copy-code-btn"></button></code></pre>
 <p>검색이나 쿼리에서 이러한 표현식을 사용하려면 다음 사항을 확인하십시오:</p>
 <ul>
-<li><p>각 벡터 필드에 대해 인덱스를 생성했어야 합니다.</p></li>
+<li><p>각 벡터 필드에 대해 인덱스를 생성했는지 확인하십시오.</p></li>
 <li><p>컬렉션이 메모리에 로드되어 있어야 합니다.</p></li>
 </ul>
 <p>지원되는 연산자 및 표현식의 전체 목록은 <a href="/docs/ko/json-operators.md">JSON 연산자를</a> 참조하십시오.</p>
@@ -1024,7 +1024,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
         ></path>
       </svg>
     </button></h3><p>Milvus는 인덱싱된 모든 숫자 값을 double 형식으로 저장합니다.</p>
-<p>숫자 값이 <strong>2^53을</strong> 초과하면 정밀도가 떨어질 수 있습니다. 이러한 정밀도 손실로 인해 필터 쿼리가 범위 외의 값과 정확히 일치하지 않을 수 있습니다.</p>
+<p>숫자 값이 <strong>2^53을</strong> 초과하면 정밀도가 떨어질 수 있습니다. 이러한 정밀도 손실로 인해 필터 쿼리가 범위 외 값과 정확히 일치하지 않을 수 있습니다.</p>
 <h3 id="Can-I-create-multiple-indexes-on-the-same-JSON-path-with-different-cast-types" class="common-anchor-header">동일한 JSON 경로에 서로 다른 형 변환 유형을 사용하여 여러 인덱스를 생성할 수 있나요?<button data-href="#Can-I-create-multiple-indexes-on-the-same-JSON-path-with-different-cast-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

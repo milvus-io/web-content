@@ -75,7 +75,7 @@ beta: Milvus 3.0.0+
   
  </span></p>
 <p>Untuk pembuatan indeks, Milvus meneruskan ` <code translate="no">faiss_index_name</code>`, tipe bidang vektor, metrik, dan parameter pembuatan lainnya ke adaptor Knowhere FAISS. Adaptor tersebut memanggil ` <code translate="no">faiss::index_factory()</code> ` untuk bidang ` <code translate="no">FLOAT_VECTOR</code> ` atau ` <code translate="no">faiss::index_binary_factory()</code> ` untuk bidang ` <code translate="no">BINARY_VECTOR</code> `. Objek yang dihasilkan adalah indeks Faiss asli yang dikelola melalui siklus hidup indeks Milvus standar.</p>
-<p>Untuk pencarian, adaptor mengonversi parameter khusus pabrik yang disediakan menjadi objek Faiss <code translate="no">SearchParameters</code> yang sesuai. Untuk pabrik float yang didukung, adaptor juga meneruskan bit set filter Milvus sebagai selektor Faiss. Dukungan selektor bergantung pada pabrik, dan tes yang dirilis belum menetapkan penyaringan skalar untuk indeks biner <code translate="no">FAISS</code>. Inilah sebabnya mengapa suatu resep dapat valid di Faiss mandiri tetapi menolak operasi yang diperlukan oleh jalur pencarian Milvus.</p>
+<p>Untuk pencarian, adaptor mengubah parameter khusus pabrik yang disediakan menjadi objek Faiss <code translate="no">SearchParameters</code> yang sesuai. Untuk pabrik float yang didukung, adaptor juga meneruskan bit set filter Milvus sebagai selektor Faiss. Dukungan selektor bergantung pada pabrik, dan tes yang dirilis belum menetapkan penyaringan skalar untuk indeks biner <code translate="no">FAISS</code>. Inilah sebabnya mengapa suatu resep dapat valid di Faiss mandiri tetapi menolak operasi yang diperlukan oleh jalur pencarian Milvus.</p>
 <h2 id="Prerequisites" class="common-anchor-header">Prasyarat<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -125,10 +125,10 @@ beta: Milvus 3.0.0+
 <tr><td><code translate="no">IVF64,PQ8x4,RFlat</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code></td><td><code translate="no">nprobe</code>, <code translate="no">k_factor</code></td><td>Menggunakan penyaring datar setelah pengambilan kandidat PQ.</td></tr>
 <tr><td><code translate="no">PQ8x4</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code></td><td>Tidak ada</td><td>Menyertakan tes rilis. Pencarian yang difilter skalar gagal karena indeks menolak selektor; validasi penggunaan tanpa filter secara terpisah.</td></tr>
 <tr><td><code translate="no">BFlat</code></td><td><code translate="no">BINARY_VECTOR</code></td><td><code translate="no">HAMMING</code></td><td>Tidak ada</td><td>Pencarian tepat untuk vektor biner.</td></tr>
-<tr><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>, <code translate="no">IP</code>, <code translate="no">COSINE</code></td><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td>Indeks grafik SVS Vamana dengan kompresi LeanVec. Membutuhkan build Milvus dengan SVS diaktifkan dan CPU Intel untuk penyimpanan LeanVec. Lihat <a href="/docs/id/../../integrations/search_with_svs_vamana.md">Pencarian dengan SVS Vamana dan Milvus</a>.</td></tr>
+<tr><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>, <code translate="no">IP</code>, <code translate="no">COSINE</code></td><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td>Indeks grafik SVS Vamana dengan kompresi LeanVec. Membutuhkan build Milvus dengan SVS diaktifkan dan CPU Intel untuk penyimpanan LeanVec. Lihat <a href="/docs/id/search_with_svs_vamana.md">Pencarian dengan SVS Vamana dan Milvus</a>.</td></tr>
 </tbody>
 </table>
-<p>Entri <code translate="no">COSINE</code> menunjukkan cakupan pengujian awal (smoke test) untuk build dan pencarian. Untuk Milvus 3.0.0, entri ini tidak menjamin keakuratan skor atau pencarian rentang setelah pemuatan ulang indeks. Lihat <a href="#limits">Batasan</a>.</p>
+<p>Entri <code translate="no">COSINE</code> menunjukkan cakupan pengujian awal (smoke test) untuk build dan pencarian. Untuk Milvus 3.0.0, entri ini tidak menjamin keakuratan skor atau pencarian rentang setelah indeks dimuat ulang. Lihat <a href="#limits">Batasan</a>.</p>
 <h2 id="Build-and-search-a-float-index" class="common-anchor-header">Membuat dan mencari indeks float<button data-href="#Build-and-search-a-float-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -146,7 +146,7 @@ beta: Milvus 3.0.0+
       </svg>
     </button></h2><p>Contoh berikut membuat 3.000 vektor berdimensi 128. Ini menyediakan data pelatihan yang cukup untuk resep " <code translate="no">IVF64,Flat</code> " yang digunakan dalam contoh ini. Perluas blok pengaturan dan jalankan sebelum membangun dan melakukan pencarian pada indeks.</p>
 <p><details></p>
-<p><summary>Siapkan koleksi vektor float</summary></p>
+<p><summary>Siapkan kumpulan vektor float</summary></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> random
 
 <span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, MilvusClient
@@ -330,7 +330,7 @@ client.load_collection(collection_name=collection_name)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">BFlat</code> tidak memiliki parameter pencarian khusus keluarga. Berikan pemetaan ` <code translate="no">params</code> ` kosong saat membuat permintaan pencarian.</p>
+    </button></h3><p><code translate="no">BFlat</code> tidak memiliki parameter pencarian khusus keluarga. Berikan pemetaan ` <code translate="no">params</code> ` yang kosong saat membuat permintaan pencarian.</p>
 <pre><code translate="no" class="language-python"><span class="highlighted-comment-line">search_params = {<span class="hljs-string">&quot;params&quot;</span>: {}}</span>
 
 results = client.search(
@@ -379,7 +379,7 @@ results = client.search(
 <tr><td><code translate="no">nprobe</code></td><td><code translate="no">IVF64,Flat</code></td><td>Jumlah daftar terbalik yang akan dicari.</td></tr>
 <tr><td><code translate="no">efSearch</code></td><td><code translate="no">HNSW16,Flat</code></td><td>Ukuran daftar kandidat pencarian HNSW.</td></tr>
 <tr><td><code translate="no">k_factor</code></td><td><code translate="no">IVF64,PQ8x4,RFlat</code></td><td>Jumlah kandidat yang disediakan ke refiner terkait dengan top-K yang diminta.</td></tr>
-<tr><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td>Ukuran jendela pencarian SVS Vamana dan kapasitas buffer. Lihat <a href="/docs/id/../../integrations/search_with_svs_vamana.md">Pencarian dengan SVS Vamana dan Milvus</a>.</td></tr>
+<tr><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td>Ukuran jendela pencarian SVS Vamana dan kapasitas buffer. Lihat <a href="/docs/id/search_with_svs_vamana.md">Pencarian dengan SVS Vamana dan Milvus</a>.</td></tr>
 </tbody>
 </table>
 <p>Milvus hanya meneruskan parameter tambahan yang dikenali oleh adaptor. Kunci build dan kunci pencarian yang tidak dikenal, yang tidak didukung oleh keluarga factory tertentu, akan ditolak. Milvus tidak memiliki skema parameter universal untuk setiap factory yang mungkin ada. Periksa dokumentasi Faiss untuk pabrik yang dipilih, lalu validasi alur pembangunan dan pencarian secara menyeluruh terhadap versi dan gambar Milvus yang tepat yang akan Anda terapkan.</p>
@@ -401,7 +401,7 @@ results = client.search(
     </button></h2><ul>
 <li><p>Jika string pabrik tidak valid atau tidak tersedia dalam build Milvus, pembuatan indeks akan gagal. Periksa status indeks dan alasan kegagalan sebelum memuat koleksi.</p></li>
 <li><p>Jika tipe parameter salah, pencarian akan gagal. Misalnya, ` <code translate="no">nprobe=&quot;invalid&quot;</code> ` ditolak karena ` <code translate="no">nprobe</code> ` harus berupa angka.</p></li>
-<li><p>Jika suatu parameter tidak berlaku untuk factory yang dibangun, adaptor akan menolaknya karena tidak didukung.</p></li>
+<li><p>Jika suatu parameter tidak berlaku untuk factory yang dibangun, adapter akan menolaknya sebagai parameter yang tidak didukung.</p></li>
 <li><p>Jika sebuah factory tidak mendukung selektor Milvus, pencarian yang difilter dapat gagal meskipun factory yang sama dapat melakukan pencarian di Faiss standalone.</p></li>
 <li><p>Jangan gunakan <code translate="no">search_iterator()</code> dengan indeks <code translate="no">FAISS</code>.</p></li>
 </ul>

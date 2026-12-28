@@ -37,7 +37,7 @@ title: リソースグループの管理
       </svg>
     </button></h2><p>リソースグループには、Milvusクラスタ内のクエリノードの一部またはすべてを含めることができます。 リソースグループ間のクエリノードの割り当て方法は、ご自身の環境に最も適した方法に基づいて決定します。たとえば、複数のコレクションが存在するシナリオでは、各リソースグループに適切な数のクエリノードを割り当て、コレクションを異なるリソースグループにロードすることで、各コレクション内の操作が他のコレクションの操作から物理的に独立するようにすることができます。</p>
 <p>なお、Milvus インスタンスは起動時にすべてのクエリノードを格納するためのデフォルトのリソースグループを維持しており、その名前は<strong>__default_resource_group</strong> となっています。</p>
-<p>バージョン 2.4.1 以降、Milvus は宣言型リソースグループ API を提供しており、従来のリソースグループ API は非推奨となっています。新しい宣言型 API により、ユーザーは冪等性を実現し、クラウドネイティブ環境での二次開発をより容易に行うことができます。</p>
+<p>バージョン 2.4.1 以降、Milvus は宣言型リソースグループ API を提供しており、旧リソースグループ API は非推奨となっています。新しい宣言型 API により、ユーザーは冪等性を実現し、クラウドネイティブ環境での二次開発をより容易に行うことができます。</p>
 <h2 id="Concepts-of-resource-group" class="common-anchor-header">リソースグループの概念<button data-href="#Concepts-of-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -90,11 +90,11 @@ title: リソースグループの管理
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>このページにあるすべてのコードサンプルは PyMilvus 2.6.18 に基づいています。実行する前に、PyMilvus を最新バージョンにアップグレードしてください。</p>
+<p>このページにあるすべてのコードサンプルは PyMilvus 2.6.19 に基づいています。実行する前に、PyMilvus を最新バージョンにアップグレードしてください。</p>
 </div>
 <ol>
 <li><p>リソースグループを作成します。</p>
-<p>リソースグループを作成するには、Milvusインスタンスに接続した後、以下のコマンドを実行します。以下のスニペットでは、<code translate="no">default</code> がMilvus接続のエイリアスであることを前提としています。</p>
+<p>リソースグループを作成するには、Milvusインスタンスに接続した後、以下のコマンドを実行します。以下のスニペットでは、<code translate="no">default</code> が Milvus 接続のエイリアスであると仮定しています。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> pymilvus
 
 <span class="hljs-comment"># A resource group name should be a string of 1 to 255 characters, starting with a letter or an underscore (_) and containing only numbers, letters, and underscores (_).</span>
@@ -111,7 +111,7 @@ node_num = <span class="hljs-number">0</span>
 <span class="hljs-keyword">except</span> Exception:
     <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Failed to create the resource group.&quot;</span>)
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>リソースグループを一覧表示します。</p>
+<li><p>リソースグループの一覧を表示します。</p>
 <p>リソースグループを作成すると、リソースグループの一覧に表示されます。</p>
 <p>Milvus インスタンス内のリソースグループの一覧を表示するには、次のように操作します。</p>
 <pre><code translate="no" class="language-python">rgs = milvus_client.list_resource_groups()
@@ -233,7 +233,7 @@ except Exception:
     </button></h2><p>現在、Milvusはクラウドネイティブ環境において、独自にスケールインおよびスケールアウトを行うことはできません。しかし、<strong>Declarative Resource Group APIを</strong>コンテナオーケストレーションと組み合わせて使用することで、MilvusはQueryNodesのリソース分離と管理を容易に実現できます。
 以下は、クラウド環境でQueryNodesを管理するためのベストプラクティスです：</p>
 <ol>
-<li><p>デフォルトでは、Milvusは<strong>__default_resource_group</strong>を作成します。このリソースグループは削除できず、すべてのコレクションのデフォルトのロード用リソースグループとしても機能し、冗長なQueryNodeは常にこのリソースグループに割り当てられます。 したがって、未使用のQueryNodeリソースを格納するための保留中のリソースグループを作成することで、QueryNodeリソースが<strong>__default_resource_group</strong>によって占有されるのを防ぐことができます。</p>
+<li><p>デフォルトでは、Milvusは<strong>__default_resource_group</strong>を作成します。このリソースグループは削除できず、すべてのコレクションのデフォルトのロード用リソースグループとしても機能するため、冗長なQueryNodeは常にこのリソースグループに割り当てられます。 したがって、未使用のQueryNodeリソースを格納するための保留中のリソースグループを作成することで、QueryNodeリソースが<strong>__default_resource_group</strong>によって占有されるのを防ぐことができます。</p>
 <p>さらに、<code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code> という制約を厳格に適用することで、クラスター内のQueryNodeの割り当てを正確に制御できます。現在、クラスター内にQueryNodeが1つしか存在しないと仮定して、クラスターを初期化してみましょう。
 設定例は以下の通りです：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.client.types <span class="hljs-keyword">import</span> ResourceGroupConfig
@@ -279,7 +279,7 @@ init_cluster(<span class="hljs-number">1</span>)
     <span class="hljs-comment"># scale the querynode number in Milvus into node_num.</span>
     <span class="hljs-keyword">pass</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>API を使用して、他のリソースグループに影響を与えることなく、特定のリソースグループを指定された数の QueryNode にスケールアウトできます。</p>
+<p>API を使用して、他のリソースグループに影響を与えることなく、特定のリソースグループを指定された数の QueryNodes にスケールアウトできます。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># scale rg1 into 3 nodes, rg2 into 1 nodes</span>
 milvus_client.update_resource_groups({
     <span class="hljs-string">&quot;rg1&quot;</span>: ResourceGroupConfig(

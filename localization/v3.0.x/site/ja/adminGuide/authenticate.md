@@ -134,7 +134,7 @@ client = MilvusClient(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">root</code> として接続した状態で、<code translate="no">create_user()</code> を使用してユーザーを作成します。デプロイメントでカスタムの<a href="/docs/ja/authenticate.md#Password-requirements">パスワード長制限が</a>設定されていない限り、6～72 UTF-8バイトのパスワードを選択してください。</p>
+    </button></h2><p><code translate="no">root</code> として接続した状態で、<code translate="no">create_user()</code> を使用してユーザーを作成します。デプロイメントでカスタム<a href="/docs/ja/authenticate.md#Password-requirements">パスワード長制限が</a>設定されていない限り、6～72 UTF-8バイトのパスワードを選択してください。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># create a user</span>
 client.create_user(
     user_name=<span class="hljs-string">&quot;user_1&quot;</span>,
@@ -292,13 +292,14 @@ client.list_users()
 <tr><td>Webコンソールの診断機能は、メトリクスポート上の<code translate="no">/api/v1</code> 配下で以下のURLを経由します：<code translate="no">/api/v1/_cluster/info</code> 、<code translate="no">/api/v1/_qc/*</code> 、<code translate="no">/api/v1/_qn/*</code> 、<code translate="no">/api/v1/_dc/*</code> 、<code translate="no">/api/v1/_dn/*</code> 、<code translate="no">/api/v1/_index/list</code></td><td>QueryCoord、QueryNode、DataCoord、およびDataNodeのディストリビューション、ターゲット、レプリカ、リソースグループ、セグメント、タスク、インデックス</td></tr>
 </tbody>
 </table>
-<p><code translate="no">common.security.authorizationEnabled</code> が<code translate="no">true</code> に設定されている場合、上記のすべてに対してcluster-admin権限が必要です。呼び出し元は、以下のいずれかのユーザーで実行します：</p>
+<p>Milvus v3.0.8以降、<code translate="no">common.security.authorizationEnabled</code> が<code translate="no">true</code> に設定されている場合、上記のすべてに対してcluster-admin権限が必要となります。呼び出し元は、以下のいずれかのケースに該当します：</p>
 <ul>
-<li><code translate="no">root</code> ユーザー。</li>
-<li>「<code translate="no">ManageOwnership</code> 」権限を持つ組み込みの「<code translate="no">ClusterAdmin</code> 」権限グループへの所属。</li>
-<li><code translate="no">ManageOwnership</code> がグローバルに付与された任意のロール。</li>
+<li>呼び出し元が<code translate="no">root</code> である場合（デフォルトは<code translate="no">common.security.rootShouldBindRole: false</code> ）。</li>
+<li>呼び出し元が組み込みの「<code translate="no">admin</code> 」ロールを持っている場合。</li>
+<li>呼び出し元が、<code translate="no">ClusterAdmin</code> 権限グループまたは<code translate="no">ManageOwnership</code> 権限を付与されたロールを持ち、かつ<code translate="no">db_name</code> および<code translate="no">collection_name</code> の両方が<code translate="no">*</code> に設定されている場合。</li>
 </ul>
-<p>このチェックは、<code translate="no">adminAuthEnabled</code> が<code translate="no">false</code> である場合でも実行されます。管理ゲートがオフの場合、メトリクスポートは設定されたすべてのユーザーを認証します。有効なユーザー認証情報を含まないリクエストは、ポートの認証レイヤーでHTTP 401により拒否され、認証は通ったもののcluster-adminの権限を持たないリクエストは、このチェックによってHTTP 403で拒否されます。<code translate="no">adminAuthEnabled</code> が有効な場合、そもそも<code translate="no">root</code> のみが管理ゲートを通過し、そのようなリクエストはこのチェックを通過します。認証が無効な場合、何も変わりません。</p>
+<p>このチェックは、上記に列挙されたエンドポイントのみを対象とします。</p>
+<p>このチェックは、<code translate="no">adminAuthEnabled</code> が<code translate="no">false</code> の場合でも実行されます。 管理ゲートがオフの場合、メトリクスポート上の Web コンソール API (<code translate="no">/api/v1/_*</code>) は、設定済みのユーザーをすべて認証します。有効なユーザー認証情報を含まないリクエストは、ポートの認証レイヤーで HTTP 401 として拒否され、認証は通ったものの cluster-admin 権限を持たないリクエストは、このチェックによって HTTP 403 として拒否されます。<code translate="no">adminAuthEnabled</code> が有効な場合、そもそも<code translate="no">root</code> のみが管理ゲートを通過し、そのようなリクエストはこのチェックを通過します。認証が無効な場合、何も変わりません。</p>
 <p>Webコンソールの診断機能はPrometheusによるスクレイピングとは別個に動作します。この設定にかかわらず、メトリクスポートへのヘルスプローブおよびメトリクスのスクレイピングは引き続き有効です。</p>
 <h2 id="Limitations" class="common-anchor-header">制限事項<button data-href="#Limitations" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -330,7 +331,7 @@ client.list_users()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>ユーザー名は空にしてはならず、32 文字を超えてはなりません。ユーザー名は文字またはアンダースコアで始まり、文字、数字、アンダースコア (<code translate="no">_</code>)、および<code translate="no">proxy.nameValidation.allowedChars</code> で設定された追加の文字（デフォルトは<code translate="no">$</code> ）のみを含む必要があります。</p>
+    </button></h3><p>ユーザー名は空にしてはならず、32 文字を超えてはなりません。ユーザー名は、文字またはアンダースコアで始まり、文字、数字、アンダースコア (<code translate="no">_</code>)、および<code translate="no">proxy.nameValidation.allowedChars</code> で設定された追加の文字（デフォルトは<code translate="no">$</code> ）のみを含む必要があります。</p>
 <h3 id="Password-requirements" class="common-anchor-header">パスワードの要件<button data-href="#Password-requirements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

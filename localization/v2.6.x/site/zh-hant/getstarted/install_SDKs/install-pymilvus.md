@@ -40,7 +40,7 @@ title: 安裝 Milvus Python SDK
     </button></h2><ul>
 <li>需使用 Python 3.7 或更新版本。</li>
 <li>已安裝 Google Protobuf。您可以透過指令 `<code translate="no">pip3 install protobuf==3.20.0</code>` 進行安裝。</li>
-<li>已安裝 grpcio-tools。您可以透過指令 `<code translate="no">pip3 install grpcio-tools</code>` 進行安裝。</li>
+<li>已安裝 grpcio-tools。您可以透過指令<code translate="no">pip3 install grpcio-tools</code> 進行安裝。</li>
 </ul>
 <h2 id="Install-PyMilvus-via-pip" class="common-anchor-header">透過 pip 安裝 PyMilvus<button data-href="#Install-PyMilvus-via-pip" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -61,7 +61,7 @@ title: 安裝 Milvus Python SDK
 <div class="alert note">
 建議安裝與您已安裝的 Milvus 伺服器版本相符的 PyMilvus 版本。如需更多資訊，請參閱《<a href="/docs/zh-hant/v2.6.x/release_notes.md">發行說明》</a>。
 </div>
-<pre><code translate="no"><span class="hljs-variable">$ </span>python3 -m pip install pymilvus==<span class="hljs-number">2.6</span>.<span class="hljs-number">18</span>
+<pre><code translate="no"><span class="hljs-variable">$ </span>python3 -m pip install pymilvus==<span class="hljs-number">2.6</span>.<span class="hljs-number">19</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Verify-installation" class="common-anchor-header">驗證安裝<button data-href="#Verify-installation" class="anchor-icon" translate="no">
       <svg translate="no"

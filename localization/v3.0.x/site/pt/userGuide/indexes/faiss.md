@@ -50,9 +50,9 @@ beta: Milvus 3.0.0+
 <li><p>A filtragem escalar requer que o índice Faiss subjacente suporte um seletor de ID. Os testes do Milvus 3.0.0 abrangem a pesquisa filtrada com as fábricas de tipo float « <code translate="no">Flat</code> », « <code translate="no">IVF64,Flat</code> » e « <code translate="no">HNSW16,Flat</code> ». Não se deve partir do princípio de que todas as fábricas suportam filtros ou que os índices binários « <code translate="no">FAISS</code> » suportam filtragem escalar.</p></li>
 <li><p>Os iteradores de pesquisa não são suportados.</p></li>
 <li><p>O adaptador não permite a recuperação de vetores em bruto.</p></li>
-<li><p>O suporte à pesquisa por intervalo depende da fábrica. O `float` <code translate="no">Flat</code> tem cobertura de versão. Não utilize a pesquisa por intervalo com índices binários <code translate="no">FAISS</code>.</p></li>
-<li><p>Uma fábrica pode ser compilada com sucesso, mas ainda assim rejeitar algumas operações de pesquisa do Milvus. Por exemplo, o <code translate="no">PQ8x4</code> autónomo rejeita o seletor utilizado pela pesquisa com filtragem escalar. Valide separadamente a utilização sem filtragem.</p></li>
-<li><p>No Milvus 3.0.0, valide os resultados do <code translate="no">COSINE</code> e os limiares de pesquisa por intervalo após uma recarga do índice. O Knowhere v3.0.6 não restaura o estado de normalização cosseno do adaptador <code translate="no">FAISS</code> durante a deserialização.</p></li>
+<li><p>O suporte à pesquisa por intervalo depende da fábrica. O `float` <code translate="no">Flat</code> tem cobertura de lançamento. Não utilize a pesquisa por intervalo com índices binários <code translate="no">FAISS</code>.</p></li>
+<li><p>Uma fábrica pode ser compilada com sucesso, mas ainda assim rejeitar algumas operações de pesquisa do Milvus. Por exemplo, o <code translate="no">PQ8x4</code> autónomo rejeita o seletor utilizado pela pesquisa com filtragem escalar. Valide a utilização sem filtragem separadamente.</p></li>
+<li><p>No Milvus 3.0.0, valide os resultados do <code translate="no">COSINE</code> e os limiares de pesquisa por intervalo após uma recarga do índice. O Knowhere v3.0.6 não restaura o estado de normalização cosseno do adaptador <code translate="no">FAISS</code> durante a desserialização.</p></li>
 </ul>
 <h2 id="How-it-works" class="common-anchor-header">Como funciona<button data-href="#How-it-works" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -98,7 +98,7 @@ beta: Milvus 3.0.0+
 <li>Familiaridade com a sintaxe da fábrica de índices do Faiss e com os requisitos de treino da fábrica selecionada</li>
 </ul>
 <p>Para obter instruções de instalação, consulte <a href="/docs/pt/install-pymilvus.md">Instalar o PyMilvus</a>.</p>
-<h2 id="Choose-a-factory-string" class="common-anchor-header">Escolha uma cadeia de caracteres de fábrica<button data-href="#Choose-a-factory-string" class="anchor-icon" translate="no">
+<h2 id="Choose-a-factory-string" class="common-anchor-header">Escolha uma cadeia de caracteres da fábrica<button data-href="#Choose-a-factory-string" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -113,7 +113,7 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Uma string de fábrica descreve um índice Faiss como uma sequência de componentes. Os exemplos seguintes têm cobertura de testes da versão Milvus 3.0.0. Esta lista não é exaustiva.</p>
+    </button></h2><p>Uma string de fábrica descreve um índice Faiss como uma sequência de componentes. Os exemplos seguintes têm cobertura de teste da versão Milvus 3.0.0. Esta lista não é exaustiva.</p>
 <table>
 <thead>
 <tr><th>String da fábrica</th><th>Tipo de campo</th><th>Métricas testadas nos testes de lançamento</th><th>Parâmetros de pesquisa</th><th>Notas</th></tr>
@@ -121,15 +121,15 @@ beta: Milvus 3.0.0+
 <tbody>
 <tr><td><code translate="no">Flat</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>, <code translate="no">IP</code>, <code translate="no">COSINE</code></td><td>Nenhuma</td><td>Pesquisa exata.</td></tr>
 <tr><td><code translate="no">IVF64,Flat</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>, <code translate="no">IP</code>, <code translate="no">COSINE</code></td><td><code translate="no">nprobe</code></td><td>IVF com 64 listas invertidas e vetores não comprimidos.</td></tr>
-<tr><td><code translate="no">HNSW16,Flat</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>, <code translate="no">IP</code>, <code translate="no">COSINE</code></td><td><code translate="no">efSearch</code></td><td>Grafo HNSW com armazenamento de vetores em formato plano.</td></tr>
+<tr><td><code translate="no">HNSW16,Flat</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>, <code translate="no">IP</code>, <code translate="no">COSINE</code></td><td><code translate="no">efSearch</code></td><td>Grafo HNSW com armazenamento de vetores planos.</td></tr>
 <tr><td><code translate="no">OPQ16,IVF64,PQ16x4</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code></td><td>Específico da fábrica</td><td>Combina OPQ, IVF e PQ. Valide a dimensão do treino e a taxa de recuperação com os seus dados.</td></tr>
 <tr><td><code translate="no">IVF64,PQ8x4,RFlat</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code></td><td><code translate="no">nprobe</code>, <code translate="no">k_factor</code></td><td>Utiliza um refinador plano após a recuperação de candidatos do PQ.</td></tr>
 <tr><td><code translate="no">PQ8x4</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code></td><td>Nenhum</td><td>Incorpora testes de lançamento. A pesquisa com filtragem escalar falha porque o índice rejeita o seletor; valide a utilização sem filtragem separadamente.</td></tr>
 <tr><td><code translate="no">BFlat</code></td><td><code translate="no">BINARY_VECTOR</code></td><td><code translate="no">HAMMING</code></td><td>Nenhum</td><td>Pesquisa exata para vetores binários.</td></tr>
-<tr><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>, <code translate="no">IP</code>, <code translate="no">COSINE</code></td><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td>Índice gráfico SVS Vamana com compressão LeanVec. Requer uma compilação do Milvus com o SVS ativado e um processador Intel para o armazenamento LeanVec. Consulte <a href="/docs/pt/../../integrations/search_with_svs_vamana.md">«Pesquisa com SVS Vamana e Milvus</a>».</td></tr>
+<tr><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>, <code translate="no">IP</code>, <code translate="no">COSINE</code></td><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td>Índice gráfico SVS Vamana com compressão LeanVec. Requer uma compilação do Milvus com o SVS ativado e um processador Intel para o armazenamento LeanVec. Consulte <a href="/docs/pt/search_with_svs_vamana.md">«Pesquisa com SVS Vamana e Milvus</a>».</td></tr>
 </tbody>
 </table>
-<p>As entradas « <code translate="no">COSINE</code> » indicam a cobertura de testes de desempenho na compilação e na pesquisa. Para o Milvus 3.0.0, estas não garantem a correção da pontuação ou da pesquisa por intervalo após uma recarga do índice. Consulte <a href="#limits">«Limites</a>».</p>
+<p>As entradas « <code translate="no">COSINE</code> » indicam a cobertura de testes de desempenho na compilação e na pesquisa. No Milvus 3.0.0, estas entradas não determinam a pontuação nem a correção da pesquisa por intervalo após uma recarga do índice. Consulte <a href="#limits">«Limites</a>».</p>
 <h2 id="Build-and-search-a-float-index" class="common-anchor-header">Compilar e pesquisar um índice de tipo float<button data-href="#Build-and-search-a-float-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -380,7 +380,7 @@ results = client.search(
 <tr><td><code translate="no">nprobe</code></td><td><code translate="no">IVF64,Flat</code></td><td>Número de listas invertidas a pesquisar.</td></tr>
 <tr><td><code translate="no">efSearch</code></td><td><code translate="no">HNSW16,Flat</code></td><td>Tamanho da lista de candidatos à pesquisa HNSW.</td></tr>
 <tr><td><code translate="no">k_factor</code></td><td><code translate="no">IVF64,PQ8x4,RFlat</code></td><td>Número de candidatos fornecidos ao refinador em relação ao top-K solicitado.</td></tr>
-<tr><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td>Tamanho da janela de pesquisa do SVS Vamana e capacidade do buffer. Consulte <a href="/docs/pt/../../integrations/search_with_svs_vamana.md">«Pesquisa com o SVS Vamana e o Milvus</a>».</td></tr>
+<tr><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td>Tamanho da janela de pesquisa do SVS Vamana e capacidade do buffer. Consulte <a href="/docs/pt/search_with_svs_vamana.md">«Pesquisa com o SVS Vamana e o Milvus</a>».</td></tr>
 </tbody>
 </table>
 <p>O Milvus encaminha apenas os parâmetros adicionais reconhecidos pelo adaptador. As chaves de compilação e de pesquisa desconhecidas que a família de fábricas específica não suporta são rejeitadas. O Milvus não mantém um esquema de parâmetros universal para todas as fábricas possíveis. Consulte a documentação do Faiss relativa à fábrica selecionada e, em seguida, valide todo o fluxo de compilação e pesquisa em relação à versão e imagem exatas do Milvus que pretende implementar.</p>

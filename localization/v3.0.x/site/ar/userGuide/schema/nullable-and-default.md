@@ -43,11 +43,11 @@ summary: >-
         ></path>
       </svg>
     </button></h2><ul>
-<li><p>بدءًا من Milvus 3.0.0، يمكن أن يكون حقل <a href="/docs/ar/array-of-structs.md">StructArray</a> الأصلي قابلاً للقيمة الفارغة. قم بتعيين " <code translate="no">nullable=True</code> " على حقل StructArray الأصلي، وليس على الحقول الفرعية الفردية. تنطبق القيمة NULL على حقل StructArray بأكمله، وليس على عنصر Struct فردي، ويقوم Milvus بنقل قابلية الحقل الأصلي للقيمة الفارغة إلى حقوله الفرعية داخليًا. يجب أن يكون حقل StructArray المضاف إلى مجموعة موجودة قابلاً للقيمة NULL حتى تتمكن الكيانات الموجودة من إرجاع NULL للحقل الجديد. ابتداءً من Milvus 3.0.6، يمكن للحقل الفرعي أيضًا أن يسمح بقيمة NULL في عنصر Struct فردي: <code translate="no">nullable=True</code> في حقل فرعي قياسي أو متجه، و <code translate="no">element_nullable=True</code> في حقل فرعي مصفوفة؛ ولا يزال عنصر Struct نفسه غير قابل لـ NULL. لمزيد من التفاصيل، راجع <a href="/docs/ar/structarray-limits.md#Nullable-and-dynamic-schema-limits">حدود StructArray</a>.</p></li>
-<li><p>يتم تعريف السمة «nullable» عند إنشاء الحقل ولا يمكن تعديلها لاحقًا. لا يمكنك تمكين أو تعطيل إمكانية القيمة «null» لحقل موجود.</p></li>
-<li><p>لا يمكن استخدام الحقول التي تم وضع علامة «nullable» عليها كمفاتيح تقسيم. يجب أن تحتوي حقول مفاتيح التقسيم دائمًا على قيم صالحة وغير فارغة. لمزيد من المعلومات، راجع <a href="/docs/ar/use-partition-key.md">«استخدام مفتاح التقسيم</a>».</p></li>
+<li><p>بدءًا من Milvus 3.0.0، يمكن أن يكون حقل <a href="/docs/ar/array-of-structs.md">StructArray</a> الأصلي قابلاً للقيمة الفارغة. قم بتعيين " <code translate="no">nullable=True</code> " على حقل StructArray الأصلي، وليس على الحقول الفرعية الفردية. تنطبق القيمة NULL على حقل StructArray بأكمله، وليس على عنصر Struct فردي، ويقوم Milvus بنقل قابلية الحقل الأصلي للقيمة الفارغة إلى حقوله الفرعية داخليًا. يجب أن يكون حقل StructArray المضاف إلى مجموعة موجودة قابلاً للقيمة NULL حتى تتمكن الكيانات الموجودة من إرجاع NULL للحقل الجديد. بدءًا من Milvus 3.0.6، يمكن للحقل الفرعي أيضًا أن يسمح بقيمة NULL في عنصر Struct فردي: <code translate="no">nullable=True</code> في حقل فرعي قياسي أو متجه، و <code translate="no">element_nullable=True</code> في حقل فرعي مصفوفة؛ ولا يزال عنصر Struct نفسه غير قابل لـ NULL. لمزيد من التفاصيل، راجع <a href="/docs/ar/structarray-limits.md#Nullable-and-dynamic-schema-limits">حدود StructArray</a>.</p></li>
+<li><p>يتم تعريف السمتين « <code translate="no">nullable</code> » و« <code translate="no">element_nullable</code> » عند إنشاء الحقل ولا يمكن تعديلهما لاحقًا. لا يمكنك تمكين أو تعطيل إمكانية القيمة الفارغة على مستوى الصف أو مستوى العنصر لحقل موجود.</p></li>
+<li><p>لا يمكن استخدام الحقول التي تم وضع علامة «قابلة للقيمة الفارغة» عليها كمفاتيح تقسيم. يجب أن تحتوي حقول مفاتيح التقسيم دائمًا على قيم صالحة وغير فارغة. لمزيد من المعلومات، راجع <a href="/docs/ar/use-partition-key.md">«استخدام مفتاح التقسيم</a>».</p></li>
 </ul>
-<h2 id="What-is-a-nullable-field" class="common-anchor-header">ما هو الحقل القابل للقيمة NULL؟<button data-href="#What-is-a-nullable-field" class="anchor-icon" translate="no">
+<h2 id="What-is-a-nullable-field" class="common-anchor-header">ما هو الحقل القابل للقيمة الفارغة؟<button data-href="#What-is-a-nullable-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -93,7 +93,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>لاستخدام الحقول القابلة للقيمة الفارغة، يجب تمكين السمة "nullable" عند تعريف مخطط المجموعة.</p>
-<p>في هذا المثال، يحدد مخطط المجموعة حقل متجهًا باسم « <code translate="no">embedding</code> » بقيمة « <code translate="no">nullable=True</code> ». وهذا يسمح للكيانات في المجموعة بحذف قيمة المتجه أو تعيينها صراحةً إلى NULL أثناء استيعاب البيانات.</p>
+<p>في هذا المثال، يحدد مخطط المجموعة حقل متجهًا باسم « <code translate="no">embedding</code> » بقيمة « <code translate="no">nullable=True</code> ». وهذا يسمح للكيانات في المجموعة بحذف قيمة المتجه أو تعيينها صراحةً إلى «NULL» أثناء استيعاب البيانات.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -938,8 +938,8 @@ Console.WriteLine(res);
 <p>للعثور على الكيانات التي يكون حقل <code translate="no">embedding</code> الخاص بها NULL، استخدم <code translate="no">query()</code> مع عامل التصفية <code translate="no">embedding IS NULL</code>. هذا العامل صالح أيضًا في <code translate="no">search()</code>. ومع ذلك، فإن البحث في <code translate="no">embedding</code> باستخدام هذا العامل لا يُرجع أي نتائج: فالكيانات التي لا تحتوي على قيمة <code translate="no">embedding</code> ليس لها متجه لمقارنته بمتجه الاستعلام.</p>
 <p>للاطلاع على الأنواع المدعومة، وقواعد الصياغة، والأمثلة، انظر <a href="/docs/ar/basic-operators.md#IS-NULL-and-IS-NOT-NULL-operators">عوامل التشغيل IS NULL و IS NOT NULL</a>.</p>
 </div>
-<p>بالنسبة للحقول القياسية المُعرَّفة باستخدام <code translate="no">nullable=True</code> ، فإن شروط المقارنة مثل <code translate="no">age &gt; 18</code> أو <code translate="no">status == &quot;active&quot;</code> لا تتطابق مع الكيانات التي يكون فيها الحقل المقارن NULL.</p>
-<p>على سبيل المثال، في حالة وجود حقل عددي قابل للقيمة الفارغة <code translate="no">age</code> ، يقوم عامل التصفية التالي باختيار الكيانات التي يزيد عمرها عن 18:</p>
+<p>بالنسبة للحقول القياسية المُعرَّفة باستخدام <code translate="no">nullable=True</code> ، فإن شروط المقارنة مثل <code translate="no">age &gt; 18</code> أو <code translate="no">status == &quot;active&quot;</code> لا تتطابق مع الكيانات التي يكون فيها الحقل المقارن NULL. تتبع تعبيرات التصفية في Milvus منطق SQL ثلاثي القيم: يُقيَّم المسند بقيمة TRUE أو FALSE أو UNKNOWN، وتُقيَّم المقارنة مع قيمة NULL — أو مع مفتاح JSON مفقود — بقيمة UNKNOWN. في مرحلة التصفية النهائية، يتم إرجاع الكيانات التي يُقيَّم مسندها بقيمة TRUE فقط؛ ويتم استبعاد كل من FALSE و UNKNOWN.</p>
+<p>على سبيل المثال، في حالة وجود حقل عددي قابل للقيمة NULL <code translate="no">age</code> ، فإن التصفية التالية تختار الكيانات التي يزيد عمرها عن 18:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -974,8 +974,8 @@ Console.WriteLine(res);
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># Use in query/search filter parameter, for example:</span>
 <span class="hljs-comment"># &quot;filter&quot;: &quot;age &gt; 18&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>يتم استبعاد الكيانات التي يكون فيها <code translate="no">age</code> هو NULL من النتائج لأن القيمة NULL لا تستوفي شرط التصفية.</p>
-<p>وبالمثل، لا تتطابق عمليات التحقق من المساواة مع القيم NULL. على سبيل المثال:</p>
+<p>يتم استبعاد الكيانات التي يكون فيها <code translate="no">age</code> هو NULL من النتائج لأن المقارنة تساوي UNKNOWN بدلاً من TRUE.</p>
+<p>وبالمثل، لا تتطابق اختبارات المساواة مع القيم NULL. على سبيل المثال:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -1010,7 +1010,9 @@ Console.WriteLine(res);
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># &quot;filter&quot;: &quot;status == \&quot;active\&quot;&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>يتم استبعاد الكيانات التي تكون فيها قيمة <code translate="no">status</code> هي NULL من النتائج.</p>
-<h2 id="Nullable-fields-and-default-values" class="common-anchor-header">الحقول القابلة للقيمة NULL والقيم الافتراضية<button data-href="#Nullable-fields-and-default-values" class="anchor-icon" translate="no">
+<p>لا يؤدي نفي المسند إلى مطابقة القيم NULL. لا يزال <code translate="no">NOT UNKNOWN</code> يُقيَّم بقيمة UNKNOWN، لذا فإن المسندات المنفية مثل <code translate="no">!=</code> و <code translate="no">not in</code> لا تُرجع الكيانات التي تكون قيمتها NULL أو التي ينقصها مفتاح JSON. على سبيل المثال، لا يتطابق عامل التصفية <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> مع كيان يفتقر حقل <code translate="no">metadata</code> الخاص به إلى المفتاح <code translate="no">k</code>: حيث يُقيَّم فحص العضوية بقيمة UNKNOWN، ويؤدي نفي UNKNOWN إلى بقاء UNKNOWN.</p>
+<p>ينطبق UNKNOWN بما يتجاوز الحقول القياسية القابلة للقيمة null: تصف <a href="/docs/ar/array_data_type.md#Nullable-elements-in-ARRAY-fields">العناصر القابلة للقيمة null في حقول ARRAY</a> <a href="/docs/ar/struct-array-operators.md#Null-values-in-element-level-predicates--Milvus-306">والقيم null في المسندات على مستوى العنصر</a> كيفية تقييم عناصر ARRAY ذات القيمة null وقيم الحقول الفرعية StructArray ذات القيمة null.</p>
+<h2 id="Element-level-nullability-for-ARRAY-fields" class="common-anchor-header">إمكانية أن تكون العناصر "null" على مستوى العنصر لحقول ARRAY<button data-href="#Element-level-nullability-for-ARRAY-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1025,10 +1027,23 @@ Console.WriteLine(res);
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>عندما يتم تكوين كل من <code translate="no">nullable</code> و <code translate="no">default_value</code> لحقل ما، تحدد القواعد التالية كيفية تعامل Milvus مع المدخلات NULL أو قيم الحقول المفقودة أثناء الإدراج.</p>
+    </button></h2><p>بدءًا من Milvus v3.0.8، بالإضافة إلى قابلية الإلغاء على مستوى الصفوف ( <code translate="no">nullable</code>)، يمكن لحقل سكالاري أحادي المستوى من المستوى الأعلى ( <code translate="no">ARRAY</code> ) تعيين <code translate="no">element_nullable=True</code> (<code translate="no">element_nullable=True</code> في PyMilvus v3.0.3 والإصدارات الأحدث، و <code translate="no">WithElementNullable(true)</code> في Go SDK، و <code translate="no">&quot;elementNullable&quot;: true</code> في RESTful API v2) للسماح بأن تكون العناصر الفردية داخل مصفوفة غير فارغة قابلة للإلغاء ( <code translate="no">NULL</code>).</p>
+<p><code translate="no">nullable</code> ويتم تكوين <code translate="no">element_nullable</code> بشكل مستقل:</p>
 <table>
 <thead>
-<tr><th>تم تمكين القيم الفارغة</th><th>القيمة الافتراضية</th><th>مدخلات المستخدم (NULL أو محذوفة)</th><th>النتيجة</th></tr>
+<tr><th><code translate="no">nullable</code></th><th><code translate="no">element_nullable</code></th><th>السلوك</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">True</code></td><td><code translate="no">False</code></td><td>يمكن أن يكون حقل المصفوفة بأكمله <code translate="no">NULL</code> أو يُحذف؛ ولا يمكن أن تكون العناصر الموجودة داخل مصفوفة غير فارغة <code translate="no">NULL</code>.</td></tr>
+<tr><td><code translate="no">False</code></td><td><code translate="no">True</code></td><td>يجب أن توفر كل كيان مصفوفة غير فارغة، ويمكن أن تكون العناصر الفردية داخل المصفوفة <code translate="no">NULL</code> (على سبيل المثال، <code translate="no">[10, None, 30]</code>).</td></tr>
+<tr><td><code translate="no">True</code></td><td><code translate="no">True</code></td><td>يمكن أن يكون كل من حقل المصفوفة بأكمله والعناصر الفردية داخل مصفوفة غير فارغة <code translate="no">NULL</code>.</td></tr>
+</tbody>
+</table>
+<p>عندما تكون القيمة " <code translate="no">element_nullable=True</code>"، فإن الصف الذي يحتوي على قيمة "null" (<code translate="no">None</code> / <code translate="no">null</code>)، والمصفوفة الفارغة (<code translate="no">[]</code>)، والمصفوفة التي تحتوي على عناصر "null" (<code translate="no">[None]</code> / <code translate="no">[null]</code>) تكون حالات متميزة، ويقوم <code translate="no">max_capacity</code> بحساب جميع الخانات المنطقية بما في ذلك العناصر "null". لا يتم دعم عوامل التحديث الجزئي <code translate="no">ARRAY_APPEND</code> / <code translate="no">ARRAY_REMOVE</code> في حقول المصفوفات <code translate="no">element_nullable=True</code> ، كما لا يتم دعم الفهارس القياسية فيها أيضًا (يتم تقييم المرشحات على مستوى العناصر في هذه الحقول دائمًا مقابل البيانات الأولية). للحصول على أمثلة للمخطط، <code translate="no">PATH_REPLACE</code> ، ودلالات التصفية، والاستيراد المجمّع، والحدود، راجع <a href="/docs/ar/array_data_type.md#Nullable-elements-in-ARRAY-fields">العناصر القابلة للقيمة null في حقول ARRAY</a>.</p>
+<p>عندما يتم تكوين كل من « <code translate="no">nullable</code> » و« <code translate="no">default_value</code> » لحقل ما، تحدد القواعد التالية كيفية تعامل Milvus مع المدخلات ذات القيمة NULL أو قيم الحقول المفقودة أثناء الإدراج.</p>
+<table>
+<thead>
+<tr><th>تم تمكين «Nullable»</th><th>القيمة الافتراضية</th><th>مدخلات المستخدم (NULL أو محذوفة)</th><th>النتيجة</th></tr>
 </thead>
 <tbody>
 <tr><td>نعم</td><td>نعم (غير NULL)</td><td>NULL أو تم تجاهلها</td><td>يستخدم القيمة الافتراضية</td></tr>

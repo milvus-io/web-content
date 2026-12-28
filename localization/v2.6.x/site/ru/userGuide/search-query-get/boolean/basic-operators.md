@@ -24,7 +24,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus предоставляет обширный набор базовых операторов, которые помогут вам эффективно фильтровать и запрашивать данные. Эти операторы позволяют уточнять условия поиска на основе скалярных полей, числовых вычислений, логических условий и т. д. Понимание того, как использовать эти операторы, имеет решающее значение для построения точных запросов и максимальной эффективности ваших поисков.</p>
+    </button></h1><p>Milvus предоставляет обширный набор базовых операторов, которые помогут вам эффективно фильтровать и запрашивать данные. Эти операторы позволяют уточнять условия поиска на основе скалярных полей, числовых вычислений, логических условий и т. д. Понимание того, как использовать эти операторы, имеет решающее значение для построения точных запросов и максимального повышения эффективности ваших поисков.</p>
 <h2 id="Comparison-operators" class="common-anchor-header">Операторы сравнения<button data-href="#Comparison-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -82,7 +82,7 @@ summary: >-
     </button></h3><p>Предположим, у вас есть поле с именем « <code translate="no">status</code> », и вы хотите найти все сущности, для которых значение « <code translate="no">status</code> » равно «active». Для этого можно использовать оператор равенства « <code translate="no">==</code> »:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;status == &quot;active&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-2-Filtering-with-Not-Equal-To-" class="common-anchor-header">Пример 2: Фильтрация по условию «не равно» (<code translate="no">!=</code>)<button data-href="#Example-2-Filtering-with-Not-Equal-To-" class="anchor-icon" translate="no">
+<h3 id="Example-2-Filtering-with-Not-Equal-To-" class="common-anchor-header">Пример 2: Фильтрация по неравенству (<code translate="no">!=</code>)<button data-href="#Example-2-Filtering-with-Not-Equal-To-" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -151,7 +151,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Если вы хотите найти все сущности, у которых <code translate="no">rating</code> больше или равно 4:</p>
+    </button></h3><p>Если вы хотите найти все сущности, у которых показатель « <code translate="no">rating</code> » больше или равен 4:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;rating &gt;= 4&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="Example-6-Filtering-with-Less-Than-or-Equal-To" class="common-anchor-header">Пример 6: Фильтрация с помощью оператора «меньше или равно»<button data-href="#Example-6-Filtering-with-Less-Than-or-Equal-To" class="anchor-icon" translate="no">
@@ -169,7 +169,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Чтобы найти сущности, у которых <code translate="no">discount</code> меньше или равно 10%:</p>
+    </button></h3><p>Чтобы найти сущности, у которых показатель « <code translate="no">discount</code> » меньше или равен 10%:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;discount &lt;= 10&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Range-operators" class="common-anchor-header">Операторы диапазона<button data-href="#Range-operators" class="anchor-icon" translate="no">
@@ -205,7 +205,7 @@ summary: >-
       </svg>
     </button></h3><ul>
 <li><p><code translate="no">IN</code>: Используются для сопоставления значений в пределах определенного набора или диапазона.</p></li>
-<li><p><code translate="no">LIKE</code>: Используется для сопоставления с шаблоном (в основном для текстовых полей).  Milvus позволяет создавать индекс « <code translate="no">NGRAM</code> » для полей VARCHAR или JSON, чтобы ускорить текстовые запросы. Подробности см. в разделе <a href="/docs/ru/v2.6.x/ngram.md">NGRAM</a>.</p></li>
+<li><p><code translate="no">LIKE</code>: Используется для сопоставления с шаблоном (в основном для текстовых полей).  Milvus позволяет создавать индекс « <code translate="no">NGRAM</code> » для полей VARCHAR или JSON, чтобы ускорить выполнение текстовых запросов. Подробности см. в разделе <a href="/docs/ru/v2.6.x/ngram.md">NGRAM</a>.</p></li>
 </ul>
 <h3 id="Example-1-Using-IN-to-Match-Multiple-Values" class="common-anchor-header">Пример 1: Использование « <code translate="no">IN</code> » для сопоставления нескольких значений<button data-href="#Example-1-Using-IN-to-Match-Multiple-Values" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -226,7 +226,8 @@ summary: >-
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;color in [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;]&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Это полезно, когда требуется проверить принадлежность к списку значений.</p>
-<h3 id="Example-2-Using-LIKE-for-Pattern-Matching" class="common-anchor-header">Пример 2: Использование оператора « <code translate="no">LIKE</code> » для сопоставления по шаблону<button data-href="#Example-2-Using-LIKE-for-Pattern-Matching" class="anchor-icon" translate="no">
+<p>Если левая часть выражения представляет собой ключ JSON, отсутствующий в сущности, то как выражение « <code translate="no">in</code> », так и « <code translate="no">not in</code> » в рамках трёхзначной логики SQL оцениваются как UNKNOWN, и сущность не возвращается — выражение « <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> » не сопоставляет сущности, в поле « <code translate="no">metadata</code> » которых отсутствует ключ « <code translate="no">k</code> ». Подробнее см. раздел <a href="/docs/ru/v2.6.x/nullable-and-default.md">«Поля, допускающие значение NULL</a>».</p>
+<h3 id="Example-2-Using-LIKE-for-Pattern-Matching" class="common-anchor-header">Пример 2: Использование оператора <code translate="no">LIKE</code> для сопоставления по шаблону<button data-href="#Example-2-Using-LIKE-for-Pattern-Matching" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -241,7 +242,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Оператор « <code translate="no">LIKE</code> » используется для сопоставления с шаблонами в строковых полях. Он может сопоставлять подстроки в разных позициях текста: в качестве <strong>префикса</strong>, <strong>инфикса</strong> или <strong>суффикса</strong>. Оператор « <code translate="no">LIKE</code> » использует символ « <code translate="no">%</code> » в качестве подстановочного знака, который может сопоставляться с любым количеством символов (включая ноль).</p>
+    </button></h3><p>Оператор <code translate="no">LIKE</code> используется для сопоставления шаблонов в строковых полях. Он может сопоставлять подстроки в разных позициях текста: в качестве <strong>префикса</strong>, <strong>инфикса</strong> или <strong>суффикса</strong>. Оператор <code translate="no">LIKE</code> использует символ <code translate="no">%</code> в качестве подстановочного знака, который может сопоставляться с любым количеством символов (включая ноль).</p>
 <div class="alert note">
 <p>В большинстве случаев сопоставление <strong>инфикса</strong> или <strong>суффикса</strong> происходит значительно медленнее, чем сопоставление префикса. Используйте их с осторожностью, если производительность имеет решающее значение.</p>
 </div>
@@ -260,7 +261,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Чтобы выполнить <strong>префиксный</strong> поиск, при котором строка начинается с заданного шаблона, можно поместить шаблон в начало и использовать оператор « <code translate="no">%</code> » для сопоставления любых символов, следующих за ним. Например, чтобы найти все продукты, чьи имена ( <code translate="no">name</code> ) начинаются с «Prod»:</p>
+    </button></h3><p><code translate="no">name</code> Чтобы выполнить <strong>префиксный</strong> поиск, при котором строка начинается с заданного шаблона, можно поместить шаблон в начало и использовать оператор « <code translate="no">%</code> » для сопоставления любых символов, следующих за ним. Например, чтобы найти все продукты, название которых начинается с «Prod»:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;name LIKE &quot;Prod%&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Это позволит найти любой продукт, название которого начинается с «Prod», например «Product A», «Product B» и т. д.</p>
@@ -283,7 +284,7 @@ summary: >-
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;name LIKE &quot;%XYZ&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Это позволит найти любой продукт, название которого заканчивается на «XYZ», например «ProductXYZ», «SampleXYZ» и т. д.</p>
-<h3 id="Infix-Match-Contains" class="common-anchor-header">Вставка шаблона (содержит)<button data-href="#Infix-Match-Contains" class="anchor-icon" translate="no">
+<h3 id="Infix-Match-Contains" class="common-anchor-header">Внутреннее совпадение (содержит)<button data-href="#Infix-Match-Contains" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -298,7 +299,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Чтобы выполнить <strong>инфиксное</strong> сопоставление, при котором шаблон может появляться в любом месте строки, можно разместить символ <code translate="no">%</code> как в начале, так и в конце шаблона. Например, чтобы найти все продукты, чьи названия ( <code translate="no">name</code> ) содержат слово «Pro»:</p>
+    </button></h3><p>Чтобы выполнить <strong>инфиксный</strong> поиск, при котором шаблон может находиться в любой части строки, можно разместить символ <code translate="no">%</code> как в начале, так и в конце шаблона. Например, чтобы найти все продукты, <code translate="no">name</code> которых содержит слово «Pro»:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;name LIKE &quot;%Pro%&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Это позволит найти любой продукт, название которого содержит подстроку «Pro», например «Product», «ProLine» или «SuperPro».</p>
@@ -356,7 +357,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Чтобы найти элементы, для которых <code translate="no">id</code> является четным числом (т. е. делится на 2):</p>
+    </button></h3><p>Чтобы найти числа, у которых <code translate="no">id</code> является четным числом (т. е. делится на 2):</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;id % 2 == 0&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="Example-2-Using-Exponentiation-" class="common-anchor-header">Пример 2: Использование возведения в степень (<code translate="no">**</code>)<button data-href="#Example-2-Using-Exponentiation-" class="anchor-icon" translate="no">
@@ -374,11 +375,11 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Чтобы найти сущности, у которых <code translate="no">price</code>, возведенное в степень 2, больше 1000:</p>
+    </button></h3><p>Чтобы найти сущности, у которых <code translate="no">price</code>, возведённое в степень 2, больше 1000:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;price ** 2 &gt; 1000&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Арифметические операторы поддерживают только выражения, содержащие <strong>одно поле и константу</strong>. Выражения, в которых два поля объединяются арифметически (например, <code translate="no">price * quantity &gt; 100</code> ), в настоящее время не поддерживаются и приводят к ошибке. Если вам необходимо выполнить фильтрацию по производной величине, вычисленной на основе нескольких полей, рекомендуется сохранить предварительно вычисленное значение в виде отдельного скалярного поля при вставке данных.</p>
+<p>Арифметические операторы поддерживают только выражения, содержащие <strong>одно поле и константу</strong>. Выражения, в которых два поля объединяются арифметически (например, <code translate="no">price * quantity &gt; 100</code> ), в настоящее время не поддерживаются и приводят к ошибке. Если вам необходимо выполнить фильтрацию по производной величине, вычисленной на основе нескольких полей, рассмотрите возможность сохранения предварительно вычисленного значения в виде отдельного скалярного поля при вставке данных.</p>
 </div>
 <h2 id="Logical-Operators" class="common-anchor-header">Логические операторы<button data-href="#Logical-Operators" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -414,7 +415,7 @@ summary: >-
     </button></h3><ul>
 <li><p><code translate="no">AND</code>: Объединяет несколько условий, которые все должны быть истинными.</p></li>
 <li><p><code translate="no">OR</code>: Объединяет условия, при которых хотя бы одно из них должно быть истинным.</p></li>
-<li><p><code translate="no">NOT</code>: отрицает условие.</p></li>
+<li><p><code translate="no">NOT</code>: Отрицает условие.</p></li>
 </ul>
 <h3 id="Example-1-Using-AND-to-Combine-Conditions" class="common-anchor-header">Пример 1: Использование <code translate="no">AND</code> для объединения условий<button data-href="#Example-1-Using-AND-to-Combine-Conditions" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -518,7 +519,7 @@ summary: >-
 <p>Чтобы извлечь сущности, у которых поле ` <code translate="no">description</code> ` не равно `null`:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;description IS NOT NULL&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Чтобы получить сущности, у которых поле ` <code translate="no">description</code> ` не равно `null`, а значение поля ` <code translate="no">price</code> ` превышает 10:</p>
+<p>Чтобы получить сущности, у которых поле <code translate="no">description</code> не равно null, а значение поля <code translate="no">price</code> превышает 10:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;description IS NOT NULL AND price &gt; 10&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="JSON-Fields-with-Null-Values" class="common-anchor-header">Поля JSON с нулевыми значениями<button data-href="#JSON-Fields-with-Null-Values" class="anchor-icon" translate="no">
@@ -602,7 +603,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Milvus позволяет фильтровать по полям типа ARRAY, содержащим нулевые значения. Поле типа ARRAY рассматривается как имеющее значение null в следующих случаях:</p>
+    </button></h3><p>Milvus позволяет фильтровать по полям ARRAY, содержащим нулевые значения. Поле ARRAY рассматривается как имеющее значение null в следующих случаях:</p>
 <ul>
 <li><p>Весь поле ARRAY явно установлено в None (null), например, <code translate="no">&quot;tags&quot;: None</code>.</p></li>
 <li><p>Поле ARRAY полностью отсутствует в сущности.</p></li>
@@ -667,7 +668,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>Хотя базовые операторы в Milvus универсальны и могут применяться к скалярным полям, их также можно эффективно использовать с ключами и индексами в полях JSON и ARRAY.</p>
-<p>Например, если у вас есть поле « <code translate="no">product</code> », содержащее несколько ключей, таких как « <code translate="no">price</code> », « <code translate="no">model</code> » и « <code translate="no">tags</code> », всегда указывайте ключ напрямую:</p>
+<p>Например, если у вас есть поле « <code translate="no">product</code> », содержащее несколько ключей, таких как <code translate="no">price</code>, <code translate="no">model</code> и <code translate="no">tags</code>, всегда указывайте ключ напрямую:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;product[&quot;price&quot;] &gt; 1000&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Чтобы найти записи, в которых первая температура в массиве зарегистрированных значений температуры превышает определённое значение, используйте:</p>
@@ -705,5 +706,5 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p><strong>Существует ли ограничение на длину списка значений соответствия в условиях фильтрации (например, filter=’color in ["red", "green", “blue”]')? Что делать, если список слишком длинный?</strong></p>
-<p>Zilliz Cloud не налагает ограничений на длину списка значений, соответствующих условию, в условиях фильтрации. Однако чрезмерно длинный список может существенно повлиять на производительность запроса.
+<p>Zilliz Cloud не устанавливает ограничений на длину списка значений, соответствующих условию, в условиях фильтрации. Однако чрезмерно длинный список может существенно повлиять на производительность запроса.
 Если ваше условие фильтрации включает длинный список значений, соответствующих условию, или сложное выражение со множеством элементов, мы рекомендуем использовать <a href="/docs/ru/v2.6.x/filtering-templating.md">шаблоны фильтров</a> для повышения производительности запроса.</p>

@@ -110,7 +110,7 @@ client = MilvusClient(
 <div class="alert note">
 Si vous ne fournissez pas de jeton valide lors de la connexion à Milvus avec l’authentification activée, vous recevrez une erreur gRPC.
 </div>
-<p>Milvus utilise le paramètre <code translate="no">common.security.defaultRootPassword</code> uniquement pour créer l’utilisateur <code translate="no">root</code> lorsqu’aucun utilisateur <code translate="no">root</code> n’existe. La modification ultérieure de ce paramètre ne modifie pas le mot de passe d’un utilisateur <code translate="no">root</code> existant. Pour modifier le mot de passe de <code translate="no">root</code>, appelez <code translate="no">update_password()</code> tout en étant connecté en tant que <code translate="no">root</code>:</p>
+<p>Milvus utilise le paramètre <code translate="no">common.security.defaultRootPassword</code> uniquement pour créer l’utilisateur <code translate="no">root</code> lorsqu’aucun utilisateur <code translate="no">root</code> n’existe. La modification ultérieure de ce paramètre ne modifie pas le mot de passe d’un utilisateur <code translate="no">root</code> existant. Pour modifier le mot de passe <code translate="no">root</code>, appelez <code translate="no">update_password()</code> tout en étant connecté en tant que <code translate="no">root</code>:</p>
 <pre><code translate="no" class="language-python">client.update_password(
     user_name=<span class="hljs-string">&quot;root&quot;</span>,
     old_password=<span class="hljs-string">&quot;Milvus&quot;</span>,
@@ -292,14 +292,15 @@ client.list_users()
 <tr><td>Les routes de diagnostic de la console Web sur le port des métriques, sous <code translate="no">/api/v1</code>: <code translate="no">/api/v1/_cluster/info</code>, <code translate="no">/api/v1/_qc/*</code>, <code translate="no">/api/v1/_qn/*</code>, <code translate="no">/api/v1/_dc/*</code>, <code translate="no">/api/v1/_dn/*</code>, <code translate="no">/api/v1/_index/list</code></td><td>Distributions, cibles, répliques, groupes de ressources, segments, tâches et index de QueryCoord, QueryNode, DataCoord et DataNode</td></tr>
 </tbody>
 </table>
-<p>Lorsque <code translate="no">common.security.authorizationEnabled</code> est défini sur <code translate="no">true</code>, toutes les opérations ci-dessus nécessitent des privilèges d’administrateur de cluster. Un appelant doit s’identifier avec l’un des identifiants suivants :</p>
+<p>À partir de Milvus v3.0.8, lorsque ` <code translate="no">common.security.authorizationEnabled</code> ` est défini sur ` <code translate="no">true</code>`, toutes les opérations ci-dessus nécessitent des privilèges d’administrateur de cluster. Un appelant transmet l’une des valeurs suivantes :</p>
 <ul>
-<li>L’utilisateur « <code translate="no">root</code> ».</li>
-<li>L'appartenance au groupe de privilèges intégré « <code translate="no">ClusterAdmin</code> », qui confère le privilège « <code translate="no">ManageOwnership</code> ».</li>
-<li>Tout rôle auquel le privilège « <code translate="no">ManageOwnership</code> » a été attribué de manière globale.</li>
+<li>L'appelant est <code translate="no">root</code> (avec la valeur par défaut <code translate="no">common.security.rootShouldBindRole: false</code>).</li>
+<li>L'appelant dispose du rôle intégré « <code translate="no">admin</code> ».</li>
+<li>L'appelant dispose d'un rôle auquel a été attribué le groupe de privilèges « <code translate="no">ClusterAdmin</code> » ou le privilège « <code translate="no">ManageOwnership</code> », avec les paramètres « <code translate="no">db_name</code> » et « <code translate="no">collection_name</code> » tous deux définis sur « <code translate="no">*</code> ».</li>
 </ul>
-<p>Cette vérification s’effectue même lorsque l’ <code translate="no">adminAuthEnabled</code> est défini sur « <code translate="no">false</code> ». Lorsque la barrière de gestion est désactivée, le port de métriques authentifie tout utilisateur configuré : une requête ne comportant pas d’identifiants utilisateur valides est refusée avec un code HTTP 401 au niveau de la couche d’authentification du port, et une requête authentifiée mais ne disposant pas de l’autorisation « cluster-admin » est refusée avec un code HTTP 403 par cette vérification. Lorsque l’option « <code translate="no">adminAuthEnabled</code> » est activée, seules les requêtes de type <code translate="no">root</code> franchissent la barrière de gestion dès le départ, et ces requêtes passent ensuite ce contrôle. Lorsque l’autorisation est désactivée, rien ne change.</p>
-<p>Les diagnostics de la console web sont indépendants de la collecte de données par Prometheus : les sondes de santé et la collecte de métriques sur le port des métriques restent actives quel que soit ce paramètre.</p>
+<p>Cette vérification ne concerne que les points de terminaison répertoriés ci-dessus.</p>
+<p>Cette vérification s’effectue même lorsque <code translate="no">adminAuthEnabled</code> est <code translate="no">false</code>. Lorsque la passerelle de gestion est désactivée, l’API de la console Web (<code translate="no">/api/v1/_*</code>) sur le port des métriques authentifie tout utilisateur configuré : une requête ne comportant pas d’identifiants utilisateur valides est refusée avec un code HTTP 401 au niveau de la couche d’authentification du port, et une requête authentifiée mais ne disposant pas de l’autorisation « cluster-admin » est refusée avec un code HTTP 403 par ce contrôle. Lorsque l’option « <code translate="no">adminAuthEnabled</code> » est activée, seules les requêtes de type <code translate="no">root</code> franchissent la barrière de gestion dès le départ, et ces requêtes passent ensuite ce contrôle. Lorsque l’autorisation est désactivée, rien ne change.</p>
+<p>Les diagnostics de la console web sont indépendants de la collecte de données par Prometheus : les sondes de santé et la collecte des métriques sur le port des métriques restent actives quel que soit ce paramètre.</p>
 <h2 id="Limitations" class="common-anchor-header">Limitations<button data-href="#Limitations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

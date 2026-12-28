@@ -41,13 +41,16 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus には、JSON データのフィルタリングやクエリに役立つ、いくつかの強力な JSON 演算子が用意されています。これらの演算子は以下の通りです。</p>
+    </button></h2><p>Milvus には、JSON データのフィルタリングやクエリに役立つ強力な JSON 演算子がいくつか用意されています。これらの演算子は以下の通りです。</p>
 <ul>
 <li><p><a href="#JSONCONTAINS"><code translate="no">JSON_CONTAINS(identifier, expr)</code></a>: フィールド内に指定されたJSON式が含まれるエンティティをフィルタリングします。</p></li>
-<li><p><a href="#JSONCONTAINSALL"><code translate="no">JSON_CONTAINS_ALL(identifier, expr)</code></a>: 指定された JSON 式のすべての要素がフィールド内に存在することを確認します。</p></li>
+<li><p><a href="#JSONCONTAINSALL"><code translate="no">JSON_CONTAINS_ALL(identifier, expr)</code></a>: 指定されたJSON式に含まれるすべての要素がフィールド内に存在することを確認します。</p></li>
 <li><p><a href="#JSONCONTAINSANY"><code translate="no">JSON_CONTAINS_ANY(identifier, expr)</code></a>: フィールド内に、指定された JSON 式のメンバーが少なくとも 1 つ存在するエンティティをフィルタリングします。</p></li>
 </ul>
-<p>これらの演算子を例を交えて解説し、実際のシナリオでどのように適用できるかを見ていきましょう。</p>
+<div class="alert note">
+<p>一般的なメンバーシップ演算子である<code translate="no">in</code> および<code translate="no">not in</code> も、JSONキーに対して機能します。エンティティのJSONフィールドからキーが欠落している場合、両方の演算子はSQLの3値論理の下でUNKNOWNと評価され、そのエンティティは返されません。つまり、<code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> は、<code translate="no">metadata</code> フィールドにキー<code translate="no">k</code> が含まれていないエンティティとは一致しません。詳細については、「<a href="/docs/ja/nullable-and-default.md">Null可能なフィールド</a>」を参照してください。</p>
+</div>
+<p>これらの演算子が実際のシナリオでどのように適用されるか、例を挙げて見ていきましょう。</p>
 <h2 id="JSONCONTAINS" class="common-anchor-header">JSON_CONTAINS<button data-href="#JSONCONTAINS" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -63,9 +66,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">json_contains</code> 演算子は、特定の要素またはサブ配列がJSONフィールド内に存在するかどうかを確認します。これは、JSON配列やオブジェクトに特定の値が含まれていることを確認したい場合に役立ちます。</p>
+    </button></h2><p><code translate="no">json_contains</code> 演算子は、JSONフィールド内に特定の要素またはサブ配列が存在するかどうかを確認します。これは、JSON配列やオブジェクトに特定の値が含まれていることを確認したい場合に役立ちます。</p>
 <p><strong>例</strong></p>
-<p>製品コレクションがあり、各製品に「<code translate="no">tags</code> 」フィールドがあり、その中に<code translate="no">[&quot;electronics&quot;, &quot;sale&quot;, &quot;new&quot;]</code> のような文字列のJSON配列が含まれていると仮定します。タグ「<code translate="no">&quot;sale&quot;</code> 」を持つ製品をフィルタリングしたいとします。</p>
+<p>製品コレクションがあり、各製品に `<code translate="no">tags</code> ` フィールドがあり、そのフィールドには `<code translate="no">[&quot;electronics&quot;, &quot;sale&quot;, &quot;new&quot;]</code>` のような文字列の JSON 配列が含まれていると仮定します。タグ `<code translate="no">&quot;sale&quot;</code>` を持つ製品をフィルタリングしたいとします。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>

@@ -23,7 +23,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>يوفر Milvus مجموعة غنية من العوامل الأساسية لمساعدتك في تصفية البيانات والاستعلام عنها بكفاءة. تتيح لك هذه العوامل تحسين شروط البحث بناءً على الحقول القياسية، والحسابات الرقمية، والشروط المنطقية، وغير ذلك. إن فهم كيفية استخدام هذه العوامل أمر بالغ الأهمية لإنشاء استعلامات دقيقة وتحقيق أقصى قدر من الكفاءة في عمليات البحث.</p>
+    </button></h1><p>يوفر Milvus مجموعة غنية من العوامل الأساسية لمساعدتك في تصفية البيانات والاستعلام عنها بكفاءة. تتيح لك هذه العوامل تحسين شروط البحث بناءً على الحقول القياسية، والحسابات الرقمية، والشروط المنطقية، وغير ذلك. يعد فهم كيفية استخدام هذه العوامل أمرًا بالغ الأهمية لإنشاء استعلامات دقيقة وتحقيق أقصى قدر من الكفاءة في عمليات البحث.</p>
 <h2 id="Comparison-operators" class="common-anchor-header">عوامل المقارنة<button data-href="#Comparison-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -99,7 +99,7 @@ summary: >-
     </button></h3><p>للعثور على الكيانات التي لا يكون فيها <code translate="no">status</code> «غير نشط»:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;status != &quot;inactive&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-3-Filtering-with-Greater-Than-" class="common-anchor-header">المثال 3: التصفية باستخدام «أكبر من» (<code translate="no">&gt;</code>)<button data-href="#Example-3-Filtering-with-Greater-Than-" class="anchor-icon" translate="no">
+<h3 id="Example-3-Filtering-with-Greater-Than-" class="common-anchor-header">المثال 3: التصفية باستخدام "أكبر من" (<code translate="no">&gt;</code>)<button data-href="#Example-3-Filtering-with-Greater-Than-" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -168,10 +168,10 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>للعثور على الكيانات التي تقل نسبة " <code translate="no">discount</code> " فيها عن 10% أو تساويها:</p>
+    </button></h3><p>للعثور على الكيانات التي تكون قيمة <code translate="no">discount</code> فيها أقل من أو تساوي 10%:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;discount &lt;= 10&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Range-operators" class="common-anchor-header">عوامل النطاق<button data-href="#Range-operators" class="anchor-icon" translate="no">
+<h2 id="Range-operators" class="common-anchor-header">مشغلات النطاق<button data-href="#Range-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -225,6 +225,7 @@ summary: >-
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;color in [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;]&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>يُعد هذا مفيدًا عندما تريد التحقق من الانتماء إلى قائمة من القيم.</p>
+<p>إذا كان الجانب الأيسر عبارة عن مفتاح JSON مفقود من الكيان، فإن كل من <code translate="no">in</code> و <code translate="no">not in</code> يُقيَّمان بقيمة UNKNOWN وفقًا لمنطق SQL ثلاثي القيم، ولا يتم إرجاع الكيان — لا تتطابق <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> مع الكيانات التي يفتقر حقل <code translate="no">metadata</code> الخاص بها إلى المفتاح <code translate="no">k</code>. لمزيد من التفاصيل، راجع <a href="/docs/ar/v2.6.x/nullable-and-default.md">الحقول القابلة للقيمة الفارغة</a>.</p>
 <h3 id="Example-2-Using-LIKE-for-Pattern-Matching" class="common-anchor-header">المثال 2: استخدام <code translate="no">LIKE</code> لمطابقة الأنماط<button data-href="#Example-2-Using-LIKE-for-Pattern-Matching" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -240,7 +241,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>يُستخدم عامل " <code translate="no">LIKE</code> " لمطابقة الأنماط في حقول السلاسل. ويمكنه مطابقة سلاسل فرعية في مواضع مختلفة داخل النص: <strong>كبادئة</strong> أو <strong>وسط</strong> أو <strong>لاحقة</strong>. يستخدم عامل " <code translate="no">LIKE</code> " الرمز " <code translate="no">%</code> " كحرف بدل، والذي يمكنه مطابقة أي عدد من الأحرف (بما في ذلك الصفر).</p>
+    </button></h3><p>يُستخدم عامل <code translate="no">LIKE</code> لمطابقة الأنماط في حقول السلاسل. ويمكنه مطابقة سلاسل فرعية في مواضع مختلفة داخل النص: <strong>كبادئة</strong> أو <strong>وسطية</strong> أو <strong>لاحقة</strong>. يستخدم عامل <code translate="no">LIKE</code> الرمز <code translate="no">%</code> كحرف بدل، والذي يمكنه مطابقة أي عدد من الأحرف (بما في ذلك الصفر).</p>
 <div class="alert note">
 <p>في معظم الحالات، تكون مطابقة <strong>الحشوة</strong> أو <strong>اللاحقة</strong> أبطأ بكثير من مطابقة البادئة. استخدمها بحذر إذا كان الأداء أمرًا بالغ الأهمية.</p>
 </div>
@@ -297,7 +298,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>لإجراء مطابقة <strong>بينية،</strong> حيث يمكن أن يظهر النمط في أي مكان في السلسلة، يمكنك وضع الرمز <code translate="no">%</code> في بداية النمط ونهايته. على سبيل المثال، للعثور على جميع المنتجات التي تحتوي <code translate="no">name</code> على كلمة "Pro":</p>
+    </button></h3><p>لإجراء مطابقة <strong>بينية،</strong> حيث يمكن أن يظهر النمط في أي مكان في السلسلة، يمكنك وضع الرمز <code translate="no">%</code> في بداية النمط ونهايته. على سبيل المثال، للعثور على جميع المنتجات التي تحتوي <code translate="no">name</code> على الكلمة "Pro":</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;name LIKE &quot;%Pro%&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>سيؤدي هذا إلى مطابقة أي منتج يحتوي اسمه على السلسلة الفرعية "Pro"، مثل "Product" أو "ProLine" أو "SuperPro".</p>
@@ -337,10 +338,10 @@ summary: >-
 <li><p><code translate="no">-</code> (الطرح)</p></li>
 <li><p><code translate="no">*</code> (الضرب)</p></li>
 <li><p><code translate="no">/</code> (القسمة)</p></li>
-<li><p><code translate="no">%</code> (الجزء الصحيح)</p></li>
+<li><p><code translate="no">%</code> (المودول)</p></li>
 <li><p><code translate="no">**</code> (الرفع إلى القوة)</p></li>
 </ul>
-<h3 id="Example-1-Using-Modulus-" class="common-anchor-header">المثال 1: استخدام المودولوس (<code translate="no">%</code>)<button data-href="#Example-1-Using-Modulus-" class="anchor-icon" translate="no">
+<h3 id="Example-1-Using-Modulus-" class="common-anchor-header">المثال 1: استخدام المطلق (<code translate="no">%</code>)<button data-href="#Example-1-Using-Modulus-" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -411,7 +412,7 @@ summary: >-
         ></path>
       </svg>
     </button></h3><ul>
-<li><p><code translate="no">AND</code>: يجمع بين شروط متعددة يجب أن تكون جميعها صحيحة.</p></li>
+<li><p><code translate="no">AND</code>: تجمع بين شروط متعددة يجب أن تكون جميعها صحيحة.</p></li>
 <li><p><code translate="no">OR</code>: يجمع بين الشروط بحيث يجب أن يكون واحد منها على الأقل صحيحًا.</p></li>
 <li><p><code translate="no">NOT</code>: ينفي شرطًا.</p></li>
 </ul>
@@ -430,7 +431,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>لإيجاد جميع المنتجات التي يكون فيها " <code translate="no">price</code> " أكبر من 100 و" <code translate="no">stock</code> " أكبر من 50:</p>
+    </button></h3><p>لإيجاد جميع المنتجات التي يكون فيها <code translate="no">price</code> أكبر من 100 و <code translate="no">stock</code> أكبر من 50:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;price &gt; 100 AND stock &gt; 50&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="Example-2-Using-OR-to-Combine-Conditions" class="common-anchor-header">المثال 2: استخدام <code translate="no">OR</code> لدمج الشروط<button data-href="#Example-2-Using-OR-to-Combine-Conditions" class="anchor-icon" translate="no">
@@ -490,9 +491,9 @@ summary: >-
 <li><p><code translate="no">IS NOT NULL</code>: يحدد الكيانات التي يحتوي فيها حقل معين على أي قيمة بخلاف القيمة الفارغة، مما يعني أن الحقل يحتوي على قيمة صالحة ومحددة.</p></li>
 </ul>
 <div class="alert note">
-<p>لا تراعي هذه العوامل حالة الأحرف، لذا يمكنك استخدام <code translate="no">IS NULL</code> أو <code translate="no">is null</code> ، و <code translate="no">IS NOT NULL</code> أو <code translate="no">is not null</code>.</p>
+<p>لا تميز هذه العوامل بين الأحرف الكبيرة والصغيرة، لذا يمكنك استخدام <code translate="no">IS NULL</code> أو <code translate="no">is null</code> ، و <code translate="no">IS NOT NULL</code> أو <code translate="no">is not null</code>.</p>
 </div>
-<h3 id="Regular-Scalar-Fields-with-Null-Values" class="common-anchor-header">الحقول العددية العادية ذات القيم "null"<button data-href="#Regular-Scalar-Fields-with-Null-Values" class="anchor-icon" translate="no">
+<h3 id="Regular-Scalar-Fields-with-Null-Values" class="common-anchor-header">الحقول العددية العادية ذات القيم الفارغة<button data-href="#Regular-Scalar-Fields-with-Null-Values" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -538,12 +539,12 @@ summary: >-
     </button></h3><p>يسمح Milvus بالتصفية على حقول JSON التي تحتوي على قيم فارغة. يتم التعامل مع حقل JSON على أنه فارغ بالطرق التالية:</p>
 <ul>
 <li><p>يتم تعيين كائن JSON بالكامل صراحةً إلى None (فارغ)، على سبيل المثال، <code translate="no">{&quot;metadata&quot;: None}</code>.</p></li>
-<li><p>يكون حقل JSON نفسه مفقودًا تمامًا من الكيان.</p></li>
+<li><p>الحقل JSON نفسه مفقود تمامًا من الكيان.</p></li>
 </ul>
 <div class="alert note">
 <p>إذا كانت بعض العناصر داخل كائن JSON ذات قيم فارغة (مثل مفاتيح فردية)، فإن الحقل لا يزال يُعتبر غير فارغ. على سبيل المثال، لا يُعامل <code translate="no">\{&quot;metadata&quot;: \{&quot;category&quot;: None, &quot;price&quot;: 99.99}}</code> على أنه فارغ، على الرغم من أن المفتاح <code translate="no">category</code> فارغ.</p>
 </div>
-<p>لتوضيح كيفية تعامل Milvus مع حقول JSON ذات القيم null بشكل أكبر، انظر إلى البيانات النموذجية التالية التي تحتوي على حقل JSON <code translate="no">metadata</code>:</p>
+<p>لتوضيح كيفية تعامل Milvus مع حقول JSON ذات القيم الفارغة بشكل أكبر، انظر إلى البيانات النموذجية التالية التي تحتوي على حقل JSON <code translate="no">metadata</code>:</p>
 <pre><code translate="no" class="language-python">data = [
   {
       <span class="hljs-string">&quot;metadata&quot;</span>: {<span class="hljs-string">&quot;category&quot;</span>: <span class="hljs-string">&quot;electronics&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>: <span class="hljs-number">99.99</span>, <span class="hljs-string">&quot;brand&quot;</span>: <span class="hljs-string">&quot;BrandA&quot;</span>},
@@ -607,7 +608,7 @@ summary: >-
 <li><p>حقل ARRAY مفقود تمامًا من الكيان.</p></li>
 </ul>
 <div class="alert note">
-<p>لا يمكن أن يحتوي حقل ARRAY على قيم فارغة جزئية، حيث يجب أن تكون جميع العناصر في حقل ARRAY من نفس نوع البيانات. لمزيد من التفاصيل، راجع <a href="/docs/ar/v2.6.x/array_data_type.md">حقل Array</a>.</p>
+<p>لا يمكن أن يحتوي حقل ARRAY على قيم فارغة جزئية، حيث يجب أن يكون لجميع العناصر في حقل ARRAY نفس نوع البيانات. لمزيد من التفاصيل، راجع <a href="/docs/ar/v2.6.x/array_data_type.md">حقل Array</a>.</p>
 </div>
 <p>لتوضيح كيفية تعامل Milvus مع حقول ARRAY ذات القيم الفارغة بشكل أكبر، انظر إلى البيانات النموذجية التالية التي تحتوي على حقل ARRAY <code translate="no">tags</code>:</p>
 <pre><code translate="no" class="language-python">data = [
@@ -631,7 +632,7 @@ summary: >-
 ]
 <button class="copy-code-btn"></button></code></pre>
 <p><strong>المثال 1: استرداد الكيانات التي تكون فيها العلامات (tags) فارغة</strong></p>
-<p>لاسترداد الكيانات التي يكون فيها حقل <code translate="no">tags</code> إما مفقودًا أو مضبوطًا صراحةً على <code translate="no">None</code>:</p>
+<p>لاسترداد الكيانات التي يكون فيها حقل <code translate="no">tags</code> إما مفقودًا أو محددًا صراحةً بقيمة <code translate="no">None</code>:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;tags IS NULL&#x27;</span>
 
 <span class="hljs-comment"># Example output:</span>
@@ -640,8 +641,8 @@ summary: >-
 <span class="hljs-comment">#     &quot;{&#x27;tags&#x27;: None, &#x27;ratings&#x27;: [9, 5], &#x27;embedding&#x27;: [0.18, 0.11, 0.23], &#x27;pk&#x27;: 3}&quot;</span>
 <span class="hljs-comment"># ]</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>المثال 2: استرداد الكيانات التي لا يكون فيها الحقل tags فارغًا</strong></p>
-<p>لاسترداد الكيانات التي يكون فيها حقل <code translate="no">tags</code> غير فارغ:</p>
+<p><strong>المثال 2: استرداد الكيانات التي لا تكون قيمة tags فيها null</strong></p>
+<p>لاسترداد الكيانات التي لا يكون فيها حقل <code translate="no">tags</code> فارغًا:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;tags IS NOT NULL&#x27;</span>
 
 <span class="hljs-comment"># Example output:</span>
@@ -704,5 +705,5 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p><strong>هل هناك حد لطول قائمة قيم المطابقة في شروط التصفية (على سبيل المثال، filter=’color in ["red", "green", “blue”]')؟ ماذا أفعل إذا كانت القائمة طويلة جدًا؟</strong></p>
-<p>لا يفرض Zilliz Cloud حدًا أقصى لطول قائمة قيم المطابقة في شروط التصفية. ومع ذلك، يمكن أن تؤثر القائمة الطويلة جدًّا بشكل كبير على أداء الاستعلام.
+<p>لا تفرض Zilliz Cloud حدًا أقصى لطول قائمة قيم المطابقة في شروط التصفية. ومع ذلك، يمكن أن تؤثر القائمة الطويلة جدًّا بشكل كبير على أداء الاستعلام.
 إذا كانت شروط التصفية الخاصة بك تتضمن قائمة طويلة من قيم المطابقة أو تعبيرًا معقدًا يحتوي على العديد من العناصر، نوصي باستخدام <a href="/docs/ar/v2.6.x/filtering-templating.md">«قوالب التصفية»</a> لتحسين أداء الاستعلام.</p>

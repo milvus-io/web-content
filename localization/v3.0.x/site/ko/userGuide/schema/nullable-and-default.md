@@ -41,11 +41,11 @@ summary: '스키마, 삽입, 인덱스, 검색 및 필터 동작을 포함하여
         ></path>
       </svg>
     </button></h2><ul>
-<li><p>Milvus 3.0.0부터 상위 <a href="/docs/ko/array-of-structs.md">StructArray</a> 필드는 nullable로 설정할 수 있습니다. 개별 하위 필드가 아닌 상위 StructArray 필드에 ` <code translate="no">nullable=True</code> `을 설정하십시오. NULL은 개별 Struct 요소가 아닌 전체 StructArray 필드에 적용되며, Milvus는 상위 필드의 nullability를 내부적으로 하위 필드에 전파합니다. 기존 컬렉션에 추가되는 StructArray 필드는 null 허용 가능해야 하며, 그래야 기존 엔티티가 새 필드에 대해 NULL을 반환할 수 있습니다. Milvus 3.0.6부터는 하위 필드가 개별 Struct 요소 내에서 NULL 값을 추가로 허용할 수 있습니다. 스칼라 또는 벡터 하위 필드에는 ` <code translate="no">nullable=True</code> `를, 배열 하위 필드에는 ` <code translate="no">element_nullable=True</code> `를 지정하면 됩니다. 단, Struct 요소 자체는 여전히 NULL이 될 수 없습니다. 자세한 내용은 <a href="/docs/ko/structarray-limits.md#Nullable-and-dynamic-schema-limits">StructArray 제한 사항을</a> 참조하십시오.</p></li>
-<li><p>nullable 속성은 필드 생성 시 정의되며, 이후에는 수정할 수 없습니다. 기존 필드에 대해 null 허용 여부를 활성화하거나 비활성화할 수 없습니다.</p></li>
-<li><p>nullable로 표시된 필드는 파티션 키로 사용할 수 없습니다. 파티션 키 필드는 항상 유효하고 null이 아닌 값을 포함해야 합니다. 자세한 내용은 <a href="/docs/ko/use-partition-key.md">‘파티션 키 사용’을</a> 참조하십시오.</p></li>
+<li><p>Milvus 3.0.0부터 상위 <a href="/docs/ko/array-of-structs.md">StructArray</a> 필드는 nullable로 설정할 수 있습니다. 개별 하위 필드가 아닌 상위 StructArray 필드에 ` <code translate="no">nullable=True</code> `을 설정하십시오. NULL은 개별 Struct 요소가 아닌 전체 StructArray 필드에 적용되며, Milvus는 내부적으로 상위 필드의 nullability를 하위 필드로 전파합니다. 기존 컬렉션에 추가되는 StructArray 필드는 null 허용 가능해야 하며, 그래야 기존 엔티티가 새 필드에 대해 NULL을 반환할 수 있습니다. Milvus 3.0.6부터는 하위 필드가 개별 Struct 요소 내에서 NULL 값을 추가로 허용할 수 있습니다. 스칼라 또는 벡터 하위 필드의 경우 ` <code translate="no">nullable=True</code> `, 배열 하위 필드의 경우 ` <code translate="no">element_nullable=True</code> `을 설정하면 됩니다. 단, Struct 요소 자체는 여전히 NULL이 될 수 없습니다. 자세한 내용은 <a href="/docs/ko/structarray-limits.md#Nullable-and-dynamic-schema-limits">StructArray 제한 사항을</a> 참조하십시오.</p></li>
+<li><p><code translate="no">nullable</code> 및 <code translate="no">element_nullable</code> 속성은 필드 생성 시 정의되며, 이후에는 수정할 수 없습니다. 기존 필드에 대해 행 수준 또는 요소 수준의 NULL 허용 여부를 활성화하거나 비활성화할 수 없습니다.</p></li>
+<li><p>NULL 허용으로 표시된 필드는 파티션 키로 사용할 수 없습니다. 파티션 키 필드는 항상 유효하고 NULL이 아닌 값을 포함해야 합니다. 자세한 내용은 <a href="/docs/ko/use-partition-key.md">‘파티션 키 사용’을</a> 참조하십시오.</p></li>
 </ul>
-<h2 id="What-is-a-nullable-field" class="common-anchor-header">Nullable 필드란 무엇입니까?<button data-href="#What-is-a-nullable-field" class="anchor-icon" translate="no">
+<h2 id="What-is-a-nullable-field" class="common-anchor-header">NULL 허용 필드란 무엇입니까?<button data-href="#What-is-a-nullable-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -61,7 +61,7 @@ summary: '스키마, 삽입, 인덱스, 검색 및 필터 동작을 포함하여
         ></path>
       </svg>
     </button></h2><p>Milvus에서 필드가 NULL 값을 저장할 수 있는지 여부는 ` <code translate="no">nullable</code>`라는 스키마 수준 필드 속성에 의해 제어됩니다.</p>
-<p>필드가 ` <code translate="no">nullable=True</code>`로 정의된 경우, Milvus는 데이터 수집 시 해당 필드 값이 누락되어도 허용합니다. 실제로 Milvus는 다음 두 가지 입력 사례를 동일하게 취급하며, 필드 값을 NULL로 저장합니다:</p>
+<p>필드가 ` <code translate="no">nullable=True</code>`로 정의된 경우, Milvus는 데이터 수집 시 해당 필드 값이 누락되어도 허용합니다. 실제로 Milvus는 다음 두 가지 입력 사례를 동일하게 취급하며, 필드 값을 `NULL`로 저장합니다:</p>
 <ul>
 <li>입력 엔티티에서 해당 필드가 생략된 경우.</li>
 <li>필드가 명시적으로 NULL로 설정된 경우(예: Python에서 ` <code translate="no">None</code> `).</li>
@@ -91,7 +91,7 @@ summary: '스키마, 삽입, 인덱스, 검색 및 필터 동작을 포함하여
         ></path>
       </svg>
     </button></h2><p>Nullable 필드를 사용하려면 컬렉션 스키마를 정의할 때 nullable 속성을 활성화해야 합니다.</p>
-<p>이 예제에서 컬렉션 스키마는 ` <code translate="no">embedding</code> `이라는 벡터 필드를 ` <code translate="no">nullable=True</code>`로 정의합니다. 이를 통해 컬렉션의 엔티티는 데이터 수집 시 벡터 값을 생략하거나 명시적으로 NULL로 설정할 수 있습니다.</p>
+<p>이 예제에서 컬렉션 스키마는 ` <code translate="no">embedding</code> `라는 벡터 필드를 ` <code translate="no">nullable=True</code>`로 정의합니다. 이를 통해 컬렉션의 엔티티는 데이터 수집 시 벡터 값을 생략하거나 명시적으로 NULL로 설정할 수 있습니다.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -932,12 +932,12 @@ Console.WriteLine(res);
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>Milvus 3.0.3부터는 일반 벡터 필드에 대한 쿼리 및 검색 필터에서 ` <code translate="no">IS NULL</code> ` 및 ` <code translate="no">IS NOT NULL</code> `을 사용하여, 각각 벡터 필드가 NULL이거나 NULL이 아닌 엔티티를 선택할 수 있습니다.</p>
+<p>Milvus 3.0.3부터는 일반 벡터 필드에 대한 쿼리 및 검색 필터에서 ` <code translate="no">IS NULL</code> ` 및 ` <code translate="no">IS NOT NULL</code> `를 사용하여, 각각 벡터 필드가 NULL이거나 NULL이 아닌 엔티티를 선택할 수 있습니다.</p>
 <p><code translate="no">embedding</code> 필드가 NULL인 엔티티를 찾으려면, <code translate="no">query()</code> 에 <code translate="no">embedding IS NULL</code> 필터를 함께 사용하십시오. 이 필터는 <code translate="no">search()</code> 에서도 유효합니다. 그러나 이 필터를 사용하여 <code translate="no">embedding</code> 에서 검색하면 결과가 반환되지 않습니다. <code translate="no">embedding</code> 값이 없는 엔티티는 쿼리 벡터와 비교할 벡터가 없기 때문입니다.</p>
 <p>지원되는 유형, 구문 및 예제는 <a href="/docs/ko/basic-operators.md#IS-NULL-and-IS-NOT-NULL-operators">IS NULL 및 IS NOT NULL 연산자를</a> 참조하십시오.</p>
 </div>
-<p><code translate="no">nullable=True</code> 로 정의된 스칼라 필드의 경우, <code translate="no">age &gt; 18</code> 또는 <code translate="no">status == &quot;active&quot;</code> 와 같은 비교 조건은 비교 대상 필드가 NULL인 엔티티와는 일치하지 않습니다.</p>
-<p>예를 들어, null이 허용되는 스칼라 필드 ` <code translate="no">age</code>`가 주어졌을 때, 다음 필터는 나이가 18보다 큰 엔티티를 선택합니다.</p>
+<p><code translate="no">nullable=True</code> 로 정의된 스칼라 필드의 경우, <code translate="no">age &gt; 18</code> 또는 <code translate="no">status == &quot;active&quot;</code> 와 같은 비교 조건은 비교 대상 필드가 NULL인 엔티티와는 일치하지 않습니다. Milvus 필터 표현식은 SQL 3치 논리를 따릅니다. 즉, 술어는 TRUE, FALSE 또는 UNKNOWN으로 평가되며, NULL 값(또는 누락된 JSON 키)과의 비교는 UNKNOWN으로 평가됩니다. 최종 필터링 단계에서는 술어가 TRUE로 평가되는 엔티티만 반환되며, FALSE와 UNKNOWN은 모두 제외됩니다.</p>
+<p>예를 들어, NULL이 허용되는 스칼라 필드 <code translate="no">age</code> 가 주어졌을 때, 다음 필터는 나이가 18보다 큰 엔티티를 선택합니다:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -972,7 +972,7 @@ Console.WriteLine(res);
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># Use in query/search filter parameter, for example:</span>
 <span class="hljs-comment"># &quot;filter&quot;: &quot;age &gt; 18&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">age</code> 가 NULL인 엔티티는 NULL 값이 필터 조건을 충족하지 않으므로 결과에서 제외됩니다.</p>
+<p><code translate="no">age</code> 가 NULL인 엔티티는 비교 결과가 TRUE가 아닌 UNKNOWN으로 평가되므로 결과에서 제외됩니다.</p>
 <p>마찬가지로, 등가 비교는 NULL 값과 일치하지 않습니다. 예를 들어:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -1008,7 +1008,9 @@ Console.WriteLine(res);
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># &quot;filter&quot;: &quot;status == \&quot;active\&quot;&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p><code translate="no">status</code> 가 NULL인 엔티티는 결과에서 제외됩니다.</p>
-<h2 id="Nullable-fields-and-default-values" class="common-anchor-header">NULL 허용 필드 및 기본값<button data-href="#Nullable-fields-and-default-values" class="anchor-icon" translate="no">
+<p>술어를 부정한다고 해서 NULL 값이 일치하는 것은 아닙니다. ` <code translate="no">NOT UNKNOWN</code> `는 여전히 UNKNOWN으로 평가되므로, ` <code translate="no">!=</code> ` 및 ` <code translate="no">not in</code> `와 같은 부정된 술어는 값이 NULL이거나 JSON 키가 누락된 엔티티를 반환하지 않습니다. 예를 들어, 필터 <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> 는 <code translate="no">metadata</code> 필드에 <code translate="no">k</code> 키가 없는 엔티티와 일치하지 않습니다. 멤버십 확인 결과는 UNKNOWN으로 평가되며, UNKNOWN을 부정해도 결과는 UNKNOWN으로 남습니다.</p>
+<p>UNKNOWN은 null이 허용되는 스칼라 필드 이외의 경우에도 적용됩니다. <a href="/docs/ko/array_data_type.md#Nullable-elements-in-ARRAY-fields">ARRAY 필드의 null이 허용되는 요소</a> 및 <a href="/docs/ko/struct-array-operators.md#Null-values-in-element-level-predicates--Milvus-306">요소 수준 술어에서의 null 값에서는</a> null인 ARRAY 요소와 null인 StructArray 하위 필드 값이 어떻게 평가되는지 설명합니다.</p>
+<h2 id="Element-level-nullability-for-ARRAY-fields" class="common-anchor-header">ARRAY 필드의 요소 수준 null 허용 여부<button data-href="#Element-level-nullability-for-ARRAY-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1023,10 +1025,23 @@ Console.WriteLine(res);
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>필드에 대해 <code translate="no">nullable</code> 과 <code translate="no">default_value</code> 가 모두 설정된 경우, Milvus가 삽입 시 NULL 입력 또는 누락된 필드 값을 처리하는 방식은 다음 규칙에 따라 결정됩니다.</p>
+    </button></h2><p>Milvus v3.0.8부터, 행 수준 <code translate="no">nullable</code> 외에도 최상위 단일 레벨 스칼라 <code translate="no">ARRAY</code> 필드는 <code translate="no">element_nullable=True</code> (PyMilvus v3.0.3 이상에서는<code translate="no">element_nullable=True</code>, Go SDK에서는 <code translate="no">WithElementNullable(true)</code>, RESTful API v2에서는 <code translate="no">&quot;elementNullable&quot;: true</code> )를 설정하여 null이 아닌 배열 내의 개별 요소가 <code translate="no">NULL</code> 가 될 수 있도록 할 수 있습니다.</p>
+<p><code translate="no">nullable</code> 그리고 <code translate="no">element_nullable</code> 는 독립적으로 구성됩니다:</p>
 <table>
 <thead>
-<tr><th>Null 허용 활성화</th><th>기본값</th><th>사용자 입력 (NULL 또는 생략)</th><th>결과</th></tr>
+<tr><th><code translate="no">nullable</code></th><th><code translate="no">element_nullable</code></th><th>동작</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">True</code></td><td><code translate="no">False</code></td><td>배열 필드 전체는 <code translate="no">NULL</code> 로 설정하거나 생략할 수 있습니다. null이 아닌 배열 내의 개별 요소는 <code translate="no">NULL</code> 로 설정할 수 없습니다.</td></tr>
+<tr><td><code translate="no">False</code></td><td><code translate="no">True</code></td><td>모든 엔티티는 null이 아닌 배열을 제공해야 하며, 배열 내의 개별 요소는 null이 아닌 배열( <code translate="no">NULL</code> )일 수 있습니다(예: <code translate="no">[10, None, 30]</code>).</td></tr>
+<tr><td><code translate="no">True</code></td><td><code translate="no">True</code></td><td>전체 배열 필드와 null이 아닌 배열 내의 개별 요소 모두 <code translate="no">NULL</code> 일 수 있습니다.</td></tr>
+</tbody>
+</table>
+<p><code translate="no">element_nullable=True</code> 인 경우, null 행(<code translate="no">None</code> / <code translate="no">null</code>), 빈 배열(<code translate="no">[]</code>) 및 null 요소를 포함하는 배열(<code translate="no">[None]</code> / <code translate="no">[null]</code>)은 서로 다른 상태이며, <code translate="no">max_capacity</code> 는 null 요소를 포함한 모든 논리 슬롯을 계산합니다. <code translate="no">ARRAY_APPEND</code> / <code translate="no">ARRAY_REMOVE</code> 부분 업데이트 연산자는 <code translate="no">element_nullable=True</code> 배열 필드에서 지원되지 않으며, 스칼라 인덱스도 지원되지 않습니다(이러한 필드에 대한 요소 수준 필터는 항상 원시 데이터에 대해 평가됩니다). 스키마 예시( <code translate="no">PATH_REPLACE</code>), 필터링 의미론, 대량 가져오기 및 제한 사항에 대해서는 <a href="/docs/ko/array_data_type.md#Nullable-elements-in-ARRAY-fields">ARRAY 필드의 Nullable 요소를</a> 참조하십시오.</p>
+<p><code translate="no">nullable</code> 와 <code translate="no">default_value</code> 가 모두 필드에 대해 구성된 경우, 삽입 시 Milvus가 NULL 입력 또는 누락된 필드 값을 처리하는 방식은 다음 규칙에 따라 결정됩니다.</p>
+<table>
+<thead>
+<tr><th>Nullable 활성화</th><th>기본값</th><th>사용자 입력(NULL 또는 생략)</th><th>결과</th></tr>
 </thead>
 <tbody>
 <tr><td>예</td><td>예 (NULL 아님)</td><td>NULL 또는 생략</td><td>기본값을 사용합니다</td></tr>

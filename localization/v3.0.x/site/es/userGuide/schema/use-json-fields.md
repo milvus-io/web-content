@@ -4,8 +4,8 @@ title: Campo JSON
 summary: >-
   Milvus te permite almacenar e indexar datos estructurados en un único campo
   utilizando el tipo de datos JSON. Esto permite crear esquemas flexibles con
-  atributos anidados, al tiempo que se mantiene la posibilidad de aplicar
-  filtros de forma eficiente mediante la indexación JSON.
+  atributos anidados, al tiempo que se mantiene un filtrado eficaz mediante la
+  indexación JSON.
 ---
 <h1 id="JSON-Field" class="common-anchor-header">Campo JSON<button data-href="#JSON-Field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -814,7 +814,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Tras insertar e indexar los campos JSON, puedes filtrar en función de ellos utilizando expresiones de filtro estándar con sintaxis de ruta JSON.</p>
+    </button></h2><p>Tras insertar e indexar los campos JSON, puedes filtrar en función de ellos utilizando expresiones de filtro estándar con sintaxis de ruta JSON. Los filtros de pertenencia siguen una regla especial: si falta una clave JSON en una entidad, tanto <code translate="no">in</code> como <code translate="no">not in</code> se evalúan como UNKNOWN según la lógica trivalorada de SQL, y la entidad no se devuelve — <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> no coincide con entidades cuyo campo <code translate="no">metadata</code> carezca de la clave <code translate="no">k</code>. Para más detalles, consulta <a href="/docs/es/nullable-and-default.md">Campos nulos</a>.</p>
 <p>Por ejemplo:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -846,11 +846,11 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <button class="copy-code-btn"></button></code></pre>
 <p>Para utilizar estas expresiones en una búsqueda o consulta, asegúrate de que:</p>
 <ul>
-<li><p>Que haya creado un índice en cada campo vectorial.</p></li>
+<li><p>Ha creado un índice en cada campo vectorial.</p></li>
 <li><p>La colección esté cargada en memoria.</p></li>
 </ul>
 <p>Para obtener una lista completa de los operadores y expresiones admitidos, consulta <a href="/docs/es/json-operators.md">Operadores JSON</a>.</p>
-<h2 id="Pull-it-all-together" class="common-anchor-header">Ponlo todo en práctica<button data-href="#Pull-it-all-together" class="anchor-icon" translate="no">
+<h2 id="Pull-it-all-together" class="common-anchor-header">Pongámoslo todo en práctica<button data-href="#Pull-it-all-together" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

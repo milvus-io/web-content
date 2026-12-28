@@ -23,7 +23,7 @@ beta: Milvus 3.0.0+
         ></path>
       </svg>
     </button></h1><p>Тип индекса « <code translate="no">FAISS</code> » — это пропускной механизм экспертного уровня, доступный в Milvus 3.0.0 и более поздних версиях. Он позволяет предоставить <a href="https://github.com/facebookresearch/faiss/wiki/The-index-factory">строку фабрики индексов Faiss</a> вместо выбора фиксированного типа индекса Milvus.</p>
-<p>Используйте <code translate="no">FAISS</code>, если у вас уже есть протестированный рецепт Faiss и вам требуется прямой контроль над его составом. Для типовых рецептов, имеющих специальный тип индекса Milvus, предпочтительнее использовать этот специальный тип, поскольку он имеет стабильный и задокументированный набор параметров.</p>
+<p>Используйте <code translate="no">FAISS</code>, если у вас уже есть проверенный рецепт Faiss и вам требуется прямой контроль над его составом. Для типичных рецептов, имеющих специальный тип индекса Milvus, предпочтительнее использовать этот специальный тип, поскольку он обладает стабильным и задокументированным набором параметров.</p>
 <div class="alert note">
 <p>Строка фабрики, поддерживаемая исходным проектом Faiss, не всегда автоматически поддерживается Milvus. Совместимость зависит от типа векторного поля, метрики, размерности, модулей Faiss, скомпилированных в образ Milvus, а также от того, поддерживает ли результирующий индекс операции, требуемые Milvus.</p>
 </div>
@@ -76,7 +76,7 @@ beta: Milvus 3.0.0+
   
  </span></p>
 <p>При построении индекса Milvus передает <code translate="no">faiss_index_name</code>, тип векторного поля, метрику и другие параметры построения адаптеру Knowhere FAISS. Адаптер вызывает <code translate="no">faiss::index_factory()</code> для полей типа <code translate="no">FLOAT_VECTOR</code> или <code translate="no">faiss::index_binary_factory()</code> для полей типа <code translate="no">BINARY_VECTOR</code>. Результирующий объект представляет собой нативный индекс Faiss, управляемый в рамках обычного жизненного цикла индекса Milvus.</p>
-<p>При поиске адаптер преобразует предоставленные параметры, специфичные для конкретного фабричного объекта, в соответствующий объект Faiss <code translate="no">SearchParameters</code>. Для поддерживаемых фабрик с плавающей запятой он также передаёт набор битов фильтра Milvus в качестве селектора Faiss. Поддержка селекторов зависит от конкретного фабричного модуля, и выпущенные тесты не обеспечивают скалярную фильтрацию для двоичных индексов <code translate="no">FAISS</code>. Именно поэтому рецепт может быть действителен в автономном Faiss, но отклонять операцию, требуемую поисковым путем Milvus.</p>
+<p>При поиске адаптер преобразует предоставленные параметры, специфичные для конкретного фабричного объекта, в соответствующий объект Faiss <code translate="no">SearchParameters</code>. Для поддерживаемых фабрик с плавающей запятой он также передаёт набор битов фильтра Milvus в качестве селектора Faiss. Поддержка селекторов зависит от конкретного фабричного модуля, а выпущенные тесты не обеспечивают скалярную фильтрацию для двоичных индексов <code translate="no">FAISS</code>. Именно поэтому рецепт может быть действителен в автономном Faiss, но отклонять операцию, требуемую поисковым путем Milvus.</p>
 <h2 id="Prerequisites" class="common-anchor-header">Необходимые условия<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -126,7 +126,7 @@ beta: Milvus 3.0.0+
 <tr><td><code translate="no">IVF64,PQ8x4,RFlat</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code></td><td><code translate="no">nprobe</code>, <code translate="no">k_factor</code></td><td>Использует плоский рефайнер после извлечения кандидатов PQ.</td></tr>
 <tr><td><code translate="no">PQ8x4</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code></td><td>Нет</td><td>Встроены тесты на выпуск. Поиск со скалярной фильтрацией завершается сбоем, поскольку индекс отклоняет селектор; проверьте использование без фильтрации отдельно.</td></tr>
 <tr><td><code translate="no">BFlat</code></td><td><code translate="no">BINARY_VECTOR</code></td><td><code translate="no">HAMMING</code></td><td>Нет</td><td>Точный поиск по двоичным векторам.</td></tr>
-<tr><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>, <code translate="no">IP</code>, <code translate="no">COSINE</code></td><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td>Графовый индекс SVS Vamana с сжатием LeanVec. Требуется сборка Milvus с включенной поддержкой SVS и процессор Intel для хранения LeanVec. См. раздел <a href="/docs/ru/../../integrations/search_with_svs_vamana.md">«Поиск с использованием SVS Vamana и Milvus</a>».</td></tr>
+<tr><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>, <code translate="no">IP</code>, <code translate="no">COSINE</code></td><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td>Графовый индекс SVS Vamana с сжатием LeanVec. Требуется сборка Milvus с включенной поддержкой SVS и процессор Intel для хранения LeanVec. См. раздел <a href="/docs/ru/search_with_svs_vamana.md">«Поиск с использованием SVS Vamana и Milvus</a>».</td></tr>
 </tbody>
 </table>
 <p>Записи « <code translate="no">COSINE</code> » указывают на охват тестами сборки и поиска. Для Milvus 3.0.0 они не подтверждают правильность оценки или поиска по диапазону после перезагрузки индекса. См. раздел <a href="#limits">«Ограничения</a>».</p>
@@ -346,7 +346,7 @@ results = client.search(
     <span class="hljs-keyword">for</span> hit <span class="hljs-keyword">in</span> hits:
         <span class="hljs-built_in">print</span>(hit)
 <button class="copy-code-btn"></button></code></pre>
-<p>Каждый 128-мерный двоичный вектор занимает 16 байт. Дополнительные сведения см. в разделе <a href="/docs/ru/binary-vector.md">«Двоичный вектор</a>».</p>
+<p>Каждый 128-мерный двоичный вектор представляет собой 16 байт. Дополнительные сведения см. в разделе <a href="/docs/ru/binary-vector.md">«Двоичный вектор</a>».</p>
 <h2 id="Configure-build-and-search-parameters" class="common-anchor-header">Настройка параметров сборки и поиска<button data-href="#Configure-build-and-search-parameters" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -380,7 +380,7 @@ results = client.search(
 <tr><td><code translate="no">nprobe</code></td><td><code translate="no">IVF64,Flat</code></td><td>Количество инвертированных списков для поиска.</td></tr>
 <tr><td><code translate="no">efSearch</code></td><td><code translate="no">HNSW16,Flat</code></td><td>Размер списка кандидатов для поиска HNSW.</td></tr>
 <tr><td><code translate="no">k_factor</code></td><td><code translate="no">IVF64,PQ8x4,RFlat</code></td><td>Количество кандидатов, передаваемых в рефайнер, относительно запрошенного top-K.</td></tr>
-<tr><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td>Размер окна поиска SVS Vamana и емкость буфера. См. раздел <a href="/docs/ru/../../integrations/search_with_svs_vamana.md">«Поиск с помощью SVS Vamana и Milvus</a>».</td></tr>
+<tr><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td>Размер окна поиска SVS Vamana и емкость буфера. См. раздел <a href="/docs/ru/search_with_svs_vamana.md">«Поиск с помощью SVS Vamana и Milvus</a>».</td></tr>
 </tbody>
 </table>
 <p>Milvus передаёт только дополнительные параметры, распознаваемые адаптером. Неизвестные ключи сборки и ключи поиска, которые конкретное семейство фабрик не поддерживает, отбрасываются. Milvus не поддерживает универсальную схему параметров для каждой возможной фабрики. Ознакомьтесь с документацией Faiss для выбранного фабрикатора, а затем проверьте весь процесс сборки и поиска на соответствие именно той версии и тому образу Milvus, которые вы планируете развернуть.</p>
@@ -403,7 +403,7 @@ results = client.search(
 <li><p>Если строка фабрики неверна или недоступна в сборке Milvus, создание индекса завершается сбоем. Перед загрузкой коллекции проверьте состояние индекса и причину сбоя.</p></li>
 <li><p>Если тип параметра указан неверно, поиск завершается сбоем. Например, запрос <code translate="no">nprobe=&quot;invalid&quot;</code> отклоняется, поскольку параметр <code translate="no">nprobe</code> должен быть числовым.</p></li>
 <li><p>Если параметр не применим к используемому фабричному модулю, адаптер отклоняет его как неподдерживаемый.</p></li>
-<li><p>Если фабрика не поддерживает селектор Milvus, фильтрованный поиск может завершиться сбоем, даже если та же фабрика может выполнять поиск в автономном Faiss.</p></li>
+<li><p>Если фабрика не поддерживает селектор Milvus, фильтрованный поиск может завершиться сбоем, даже если эта же фабрика может выполнять поиск в автономном Faiss.</p></li>
 <li><p>Не используйте <code translate="no">search_iterator()</code> с индексом <code translate="no">FAISS</code>.</p></li>
 </ul>
 <h2 id="Whats-next" class="common-anchor-header">Что дальше<button data-href="#Whats-next" class="anchor-icon" translate="no">
@@ -423,6 +423,6 @@ results = client.search(
       </svg>
     </button></h2><ul>
 <li>Узнайте, как организованы индексы Milvus, в разделе <a href="/docs/ru/index-explained.md">«Объяснение индекса</a>».</li>
-<li>Сравните специальные типы индексов <a href="/docs/ru/ivf-flat.md">IVF_FLAT</a> и <a href="/docs/ru/hnsw.md">HNSW</a>.</li>
+<li>Сравните специализированные типы индексов <a href="/docs/ru/ivf-flat.md">IVF_FLAT</a> и <a href="/docs/ru/hnsw.md">HNSW</a>.</li>
 <li>Ознакомьтесь с <a href="/docs/ru/metric.md">разделом «Типы метрик»</a> (Metric <a href="/docs/ru/metric.md">Types</a> ), прежде чем выбирать метрику для фабрики.</li>
 </ul>

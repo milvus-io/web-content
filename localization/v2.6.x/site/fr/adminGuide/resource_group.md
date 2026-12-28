@@ -35,8 +35,8 @@ title: Gérer les groupes de ressources
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Un groupe de ressources peut contenir plusieurs nœuds de requête, voire tous les nœuds de requête d’un cluster Milvus. C'est à vous de décider comment répartir les nœuds de requête entre les groupes de ressources, en fonction de ce qui vous semble le plus judicieux. Par exemple, dans un scénario impliquant plusieurs collections, vous pouvez attribuer un nombre approprié de nœuds de requête à chaque groupe de ressources et charger les collections dans des groupes de ressources différents, de sorte que les opérations au sein de chaque collection soient physiquement indépendantes de celles des autres collections.</p>
-<p>Notez qu’une instance Milvus gère un groupe de ressources par défaut contenant tous les nœuds de requête au démarrage, qu’elle nomme <strong>__default_resource_group</strong>.</p>
+    </button></h2><p>Un groupe de ressources peut contenir plusieurs nœuds de requête, voire tous les nœuds de requête d’un cluster Milvus. C'est à vous de décider comment répartir les nœuds de requête entre les groupes de ressources, en fonction de ce qui vous semble le plus logique. Par exemple, dans un scénario à collections multiples, vous pouvez attribuer un nombre approprié de nœuds de requête à chaque groupe de ressources et charger les collections dans des groupes de ressources différents, de sorte que les opérations au sein de chaque collection soient physiquement indépendantes de celles des autres collections.</p>
+<p>Notez qu’une instance Milvus gère un groupe de ressources par défaut destiné à contenir tous les nœuds de requête au démarrage et le nomme <strong>__default_resource_group</strong>.</p>
 <p>À partir de la version 2.4.1, Milvus fournit une API déclarative pour les groupes de ressources, tandis que l’ancienne API a été dépréciée. La nouvelle API déclarative permet aux utilisateurs d’obtenir l’idempotence et de réaliser plus facilement des développements secondaires dans des environnements cloud natifs.</p>
 <h2 id="Concepts-of-resource-group" class="common-anchor-header">Concepts relatifs aux groupes de ressources<button data-href="#Concepts-of-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -71,9 +71,9 @@ title: Gérer les groupes de ressources
 <p>Sauf dans les cas suivants :</p>
 <ul>
 <li>Lorsque le nombre de nœuds de requête (QueryNodes) dans le cluster Milvus est insuffisant, c’est-à-dire lorsque <code translate="no">NumOfQueryNode &lt; sum(.requests.nodeNum)</code>, il y aura toujours des groupes de ressources ne disposant pas d’un nombre suffisant de nœuds de requête.</li>
-<li>Lorsque le nombre de nœuds de requête dans le cluster Milvus est excessif, c’est-à-dire <code translate="no">NumOfQueryNode &gt; sum(.limits.nodeNum)</code>, les nœuds de requête redondants seront toujours placés en priorité dans le <strong> groupe de ressources __default_resource_group</strong>.</li>
+<li>Lorsque le nombre de nœuds de requête dans le cluster Milvus est excessif, c’est-à-dire <code translate="no">NumOfQueryNode &gt; sum(.limits.nodeNum)</code>, les nœuds de requête redondants seront toujours placés en premier dans le <strong> groupe de ressources __default_resource_group</strong>.</li>
 </ul>
-<p>Bien entendu, si le nombre de QueryNodes dans le cluster change, Milvus tentera en permanence de s’adapter pour répondre aux conditions finales. Par conséquent, vous pouvez d’abord appliquer les modifications de configuration des groupes de ressources, puis procéder à la mise à l’échelle des QueryNodes.</p>
+<p>Bien entendu, si le nombre de QueryNodes dans le cluster change, Milvus tentera en permanence de s’adapter pour respecter les conditions finales. Par conséquent, vous pouvez d’abord appliquer les modifications de configuration des groupes de ressources, puis procéder à la mise à l’échelle des QueryNodes.</p>
 <h2 id="Use-declarative-api-to-manage-resource-group" class="common-anchor-header">Utilisation de l’API déclarative pour gérer les groupes de ressources<button data-href="#Use-declarative-api-to-manage-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -90,7 +90,7 @@ title: Gérer les groupes de ressources
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>Tous les exemples de code de cette page sont écrits en PyMilvus 2.6.18. Mettez à jour votre installation de PyMilvus avant de les exécuter.</p>
+<p>Tous les exemples de code de cette page sont écrits en PyMilvus 2.6.19. Mettez à jour votre installation de PyMilvus avant de les exécuter.</p>
 </div>
 <ol>
 <li><p>Créer un groupe de ressources.</p>
@@ -231,8 +231,8 @@ except Exception:
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Actuellement, Milvus ne peut pas s’adapter de manière autonome (augmentation ou réduction) dans les environnements cloud natifs. Cependant, en utilisant <strong>l’API déclarative des groupes de ressources</strong> en conjonction avec l’orchestration de conteneurs, Milvus peut facilement assurer l’isolation et la gestion des ressources pour les nœuds de requête (QueryNodes).
-Voici une bonne pratique pour gérer les nœuds de requête dans un environnement cloud :</p>
+    </button></h2><p>Actuellement, Milvus ne peut pas s’adapter de manière autonome (augmentation ou réduction) dans les environnements cloud natifs. Cependant, en utilisant <strong>l’API déclarative des groupes de ressources</strong> en conjonction avec l’orchestration des conteneurs, Milvus peut facilement assurer l’isolation et la gestion des ressources pour les QueryNodes.
+Voici une bonne pratique pour gérer les QueryNodes dans un environnement cloud :</p>
 <ol>
 <li><p>Par défaut, Milvus crée un <strong>__default_resource_group</strong>. Ce groupe de ressources ne peut pas être supprimé et sert également de groupe de ressources de chargement par défaut pour toutes les collections ; les QueryNodes redondants y sont toujours affectés. Par conséquent, nous pouvons créer un groupe de ressources « en attente » pour accueillir les ressources QueryNode inutilisées, empêchant ainsi le groupe de ressources <strong>__default_resource_group</strong> de les occuper.</p>
 <p>De plus, si nous appliquons strictement la contrainte <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code>, nous pouvons contrôler avec précision l’affectation des QueryNodes au sein du cluster. Supposons qu’il n’y ait actuellement qu’un seul QueryNode dans le cluster et initialisons le cluster.
@@ -272,7 +272,7 @@ _PENDING_NODES_RESOURCE_GROUP=<span class="hljs-string">&quot;__pending_nodes&qu
 
 init_cluster(<span class="hljs-number">1</span>)
 <button class="copy-code-btn"></button></code></pre>
-<p>À l’aide du code d’exemple ci-dessus, nous créons un groupe de ressources nommé <strong>__pending_nodes</strong> destiné à contenir des QueryNodes supplémentaires. Nous créons également deux groupes de ressources spécifiques à l’utilisateur, nommés <strong>rg1</strong> et <strong>rg2</strong>. De plus, nous nous assurons que l’autre groupe de ressources donne la priorité à la récupération des QueryNodes manquants ou redondants à partir de <strong>__pending_nodes</strong>.</p></li>
+<p>À l’aide du code d’exemple ci-dessus, nous créons un groupe de ressources nommé <strong>__pending_nodes</strong> destiné à contenir des QueryNodes supplémentaires. Nous créons également deux groupes de ressources spécifiques à l’utilisateur, nommés <strong>rg1</strong> et <strong>rg2</strong>. De plus, nous veillons à ce que l’autre groupe de ressources donne la priorité à la récupération des QueryNodes manquants ou redondants à partir de <strong>__pending_nodes</strong>.</p></li>
 <li><p>Extension horizontale du cluster</p>
 <p>Supposons que nous disposions de la fonction d’évolutivité suivante :</p>
 <pre><code translate="no" class="language-python">
@@ -333,7 +333,7 @@ scale_to(<span class="hljs-number">4</span>)
       </svg>
     </button></h2><ul>
 <li>Les répliques d’une même collection et les groupes de ressources entretiennent une relation N-à-N.</li>
-<li>Lorsque plusieurs répliques d’une même collection sont chargées dans un même groupe de ressources, les nœuds de requête (QueryNodes) de ce groupe sont répartis de manière uniforme entre les répliques, ce qui garantit que la différence entre le nombre de nœuds de requête de chaque réplique ne dépasse pas 1.</li>
+<li>Lorsque plusieurs répliques d’une même collection sont chargées dans un même groupe de ressources, les nœuds de requête (QueryNodes) de ce groupe sont répartis de manière uniforme entre les répliques, garantissant ainsi que la différence entre le nombre de nœuds de requête de chaque réplique ne dépasse pas 1.</li>
 </ul>
 <h1 id="Whats-next" class="common-anchor-header">Prochaines étapes<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"

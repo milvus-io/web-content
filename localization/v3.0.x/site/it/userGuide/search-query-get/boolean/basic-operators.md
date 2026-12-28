@@ -21,9 +21,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus fornisce operatori di confronto, di intervallo, aritmetici, logici e NULL per il filtraggio delle entità. Ciascun operatore supporta tipi di campo specifici.</p>
+    </button></h1><p>Milvus mette a disposizione operatori di confronto, di intervallo, aritmetici, logici e NULL per il filtraggio delle entità. Ciascun operatore supporta specifici tipi di campo.</p>
 <div class="alert note">
-<p>L'operando sinistro può essere un campo di raccolta, come <code translate="no">status</code>, oppure un sottocampo di StructArray a un indice specifico, come <code translate="no">struct[0][subfield] &gt; 10</code>. Vedere <a href="/docs/it/struct-array-operators.md">Operatori StructArray</a>.</p>
+<p>L'operando sinistro può essere un campo di una collezione, come <code translate="no">status</code>, oppure un sottocampo di StructArray a un indice specifico, come <code translate="no">struct[0][subfield] &gt; 10</code>. Vedere <a href="/docs/it/struct-array-operators.md">Operatori StructArray</a>.</p>
 </div>
 <h2 id="Comparison-operators" class="common-anchor-header">Operatori di confronto<button data-href="#Comparison-operators" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -121,7 +121,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Per trovare le entità in cui <code translate="no">status</code> non è "inattivo":</p>
+    </button></h3><p>Per trovare le entità in cui <code translate="no">status</code> non è "inactive":</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -359,6 +359,35 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;color in [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;]&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
+<p>Se il lato sinistro è una chiave JSON assente in un'entità, sia ` <code translate="no">in</code> ` che ` <code translate="no">not in</code> ` restituiscono il valore `UNKNOWN` secondo la logica a tre valori di SQL e l'entità non viene restituita — ` <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> ` non trova corrispondenze con le entità il cui campo ` <code translate="no">metadata</code> ` non contiene la chiave ` <code translate="no">k</code>`. Per ulteriori dettagli, consultare la sezione <a href="/docs/it/nullable-and-default.md">Campi nullabili</a>.</p>
+<p>Per individuare sia le entità prive della chiave sia quelle il cui valore della chiave non è presente nell’elenco, combinare un controllo di esistenza della chiave con ` <code translate="no">not in</code>`:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-type">String</span> <span class="hljs-variable">filter</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">filter := <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">filter</span> = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> filter = <span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-built_in">string</span> filter = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>L'operatore ` <code translate="no">exists</code> ` verifica se una chiave JSON è presente in un'entità; pertanto, questo filtro individua le entità il cui campo ` <code translate="no">metadata</code> ` non contiene la chiave ` <code translate="no">k</code>`, oltre alle entità il cui valore ` <code translate="no">k</code> ` non è presente nell'elenco.</p>
 <h2 id="Pattern-matching-operators" class="common-anchor-header">Operatori di corrispondenza dei pattern<button data-href="#Pattern-matching-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -374,10 +403,10 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Gli operatori di corrispondenza dei pattern aiutano a filtrare i valori delle stringhe in base a pattern con caratteri jolly o espressioni regolari.</p>
+    </button></h2><p>Gli operatori di corrispondenza dei pattern aiutano a filtrare i valori stringa in base a pattern con caratteri jolly o espressioni regolari.</p>
 <ul>
 <li><p><code translate="no">LIKE</code>: Utilizzato per trovare corrispondenze con semplici modelli con caratteri jolly su valori stringa. Ad esempio, <code translate="no">name LIKE &quot;Prod%&quot;</code> trova corrispondenze con valori che iniziano con <code translate="no">Prod</code>.</p></li>
-<li><p><code translate="no">=~</code>: Utilizzato per trovare corrispondenze tra un valore stringa e un'espressione regolare RE2. Ad esempio, <code translate="no">code =~ &quot;E[0-9]{4}&quot;</code> trova corrispondenze con valori che contengono un codice di errore come <code translate="no">E1001</code>.</p></li>
+<li><p><code translate="no">=~</code>: Utilizzato per trovare corrispondenze tra un valore stringa e un’espressione regolare RE2. Ad esempio, <code translate="no">code =~ &quot;E[0-9]{4}&quot;</code> trova corrispondenze con valori che contengono un codice di errore come <code translate="no">E1001</code>.</p></li>
 <li><p><code translate="no">!~</code>: Utilizzato per escludere i valori stringa che corrispondono a un'espressione regolare RE2. È equivalente a <code translate="no">NOT (field =~ &quot;pattern&quot;)</code>.</p></li>
 </ul>
 <p>Per trovare le entità in cui <code translate="no">name</code> inizia con <code translate="no">Prod</code>:</p>
@@ -604,7 +633,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>Gli operatori bit a bit sono utili quando un campo intero codifica più flag, come permessi, flag di funzionalità o bit di stato. È possibile utilizzare questi operatori nelle espressioni di filtro per verificare, combinare o confrontare singoli bit in un valore intero.</p>
-<p>Per i campi scalari, gli operatori bit a bit si applicano ai tipi di campo interi, quali <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code> e <code translate="no">INT64</code>.</p>
+<p>Per i campi scalari, gli operatori bit a bit si applicano ai tipi di campo interi, come <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code> e <code translate="no">INT64</code>.</p>
 <h3 id="Supported-bitwise-operators" class="common-anchor-header">Operatori bit a bit supportati<button data-href="#Supported-bitwise-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -630,7 +659,7 @@ summary: >-
 <tr><td><code translate="no">^</code></td><td>XOR a livello di bit</td><td>Confronta le differenze a livello di bit tra due valori.</td></tr>
 </tbody>
 </table>
-<h3 id="Example-Filtering-by-permission-bits" class="common-anchor-header">Esempio: Filtraggio in base ai bit di autorizzazione<button data-href="#Example-Filtering-by-permission-bits" class="anchor-icon" translate="no">
+<h3 id="Example-Filtering-by-permission-bits" class="common-anchor-header">Esempio: filtraggio in base ai bit di autorizzazione<button data-href="#Example-Filtering-by-permission-bits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -685,7 +714,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;(permissions &amp; 4) == 4&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Per individuare le entità in cui l'impostazione del bit " <code translate="no">WRITE</code> " produce l'insieme di permessi " <code translate="no">READ + WRITE + SHARE</code> ", utilizzare l'operazione OR bit a bit (<code translate="no">|</code>):</p>
+<p>Per individuare le entità in cui l’impostazione del bit " <code translate="no">WRITE</code> " produce l’insieme di permessi " <code translate="no">READ + WRITE + SHARE</code> ", utilizzare l’operazione OR bit a bit (<code translate="no">|</code>):</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -781,7 +810,7 @@ summary: >-
 <li><p><code translate="no">OR</code>: Combina condizioni di cui almeno una deve essere vera.</p></li>
 <li><p><code translate="no">NOT</code>: Negazione di una condizione.</p></li>
 </ul>
-<h3 id="Example-1-Using-AND-to-combine-conditions" class="common-anchor-header">Esempio 1: Utilizzo di " <code translate="no">AND</code> " per combinare le condizioni<button data-href="#Example-1-Using-AND-to-combine-conditions" class="anchor-icon" translate="no">
+<h3 id="Example-1-Using-AND-to-combine-conditions" class="common-anchor-header">Esempio 1: Utilizzo di « <code translate="no">AND</code> » per combinare condizioni<button data-href="#Example-1-Using-AND-to-combine-conditions" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -922,7 +951,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Utilizza <code translate="no">IS NULL</code> e <code translate="no">IS NOT NULL</code> per trovare entità con valori di campo mancanti o disponibili. Ad esempio, puoi trovare prodotti senza categoria o entità i cui embedding sono pronti per la ricerca. Entrambi gli operatori funzionano su campi scalari e vettoriali supportati, con lo stesso significato:</p>
+    </button></h2><p>Utilizza <code translate="no">IS NULL</code> e <code translate="no">IS NOT NULL</code> per individuare entità con valori di campo mancanti o disponibili. Ad esempio, puoi trovare prodotti senza categoria o entità i cui embedding sono pronti per la ricerca. Entrambi gli operatori funzionano su campi scalari e vettoriali supportati, con lo stesso significato:</p>
 <table>
 <thead>
 <tr><th>Operatore</th><th>Corrispondenze</th></tr>
@@ -951,7 +980,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Supponiamo di aggiungere prodotti a una collezione prima di generare i relativi vettori. In questo esempio, la collezione <code translate="no">products</code> è indicizzata e caricata. Presenta una chiave primaria <code translate="no">INT64</code> denominata <code translate="no">id</code>, un campo <code translate="no">VARCHAR</code> nullabile denominato <code translate="no">category</code> e un campo <code translate="no">FLOAT_VECTOR</code> tridimensionale e nullabile denominato <code translate="no">embedding</code>. La tabella seguente mostra quali prodotti dispongono di un vettore.</p>
+    </button></h3><p>Supponiamo di aggiungere prodotti a una collezione prima di generare i relativi vettori. In questo esempio, la collezione <code translate="no">products</code> è indicizzata e caricata. Presenta una chiave primaria <code translate="no">INT64</code> denominata <code translate="no">id</code>, un campo <code translate="no">VARCHAR</code> nullabile denominato <code translate="no">category</code> e un campo <code translate="no">FLOAT_VECTOR</code> tridimensionale nullabile denominato <code translate="no">embedding</code>. La tabella seguente mostra quali prodotti dispongono di un vettore.</p>
 <table>
 <thead>
 <tr><th><code translate="no">id</code></th><th><code translate="no">category</code></th><th><code translate="no">embedding</code></th></tr>
@@ -963,7 +992,7 @@ summary: >-
 </tbody>
 </table>
 <p>La creazione della raccolta e l’inserimento dei dati sono stati omessi. Per tali passaggi, consultare <a href="/docs/it/nullable-and-default.md">Campi nullabili</a>.</p>
-<p>Per individuare i prodotti che necessitano ancora di un vettore, chiamare <code translate="no">query()</code> con il filtro <code translate="no">embedding IS NULL</code>. Sostituire <code translate="no">embedding</code> con il nome del proprio campo vettore e adattare le impostazioni di connessione al proprio server. In questo esempio, la query restituisce l’ID <code translate="no">3</code> poiché il vettore di quel prodotto è NULL.</p>
+<p>Per individuare i prodotti che necessitano ancora di un vettore, chiamare <code translate="no">query()</code> con il filtro <code translate="no">embedding IS NULL</code>. Sostituire <code translate="no">embedding</code> con il nome del proprio campo vettore e adeguare le impostazioni di connessione al proprio server. In questo esempio, la query restituisce l’ID <code translate="no">3</code> poiché il vettore di quel prodotto è NULL.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -1135,7 +1164,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
     &quot;limit&quot;: 10
   }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Sostituisci l’ <code translate="no">filter</code> e nella stessa query per verificare un campo o combinare più condizioni:</p>
+<p>Sostituisci l’ <code translate="no">filter</code> e nella stessa query per verificare un campo o combinare le condizioni:</p>
 <table>
 <thead>
 <tr><th>Espressione di filtro</th><th>ID corrispondenti</th><th>Scopo</th></tr>
@@ -1181,7 +1210,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
 </table>
 <p>Per un campo supportato definito con <code translate="no">nullable=False</code>, <code translate="no">IS NULL</code> non trova corrispondenze con alcuna entità, mentre <code translate="no">IS NOT NULL</code> trova corrispondenze con tutte le entità visibili. Le altre condizioni del filtro rimangono comunque valide.</p>
 <div class="alert note">
-<p>I filtri NULL scalari utilizzano le informazioni di validità provenienti da un indice idoneo o dai dati del campo; non richiedono un tipo di indice scalare specifico. Un campo non nullabile può produrre un risultato costante.</p>
+<p>I filtri scalari NULL utilizzano le informazioni di validità provenienti da un indice idoneo o dai dati del campo; non richiedono un tipo di indice scalare specifico. Un campo non nullabile può produrre un risultato costante.</p>
 </div>
 <h3 id="Use-NULL-filters-in-vector-search" class="common-anchor-header">Utilizzo dei filtri NULL nella ricerca vettoriale<button data-href="#Use-NULL-filters-in-vector-search" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -1198,8 +1227,8 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Gli stessi operatori possono essere utilizzati nei filtri di ricerca, ma affinché un’entità partecipi alla ricerca per somiglianza è necessario che nel campo oggetto della ricerca sia presente anche un vettore.</p>
-<p>Utilizzando i dati di esempio sopra riportati, si consideri una ricerca con ` <code translate="no">anns_field=&quot;embedding&quot;</code>`:</p>
+    </button></h3><p>Gli stessi operatori possono essere utilizzati nei filtri di ricerca, ma affinché un’entità partecipi alla ricerca per somiglianza, è necessario che nel campo oggetto della ricerca sia presente un vettore.</p>
+<p>Utilizzando i dati di esempio sopra riportati, si consideri una ricerca con <code translate="no">anns_field=&quot;embedding&quot;</code>:</p>
 <table>
 <thead>
 <tr><th>Espressione di filtro</th><th>Entità idonee alla ricerca per somiglianza</th><th>Motivo</th></tr>
@@ -1210,7 +1239,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
 <tr><td><code translate="no">embedding IS NOT NULL</code></td><td><code translate="no">1</code>, <code translate="no">2</code></td><td><code translate="no">embedding</code> Entrambe le entità dispongono di un vettore .</td></tr>
 </tbody>
 </table>
-<p>Per recuperare gli embedding mancanti, utilizzare <code translate="no">query()</code>; una ricerca su <code translate="no">embedding</code> con <code translate="no">embedding IS NULL</code> è valida ma non restituisce risultati. La ricerca vettoriale salta già gli embedding NULL, quindi <code translate="no">embedding IS NOT NULL</code> non restringe ulteriormente i candidati. Il ranking, gli altri filtri e il limite di ricerca determinano comunque i risultati restituiti.</p>
+<p>Per recuperare gli embedding mancanti, utilizzare <code translate="no">query()</code>; una ricerca su <code translate="no">embedding</code> con <code translate="no">embedding IS NULL</code> è valida ma non restituisce alcun risultato. La ricerca vettoriale ignora già gli embedding NULL, quindi <code translate="no">embedding IS NOT NULL</code> non restringe ulteriormente i candidati. Il ranking, gli altri filtri e il limite di ricerca determinano comunque i risultati restituiti.</p>
 <h2 id="Tips-on-using-basic-operators-with-JSON-and-ARRAY-fields" class="common-anchor-header">Suggerimenti sull’uso degli operatori di base con i campi JSON e ARRAY<button data-href="#Tips-on-using-basic-operators-with-JSON-and-ARRAY-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1297,5 +1326,5 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
         ></path>
       </svg>
     </button></h2><p><strong>Esiste un limite alla lunghezza dell’elenco dei valori di corrispondenza nelle condizioni di filtro (ad es., filter=’color in ["red", "green", “blue”]')? Cosa devo fare se l’elenco è troppo lungo?</strong></p>
-<p>Milvus non impone un limite di lunghezza all’elenco dei valori di corrispondenza nelle condizioni di filtro. Tuttavia, un elenco eccessivamente lungo può influire in modo significativo sulle prestazioni delle query.
-Se la condizione di filtro include un lungo elenco di valori di corrispondenza o un’espressione complessa con molti elementi, si consiglia di utilizzare <a href="/docs/it/filtering-templating.md">i modelli di filtro (Filter Templating)</a> per migliorare le prestazioni delle query.</p>
+<p>Milvus non impone un limite di lunghezza all’elenco dei valori di corrispondenza nelle condizioni di filtro. Tuttavia, un elenco eccessivamente lungo può influire in modo significativo sulle prestazioni della query.
+Se la condizione di filtro include un lungo elenco di valori di corrispondenza o un’espressione complessa con molti elementi, si consiglia di utilizzare <a href="/docs/it/filtering-templating.md">i modelli di filtro (Filter Templating)</a> per migliorare le prestazioni della query.</p>

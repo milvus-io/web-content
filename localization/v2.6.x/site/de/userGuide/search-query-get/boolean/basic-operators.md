@@ -151,7 +151,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Wenn Sie alle Entitäten suchen möchten, bei denen „ <code translate="no">rating</code> “ größer oder gleich 4 ist:</p>
+    </button></h3><p>Wenn Sie alle Entitäten mit einem „ <code translate="no">rating</code> “ von größer oder gleich 4 suchen möchten:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;rating &gt;= 4&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="Example-6-Filtering-with-Less-Than-or-Equal-To" class="common-anchor-header">Beispiel 6: Filtern mit „kleiner oder gleich“<button data-href="#Example-6-Filtering-with-Less-Than-or-Equal-To" class="anchor-icon" translate="no">
@@ -226,6 +226,7 @@ summary: >-
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;color in [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;]&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Dies ist nützlich, wenn Sie prüfen möchten, ob ein Wert in einer Liste enthalten ist.</p>
+<p>Wenn die linke Seite ein JSON-Schlüssel ist, der in einer Entität fehlt, werden sowohl „ <code translate="no">in</code> “ als auch „ <code translate="no">not in</code> “ gemäß der dreipoligen SQL-Logik als „UNKNOWN“ ausgewertet, und die Entität wird nicht zurückgegeben – „ <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> “ findet keine Übereinstimmungen mit Entitäten, deren Feld „ <code translate="no">metadata</code> “ den Schlüssel „ <code translate="no">k</code> “ nicht enthält. Weitere Informationen finden Sie unter <a href="/docs/de/v2.6.x/nullable-and-default.md">„Nullfähige Felder</a>“.</p>
 <h3 id="Example-2-Using-LIKE-for-Pattern-Matching" class="common-anchor-header">Beispiel 2: Verwendung von „ <code translate="no">LIKE</code> “ für den Musterabgleich<button data-href="#Example-2-Using-LIKE-for-Pattern-Matching" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -243,9 +244,9 @@ summary: >-
       </svg>
     </button></h3><p>Der Operator „ <code translate="no">LIKE</code> “ wird für den Musterabgleich in Zeichenfolgenfeldern verwendet. Er kann Teilzeichenfolgen an verschiedenen Positionen innerhalb des Textes abgleichen: als <strong>Präfix</strong>, <strong>Infix</strong> oder <strong>Suffix</strong>. Der Operator „ <code translate="no">LIKE</code> “ verwendet das Symbol „ <code translate="no">%</code> “ als Platzhalter, der eine beliebige Anzahl von Zeichen (einschließlich null) abdecken kann.</p>
 <div class="alert note">
-<p>In den meisten Fällen ist der Abgleich von <strong>Infix-</strong> oder <strong>Suffix-Muster</strong> deutlich langsamer als der Abgleich von Präfix-Mustern. Verwenden Sie diese daher mit Bedacht, wenn die Leistung entscheidend ist.</p>
+<p>In den meisten Fällen ist der Abgleich von <strong>Infix-</strong> oder <strong>Suffixmustern</strong> deutlich langsamer als der Abgleich von Präfixmustern. Verwenden Sie diese daher mit Bedacht, wenn die Leistung entscheidend ist.</p>
 </div>
-<h3 id="Prefix-Match-Starts-With" class="common-anchor-header">Präfixabgleich (Beginnt mit)<button data-href="#Prefix-Match-Starts-With" class="anchor-icon" translate="no">
+<h3 id="Prefix-Match-Starts-With" class="common-anchor-header">Präfixabgleich (beginnt mit)<button data-href="#Prefix-Match-Starts-With" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -282,7 +283,7 @@ summary: >-
     </button></h3><p>Für eine <strong>Suffix-Übereinstimmung</strong>, bei der die Zeichenfolge mit einem bestimmten Muster endet, setzen Sie das Symbol „ <code translate="no">%</code> “ an den Anfang des Musters. Um beispielsweise alle Produkte zu finden, deren „ <code translate="no">name</code> “ mit „XYZ“ endet:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;name LIKE &quot;%XYZ&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Dies findet alle Produkte, deren Name mit „XYZ“ endet, wie z. B. „ProduktXYZ“, „BeispielXYZ“ usw.</p>
+<p>Dies findet alle Produkte, deren Name mit „XYZ“ endet, wie z. B. „ProductXYZ“, „SampleXYZ“ usw.</p>
 <h3 id="Infix-Match-Contains" class="common-anchor-header">Infix-Übereinstimmung (Enthält)<button data-href="#Infix-Match-Contains" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -356,7 +357,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Um Zahlen zu finden, bei denen der <code translate="no">id</code> eine gerade Zahl ist (d. h. durch 2 teilbar):</p>
+    </button></h3><p>Um Elemente zu finden, bei denen der <code translate="no">id</code> eine gerade Zahl ist (d. h. durch 2 teilbar):</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;id % 2 == 0&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="Example-2-Using-Exponentiation-" class="common-anchor-header">Beispiel 2: Verwendung der Potenzierung (<code translate="no">**</code>)<button data-href="#Example-2-Using-Exponentiation-" class="anchor-icon" translate="no">
@@ -374,7 +375,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>So finden Sie Entitäten, bei denen „ <code translate="no">price</code> “ hoch 2 größer als 1000 ist:</p>
+    </button></h3><p>Um Entitäten zu finden, bei denen „ <code translate="no">price</code> “ hoch 2 größer als 1000 ist:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;price ** 2 &gt; 1000&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
@@ -485,7 +486,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Die Operatoren „ <code translate="no">IS NULL</code> “ und „ <code translate="no">IS NOT NULL</code> “ werden verwendet, um Felder danach zu filtern, ob sie einen Nullwert (Fehlen von Daten) enthalten.</p>
+    </button></h2><p>Die Operatoren „ <code translate="no">IS NULL</code> “ und „ <code translate="no">IS NOT NULL</code> “ dienen dazu, Felder danach zu filtern, ob sie einen Nullwert (Fehlen von Daten) enthalten.</p>
 <ul>
 <li><p><code translate="no">IS NULL</code>: Identifiziert Entitäten, bei denen ein bestimmtes Feld einen Nullwert enthält, d. h., der Wert fehlt oder ist undefiniert.</p></li>
 <li><p><code translate="no">IS NOT NULL</code>: Identifiziert Entitäten, bei denen ein bestimmtes Feld einen beliebigen Wert außer „null“ enthält, d. h., das Feld hat einen gültigen, definierten Wert.</p></li>
@@ -604,13 +605,13 @@ summary: >-
       </svg>
     </button></h3><p>Milvus ermöglicht das Filtern nach ARRAY-Feldern, die Nullwerte enthalten. Ein ARRAY-Feld wird in folgenden Fällen als Null behandelt:</p>
 <ul>
-<li><p>Das gesamte ARRAY-Feld ist explizit auf „None“ (null) gesetzt, zum Beispiel „ <code translate="no">&quot;tags&quot;: None</code> “.</p></li>
+<li><p>Das gesamte ARRAY-Feld ist explizit auf „None“ (Null) gesetzt, zum Beispiel „ <code translate="no">&quot;tags&quot;: None</code> “.</p></li>
 <li><p>Das ARRAY-Feld fehlt vollständig in der Entität.</p></li>
 </ul>
 <div class="alert note">
 <p>Ein ARRAY-Feld kann keine teilweisen Nullwerte enthalten, da alle Elemente in einem ARRAY-Feld denselben Datentyp haben müssen. Weitere Informationen finden Sie unter <a href="/docs/de/v2.6.x/array_data_type.md">„Array-Feld</a>“.</p>
 </div>
-<p>Um näher zu veranschaulichen, wie Milvus ARRAY-Felder mit Nullwerten behandelt, betrachten Sie die folgenden Beispieldaten mit einem ARRAY-Feld „ <code translate="no">tags</code> “:</p>
+<p>Um weiter zu veranschaulichen, wie Milvus ARRAY-Felder mit Nullwerten behandelt, betrachten Sie die folgenden Beispieldaten mit einem ARRAY-Feld „ <code translate="no">tags</code> “:</p>
 <pre><code translate="no" class="language-python">data = [
   {
       <span class="hljs-string">&quot;tags&quot;</span>: [<span class="hljs-string">&quot;pop&quot;</span>, <span class="hljs-string">&quot;rock&quot;</span>, <span class="hljs-string">&quot;classic&quot;</span>],
@@ -631,7 +632,7 @@ summary: >-
   }
 ]
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>Beispiel 1: Entitäten abrufen, bei denen „tags“ null ist</strong></p>
+<p><strong>Beispiel 1: Entitäten abrufen, bei denen „tags“ den Wert „null“ hat</strong></p>
 <p>So rufen Sie Entitäten ab, bei denen das Feld „ <code translate="no">tags</code> “ entweder fehlt oder explizit auf „ <code translate="no">None</code> “ gesetzt ist:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;tags IS NULL&#x27;</span>
 

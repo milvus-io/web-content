@@ -19,8 +19,8 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>建立外部集合後，外部資料來源通常會隨時間演變。例如，一個已儲存嵌入向量的湖屋資料表，日後可能會新增一個標量欄位（例如分數、類別或時間戳記），而您可能希望在查詢結果中回傳該欄位，或將其用於篩選條件。</p>
-<p>與其重新建立外部集合或將來源資料複製到 Milvus，不如新增一個 Milvus 欄位，使其對應至外部資料來源中的現有欄位。新增欄位後，請重新整理外部集合，以便在查詢和搜尋中使用新欄位。 您也可以為現有的 StructArray 欄位新增子欄位，以揭露來源資料所提供的子欄位。</p>
+    </button></h1><p>建立外部集合後，外部資料來源往往會隨時間演變。例如，一個已儲存嵌入向量的湖屋資料表，日後可能會新增一個標量欄位（例如分數、類別或時間戳記），而您可能希望在查詢結果中回傳該欄位，或將其用於篩選條件。</p>
+<p>與其重新建立外部集合或將來源資料複製到 Milvus，不如新增一個 Milvus 欄位，使其對應至外部資料來源中的現有欄位。新增欄位後，請刷新外部集合，以便在查詢和搜尋中使用新欄位。 您也可以為現有的 StructArray 欄位新增子欄位，以揭露來源資料所提供的子欄位。</p>
 <h2 id="Limits" class="common-anchor-header">限制<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -37,11 +37,11 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h2><ul>
-<li>外部集合目前支援在建立後新增欄位。其他模式變更，例如刪除欄位、重新命名欄位、變更欄位資料類型、變更向量維度，或重新映射<code translate="no">external_field</code> ，均不支援。</li>
-<li>您只能新增由外部資料來源中的欄位所支援的欄位。此操作會將現有的外部欄位映射至 Milvus 欄位，並不會在外部資料來源中建立新欄位，也不會回填來源資料。 您可以在來源資料提供該欄位之前宣告該欄位：系統僅會在驗證來源檔案包含相容欄位後，才會透過更新程序發佈此映射；否則將失敗。</li>
-<li>您可以像處理其他欄位一樣新增<code translate="no">SPARSE_FLOAT_VECTOR</code> 欄位：將其宣告為可為空，使用<code translate="no">external_field</code> 將其映射至來源欄位，然後刷新集合。若稀疏欄位用作BM25函數的輸出，則無法新增，因為外部集合不支援函數輸出欄位。</li>
-<li>自 Milvus 3.0.7 起，僅支援將整個 StructArray 欄位新增至採用<code translate="no">milvus-table</code> 格式的現有外部集合。該欄位無需事先存在於來源快照中：您可先於來源資料之前宣告該欄位，系統會在更新時將其綁定至來源欄位並驗證來源檔案。 其他格式的外部集合不支援新增整個 StructArray 欄位：請在建立集合時於集合架構中定義該欄位。詳細資訊請參閱「<a href="#Add-a-whole-StructArray-field">新增整個 StructArray 欄位</a>」。</li>
-<li>自 Milvus 3.0.8 起，使用<code translate="no">parquet</code> 、<code translate="no">lance-table</code> 、<code translate="no">vortex</code> 或<code translate="no">iceberg-table</code> 格式的外部集合，亦支援向現有的 StructArray 欄位新增子欄位（<code translate="no">milvus-table</code> 自 Milvus 3.0.7 起即已支援此功能）。 新增子欄位的規則與受管集合相同：請使用<code translate="no">structArray[subfield]</code> 路徑作為欄位名稱，將子欄位宣告為可為空，並將其映射至同名的來源子元素。不支援重新命名子欄位。詳細資訊請參閱「<a href="#Add-a-subfield-to-an-existing-StructArray-field">為現有的 StructArray 欄位新增子欄位</a>」。</li>
+<li>外部集合目前支援在建立後新增欄位。其他模式變更，例如刪除欄位、重新命名欄位、變更欄位資料類型、變更向量維度，或重新映射<code translate="no">external_field</code> ，均不被支援。</li>
+<li>您只能新增由外部資料來源中的欄位所支援的欄位。此操作會將現有的外部欄位映射至 Milvus 欄位，但不會在外部資料來源中建立新欄位，也不會回填來源資料。 您可以在來源資料提供該欄位之前宣告該欄位。對於新增的 StructArray 子欄位，系統會在發佈映射前驗證每個來源檔案是否包含相容的子欄位；若不符，則會失敗。 對於新增的頂層欄位，刷新操作僅會驗證第一個來源檔案：請務必在刷新前確保每個來源檔案都包含相容的頂層欄位，因為刷新可能會建立新的區段，而其中僅有第一個區段會攜帶新增欄位的資料。</li>
+<li>您可以將預先計算的稀疏向量欄位新增至現有的外部集合：將其宣告為可為空，使用 `<code translate="no">external_field</code>` 將其映射至來源欄位，然後刷新該集合。 您無法在建立後新增 BM25 函式及其輸出欄位，儘管外部集合可在建立時定義 BM25 函式及其稀疏輸出欄位（例如，在 Parquet 格式中）。</li>
+<li>自 Milvus 3.0.7 起，僅支援在使用<code translate="no">milvus-table</code> 格式的外部集合中，將整個 StructArray 欄位新增至現有外部集合。該欄位無需事先存在於來源快照中：您可先於來源資料宣告該欄位，系統會在刷新時將其綁定至來源欄位並驗證來源檔案。 其他格式的外部集合不支援新增整個 StructArray 欄位：請在建立集合時於集合架構中定義該欄位。詳細資訊請參閱「<a href="#Add-a-whole-StructArray-field">新增整個 StructArray 欄位</a>」。</li>
+<li>自 Milvus 3.0.8 起，使用<code translate="no">parquet</code> 、<code translate="no">lance-table</code> 、<code translate="no">vortex</code> 或<code translate="no">iceberg-table</code> 格式的外部集合，亦支援向現有的 StructArray 欄位新增子欄位（<code translate="no">milvus-table</code> 自 Milvus 3.0.7 起即已支援此功能）。 新增子欄位的規則與受管集合相同：請使用<code translate="no">structArray[subfield]</code> 路徑作為欄位名稱，將子欄位宣告為可為空，並將其映射至同名的來源子元素。不支援重新命名子欄位。詳細資訊請參閱「<a href="#Add-a-subfield-to-an-existing-StructArray-field">向現有 StructArray 欄位新增子欄位</a>」。</li>
 </ul>
 <h2 id="Add-a-field" class="common-anchor-header">新增欄位<button data-href="#Add-a-field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -165,7 +165,7 @@ client.<span class="hljs-title function_ invoke__">add_collection_field</span>(
 <span class="hljs-comment"># POST /v2/vectordb/collections/struct_fields/add instead. See</span>
 <span class="hljs-comment"># Add a StructArray field for details.</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>在此範例中，<code translate="no">score</code> 是 Milvus 的欄位名稱，而<code translate="no">external_field=&quot;score&quot;</code> 將其映射至外部資料來源中的<code translate="no">score</code> 欄位。由於該欄位是在資料集建立完成後才新增的，因此需設定<code translate="no">nullable=True</code> 。</p>
+<p>在此範例中，<code translate="no">score</code> 是 Milvus 的欄位名稱，而<code translate="no">external_field=&quot;score&quot;</code> 將其映射至外部資料來源中的<code translate="no">score</code> 欄位。由於該欄位是在彙集建立完成後才新增的，因此請設定<code translate="no">nullable=True</code> 。</p>
 <h3 id="Add-a-vector-field" class="common-anchor-header">新增向量欄位<button data-href="#Add-a-vector-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -451,8 +451,8 @@ curl --request POST \
         ></path>
       </svg>
     </button></h3><p>自 Milvus 3.0.8 起，由 Parquet、Lance、Vortex 及 Iceberg 來源支援的外部集合，已支援在集合架構中已存在的 StructArray 欄位上新增子欄位。<code translate="no">milvus-table</code> 格式自 Milvus 3.0.7 起即已支援此功能。</p>
-<p>與受管集合相同，請呼叫 `<code translate="no">add_collection_field()</code> ` 並將 `<code translate="no">structArray[subfield]</code> ` 路徑作為欄位名稱，同時將子欄位宣告為可為空。該子欄位會讀取父 StructArray 欄位所對應的來源欄位下，名稱相同的來源子欄位。在使用<code translate="no">milvus-table</code> 以外格式的外部集合中，請將新子欄位的 `<code translate="no">external_field</code> ` 設定為子欄位名稱或其完整路徑 `<code translate="no">parent_external_field[child]</code>`。 若省略 `<code translate="no">external_field</code> `，系統亦會將映射解析為父節點來源欄位下的同名子欄位。不支援子欄位重新命名。在 RESTful API 上，請使用 `<code translate="no">POST /v2/vectordb/collections/fields/add</code> `，並將括號路徑設定為與欄位名稱相同（例如：`<code translate="no">metadata[tag]</code>`），同時將 `<code translate="no">externalField</code> ` 設定為來源子欄位。 由於 RESTful 請求不具備 SDK 的便利功能，因此必須明確宣告子欄位類型：將<code translate="no">dataType</code> 設定為<code translate="no">Array</code> ，並將<code translate="no">elementDataType</code> 設定為子欄位資料類型（例如<code translate="no">VarChar</code> ），同時將<code translate="no">elementNullable</code> 設定為<code translate="no">true</code> 以及<code translate="no">nullable</code> —— 除非同時設定這兩項可為空標誌，否則伺服器將拒絕該子欄位。</p>
-<p>在<code translate="no">milvus-table</code> 外部集合中，子欄位也不必事先存在於來源快照中：您可以先於來源資料宣告該子欄位，系統會在更新時將其綁定至來源子欄位並驗證來源檔案；若來源未提供該子欄位，則會失敗。以下範例將<code translate="no">tag</code> 子欄位新增至現有的<code translate="no">metadata</code> StructArray 欄位中。</p>
+<p>與受管集合相同，請呼叫 `<code translate="no">add_collection_field()</code> ` 方法，並將路徑 `<code translate="no">structArray[subfield]</code> ` 作為欄位名稱，同時將子欄位宣告為可為空。該子欄位會從父級 StructArray 欄位的映射來源欄位下，讀取同名的來源子欄位。 在使用<code translate="no">milvus-table</code> 以外格式的外部集合中，請將新子欄位的<code translate="no">external_field</code> 設定為子欄位名稱或其完整路徑<code translate="no">parent_external_field[child]</code> 。若省略<code translate="no">external_field</code> ，系統亦會將映射解析為父欄位來源欄位下的同名子欄位。不支援子欄位重新命名。 在 RESTful API 中，請使用<code translate="no">POST /v2/vectordb/collections/fields/add</code> ，並將括號路徑設定為與欄位名稱相同（例如<code translate="no">metadata[tag]</code> ），同時將<code translate="no">externalField</code> 設定為來源子欄位。由於 RESTful 請求不具備 SDK 的便利功能，因此需明確宣告子欄位類型：將<code translate="no">dataType</code> 設定為<code translate="no">Array</code> ，並將<code translate="no">elementDataType</code> 設定為子欄位資料類型（例如<code translate="no">VarChar</code> ），同時將<code translate="no">elementNullable</code> 設定為<code translate="no">true</code> 。 省略<code translate="no">nullable</code> ：伺服器會從父級 StructArray 欄位取得子欄位的列級空值允許性，並會拒絕任何針對非空值允許性父級欄位之子欄位設定<code translate="no">nullable</code> 的請求。</p>
+<p>在「<code translate="no">milvus-table</code> 」外部集合中，子欄位也不必事先存在於來源快照中：您可以先於來源資料宣告該子欄位，系統會在更新時將其綁定至來源子欄位並驗證來源檔案；若來源未提供該子欄位，則會失敗。以下範例將<code translate="no">tag</code> 子欄位新增至現有的<code translate="no">metadata</code> StructArray 欄位中。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
 </div>
@@ -487,4 +487,4 @@ curl --request POST \
 <div class="alert note">
 <p>若您計劃對向量子欄位（例如 `<code translate="no">ArrayOfVector</code> ` 子欄位）執行向量搜尋，請在刷新成功後、重新載入集合之前，為其建立索引。</p>
 </div>
-<p>對於<code translate="no">parquet</code> 、<code translate="no">lance-table</code> 、<code translate="no">vortex</code> 以及<code translate="no">iceberg-table</code> 等外部集合，目前仍不支援新增整個 StructArray 欄位：請在建立集合時，於集合架構中定義 StructArray 欄位。詳細資訊請參閱《<a href="/docs/zh-hant/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">在外部集合中使用 StructArray 欄位</a>》。</p>
+<p>對於<code translate="no">parquet</code> 、<code translate="no">lance-table</code> 、<code translate="no">vortex</code> 及<code translate="no">iceberg-table</code> 等外部集合，目前仍不支援新增整個 StructArray 欄位：請在建立集合時，於集合架構中定義 StructArray 欄位。詳細資訊請參閱《<a href="/docs/zh-hant/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">在外部集合中使用 StructArray 欄位</a>》。</p>

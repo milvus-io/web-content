@@ -24,7 +24,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>O Milvus disponibiliza um conjunto abrangente de operadores básicos para o ajudar a filtrar e consultar dados de forma eficiente. Estes operadores permitem-lhe refinar as suas condições de pesquisa com base em campos escalares, cálculos numéricos, condições lógicas e muito mais. Compreender como utilizar estes operadores é fundamental para criar consultas precisas e maximizar a eficiência das suas pesquisas.</p>
+    </button></h1><p>O Milvus disponibiliza um vasto conjunto de operadores básicos para o ajudar a filtrar e consultar dados de forma eficiente. Estes operadores permitem-lhe refinar as suas condições de pesquisa com base em campos escalares, cálculos numéricos, condições lógicas e muito mais. Compreender como utilizar estes operadores é fundamental para criar consultas precisas e maximizar a eficiência das suas pesquisas.</p>
 <h2 id="Comparison-operators" class="common-anchor-header">Operadores de comparação<button data-href="#Comparison-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -225,7 +225,8 @@ summary: >-
     </button></h3><p>Se pretender encontrar todas as entidades em que o « <code translate="no">color</code> » seja «red», «green» ou «blue»:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;color in [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;]&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Isto é útil quando pretende verificar se um valor faz parte de uma lista de valores.</p>
+<p>Isto é útil quando pretende verificar se uma entidade pertence a uma lista de valores.</p>
+<p>Se o lado esquerdo for uma chave JSON que não existe numa entidade, tanto ` <code translate="no">in</code> ` como ` <code translate="no">not in</code> ` são avaliados como `UNKNOWN` ao abrigo da lógica de três valores do SQL, e a entidade não é devolvida — ` <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> ` não corresponde a entidades cujo campo ` <code translate="no">metadata</code> ` não possua a chave ` <code translate="no">k</code>`. Para mais detalhes, consulte <a href="/docs/pt/v2.6.x/nullable-and-default.md">Campos nulos</a>.</p>
 <h3 id="Example-2-Using-LIKE-for-Pattern-Matching" class="common-anchor-header">Exemplo 2: Utilização de « <code translate="no">LIKE</code> » para correspondência de padrões<button data-href="#Example-2-Using-LIKE-for-Pattern-Matching" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -241,7 +242,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>O operador « <code translate="no">LIKE</code> » é utilizado para a correspondência de padrões em campos de cadeia de caracteres. Pode corresponder a subcadeias em diferentes posições dentro do texto: como <strong>prefixo</strong>, <strong>infixo</strong> ou <strong>sufixo</strong>. O operador « <code translate="no">LIKE</code> » utiliza o símbolo « <code translate="no">%</code> » como curinga, que pode corresponder a qualquer número de caracteres (incluindo zero).</p>
+    </button></h3><p>O operador <code translate="no">LIKE</code> é utilizado para a correspondência de padrões em campos de cadeia de caracteres. Pode corresponder a subcadeias em diferentes posições dentro do texto: como <strong>prefixo</strong>, <strong>infixo</strong> ou <strong>sufixo</strong>. O operador <code translate="no">LIKE</code> utiliza o símbolo <code translate="no">%</code> como curinga, que pode corresponder a qualquer número de caracteres (incluindo zero).</p>
 <div class="alert note">
 <p>Na maioria dos casos, a correspondência <strong>de infixo</strong> ou <strong>sufixo</strong> é significativamente mais lenta do que a correspondência de prefixo. Utilize-as com precaução se o desempenho for crítico.</p>
 </div>
@@ -279,7 +280,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Para uma correspondência <strong>de sufixo</strong>, em que a cadeia termina com um determinado padrão, coloque o símbolo « <code translate="no">%</code> » no início do padrão. Por exemplo, para encontrar todos os produtos cujo <code translate="no">name</code> termine em «XYZ»:</p>
+    </button></h3><p>Para uma correspondência <strong>de sufixo</strong>, em que a cadeia termina com um determinado padrão, coloque o símbolo « <code translate="no">%</code> » no início do padrão. Por exemplo, para encontrar todos os produtos cujo « <code translate="no">name</code> » termine em «XYZ»:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;name LIKE &quot;%XYZ&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Isto irá corresponder a qualquer produto cujo nome termine em «XYZ», como «ProductXYZ», «SampleXYZ», etc.</p>
@@ -339,7 +340,7 @@ summary: >-
 <li><p><code translate="no">*</code> (Multiplicação)</p></li>
 <li><p><code translate="no">/</code> (Divisão)</p></li>
 <li><p><code translate="no">%</code> (Módulo)</p></li>
-<li><p><code translate="no">**</code> (Elevar a potência)</p></li>
+<li><p><code translate="no">**</code> (Elevado a uma potência)</p></li>
 </ul>
 <h3 id="Example-1-Using-Modulus-" class="common-anchor-header">Exemplo 1: Utilização do módulo (<code translate="no">%</code>)<button data-href="#Example-1-Using-Modulus-" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -374,7 +375,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Para encontrar entidades em que <code translate="no">price</code> elevado à potência de 2 seja maior que 1000:</p>
+    </button></h3><p>Para encontrar entidades em que <code translate="no">price</code> elevado à potência de 2 seja superior a 1000:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;price ** 2 &gt; 1000&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
@@ -395,7 +396,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Os operadores lógicos são utilizados para combinar várias condições numa expressão de filtragem mais complexa. Estes incluem <code translate="no">AND</code>, <code translate="no">OR</code> e <code translate="no">NOT</code>.</p>
+    </button></h2><p>Os operadores lógicos são utilizados para combinar várias condições numa expressão de filtro mais complexa. Estes incluem <code translate="no">AND</code>, <code translate="no">OR</code> e <code translate="no">NOT</code>.</p>
 <h3 id="Supported-Logical-Operators" class="common-anchor-header">Operadores lógicos suportados:<button data-href="#Supported-Logical-Operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -416,7 +417,7 @@ summary: >-
 <li><p><code translate="no">OR</code>: Combina condições em que pelo menos uma deve ser verdadeira.</p></li>
 <li><p><code translate="no">NOT</code>: Nega uma condição.</p></li>
 </ul>
-<h3 id="Example-1-Using-AND-to-Combine-Conditions" class="common-anchor-header">Exemplo 1: Utilizar « <code translate="no">AND</code> » para combinar condições<button data-href="#Example-1-Using-AND-to-Combine-Conditions" class="anchor-icon" translate="no">
+<h3 id="Example-1-Using-AND-to-Combine-Conditions" class="common-anchor-header">Exemplo 1: Utilização de « <code translate="no">AND</code> » para combinar condições<button data-href="#Example-1-Using-AND-to-Combine-Conditions" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -434,7 +435,7 @@ summary: >-
     </button></h3><p>Para encontrar todos os produtos em que « <code translate="no">price</code> » seja superior a 100 e « <code translate="no">stock</code> » seja superior a 50:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;price &gt; 100 AND stock &gt; 50&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-2-Using-OR-to-Combine-Conditions" class="common-anchor-header">Exemplo 2: Utilizar « <code translate="no">OR</code> » para combinar condições<button data-href="#Example-2-Using-OR-to-Combine-Conditions" class="anchor-icon" translate="no">
+<h3 id="Example-2-Using-OR-to-Combine-Conditions" class="common-anchor-header">Exemplo 2: Utilização de « <code translate="no">OR</code> » para combinar condições<button data-href="#Example-2-Using-OR-to-Combine-Conditions" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -449,7 +450,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Para encontrar todos os produtos em que a cor ( <code translate="no">color</code> ) seja «vermelha» ou «azul»:</p>
+    </button></h3><p>Para encontrar todos os produtos em que <code translate="no">color</code> seja «red» ou «blue»:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;color == &quot;red&quot; OR color == &quot;blue&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="Example-3-Using-NOT-to-Exclude-a-Condition" class="common-anchor-header">Exemplo 3: Utilizar « <code translate="no">NOT</code> » para excluir uma condição<button data-href="#Example-3-Using-NOT-to-Exclude-a-Condition" class="anchor-icon" translate="no">
@@ -567,7 +568,7 @@ summary: >-
   }
 ]
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>Exemplo 1: Recuperar entidades cujos metadados sejam nulos</strong></p>
+<p><strong>Exemplo 1: Recuperar entidades em que os metadados são nulos</strong></p>
 <p>Para encontrar entidades em que o campo <code translate="no">metadata</code> esteja em falta ou explicitamente definido como None:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;metadata IS NULL&#x27;</span>
 
@@ -577,7 +578,7 @@ summary: >-
 <span class="hljs-comment">#     &quot;{&#x27;metadata&#x27;: None, &#x27;pk&#x27;: 3}&quot;</span>
 <span class="hljs-comment"># ]</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>Exemplo 2: Recuperar entidades em que os metadados não são nulos</strong></p>
+<p><strong>Exemplo 2: Recuperar entidades em que os metadados não sejam nulos</strong></p>
 <p>Para encontrar entidades em que o campo ` <code translate="no">metadata</code> ` não seja nulo:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;metadata IS NOT NULL&#x27;</span>
 
@@ -631,8 +632,8 @@ summary: >-
   }
 ]
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>Exemplo 1: Recuperar entidades em que o campo «tags» seja nulo</strong></p>
-<p>Para recuperar entidades em que o campo « <code translate="no">tags</code> » esteja em falta ou explicitamente definido como « <code translate="no">None</code> »:</p>
+<p><strong>Exemplo 1: Recuperar entidades em que o campo «tags» é nulo</strong></p>
+<p>Para recuperar entidades em que o campo « <code translate="no">tags</code> » esteja ausente ou explicitamente definido como « <code translate="no">None</code> »:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;tags IS NULL&#x27;</span>
 
 <span class="hljs-comment"># Example output:</span>
@@ -688,7 +689,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>O Milvus oferece uma variedade de operadores básicos que lhe proporcionam flexibilidade na filtragem e consulta dos seus dados. Ao combinar operadores de comparação, intervalo, aritméticos e lógicos, pode criar expressões de filtragem poderosas para restringir os resultados da sua pesquisa e recuperar os dados de que necessita de forma eficiente.</p>
+    </button></h2><p>O Milvus oferece um conjunto de operadores básicos que lhe proporcionam flexibilidade na filtragem e consulta dos seus dados. Ao combinar operadores de comparação, intervalo, aritméticos e lógicos, pode criar expressões de filtragem poderosas para restringir os resultados da sua pesquisa e recuperar os dados de que necessita de forma eficiente.</p>
 <h2 id="FAQ" class="common-anchor-header">Perguntas frequentes<button data-href="#FAQ" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

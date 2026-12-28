@@ -197,9 +197,9 @@ client.update_password(
 )
 <button class="copy-code-btn"></button></code></pre>
 <p>لمزيد من المعلومات حول تحديث كلمات مرور المستخدمين، راجع <a href="https://milvus.io/api-reference/pymilvus/v3.0.x/MilvusClient/Authentication/update_password.md">update_password()</a>.</p>
-<p>إذا نسيت كلمة المرور القديمة، يوفر Milvus عنصر تكوين يسمح لك بتعيين مستخدمين معينين كمستخدمين متميزين. وهذا يلغي الحاجة إلى كلمة المرور القديمة عند إعادة تعيين كلمة المرور.</p>
+<p>إذا نسيت كلمة المرور القديمة، يوفر Milvus عنصر تكوين يتيح لك تعيين مستخدمين معينين كمستخدمين متميزين. وهذا يلغي الحاجة إلى كلمة المرور القديمة عند إعادة تعيين كلمة المرور.</p>
 <p>بشكل افتراضي، يكون حقل « <code translate="no">common.security.superUsers</code> » في ملف تكوين Milvus فارغًا، مما يعني أن جميع المستخدمين يجب أن يدخلوا كلمة المرور القديمة عند إعادة تعيين كلمة مرورهم. ومع ذلك، يمكنك تعيين مستخدمين محددين كمستخدمين متميزين لا يحتاجون إلى إدخال كلمة المرور القديمة. في المقتطف أدناه، تم تعيين <code translate="no">root</code> و <code translate="no">foo</code> كمستخدمين متميزين.</p>
-<p>يجب عليك إضافة عنصر التكوين التالي في ملف تكوين Milvus الذي يتحكم في تشغيل مثيل Milvus الخاص بك.</p>
+<p>يجب عليك إضافة عنصر التكوين التالي إلى ملف تكوين Milvus الذي يتحكم في تشغيل مثيل Milvus الخاص بك.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">common:</span>
     <span class="hljs-attr">security:</span>
         <span class="hljs-attr">superUsers:</span> <span class="hljs-string">root,</span> <span class="hljs-string">foo</span>
@@ -292,13 +292,14 @@ client.list_users()
 <tr><td>مسارات تشخيص وحدة التحكم على الويب على منفذ المقاييس، ضمن <code translate="no">/api/v1</code>: <code translate="no">/api/v1/_cluster/info</code> ، <code translate="no">/api/v1/_qc/*</code> ، <code translate="no">/api/v1/_qn/*</code> ، <code translate="no">/api/v1/_dc/*</code> ، <code translate="no">/api/v1/_dn/*</code> ، <code translate="no">/api/v1/_index/list</code></td><td>توزيعات QueryCoord وQueryNode وDataCoord وDataNode، والأهداف، والنسخ المتماثلة، ومجموعات الموارد، والشرائح، والمهام، والفهارس</td></tr>
 </tbody>
 </table>
-<p>عندما تكون قيمة <code translate="no">common.security.authorizationEnabled</code> هي <code translate="no">true</code> ، فإن كل ما سبق يتطلب امتيازات مسؤول المجموعة (cluster-admin). يقوم المستدعي بالتمرير باستخدام أي من ما يلي:</p>
+<p>ابتداءً من Milvus الإصدار 3.0.8، عندما تكون قيمة <code translate="no">common.security.authorizationEnabled</code> هي <code translate="no">true</code> ، فإن جميع العناصر المذكورة أعلاه تتطلب امتيازات مسؤول المجموعة (cluster-admin). يقوم المستدعي بتمرير أي من الحالات التالية:</p>
 <ul>
-<li>مستخدم <code translate="no">root</code>.</li>
-<li>العضوية في مجموعة امتيازات <code translate="no">ClusterAdmin</code> المدمجة، التي تحمل امتياز <code translate="no">ManageOwnership</code>.</li>
-<li>أي دور مُنح صلاحية " <code translate="no">ManageOwnership</code> " على المستوى العام.</li>
+<li>المستدعي هو « <code translate="no">root</code> » (مع القيمة الافتراضية <code translate="no">common.security.rootShouldBindRole: false</code>).</li>
+<li>يتمتع المتصل بالدور المدمج « <code translate="no">admin</code> ».</li>
+<li>المتصل لديه دور مُنح مجموعة امتيازات <code translate="no">ClusterAdmin</code> أو امتياز <code translate="no">ManageOwnership</code> ، مع تعيين كل من <code translate="no">db_name</code> و <code translate="no">collection_name</code> إلى <code translate="no">*</code>.</li>
 </ul>
-<p>يتم تنفيذ هذا الفحص حتى عندما يكون <code translate="no">adminAuthEnabled</code> هو <code translate="no">false</code>. عند إيقاف تشغيل بوابة الإدارة، يقوم منفذ المقاييس بمصادقة أي مستخدم تم تكوينه: يتم رفض الطلب الذي لا يحمل بيانات اعتماد مستخدم صالحة برمز HTTP 401 في طبقة المصادقة الخاصة بالمنفذ، ويتم رفض الطلب الذي يتم مصادقته ولكنه لا يحمل امتياز cluster-admin برمز HTTP 403 بواسطة هذا الفحص. عند تمكين « <code translate="no">adminAuthEnabled</code> »، لا يمر عبر بوابة الإدارة في المقام الأول سوى <code translate="no">root</code> ، ومن ثم تمر هذه الطلبات عبر هذا الفحص. وعند تعطيل التفويض، لا يحدث أي تغيير.</p>
+<p>يغطي هذا الفحص نقاط النهاية المذكورة أعلاه فقط.</p>
+<p>يتم تشغيل هذا الفحص حتى عندما تكون قيمة <code translate="no">adminAuthEnabled</code> هي <code translate="no">false</code>. عند إيقاف تشغيل بوابة الإدارة، تقوم واجهة برمجة تطبيقات وحدة التحكم على الويب (<code translate="no">/api/v1/_*</code>) الموجودة على منفذ المقاييس بمصادقة أي مستخدم تم تكوينه: يتم رفض الطلب الذي لا يحمل بيانات اعتماد مستخدم صالحة برمز HTTP 401 في طبقة المصادقة الخاصة بالمنفذ، ويتم رفض الطلب الذي يتم مصادقته ولكنه لا يحمل امتياز cluster-admin برمز HTTP 403 بواسطة هذا الفحص. عند تمكين خيار « <code translate="no">adminAuthEnabled</code> »، لا يمر عبر بوابة الإدارة في المقام الأول سوى <code translate="no">root</code> ، ومن ثم تمر هذه الطلبات عبر هذا الفحص. وعند تعطيل التفويض، لا يحدث أي تغيير.</p>
 <p>تكون تشخيصات وحدة التحكم على الويب منفصلة عن عملية استخراج البيانات بواسطة Prometheus: تظل اختبارات الحالة وعمليات استخراج المقاييس من منفذ المقاييس مفتوحة بغض النظر عن هذا الإعداد.</p>
 <h2 id="Limitations" class="common-anchor-header">القيود<button data-href="#Limitations" class="anchor-icon" translate="no">
       <svg translate="no"

@@ -177,12 +177,12 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
     </button></h3><p>Una vez que el pod de Milvus Operator esté en ejecución, puedes implementar un clúster de Milvus de la siguiente manera.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl apply -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>El comando anterior implementa un clúster de Milvus con <strong>Woodpecker</strong> como cola de mensajes (recomendado para la versión 2.6.27) y todos los nuevos componentes arquitectónicos, incluido el nodo de streaming.</p>
+<p>El comando anterior implementa un clúster de Milvus con <strong>Woodpecker</strong> como cola de mensajes (recomendado para la versión 2.6.28) y todos los nuevos componentes arquitectónicos, incluido el nodo de streaming.</p>
 <p><strong>Aspectos destacados de la arquitectura en esta implementación:</strong></p>
 <ul>
 <li><strong>Cola de mensajes</strong>: <a href="/docs/es/v2.6.x/use-woodpecker.md">utiliza Woodpecker</a> (reduce el mantenimiento de la infraestructura)</li>
 <li><strong>Nodo de streaming</strong>: habilitado para un procesamiento de datos mejorado</li>
-<li><strong>Coordinador Mix</strong>: componentes de coordinación consolidados para una mayor eficiencia</li>
+<li><strong>Coordinador Mix</strong>: componentes del coordinador consolidados para una mayor eficiencia</li>
 </ul>
 <p>Para personalizar estos ajustes, te recomendamos que utilices la <a href="https://milvus.io/tools/sizing">herramienta de dimensionamiento de Milvus</a> para ajustar las configuraciones en función del tamaño real de tus datos y, a continuación, descargues el archivo YAML correspondiente. Para obtener más información sobre los parámetros de configuración, consulta <a href="https://milvus.io/docs/system_configuration.md">la lista de comprobación de configuraciones del sistema Milvus</a>.</p>
 <div class="alert note">
@@ -209,7 +209,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
     </button></h3><p>Ejecuta el siguiente comando para comprobar el estado del clúster de Milvus</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl get milvus my-release -o yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Una vez que su clúster de Milvus esté listo, la salida del comando anterior debería ser similar a la siguiente. Si el campo « <code translate="no">status.status</code> » sigue indicando « <code translate="no">Unhealthy</code> », su clúster de Milvus aún se está creando.</p>
+<p>Una vez que su clúster de Milvus esté listo, el resultado del comando anterior debería ser similar al siguiente. Si el campo « <code translate="no">status.status</code> » sigue indicando « <code translate="no">Unhealthy</code> », su clúster de Milvus aún se está creando.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1alpha1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus</span>
 <span class="hljs-attr">metadata:</span>
@@ -280,7 +280,7 @@ my-release-minio-3                               1/1     Running   0          2m
 <div class="alert note">
 <p>Si ha implementado Milvus en modo autónomo, cambie el nombre del pod de « <code translate="no">my-release-milvus-proxy-xxxxxxxxxx-xxxxx</code> » a « <code translate="no">my-release-milvus-xxxxxxxxxx-xxxxx</code> ».</p>
 </div>
-<p>A continuación, ejecuta el siguiente comando para reenviar un puerto local al puerto en el que opera Milvus.</p>
+<p>A continuación, ejecuta el siguiente comando para redirigir un puerto local al puerto en el que opera Milvus.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl port-forward service/my-release-milvus 27017:19530</span>
 Forwarding from 127.0.0.1:27017 -&gt; 19530
 <button class="copy-code-btn"></button></code></pre>
@@ -425,7 +425,7 @@ Forwarding from 0.0.0.0:27018 -&gt; 9091
 </ul></li>
 <li><p>Descubre <a href="/docs/es/v2.6.x/milvus-webui.md">Milvus WebUI</a>, una interfaz web intuitiva para la observabilidad y la gestión de Milvus.</p></li>
 <li><p>Descubre <a href="/docs/es/v2.6.x/milvus_backup_overview.md">Milvus Backup</a>, una herramienta de código abierto para realizar copias de seguridad de los datos de Milvus.</p></li>
-<li><p>Descubre <a href="/docs/es/v2.6.x/birdwatcher_overview.md">Birdwatcher</a>, una herramienta de código abierto para la depuración de Milvus y las actualizaciones dinámicas de la configuración.</p></li>
+<li><p>Descubre <a href="/docs/es/v2.6.x/birdwatcher_overview.md">Birdwatcher</a>, una herramienta de código abierto para la depuración de Milvus y las actualizaciones dinámicas de configuración.</p></li>
 <li><p>Descubre <a href="https://github.com/zilliztech/attu">Attu</a>, una herramienta GUI de código abierto para la gestión intuitiva de Milvus.</p></li>
 <li><p><a href="/docs/es/v2.6.x/monitor.md">Supervisa Milvus con Prometheus</a>.</p></li>
 </ul>

@@ -4,7 +4,7 @@ order: 0
 title: Preparar los datos de origen
 summary: >-
   En esta página se explica algo que debes tener en cuenta antes de empezar a
-  introducir datos de forma masiva en tu colección.
+  insertar datos de forma masiva en tu colección.
 ---
 <h1 id="Prepare-Source-Data" class="common-anchor-header">Preparar los datos de origen<button data-href="#Prepare-Source-Data" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -265,20 +265,17 @@ schema.verify()
 <tr><th>Fuente</th><th>Subcampos con elementos nulos y subcampos de matriz escalar</th><th>Subcampos añadidos o eliminados</th><th>Eliminaciones en los datos de origen</th></tr>
 </thead>
 <tbody>
-<tr><td>Restauración mediante binlog de segmentos de Storage V1</td><td>Compatible desde la versión 3.0.8. Los segmentos V1 no pueden almacenar estos subcampos, pero una copia de seguridad heredada de V1 se puede restaurar en una colección de destino que los contenga.</td><td>Compatible desde la versión 3.0.8, bajo las condiciones que se indican a continuación</td><td>Se reproducen los registros eliminados almacenados con la copia de seguridad; las eliminaciones más recientes (que aún no se han fusionado en los archivos de datos de la copia de seguridad) no se reproducen, por lo que algunas entidades eliminadas pueden reaparecer</td></tr>
-<tr><td>Restauración del binlog de segmentos de almacenamiento V2</td><td>Compatible desde la versión 3.0.8</td><td>Compatible desde la versión 3.0.8, bajo las condiciones que se indican a continuación</td><td>Los registros de eliminación almacenados con la copia de seguridad se reproducen; las eliminaciones más recientes (que aún no se han fusionado en los archivos de datos de la copia de seguridad) no se reproducen, por lo que algunas entidades eliminadas pueden reaparecer</td></tr>
+<tr><td>Restauración mediante binlog de segmentos de Storage V1</td><td>Compatible desde la versión 3.0.8. Los segmentos V1 no pueden almacenar estos subcampos, pero una copia de seguridad heredada de V1 se puede restaurar en una colección de destino que los contenga.</td><td>Compatible desde la versión 3.0.8, bajo las condiciones que se indican a continuación</td><td>Las eliminaciones registradas en el momento de la copia de seguridad se respetan tras la restauración</td></tr>
+<tr><td>Restauración del binlog de segmentos de almacenamiento V2</td><td>Compatible desde la versión 3.0.8</td><td>Compatible desde la versión 3.0.8, bajo las condiciones que se indican a continuación</td><td>Las eliminaciones registradas en el momento de la copia de seguridad se respetan tras la restauración</td></tr>
 </tbody>
 </table>
 <p>Se aplican las siguientes condiciones al restaurar una colección de este tipo:</p>
 <ul>
-<li><p><strong>Vuelve a crear el destino con los ID de campo del origen.</strong> Ambos orígenes identifican las columnas mediante el ID de campo físico almacenado con los datos, nunca por el nombre del campo. Las herramientas de copia de seguridad conservan los ID de campo originales al recrear la colección; de lo contrario, reproduce la misma secuencia de cambios de esquema en un esquema inicial idéntico.</p></li>
-<li><p><strong>Averigua qué se comprueba antes de la lectura.</strong> La restauración del binlog no compara los esquemas con el destino: en las copias de seguridad de Storage V1, la comprobación de columnas faltantes se ejecuta por adelantado, mientras que en los segmentos de Storage V2 la comprobación previa solo abarca los campos vectoriales, y una columna escalar obligatoria que falte se detecta como un error de lectura.</p></li>
-<li><p><strong>Es de esperar que se rellenen con valores nulos los subcampos añadidos.</strong> Los segmentos escritos antes de que se añadiera un subcampo no almacenan su columna. Cuando el subcampo que falta es de tipo «element-nullable», la importación reconstruye cada elemento Struct con el recuento de elementos de un subcampo hermano almacenado y rellena ese número de valores nulos; en el caso de un subcampo de matriz anidada, se rellenan con ese número de matrices internas nulas. Un campo StructArray que admita valores nulos y cuyos subcampos estén todos ausentes de un segmento se restaura con valores nulos.</p></li>
+<li><p><strong>Se deben esperar valores nulos en los subcampos añadidos.</strong> Los segmentos escritos antes de que se añadiera un subcampo no almacenan su columna. Cuando el subcampo que falta es un elemento nulo, la importación reconstruye cada elemento Struct con el recuento de elementos de un subcampo hermano almacenado y rellena ese número de valores nulos; en el caso de un subcampo de matriz anidada, ese número de matrices internas nulas. Un campo StructArray que admita valores nulos y cuyos subcampos estén todos ausentes de un segmento se restaura con valores nulos.</p></li>
 <li><p><strong>Sepa cuándo se rechaza la importación.</strong> La importación falla cuando una columna obligatoria carece de datos de origen: un campo de destino que no sea nulo, no tenga valor por defecto y no sea un campo dinámico —incluidos los campos de salida de funciones, ya que las funciones no se vuelven a ejecutar durante una restauración—; una columna vectorial que no sea ni nula ni con elementos nulos; o un campo StructArray cuyos datos almacenados carezcan de un subcampo que no sea de elementos nulos. Un campo StructArray en el que no se haya almacenado ninguno de sus subcampos se rechaza cuando el campo no es nulo.</p></li>
-<li><p><strong>Tenga en cuenta las eliminaciones.</strong> Una restauración de copia de seguridad reproduce los registros eliminados incluidos en la copia de seguridad, pero no las eliminaciones más recientes que aún no se habían fusionado con los archivos de datos de la copia de seguridad, por lo que las filas eliminadas en el origen pueden reaparecer tras la restauración. Para reducir este intervalo, compacte el origen antes de realizar la copia de seguridad.</p></li>
 </ul>
-<p>Para conocer los límites del esquema, consulta <a href="/docs/es/structarray-limits.md#Import-and-storage-limits">«Límites de StructArray</a>».</p>
-<h2 id="Set-up-BulkWriter" class="common-anchor-header">Configurar BulkWriter<button data-href="#Set-up-BulkWriter" class="anchor-icon" translate="no">
+<p>Para conocer los límites del lado del esquema, consulta <a href="/docs/es/structarray-limits.md#Import-and-storage-limits">«Límites de StructArray</a>».</p>
+<h2 id="Set-up-BulkWriter" class="common-anchor-header">Configuración de BulkWriter<button data-href="#Set-up-BulkWriter" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

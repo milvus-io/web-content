@@ -67,7 +67,7 @@ title: Autenticación del acceso de los usuarios
 <button class="copy-code-btn"></button></code></pre>
 </div>
 <div class="filter-operator">
-<p>Para habilitar la autenticación, establece « <code translate="no">spec.config.common.security.authorizationEnabled</code> » en « <code translate="no">true</code> » en el CRD de « <code translate="no">Milvus</code> ». Para obtener más información sobre el CRD de Milvus, consulta <a href="https://milvus.io/docs/configure_operator.md?tab=component">«Configurar Milvus con Milvus Operator</a>».</p>
+<p>Para habilitar la autenticación, establece « <code translate="no">spec.config.common.security.authorizationEnabled</code> » en « <code translate="no">true</code> » en el CRD « <code translate="no">Milvus</code> ». Para obtener más información sobre el CRD de Milvus, consulta <a href="https://milvus.io/docs/configure_operator.md?tab=component">«Configurar Milvus con Milvus Operator</a>».</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1beta1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus</span>
 <span class="hljs-attr">metadata:</span>
@@ -198,7 +198,7 @@ client.update_password(
 <button class="copy-code-btn"></button></code></pre>
 <p>Para obtener más información sobre cómo actualizar las contraseñas de los usuarios, consulta <a href="https://milvus.io/api-reference/pymilvus/v3.0.x/MilvusClient/Authentication/update_password.md">update_password()</a>.</p>
 <p>Si olvidas tu contraseña anterior, Milvus ofrece un parámetro de configuración que te permite designar a determinados usuarios como superusuarios. De este modo, no es necesario introducir la contraseña anterior al restablecerla.</p>
-<p>Por defecto, el campo « <code translate="no">common.security.superUsers</code> » del archivo de configuración de Milvus está vacío, lo que significa que todos los usuarios deben introducir la contraseña anterior al restablecerla. Sin embargo, puede designar a usuarios específicos como superusuarios que no necesiten introducir la contraseña anterior. En el fragmento de código siguiente, <code translate="no">root</code> y <code translate="no">foo</code> se designan como superusuarios.</p>
+<p>Por defecto, el campo « <code translate="no">common.security.superUsers</code> » del archivo de configuración de Milvus está vacío, lo que significa que todos los usuarios deben introducir la contraseña antigua al restablecerla. Sin embargo, puede designar a usuarios específicos como superusuarios que no necesiten introducir la contraseña antigua. En el fragmento de código siguiente, <code translate="no">root</code> y <code translate="no">foo</code> están designados como superusuarios.</p>
 <p>Debes añadir el siguiente elemento de configuración en el archivo de configuración de Milvus que rige el funcionamiento de tu instancia de Milvus.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">common:</span>
     <span class="hljs-attr">security:</span>
@@ -223,7 +223,7 @@ client.update_password(
 <pre><code translate="no" class="language-python">client.drop_user(user_name=<span class="hljs-string">&quot;user_1&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-Para eliminar un usuario, no puede ser usted mismo el usuario que se va a eliminar. De lo contrario, se producirá un error.
+Para eliminar un usuario, no puedes ser el usuario que se va a eliminar. De lo contrario, se producirá un error.
 </div>
 <h2 id="List-all-users" class="common-anchor-header">Mostrar todos los usuarios<button data-href="#List-all-users" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -281,7 +281,7 @@ client.list_users()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Algunos puntos finales del puerto de métricas, la operación gRPC « <code translate="no">GetMetrics</code> » y un punto final RESTful de cuotas proporcionan datos sobre todo el clúster: direcciones y hardware de los nodos, segmentos, tareas, así como el tamaño y el recuento de filas de cada colección en cada base de datos.</p>
+    </button></h2><p>Algunos puntos finales del puerto de métricas, la operación gRPC « <code translate="no">GetMetrics</code> » y un punto final RESTful de cuotas proporcionan datos sobre todo el clúster: direcciones y hardware de los nodos, segmentos, tareas, así como el tamaño y el número de filas de cada colección en cada base de datos.</p>
 <table>
 <thead>
 <tr><th>Punto final u operación</th><th>Lo que devuelve</th></tr>
@@ -292,13 +292,14 @@ client.list_users()
 <tr><td>Las rutas de diagnóstico de la consola web en el puerto de métricas, bajo <code translate="no">/api/v1</code>: <code translate="no">/api/v1/_cluster/info</code>, <code translate="no">/api/v1/_qc/*</code>, <code translate="no">/api/v1/_qn/*</code>, <code translate="no">/api/v1/_dc/*</code>, <code translate="no">/api/v1/_dn/*</code>, <code translate="no">/api/v1/_index/list</code></td><td>Distribuciones, destinos, réplicas, grupos de recursos, segmentos, tareas e índices de QueryCoord, QueryNode, DataCoord y DataNode</td></tr>
 </tbody>
 </table>
-<p>Cuando <code translate="no">common.security.authorizationEnabled</code> es <code translate="no">true</code>, todas las acciones anteriores requieren privilegios de administrador del clúster. El usuario que realiza la llamada debe hacerlo con cualquiera de las siguientes cuentas:</p>
+<p>A partir de Milvus v3.0.8, cuando <code translate="no">common.security.authorizationEnabled</code> es <code translate="no">true</code>, todas las acciones anteriores requieren privilegios de administrador del clúster. El llamante cumple cualquiera de los siguientes casos:</p>
 <ul>
-<li>El usuario « <code translate="no">root</code> ».</li>
-<li>Pertenencia al grupo de privilegios integrado « <code translate="no">ClusterAdmin</code> », que conlleva el privilegio « <code translate="no">ManageOwnership</code> ».</li>
-<li>Cualquier rol al que se le haya concedido « <code translate="no">ManageOwnership</code> » a nivel global.</li>
+<li>El solicitante es <code translate="no">root</code> (con el valor predeterminado <code translate="no">common.security.rootShouldBindRole: false</code>).</li>
+<li>El solicitante tiene el rol integrado « <code translate="no">admin</code> ».</li>
+<li>El solicitante tiene un rol al que se le ha concedido el grupo de privilegios « <code translate="no">ClusterAdmin</code> » o el privilegio « <code translate="no">ManageOwnership</code> », con « <code translate="no">db_name</code> » y « <code translate="no">collection_name</code> » establecidos en « <code translate="no">*</code> ».</li>
 </ul>
-<p>Esta comprobación se ejecuta incluso cuando <code translate="no">adminAuthEnabled</code> es <code translate="no">false</code>. Con la puerta de gestión desactivada, el puerto de métricas autentica a cualquier usuario configurado: una solicitud que no incluya credenciales de usuario válidas se rechaza con un código HTTP 401 en la capa de autenticación del puerto, y una solicitud que se autentique pero que no cuente con la concesión de cluster-admin se rechaza con un código HTTP 403 mediante esta comprobación. Con la opción « <code translate="no">adminAuthEnabled</code> » activada, solo <code translate="no">root</code> supera la puerta de gestión en primer lugar, y dichas solicitudes pasan entonces esta comprobación. Cuando la autorización está desactivada, no cambia nada.</p>
+<p>Esta comprobación solo abarca los puntos finales enumerados anteriormente.</p>
+<p>Esta comprobación se ejecuta incluso cuando <code translate="no">adminAuthEnabled</code> es <code translate="no">false</code>. Con la puerta de gestión desactivada, la API de la consola web (<code translate="no">/api/v1/_*</code>) en el puerto de métricas autentica a cualquier usuario configurado: una solicitud que no incluya credenciales de usuario válidas se rechaza con un código HTTP 401 en la capa de autenticación del puerto, y una solicitud que se autentique pero que no cuente con el permiso «cluster-admin» se rechaza con un código HTTP 403 mediante esta comprobación. Con la opción « <code translate="no">adminAuthEnabled</code> » activada, solo <code translate="no">root</code> supera la puerta de gestión en primer lugar, y dichas solicitudes pasan entonces esta comprobación. Cuando la autorización está desactivada, no cambia nada.</p>
 <p>Los diagnósticos de la consola web son independientes de la recopilación de datos de Prometheus: las pruebas de estado y la recopilación de métricas del puerto de métricas permanecen activas independientemente de esta configuración.</p>
 <h2 id="Limitations" class="common-anchor-header">Limitaciones<button data-href="#Limitations" class="anchor-icon" translate="no">
       <svg translate="no"

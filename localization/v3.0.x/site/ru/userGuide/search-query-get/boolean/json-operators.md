@@ -5,10 +5,10 @@ summary: >-
   Milvus поддерживает расширенные операторы для запросов и фильтрации по полям
   JSON, что делает его идеальным инструментом для работы со сложными
   структурированными данными. Эти операторы обеспечивают высокоэффективный поиск
-  по документам JSON, позволяя извлекать объекты на основе определённых
+  по документам JSON, позволяя извлекать сущности на основе определённых
   элементов, значений или условий в полях JSON. В этом разделе вы узнаете, как
-  использовать специальные операторы JSON в Milvus, а также увидите практические
-  примеры, иллюстрирующие их функциональность.
+  использовать операторы, специфичные для JSON, в Milvus; при этом будут
+  приведены практические примеры, иллюстрирующие их функциональность.
 ---
 <h1 id="JSON-Operators" class="common-anchor-header">Операторы JSON<button data-href="#JSON-Operators" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -50,6 +50,9 @@ summary: >-
 <li><p><a href="#JSONCONTAINSALL"><code translate="no">JSON_CONTAINS_ALL(identifier, expr)</code></a>: Гарантирует, что все элементы указанного JSON-выражения присутствуют в поле.</p></li>
 <li><p><a href="#JSONCONTAINSANY"><code translate="no">JSON_CONTAINS_ANY(identifier, expr)</code></a>: Фильтрует сущности, в поле которых присутствует хотя бы один элемент JSON-выражения.</p></li>
 </ul>
+<div class="alert note">
+<p>Общие операторы принадлежности <code translate="no">in</code> и <code translate="no">not in</code> также работают с ключами JSON. Если ключ отсутствует в поле JSON сущности, оба оператора возвращают значение UNKNOWN в соответствии с трехзначной логикой SQL, и сущность не возвращается — <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> не соответствует сущностям, в поле <code translate="no">metadata</code> которых отсутствует ключ <code translate="no">k</code>. Подробности см. в разделе <a href="/docs/ru/nullable-and-default.md">«Поля, допускающие значение null</a>».</p>
+</div>
 <p>Рассмотрим эти операторы на примерах, чтобы понять, как их можно применять в реальных сценариях.</p>
 <h2 id="JSONCONTAINS" class="common-anchor-header">JSON_CONTAINS<button data-href="#JSONCONTAINS" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -66,7 +69,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Оператор ` <code translate="no">json_contains</code> ` проверяет, присутствует ли в поле JSON конкретный элемент или подмассив. Он полезен, когда нужно убедиться, что массив или объект JSON содержит определённое значение.</p>
+    </button></h2><p>Оператор <code translate="no">json_contains</code> проверяет, существует ли в поле JSON определённый элемент или подмассив. Он полезен, когда необходимо убедиться, что массив или объект JSON содержит конкретное значение.</p>
 <p><strong>Пример</strong></p>
 <p>Предположим, у вас есть коллекция продуктов, каждый из которых имеет поле ` <code translate="no">tags</code> `, содержащее JSON-массив строк, например <code translate="no">[&quot;electronics&quot;, &quot;sale&quot;, &quot;new&quot;]</code>. Вам нужно отфильтровать продукты, имеющие тег <code translate="no">&quot;sale&quot;</code>.</p>
 <div class="multipleCode">
@@ -103,7 +106,7 @@ std::string filter = <span class="hljs-string">&quot;json_contains(product[\&quo
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># JSON data: {&quot;tags&quot;: [&quot;electronics&quot;, &quot;sale&quot;, &quot;new&quot;]}</span>
 filter=<span class="hljs-string">&#x27;json_contains(product[&quot;tags&quot;], &quot;sale&quot;)&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>В этом примере Milvus вернет все товары, в поле <code translate="no">tags</code> которых содержится элемент <code translate="no">&quot;sale&quot;</code>.</p>
+<p>В этом примере Milvus вернёт все товары, в поле <code translate="no">tags</code> которых содержится элемент <code translate="no">&quot;sale&quot;</code>.</p>
 <h2 id="JSONCONTAINSALL" class="common-anchor-header">JSON_CONTAINS_ALL<button data-href="#JSONCONTAINSALL" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -119,7 +122,7 @@ filter=<span class="hljs-string">&#x27;json_contains(product[&quot;tags&quot;], 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Оператор <code translate="no">json_contains_all</code> гарантирует, что все элементы указанного выражения JSON присутствуют в целевом поле. Он особенно полезен, когда необходимо сопоставить несколько значений в массиве JSON.</p>
+    </button></h2><p>Оператор <code translate="no">json_contains_all</code> гарантирует, что все элементы указанного JSON-выражения присутствуют в целевом поле. Он особенно полезен, когда необходимо сопоставить несколько значений в массиве JSON.</p>
 <p><strong>Пример</strong></p>
 <p>Продолжая рассмотрение сценария с тегами товаров: если вам нужно найти все товары, имеющие теги <code translate="no">&quot;electronics&quot;</code>, <code translate="no">&quot;sale&quot;</code> и <code translate="no">&quot;new&quot;</code>, можно использовать оператор <code translate="no">json_contains_all</code>.</p>
 <div class="multipleCode">
@@ -156,7 +159,7 @@ std::string filter = <span class="hljs-string">&quot;json_contains_all(product[\
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># JSON data: {&quot;tags&quot;: [&quot;electronics&quot;, &quot;sale&quot;, &quot;new&quot;, &quot;discount&quot;]}</span>
 filter=<span class="hljs-string">&#x27;json_contains_all(product[&quot;tags&quot;], [&quot;electronics&quot;, &quot;sale&quot;, &quot;new&quot;])&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Этот запрос вернёт все товары, в массиве <code translate="no">tags</code> которых присутствуют все три указанных элемента: <code translate="no">&quot;electronics&quot;</code>, <code translate="no">&quot;sale&quot;</code> и <code translate="no">&quot;new&quot;</code>.</p>
+<p>Этот запрос вернет все товары, в массиве <code translate="no">tags</code> которых присутствуют все три указанных элемента: <code translate="no">&quot;electronics&quot;</code>, <code translate="no">&quot;sale&quot;</code> и <code translate="no">&quot;new&quot;</code>.</p>
 <h2 id="JSONCONTAINSANY" class="common-anchor-header">JSON_CONTAINS_ANY<button data-href="#JSONCONTAINSANY" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

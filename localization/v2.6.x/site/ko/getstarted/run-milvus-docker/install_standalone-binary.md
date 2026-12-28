@@ -55,7 +55,7 @@ title: RPM/DEB 패키지를 사용하여 Milvus 독립형 버전 설치
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://github.com/milvus-io/milvus/releases/tag/v2.6.27">Milvus 릴리스 페이지에서</a> 시스템 아키텍처에 맞는 RPM/DEB 패키지를 다운로드할 수 있습니다.</p>
+    </button></h2><p><a href="https://github.com/milvus-io/milvus/releases/tag/v2.6.28">Milvus 릴리스 페이지에서</a> 시스템 아키텍처에 맞는 RPM/DEB 패키지를 다운로드할 수 있습니다.</p>
 <ul>
 <li>x86_64/amd64의 경우, <strong>milvus_2.6.27-1_amd64.deb</strong> 또는 <strong>milvus_2.6.27-1_amd64.rpm</strong> 패키지를 다운로드하십시오.</li>
 <li>ARM64의 경우, <strong>milvus_2.6.27-1_arm64.deb</strong> 또는 <strong>milvus_2.6.27-1_arm64.rpm</strong> 패키지를 다운로드하십시오.</li>
@@ -83,7 +83,7 @@ title: RPM/DEB 패키지를 사용하여 Milvus 독립형 버전 설치
 <pre><code translate="no" class="language-shell">yum install -y ./milvus_2.6.27-1_amd64.rpm
 rpm -qa| grep milvus
 <button class="copy-code-btn"></button></code></pre>
-<p>DEB 기반 시스템(Ubuntu, Debian 등)의 경우, <code translate="no">apt</code> 명령을 사용하여 패키지를 설치하십시오.</p>
+<p>DEB 기반 시스템(Ubuntu, Debian 등)의 경우, ` <code translate="no">apt</code> ` 명령을 사용하여 패키지를 설치하십시오.</p>
 <pre><code translate="no" class="language-shell">apt install -y  ./milvus_2.6.27-1_amd64.deb
 dpkg -l | grep milvus
 <button class="copy-code-btn"></button></code></pre>
@@ -192,7 +192,7 @@ dpkg -l | grep milvus
     </button></h2><p>Milvus Standalone을 설치한 후에는 다음을 수행할 수 있습니다:</p>
 <ul>
 <li><p>'빠른 시작( <a href="/docs/ko/v2.6.x/quickstart.md">Quickstart</a> )'을 확인하여 Milvus의 기능을 살펴보세요.</p></li>
-<li><p>Milvus의 기본 작동 방식을 알아보세요:</p>
+<li><p>Milvus의 기본 사용법을 알아보세요:</p>
 <ul>
 <li><a href="/docs/ko/v2.6.x/manage_databases.md">데이터베이스 관리</a></li>
 <li><a href="/docs/ko/v2.6.x/manage-collections.md">컬렉션 관리</a></li>

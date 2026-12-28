@@ -48,7 +48,7 @@ beta: Milvus 3.0.x
 <p><span class="img-wrapper">
   
    <img translate="no" src="/docs/v3.0.x/assets/external-collection-bring-data-to-compute.png" alt="Bring data to compute workflow" class="doc-image" id="bring-data-to-compute-workflow" /> 
-   <span>Рабочий процесс «Перенос данных для</span> </span>обработки» <span class="img-wrapper">
+   <span>Рабочий процесс «Перенос данных для обработки</span> </span>» <span class="img-wrapper">
   
  </span></p>
 <p>Для решения этих проблем Milvus предоставляет внешние коллекции, которые позволяют получать доступ к данным, хранящимся во внешних системах, прямо из Milvus, не беспокоясь о синхронизации данных и конвейерах ETL.</p>
@@ -164,18 +164,18 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">snapshot_id</code></p></td>
-     <td><p>Допустимый идентификатор моментального снимка из метаданных исходной таблицы. Для Iceberg (<code translate="no">iceberg-table</code>) он фиксирует моментальный снимок Iceberg для чтения. Для Lance (<code translate="no">lance-table</code>) он фиксирует конкретную версию набора данных Lance, благодаря чему при обновлении будет продолжаться чтение именно этой версии даже после перезаписи набора данных. Если этот параметр опущен, всегда будет считываться последняя версия. Этот параметр применяется только в том случае, если для параметра ` <code translate="no">format</code> ` установлено значение ` <code translate="no">iceberg-table</code> ` или ` <code translate="no">lance-table</code>`.</p></td>
+     <td><p>Допустимый идентификатор моментального снимка из метаданных исходной таблицы. Для Iceberg (<code translate="no">iceberg-table</code>) он фиксирует моментальный снимок Iceberg для чтения: если его опустить, будет считываться текущий моментальный снимок файла метаданных в формате JSON, на который указывает <code translate="no">external_source</code>, а моментальные снимки, записанные после этого файла, не будут обнаруживаться автоматически. Для Lance (<code translate="no">lance-table</code>) он фиксирует конкретную версию набора данных Lance, поэтому при обновлении будет читаться именно эта версия даже после перезаписи набора данных: если его опустить, всегда будет читаться последняя версия Lance. Этот параметр применяется только в том случае, если для параметра <code translate="no">format</code> установлено значение <code translate="no">iceberg-table</code> или <code translate="no">lance-table</code>.</p></td>
      <td><p><code translate="no">473984310232959286</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">extfs</code></p></td>
-     <td><p>Настройки внешней файловой системы в виде JSON-структуры, преобразованной в строку.</p></td>
+     <td><p>Настройки внешней файловой системы в виде строковой структуры JSON.</p></td>
      <td><p>--</p></td>
    </tr>
 </table>
 <p><details summary="Iceberg table example"></p>
 <p>Для таблицы Iceberg в AWS S3 следующий файл <code translate="no">external_spec</code> использует аутентификацию IAM. Развертывание Milvus должно уже иметь доступ к JSON-файлу метаданных, а также к манифесту и файлам данных, на которые он ссылается.</p>
-<p>Укажите в параметре <code translate="no">external_source</code> путь к вашему файлу метаданных, например <code translate="no">s3://s3.us-west-2.amazonaws.com/my-bucket/my-table/metadata/v1.metadata.json</code>. Замените <code translate="no">snapshot_id</code> на существующий идентификатор моментального снимка из этого файла и настройте параметр <code translate="no">extfs</code> в соответствии с вашей средой хранения.</p>
+<p>Укажите в параметре <code translate="no">external_source</code> свой файл метаданных, например <code translate="no">s3://s3.us-west-2.amazonaws.com/my-bucket/my-table/metadata/v1.metadata.json</code>. Замените <code translate="no">snapshot_id</code> на существующий идентификатор моментального снимка из этого файла и настройте <code translate="no">extfs</code> в соответствии с вашей средой хранения. Если не указать <code translate="no">snapshot_id</code>, будет прочитан текущий моментальный снимок этого файла метаданных: обновление с помощью <code translate="no">v1.metadata.json</code> не приводит к автоматическому обнаружению нового <code translate="no">v2.metadata.json</code>. Чтобы перейти к более новому моментальному снимку, укажите в параметре <code translate="no">external_source</code> путь к более новому файлу метаданных и выполните обновление заново.</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;iceberg-table&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;snapshot_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;473984310232959286&quot;</span><span class="hljs-punctuation">,</span>
@@ -186,10 +186,10 @@ schema := entity.NewSchema().
     <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Информацию о поддерживаемых поставщиках хранилищ и ограничениях Iceberg см. в разделе <a href="/docs/ru/storage-v3.md">«Хранение V3</a>».</p>
+<p>Информацию о поддерживаемых поставщиках хранилищ и ограничениях Iceberg см. в разделе <a href="/docs/ru/storage-v3.md">«Хранилище V3</a>».</p>
 <p></details></p>
 <p><details summary="Lance dataset example"></p>
-<p>Для каталога наборов данных Lance в AWS S3 установите <code translate="no">external_source</code> равным URI каталога наборов данных, а <code translate="no">format</code> — равным <code translate="no">lance-table</code>. Чтобы закрепить фиксированную версию набора данных вместо постоянного чтения самой последней, добавьте <code translate="no">snapshot_id</code> с номером целевой версии Lance.</p>
+<p>Для каталога наборов данных Lance в AWS S3 установите <code translate="no">external_source</code> в значение URI каталога наборов данных, а <code translate="no">format</code> — в значение <code translate="no">lance-table</code>. Чтобы закрепить фиксированную версию набора данных вместо постоянного чтения самой последней, добавьте <code translate="no">snapshot_id</code> с номером целевой версии Lance.</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;lance-table&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;snapshot_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
@@ -200,11 +200,11 @@ schema := entity.NewSchema().
     <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">snapshot_id</code> Номер версии принимается в виде числа в формате JSON или числовой строки, например <code translate="no">&quot;1&quot;</code>. После обновления коллекции убедитесь, что считывается закрепленная версия, сравнив количество строк — например, с помощью запроса <code translate="no">count(*)</code> или статистики коллекции <code translate="no">row_count</code> — с количеством строк в этой версии набора данных. Значение, которое невозможно проанализировать как целое число, например <code translate="no">&quot;v2&quot;</code>, отклоняется: создание коллекции или её обновление завершается с ошибкой invalid-spec, а не с тихим переходом к последней версии. Только при опущении <code translate="no">snapshot_id</code> при обновлении выбирается последняя версия.</p>
+<p><code translate="no">snapshot_id</code> Номер версии принимается в виде числа в формате JSON или числовой строки, например <code translate="no">&quot;1&quot;</code>. После обновления коллекции убедитесь, что считывается закрепленная версия, сравнив количество строк — например, <code translate="no">count(*)</code> с помощью запроса или статистики коллекции <code translate="no">row_count</code> — с количеством строк в этой версии набора данных. Значение, которое невозможно проанализировать как целое число, например <code translate="no">&quot;v2&quot;</code>, отклоняется: создание коллекции или её обновление завершается с ошибкой invalid-spec, а не с тихим переходом к последней версии. Опустите <code translate="no">snapshot_id</code>, чтобы прочитать последнюю версию Lance: <code translate="no">0</code> и <code translate="no">-1</code> также рассматриваются как последняя версия.</p>
 <p></details></p>
 <p><details summary="Authentication Options"></p>
 <p>Для настройки параметров аутентификации доступны следующие варианты:</p>
-<h3 id="Use-AWS-AKSK" class="common-anchor-header">Использовать AWS AK/SK<button data-href="#Use-AWS-AKSK" class="anchor-icon" translate="no">
+<h3 id="Use-AWS-AKSK" class="common-anchor-header">Использование AWS AK/SK<button data-href="#Use-AWS-AKSK" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -219,7 +219,7 @@ schema := entity.NewSchema().
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Этот вариант применим к MinIO, развернутому на собственном сервере, или к сценарию, когда у вас есть AK/SK для работы.</p>
+    </button></h3><p>Этот вариант подходит для MinIO, развернутого на собственном сервере, или для сценария, когда у вас есть AK/SK для работы.</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -369,7 +369,7 @@ schema := entity.NewSchema().
     </button></h3><p>Этот вариант применим, если ваша организация использует разные учетные записи AWS для управления кластером Milvus и корзиной, в которой хранятся целевые файлы данных.</p>
 <p>В этом случае владелец корзины должен создать роль IAM, которая</p>
 <ul>
-<li><p>привязывает политику <code translate="no">AmazonS3FullAccess</code> или более детализированную политику доступа к корзине.</p></li>
+<li><p>привязывает политику <code translate="no">AmazonS3FullAccess</code> или более детализированную политику доступа к бакету.</p></li>
 <li><p>включает самостоятельно определенную политику « <code translate="no">sts:ExternalId</code> » в поле «Condition» политики доверия роли.</p></li>
 </ul>
 <p>Затем владелец корзины должен предоставить вам ARN роли IAM и внешний идентификатор (External ID), чтобы вы могли вызвать функцию ` <code translate="no">sts:AssumeRole</code> ` с этими значениями для принятия роли IAM.</p>
@@ -488,7 +488,7 @@ schema := entity.NewSchema().
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Вместо встраивания статических учетных данных в файл ` <code translate="no">external_spec</code>` можно настроить Milvus на получение учетных данных хранилища с ограниченным сроком действия из службы брокера учетных данных. Укажите в параметре ` <code translate="no">extfs.credential_endpoint</code> ` URL-адрес конечной точки HTTP(S) брокера; возвращаемые им учетные данные используются для доступа к внешним данным, а сама конечная точка брокера должна быть включена в список разрешенных оператором кластера. Milvus повторно проверяет внешний источник и спецификацию при каждом обновлении, поэтому, если конечная точка впоследствии будет удалена из файла ` <code translate="no">common.security.credentialBrokerAllowedEndpoints</code>`, последующие задания обновления завершатся с ошибкой « <code translate="no">external source/spec failed revalidation</code> ».</p>
+    </button></h3><p>Вместо встраивания статических учетных данных в файл ` <code translate="no">external_spec</code>` можно настроить Milvus на получение учетных данных хранилища с ограниченным сроком действия от службы брокера учетных данных. Укажите значение ` <code translate="no">extfs.credential_endpoint</code> ` в виде URL-адреса конечной точки HTTP(S) брокера; возвращаемые им учетные данные используются для доступа к внешним данным, а сама конечная точка брокера должна быть включена в список разрешенных оператором кластера. Milvus повторно проверяет внешний источник и спецификацию при каждом обновлении. После того как оператор удалит конечную точку из <code translate="no">common.security.credentialBrokerAllowedEndpoints</code> и перезапустит все компоненты Milvus, задания обновления, в которых повторно используется сохраненная конечная точка, не пройдут повторную проверку и выдадут ошибку « <code translate="no">external source/spec failed revalidation</code> ».</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -507,7 +507,7 @@ schema := entity.NewSchema().
       <th><p>Недопустимые настройки</p></th>
    </tr>
    <tr>
-      <td><p>S3-совместимые (<code translate="no">cloud_provider</code> из <code translate="no">aws</code>, <code translate="no">aliyun</code> или <code translate="no">tencent</code>)</p></td>
+      <td><p>S3-совместимый (<code translate="no">cloud_provider</code> из <code translate="no">aws</code>, <code translate="no">aliyun</code> или <code translate="no">tencent</code>)</p></td>
       <td><p><code translate="no">region</code>, плюс <code translate="no">role_arn</code> (или <code translate="no">use_iam: "true"</code>, чтобы брокер использовал собственную идентичность IAM вместо принятия роли)</p></td>
       <td><p><code translate="no">access_key_id</code>, <code translate="no">access_key_value</code>, <code translate="no">anonymous</code></p></td>
    </tr>
@@ -517,14 +517,14 @@ schema := entity.NewSchema().
       <td><p><code translate="no">role_arn</code>, <code translate="no">access_key_id</code>, <code translate="no">access_key_value</code>, <code translate="no">external_id</code>, <code translate="no">session_name</code>, <code translate="no">anonymous</code></p></td>
    </tr>
    <tr>
-      <td><p>Azure (<code translate="no">cloud_provider</code> или <code translate="no">azure</code> с исходным URI <code translate="no">azure://</code> )</p></td>
-      <td><p><code translate="no">access_key_id</code> содержащие имя учетной записи хранения, а также <code translate="no">azure_client_id</code>, <code translate="no">azure_tenant_id</code> и <code translate="no">region</code>; при использовании <code translate="no">use_iam: "true"</code> требуется только имя учетной записи хранения, если исходный URI указывает на авторитет Azure Storage (<code translate="no">azure://&lt;authority&gt;/&lt;container&gt;/&lt;path&gt;</code>). При использовании формы <code translate="no">azure://&lt;container&gt;/&lt;path&gt;</code> по-прежнему требуется <code translate="no">region</code>, чтобы можно было определить авторитет.</p></td>
+      <td><p>Azure (<code translate="no">cloud_provider</code> или <code translate="no">azure</code>, с исходным URI <code translate="no">azure://</code> )</p></td>
+      <td><p><code translate="no">access_key_id</code> содержащие имя учетной записи хранения, а также <code translate="no">azure_client_id</code>, <code translate="no">azure_tenant_id</code> и <code translate="no">region</code>; при использовании <code translate="no">use_iam: "true"</code> требуется только имя учетной записи хранения, если URI источника указывает на авторитет Azure Storage (<code translate="no">azure://&lt;authority&gt;/&lt;container&gt;/&lt;path&gt;</code>). При использовании формы <code translate="no">azure://&lt;container&gt;/&lt;path&gt;</code> по-прежнему требуется <code translate="no">region</code>, чтобы можно было определить авторитет.</p></td>
       <td><p><code translate="no">access_key_value</code>, <code translate="no">role_arn</code>, <code translate="no">gcp_target_service_account</code>, <code translate="no">anonymous</code>; брокер IAM также отклоняет <code translate="no">external_id</code> и <code translate="no">session_name</code></p></td>
    </tr>
 </table>
 <div class="alert note">
 <ul>
-<li>Брокер учетных данных не является автономным режимом учетных данных: наряду с <code translate="no">credential_endpoint</code> спецификация должна содержать настройки облачной идентификации для своего провайдера — <code translate="no">role_arn</code> или <code translate="no">use_iam: &quot;true&quot;</code> для S3-совместимых провайдеров, <code translate="no">use_iam: &quot;true&quot;</code> или <code translate="no">gcp_target_service_account</code> для GCP, а также указанные выше настройки Azure. Эти настройки идентификации остаются взаимоисключающими как между собой, так и со статическими AK/SK и <code translate="no">anonymous=true</code>: <code translate="no">external_spec</code> может использовать ровно одну из них.</li>
+<li>Брокер учетных данных не является автономным режимом учетных данных: наряду с <code translate="no">credential_endpoint</code> спецификация должна содержать настройки облачной идентификации для своего провайдера — <code translate="no">role_arn</code> или <code translate="no">use_iam: &quot;true&quot;</code> для S3-совместимых провайдеров, <code translate="no">use_iam: &quot;true&quot;</code> или <code translate="no">gcp_target_service_account</code> для GCP, а также указанные выше настройки Azure. Эти настройки идентификации остаются взаимоисключающими друг с другом, а также со статическими AK/SK и <code translate="no">anonymous=true</code>: <code translate="no">external_spec</code> может использовать ровно одну из них.</li>
 <li>Необязательный параметр <code translate="no">load_frequency</code> — это запрашиваемый срок действия (TTL) временных учетных данных в секундах. Для брокеров учетных данных, совместимых с S3 и GCP, а также для брокера IAM в Azure он должен быть целым числом от 900 до 3600; в режиме брокера Azure без IAM этот диапазон не применяется.</li>
 <li>Оператор кластера должен внести конечную точку брокера в список разрешенных в параметре ` <code translate="no">common.security.credentialBrokerAllowedEndpoints</code>`. По умолчанию этот список пуст, что означает отказ во всех запросах брокера учетных данных. Подробности см. в параметре ` <a href="/docs/ru/configure_common.md#commonsecuritycredentialBrokerAllowedEndpoints">common.security.credentialBrokerAllowedEndpoints</a>`.</li>
 </ul>
@@ -704,7 +704,7 @@ schema.<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-bui
 <p>Обработка нулевых значений допускается на уровне целых строк, но строго регулируется внутри них: поля, допускающие нулевые значения, принимают строки с нулевыми значениями; пустые строки остаются пустыми разреженными векторами; а непустая структура (Struct), оба дочерних списка которой являются нулевыми, также представляет собой пустой вектор. Однако структура (Struct) с только одним нулевым дочерним списком или с нулевыми индексами или весами внутри списка отбрасывается.</p>
 <div class="alert note">
 <ul>
-<li>Добавление поля разреженного вектора в уже созданную внешнюю коллекцию подчиняется тем же правилам эволюции схемы, что и другие поля: сопоставьте его с <code translate="no">external_field</code> и обновите коллекцию. Информацию об ограничениях эволюции см. в разделе <a href="/docs/ru/alter-external-collection-schema.md">«Изменение схемы внешней коллекции</a>».</li>
+<li>Добавление поля разреженного вектора в уже созданную внешнюю коллекцию подчиняется тем же правилам эволюции схемы, что и другие поля: сопоставьте его с помощью <code translate="no">external_field</code> и обновите коллекцию. Информацию об ограничениях эволюции см. в разделе <a href="/docs/ru/alter-external-collection-schema.md">«Изменение схемы внешней коллекции</a>».</li>
 </ul>
 </div>
 <h2 id="Step-3-Create-a-collection" class="common-anchor-header">Шаг 3. Создание коллекции<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">
@@ -1210,6 +1210,6 @@ status = client-&gt;<span class="hljs-built_in">RefreshExternalCollection</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>После обновления внешней коллекции вы можете загрузить и освободить коллекцию, а также выполнять поиск по схожести и запрашивать данные во внешней коллекции, как и в любой управляемой коллекции, за исключением того, что коллекции в базе данных для вычислений по требованию должны быть присоединены к кластеру по требованию для выполнения поиска и запросов.</p>
-<p>Перед выполнением операций DQL, таких как поиск, запрос, получение данных и гибридный поиск, необходимо создать сессию для присоединения вычислительных ресурсов кластера по требованию.</p>
+    </button></h2><p>После обновления внешней коллекции вы можете загрузить и освободить коллекцию, а также выполнять поиск по схожести и запрашивать данные во внешней коллекции так же, как и в любой управляемой коллекции, за исключением того, что коллекции в базе данных для вычислений по требованию должны быть присоединены к кластеру по требованию для выполнения поиска и запросов.</p>
+<p>Перед выполнением операций DQL, таких как поиск, запрос, получение и гибридный поиск, необходимо создать сессию для присоединения вычислительных ресурсов кластера по требованию.</p>
 <p>Если впоследствии внешний источник данных будет содержать другое поле, которое вы хотите сделать доступным в Milvus, добавьте поле в схему внешней коллекции и снова обновите внешнюю коллекцию. Подробности см. в разделе <a href="/docs/ru/alter-external-collection-schema.md">«Изменение схемы внешней коллекции</a>».</p>

@@ -1778,7 +1778,7 @@ summary: 了解如何为 Milvus 配置 queryNode。
   </thead>
   <tbody>
     <tr>
-      <td>        Caps the per-task queue wait limit when <code translate="no">maxQueueWaitRatio</code> is positive: admission refuses a read task whose sustained wait exceeds half of this limit, and a task that has already been admitted is dropped once its wait exceeds four times this limit. The cap applies whatever the task's deadline; a task without a deadline may wait up to this limit. It supports duration strings such as 500ms and 1s.      </td>
+      <td>        Caps the per-task queue wait limit for a read task when <code translate="no">maxQueueWaitRatio</code> is positive: the effective limit is the remaining time before the task's deadline multiplied by <code translate="no">maxQueueWaitRatio</code>, further capped by <code translate="no">maxQueueWait</code> — so short-deadline tasks can have a lower limit than <code translate="no">maxQueueWait</code>. Admission refuses a read task whose sustained wait exceeds half of the effective limit, and a task that has already been admitted is dropped once its wait exceeds four times the effective limit. A task without a deadline may wait up to <code translate="no">maxQueueWait</code>. A value of <code translate="no">0</code> or less sets no cap. It supports duration strings such as 500ms and 1s.      </td>
       <td>1s</td>
     </tr>
   </tbody>

@@ -41,8 +41,8 @@ summary: 配置可为空字段和默认值，包括Schema、插入、索引、�
         ></path>
       </svg>
     </button></h2><ul>
-<li><p>从 Milvus 3.0.0 开始，父级<a href="/docs/zh/array-of-structs.md">StructArray</a>字段可以是可空的。请在父级 StructArray 字段上设置 `<code translate="no">nullable=True</code> `，而非在单个子字段上设置。NULL 适用于整个 StructArray 字段，而非单个 Struct 元素，且 Milvus 会在内部将父级字段的可空性传播至其子字段。 添加到现有 Collection 中的 StructArray 字段必须为可空，以便现有实体可以为新字段返回 NULL。 从 Milvus 3.0.6 开始，子字段还可以允许单个 Struct 元素包含 NULL 值：对标量或向量字段使用<code translate="no">nullable=True</code> ，对数组子字段使用<code translate="no">element_nullable=True</code> ；但 Struct 元素本身仍然不能为 NULL。详情请参阅<a href="/docs/zh/structarray-limits.md#Nullable-and-dynamic-schema-limits">StructArray 限制</a>。</p></li>
-<li><p>可空属性在字段创建时定义，此后无法修改。您无法对现有字段启用或禁用可空性。</p></li>
+<li><p>从 Milvus 3.0.0 开始，父级<a href="/docs/zh/array-of-structs.md">StructArray</a>字段可以是可空的。请在父级 StructArray 字段上设置 `<code translate="no">nullable=True</code> `，而非在单个子字段上设置。NULL 适用于整个 StructArray 字段，而非单个 Struct 元素，且 Milvus 会在内部将父级字段的可空性传播至其子字段。 添加到现有 Collection 中的 StructArray 字段必须为可空，以便现有实体可以为新字段返回 NULL。 从 Milvus 3.0.6 开始，子字段还可以允许单个 Struct 元素包含 NULL 值：对于标量或向量字段，使用<code translate="no">nullable=True</code> ；对于数组子字段，使用<code translate="no">element_nullable=True</code> ；但 Struct 元素本身仍然不能为 NULL。有关详细信息，请参阅<a href="/docs/zh/structarray-limits.md#Nullable-and-dynamic-schema-limits">StructArray 限制</a>。</p></li>
+<li><p><code translate="no">nullable</code> 和<code translate="no">element_nullable</code> 属性在字段创建时定义，此后无法修改。您无法对现有字段启用或禁用行级或元素级的可空性。</p></li>
 <li><p>标记为可空的字段不能用作Partition Key。Partition Key字段必须始终包含有效的、非空的值。有关更多信息，请参阅《<a href="/docs/zh/use-partition-key.md">使用Partition Key</a>》。</p></li>
 </ul>
 <h2 id="What-is-a-nullable-field" class="common-anchor-header">什么是可空字段？<button data-href="#What-is-a-nullable-field" class="anchor-icon" translate="no">
@@ -61,7 +61,7 @@ summary: 配置可为空字段和默认值，包括Schema、插入、索引、�
         ></path>
       </svg>
     </button></h2><p>在 Milvus 中，字段是否允许存储 NULL 值由一个名为 `<code translate="no">nullable</code>` 的 Schema 级字段属性控制。</p>
-<p>当字段定义为<code translate="no">nullable=True</code> 时，Milvus允许在数据摄入过程中该字段值缺失。实际上，Milvus将以下两种输入视为等效，并将字段值存储为NULL：</p>
+<p>当字段被定义为<code translate="no">nullable=True</code> 时，Milvus允许在数据摄入过程中该字段值缺失。实际上，Milvus将以下两种输入视为等效，并将字段值存储为NULL：</p>
 <ul>
 <li>输入实体中省略了该字段。</li>
 <li>该字段被显式设置为 NULL（例如，在 Python 中使用 `<code translate="no">None</code> `）。</li>
@@ -91,7 +91,7 @@ summary: 配置可为空字段和默认值，包括Schema、插入、索引、�
         ></path>
       </svg>
     </button></h2><p>要使用可空字段，您必须在定义 Collection Schema 时启用 nullable 属性。</p>
-<p>在此示例中，Schema定义了一个名为<code translate="no">embedding</code> 的向量字段，其<code translate="no">nullable=True</code> 。这允许Collection中的实体在数据摄入过程中省略向量值，或将其显式设置为NULL。</p>
+<p>在此示例中，Collection Schema定义了一个名为<code translate="no">embedding</code> 的向量字段，其<code translate="no">nullable=True</code> 。这允许Collection中的实体在数据摄入过程中省略向量值，或将其显式设置为NULL。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -323,7 +323,7 @@ curl --request POST \
 <p>在此Schema中：</p>
 <ul>
 <li><code translate="no">embedding</code> 字段被显式标记为可为空。</li>
-<li>实体在插入时可以省略 `<code translate="no">embedding</code> ` 字段，或将其赋值为 `NULL`。</li>
+<li>实体在插入时可以省略 `<code translate="no">embedding</code> ` 字段，或将其赋值为 NULL。</li>
 <li>是否允许 NULL 值的决定在 Collection 创建时即已确定。</li>
 </ul>
 <p>为清晰起见，以下示例将重点放在可为空的向量字段（<code translate="no">embedding</code> ）上。定义可为空的标量字段是可选的，且无需遵循本指南的其余内容。</p>
@@ -748,7 +748,7 @@ curl --request POST \
 <p>此时：</p>
 <ul>
 <li>具有有效Embeddings值的实体已被索引，并可供搜索。</li>
-<li>Embeddings值为NULL的实体仍保留在Collection中，但不会被纳入向量索引。</li>
+<li>Embeddings whose value is NULL are still retained in the Collection, but they are not included in the vector index.</li>
 </ul>
 <h2 id="Search-behavior-with-nullable-fields" class="common-anchor-header">可为空字段的搜索行为<button data-href="#Search-behavior-with-nullable-fields" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -932,12 +932,12 @@ Console.WriteLine(res);
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>从 Milvus 3.0.3 开始，您可以在针对普通向量字段的查询和搜索过滤器中使用 `<code translate="no">IS NULL</code> ` 和 `<code translate="no">IS NOT NULL</code> `，分别筛选出向量字段为 NULL 或非 NULL 的实体。</p>
+<p>从 Milvus 3.0.3 开始，您可以在针对普通向量字段的查询和搜索过滤器中使用<code translate="no">IS NULL</code> 和<code translate="no">IS NOT NULL</code> ，分别筛选出向量字段为 NULL 或非 NULL 的实体。</p>
 <p>要查找其<code translate="no">embedding</code> 字段为 NULL 的实体，请在<code translate="no">query()</code> 中使用过滤器<code translate="no">embedding IS NULL</code> 。该过滤器在<code translate="no">search()</code> 中同样有效。但是，使用此过滤器在<code translate="no">embedding</code> 上进行搜索不会返回任何结果：没有<code translate="no">embedding</code> 值的实体没有向量可与查询向量进行比较。</p>
 <p>有关支持的类型、语法和示例，请参阅<a href="/docs/zh/basic-operators.md#IS-NULL-and-IS-NOT-NULL-operators">IS NULL 和 IS NOT NULL 操作符</a>。</p>
 </div>
-<p>对于使用<code translate="no">nullable=True</code> 定义的标量字段，诸如<code translate="no">age &gt; 18</code> 或<code translate="no">status == &quot;active&quot;</code> 之类的比较条件不会匹配被比较字段为NULL的实体。</p>
-<p>例如，对于一个可为空的标量字段 `<code translate="no">age</code>`，以下筛选条件将选择年龄大于 18 岁的实体：</p>
+<p>对于使用<code translate="no">nullable=True</code> 定义的标量字段，诸如<code translate="no">age &gt; 18</code> 或<code translate="no">status == &quot;active&quot;</code> 之类的比较条件不会匹配被比较字段为NULL的实体。 Milvus 过滤表达式遵循 SQL 三值逻辑：谓词的计算结果为 TRUE、FALSE 或 UNKNOWN，而与 NULL 值（或缺失的 JSON 键）的比较结果为 UNKNOWN。 在最终过滤阶段，仅返回谓词评估结果为 TRUE 的实体；FALSE 和 UNKNOWN 均被排除。</p>
+<p>例如，假设有一个可为空的标量字段 `<code translate="no">age</code>`，以下过滤器将筛选出年龄大于 18 岁的实体：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -972,8 +972,8 @@ Console.WriteLine(res);
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># Use in query/search filter parameter, for example:</span>
 <span class="hljs-comment"># &quot;filter&quot;: &quot;age &gt; 18&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>由于 NULL 值不符合筛选条件，因此<code translate="no">age</code> 为 NULL 的实体将被排除在结果之外。</p>
-<p>同样地，等值检查也不会匹配 NULL 值。例如：</p>
+<p>由于比较结果为 UNKNOWN 而非 TRUE，因此<code translate="no">age</code> 为 NULL 的实体将被排除在结果之外。</p>
+<p>同样地，相等性检查也不会匹配 NULL 值。例如：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -1008,7 +1008,9 @@ Console.WriteLine(res);
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># &quot;filter&quot;: &quot;status == \&quot;active\&quot;&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p><code translate="no">status</code> 为 NULL 的实体将被排除在结果之外。</p>
-<h2 id="Nullable-fields-and-default-values" class="common-anchor-header">可为空字段与默认值<button data-href="#Nullable-fields-and-default-values" class="anchor-icon" translate="no">
+<p>对谓词进行取反操作并不会使 NULL 值匹配。<code translate="no">NOT UNKNOWN</code> 仍会评估为 UNKNOWN，因此诸如<code translate="no">!=</code> 和<code translate="no">not in</code> 之类的取反谓词不会返回值为 NULL 或缺少 JSON 键的实体。 例如，过滤器<code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> 不会匹配<code translate="no">metadata</code> 字段缺少<code translate="no">k</code> 键的实体：成员资格检查的评估结果为 UNKNOWN，而对 UNKNOWN 取反后仍为 UNKNOWN。</p>
+<p>UNKNOWN 的适用范围不仅限于可为空的标量字段：《<a href="/docs/zh/array_data_type.md#Nullable-elements-in-ARRAY-fields">ARRAY 字段中的可为空元素</a>》和《<a href="/docs/zh/struct-array-operators.md#Null-values-in-element-level-predicates--Milvus-306">元素级谓词中的 Null 值</a>》描述了如何评估为空的 ARRAY 元素和为空的 StructArray 子字段值。</p>
+<h2 id="Element-level-nullability-for-ARRAY-fields" class="common-anchor-header">ARRAY 字段的元素级可空性<button data-href="#Element-level-nullability-for-ARRAY-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1023,10 +1025,23 @@ Console.WriteLine(res);
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>当某个字段同时配置了<code translate="no">nullable</code> 和<code translate="no">default_value</code> 时，以下规则将决定Milvus在插入过程中如何处理NULL输入或缺失的字段值。</p>
+    </button></h2><p>从 Milvus v3.0.8 开始，除了行级<code translate="no">nullable</code> 之外，顶级单级标量<code translate="no">ARRAY</code> 字段还可以设置<code translate="no">element_nullable=True</code> （在 PyMilvus v3.0.3 及更高版本中为<code translate="no">element_nullable=True</code> ，在 Go SDK 中为<code translate="no">WithElementNullable(true)</code> ，在 RESTful API v2 中为<code translate="no">&quot;elementNullable&quot;: true</code> ），以允许非空数组中的单个元素为<code translate="no">NULL</code> 。</p>
+<p><code translate="no">nullable</code> 以及<code translate="no">element_nullable</code> 的配置是独立的：</p>
 <table>
 <thead>
-<tr><th>启用可为空</th><th>默认值</th><th>用户输入（NULL 或省略）</th><th>结果</th></tr>
+<tr><th><code translate="no">nullable</code></th><th><code translate="no">element_nullable</code></th><th>行为</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">True</code></td><td><code translate="no">False</code></td><td>整个数组字段可以是<code translate="no">NULL</code> 或省略；非空数组中的元素不能是<code translate="no">NULL</code> 。</td></tr>
+<tr><td><code translate="no">False</code></td><td><code translate="no">True</code></td><td>每个实体必须提供一个非空数组，且数组中的单个元素可以是<code translate="no">NULL</code> （例如，<code translate="no">[10, None, 30]</code> ）。</td></tr>
+<tr><td><code translate="no">True</code></td><td><code translate="no">True</code></td><td>整个数组字段和非空数组中的单个元素均可为<code translate="no">NULL</code> 。</td></tr>
+</tbody>
+</table>
+<p>当<code translate="no">element_nullable=True</code> 时，空行（<code translate="no">None</code> /<code translate="no">null</code> ）、空数组（<code translate="no">[]</code> ）和包含空元素的数组（<code translate="no">[None]</code> /<code translate="no">[null]</code> ）是不同的状态，且<code translate="no">max_capacity</code> 会统计包括空元素在内的所有逻辑槽。<code translate="no">ARRAY_APPEND</code> /<code translate="no">ARRAY_REMOVE</code> 部分更新运算符不支持用于<code translate="no">element_nullable=True</code> 数组字段，且这些字段也不支持标量索引（针对这些字段的元素级过滤器始终基于原始数据进行评估）。有关模式示例、<code translate="no">PATH_REPLACE</code> 、过滤语义、批量导入和限制，请参阅<a href="/docs/zh/array_data_type.md#Nullable-elements-in-ARRAY-fields">ARRAY 字段中的可空元素</a>。</p>
+<p>当为某个字段同时配置了<code translate="no">nullable</code> 和<code translate="no">default_value</code> 时，以下规则将决定Milvus在插入过程中如何处理NULL输入或缺失的字段值。</p>
+<table>
+<thead>
+<tr><th>启用可空性</th><th>默认值</th><th>用户输入（NULL 或省略）</th><th>结果</th></tr>
 </thead>
 <tbody>
 <tr><td>是</td><td>是（非NULL）</td><td>NULL 或省略</td><td>使用默认值</td></tr>

@@ -159,12 +159,12 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">format</code></p></td>
-     <td><p>Formato dos dados de origem de destino. Utilize <code translate="no">parquet</code> para ficheiros Parquet, <code translate="no">lance-table</code> para um diretório de conjunto de dados Lance, <code translate="no">vortex</code> para ficheiros Vortex ou <code translate="no">iceberg-table</code> para uma tabela Iceberg. No caso do Iceberg, <code translate="no">external_source</code> deve apontar para o ficheiro JSON de metadados da tabela.</p></td>
+     <td><p>Formato dos dados de origem de destino. Utilize <code translate="no">parquet</code> para ficheiros Parquet, <code translate="no">lance-table</code> para um diretório de conjunto de dados Lance, <code translate="no">vortex</code> para ficheiros Vortex ou <code translate="no">iceberg-table</code> para uma tabela Iceberg. Para o Iceberg, <code translate="no">external_source</code> deve apontar para o ficheiro JSON de metadados da tabela.</p></td>
      <td><p><code translate="no">parquet</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">snapshot_id</code></p></td>
-     <td><p>Um ID de instantâneo válido proveniente dos metadados da tabela de origem. Para o Iceberg (<code translate="no">iceberg-table</code>), este ID fixa o instantâneo do Iceberg a ser lido. Para o Lance (<code translate="no">lance-table</code>), fixa uma versão específica do conjunto de dados do Lance, de modo que as atualizações continuem a ler essa versão mesmo após o conjunto de dados ter sido sobrescrito. Omita-o para ler sempre a versão mais recente. Este parâmetro aplica-se apenas quando define « <code translate="no">format</code> » como « <code translate="no">iceberg-table</code> » ou « <code translate="no">lance-table</code> ».</p></td>
+     <td><p>Um ID de instantâneo válido proveniente dos metadados da tabela de origem. Para o Iceberg (<code translate="no">iceberg-table</code>), fixa o instantâneo do Iceberg a ser lido: se for omitido, é lido o instantâneo atual do ficheiro JSON de metadados para o qual <code translate="no">external_source</code> aponta, e os instantâneos gravados após esse ficheiro não são detetados automaticamente. Para o Lance (<code translate="no">lance-table</code>), fixa uma versão específica do conjunto de dados do Lance, pelo que as atualizações continuam a ler essa versão mesmo após o conjunto de dados ter sido sobrescrito: omita-o para ler sempre a versão mais recente do Lance. Este parâmetro aplica-se apenas quando define <code translate="no">format</code> como <code translate="no">iceberg-table</code> ou <code translate="no">lance-table</code>.</p></td>
      <td><p><code translate="no">473984310232959286</code></p></td>
    </tr>
    <tr>
@@ -175,7 +175,7 @@ schema := entity.NewSchema().
 </table>
 <p><details summary="Iceberg table example"></p>
 <p>Para uma tabela Iceberg no AWS S3, o seguinte <code translate="no">external_spec</code> utiliza autenticação IAM. A implementação do Milvus deve já ter acesso ao JSON de metadados e aos ficheiros de manifesto e de dados a que este faz referência.</p>
-<p>Defina <code translate="no">external_source</code> para o seu ficheiro de metadados, como <code translate="no">s3://s3.us-west-2.amazonaws.com/my-bucket/my-table/metadata/v1.metadata.json</code>. Substitua <code translate="no">snapshot_id</code> por um ID de instantâneo existente nesse ficheiro e ajuste <code translate="no">extfs</code> de acordo com o seu ambiente de armazenamento.</p>
+<p>Defina <code translate="no">external_source</code> para o seu ficheiro de metadados, como <code translate="no">s3://s3.us-west-2.amazonaws.com/my-bucket/my-table/metadata/v1.metadata.json</code>. Substitua <code translate="no">snapshot_id</code> por um ID de instantâneo existente nesse ficheiro e ajuste <code translate="no">extfs</code> de acordo com o seu ambiente de armazenamento. Se omitir <code translate="no">snapshot_id</code>, é lido o instantâneo atual desse ficheiro de metadados: a atualização com <code translate="no">v1.metadata.json</code> não deteta automaticamente um novo <code translate="no">v2.metadata.json</code>. Para mudar para um instantâneo mais recente, aponte <code translate="no">external_source</code> para o ficheiro de metadados mais recente e atualize novamente.</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;iceberg-table&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;snapshot_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;473984310232959286&quot;</span><span class="hljs-punctuation">,</span>
@@ -186,7 +186,7 @@ schema := entity.NewSchema().
     <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Para conhecer os fornecedores de armazenamento suportados e as restrições do Iceberg, consulte <a href="/docs/pt/storage-v3.md">«Armazenamento V3</a>».</p>
+<p>Para conhecer os fornecedores de armazenamento suportados e as restrições do Iceberg, consulte <a href="/docs/pt/storage-v3.md">Armazenamento V3</a>.</p>
 <p></details></p>
 <p><details summary="Lance dataset example"></p>
 <p>Para um diretório de conjuntos de dados do Lance no AWS S3, defina <code translate="no">external_source</code> como o URI do diretório do conjunto de dados e <code translate="no">format</code> como <code translate="no">lance-table</code>. Para fixar uma versão específica do conjunto de dados em vez de ler sempre a mais recente, adicione <code translate="no">snapshot_id</code> com o número da versão do Lance pretendida.</p>
@@ -200,10 +200,10 @@ schema := entity.NewSchema().
     <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">snapshot_id</code> Aceita o número da versão como um número JSON ou uma cadeia numérica, tal como <code translate="no">&quot;1&quot;</code>. Após atualizar a coleção, confirme que a versão fixada está a ser lida, comparando o número de linhas — por exemplo, <code translate="no">count(*)</code> através de uma consulta ou da estatística <code translate="no">row_count</code> da coleção — com o número de linhas nessa versão do conjunto de dados. Um valor que não possa ser analisado como um número inteiro, como <code translate="no">&quot;v2&quot;</code>, é rejeitado: a criação ou atualização da coleção falha com um erro de especificação inválida, em vez de recorrer silenciosamente à versão mais recente. Apenas a omissão de <code translate="no">snapshot_id</code> seleciona a versão mais recente na atualização.</p>
+<p><code translate="no">snapshot_id</code> Aceita o número da versão como um número JSON ou uma cadeia numérica, tal como <code translate="no">&quot;1&quot;</code>. Após atualizar a coleção, confirme que a versão fixada está a ser lida, comparando o número de linhas — por exemplo, <code translate="no">count(*)</code> através de uma consulta ou da estatística <code translate="no">row_count</code> da coleção — com o número de linhas nessa versão do conjunto de dados. Um valor que não possa ser analisado como um número inteiro, como <code translate="no">&quot;v2&quot;</code>, é rejeitado: a criação ou atualização da coleção falha com um erro de especificação inválida, em vez de recorrer silenciosamente à versão mais recente. Omita <code translate="no">snapshot_id</code> para ler a versão mais recente do Lance: <code translate="no">0</code> e <code translate="no">-1</code> também são tratados como a versão mais recente.</p>
 <p></details></p>
 <p><details summary="Authentication Options"></p>
-<p>Dispõe das seguintes opções para definir as configurações de autenticação:</p>
+<p>Tem as seguintes opções para definir as configurações de autenticação:</p>
 <h3 id="Use-AWS-AKSK" class="common-anchor-header">Utilizar AWS AK/SK<button data-href="#Use-AWS-AKSK" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -219,7 +219,7 @@ schema := entity.NewSchema().
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Esta opção aplica-se ao MinIO auto-hospedado ou ao cenário em que dispõe de AK/SK para o trabalho.</p>
+    </button></h3><p>Esta opção aplica-se ao MinIO auto-hospedado ou ao cenário em que dispõe de AK/SK para trabalho.</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -284,7 +284,7 @@ schema := entity.NewSchema().
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Esta opção aplica-se ao cenário em que o Milvus é executado numa instância EC2 ou num cluster EKS. Neste caso, não é necessário codificar de forma estática a AK/SK.</p>
+    </button></h3><p>Esta opção aplica-se ao cenário em que o Milvus é executado numa instância EC2 ou num cluster EKS. Neste caso, não é necessário codificar fixamente a AK/SK.</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -370,7 +370,7 @@ schema := entity.NewSchema().
 <p>Neste caso, o proprietário do bucket deve criar uma função IAM que</p>
 <ul>
 <li><p>associe <code translate="no">AmazonS3FullAccess</code> ou uma política mais detalhada para o acesso ao bucket.</p></li>
-<li><p>Inclua uma « <code translate="no">sts:ExternalId</code> » definida pelo próprio no campo «Condition» da «Trust Policy» da função.</p></li>
+<li><p>Inclua uma « <code translate="no">sts:ExternalId</code> » definida pelo próprio no campo «Condição» da «Política de Confiança» da função.</p></li>
 </ul>
 <p>Em seguida, o proprietário do bucket deve fornecer-lhe o ARN da função IAM e o ID externo para que possa chamar ` <code translate="no">sts:AssumeRole</code> ` com esses valores para assumir a função IAM.</p>
 <p>Segue-se um exemplo de política de permissões a ser associada à função IAM com as permissões permitidas. Pode ajustá-la de acordo com os seus requisitos.</p>
@@ -488,7 +488,7 @@ schema := entity.NewSchema().
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Em vez de incorporar credenciais estáticas no ` <code translate="no">external_spec</code>`, pode fazer com que o Milvus obtenha credenciais de armazenamento com validade limitada a partir de um serviço de corretor de credenciais. Defina ` <code translate="no">extfs.credential_endpoint</code> ` com o URL do ponto de extremidade HTTP(S) do intermediário; as credenciais que este devolve são utilizadas para aceder aos dados externos, e o próprio ponto de extremidade do intermediário deve constar da lista de permissões do operador do cluster. O Milvus revalida a fonte externa e as especificações em cada atualização; por isso, se o ponto de extremidade for posteriormente removido de ` <code translate="no">common.security.credentialBrokerAllowedEndpoints</code>`, as tarefas de atualização subsequentes falharão com um erro « <code translate="no">external source/spec failed revalidation</code> ».</p>
+    </button></h3><p>Em vez de incorporar credenciais estáticas em ` <code translate="no">external_spec</code>`, pode fazer com que o Milvus obtenha credenciais de armazenamento com validade limitada a partir de um serviço de corretor de credenciais. Defina ` <code translate="no">extfs.credential_endpoint</code> ` com o URL do ponto de extremidade HTTP(S) do corretor; as credenciais que este devolve são utilizadas para aceder aos dados externos, e o próprio ponto de extremidade do corretor deve estar incluído na lista de permissões do operador do cluster. O Milvus revalida a fonte externa e as especificações em cada atualização. Depois de o operador remover o ponto final de <code translate="no">common.security.credentialBrokerAllowedEndpoints</code> e reiniciar todos os componentes do Milvus, as tarefas de atualização que reutilizam o ponto final guardado falham na revalidação com um erro « <code translate="no">external source/spec failed revalidation</code> ».</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -701,7 +701,7 @@ schema.<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-bui
 <li>Linhas com um peso negativo ou não finito, ou um peso que não cabe num float32.</li>
 <li>Linhas binárias que não contenham pares completos de <code translate="no">(uint32, float32)</code>.</li>
 </ul>
-<p>O tratamento de valores nulos é permissivo em linhas inteiras, mas rigoroso no seu interior: os campos que podem assumir o valor nulo aceitam linhas nulas, as linhas vazias permanecem como vetores esparsos vazios e uma Struct não nula cujas duas listas filhas sejam ambas nulas também representa um vetor vazio. No entanto, uma Struct com apenas uma lista filha nula, ou com índices ou pesos nulos dentro de uma lista, é rejeitada.</p>
+<p>O tratamento de valores nulos é permissivo em linhas inteiras, mas rigoroso no seu interior: os campos que admitem valores nulos aceitam linhas nulas, as linhas vazias permanecem como vetores esparsos vazios e uma Struct não nula cujas duas listas filhas sejam ambas nulas também representa um vetor vazio. No entanto, uma Struct com apenas uma lista filha nula, ou com índices ou pesos nulos dentro de uma lista, é rejeitada.</p>
 <div class="alert note">
 <ul>
 <li>Adicionar um campo de vetor esparso a uma coleção externa já criada segue as mesmas regras de evolução do esquema que os outros campos: mapeie-o com <code translate="no">external_field</code> e atualize a coleção. Para os limites de evolução, consulte <a href="/docs/pt/alter-external-collection-schema.md">Alterar o Esquema de uma Coleção Externa</a>.</li>
@@ -1210,6 +1210,6 @@ status = client-&gt;<span class="hljs-built_in">RefreshExternalCollection</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Depois de atualizar a coleção externa, pode carregar e libertar a coleção e realizar pesquisas de similaridade e consultas na coleção externa, tal como faria em qualquer coleção gerida, com a exceção de que as coleções numa base de dados para computação sob demanda têm de estar associadas a um cluster sob demanda para pesquisas e consultas.</p>
+    </button></h2><p>Depois de atualizar a coleção externa, pode carregar e libertar a coleção e realizar pesquisas de similaridade e consultas na coleção externa, tal como faria em qualquer coleção gerida, exceto que as coleções numa base de dados para computação a pedido têm de estar associadas a um cluster a pedido para pesquisas e consultas.</p>
 <p>Antes de realizar operações DQL, tais como pesquisa, consulta, obtenção e pesquisa híbrida, é necessário criar uma sessão para associar os recursos de computação de um cluster sob demanda.</p>
 <p>Se, posteriormente, a fonte de dados externa contiver outro campo que pretenda expor no Milvus, adicione um campo ao esquema da coleção externa e atualize novamente a coleção externa. Para mais detalhes, consulte <a href="/docs/pt/alter-external-collection-schema.md">«Alterar o esquema da coleção externa</a>».</p>

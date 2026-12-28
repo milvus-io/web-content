@@ -60,7 +60,7 @@ summary: Milvus Operator を使用してメッセージストレージを設定�
 </ul></li>
 <li>Milvusシステムの稼働中は、メッセージストレージを変更することはできません。</li>
 <li>Kafka 2.x または 3.x バージョンのみがサポートされています。</li>
-<li><strong>アップグレードに関する制限事項</strong>：<strong>メッセージキューの制限事項</strong>：Milvus v2.6.27 へのアップグレード時には、現在のメッセージキューの選択を維持する必要があります。アップグレード中に異なるメッセージキューシステムへの切り替えはサポートされていません。メッセージキューシステムの変更機能は、将来のバージョンで提供される予定です。</li>
+<li><strong>アップグレードの制限事項</strong>：<strong>メッセージキューの制限事項</strong>：Milvus v2.6.28 へのアップグレード時には、現在のメッセージキューの選択を維持する必要があります。アップグレード中に異なるメッセージキューシステムへの切り替えはサポートされていません。メッセージキューシステムの変更機能は、将来のバージョンで提供される予定です。</li>
 </ul>
 <h2 id="Configure-RocksMQ" class="common-anchor-header">RocksMQ の設定<button data-href="#Configure-RocksMQ" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -77,7 +77,7 @@ summary: Milvus Operator を使用してメッセージストレージを設定�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>RocksMQ は、Milvus スタンドアロンのデフォルトのメッセージストレージです。</p>
+    </button></h2><p>RocksMQは、Milvusスタンドアロンのデフォルトのメッセージストレージです。</p>
 <div class="alert note">
 <p>現在、Milvus Operator を使用する場合にのみ、Milvus スタンドアロンのメッセージストレージとして RocksMQ を設定できます。</p>
 </div>
@@ -107,8 +107,8 @@ summary: Milvus Operator を使用してメッセージストレージを設定�
 <h5 id="Key-configuration-options" class="common-anchor-header">主な設定オプション：</h5><ul>
 <li><code translate="no">msgStreamType</code>: rocksmq: RocksMQをメッセージキューとして明示的に設定します</li>
 <li><code translate="no">persistence.enabled</code>: RocksMQ データの永続ストレージを有効にします</li>
-<li><code translate="no">persistence.pvcDeletion</code>: true の場合、Milvus インスタンスが削除されると PVC も削除されます</li>
-<li><code translate="no">persistentVolumeClaim.spec</code>: 標準的な Kubernetes PVC 仕様</li>
+<li><code translate="no">persistence.pvcDeletion</code>: true に設定すると、Milvus インスタンスが削除された際に PVC も削除されます</li>
+<li><code translate="no">persistentVolumeClaim.spec</code>: 標準的なKubernetes PVCの仕様</li>
 <li><code translate="no">accessModes</code>: ブロックストレージの場合は通常、<code translate="no">ReadWriteOnce</code> </li>
 <li><code translate="no">storageClassName</code>: クラスタのストレージクラス</li>
 <li><code translate="no">storage</code>: 永続ボリュームのサイズ</li>
@@ -242,7 +242,7 @@ summary: Milvus Operator を使用してメッセージストレージを設定�
   <span class="hljs-attr">config:</span> {}            
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">この例では、Pulsar の各コンポーネントのレプリカ数、Pulsar BookKeeper のコンピューティングリソース、およびその他の設定を指定しています。</div>
-<div class="alert note">内部 Pulsar サービスを設定するための完全な設定項目については、<a href="https://artifacthub.io/packages/helm/apache/pulsar/2.7.8?modal=values">values.yaml</a> を参照してください。前述の例に示すように、<code translate="no">pulsar.inCluster.values</code> の下に必要に応じて設定項目を追加してください。</div>
+<div class="alert note">内部 Pulsar サービスを設定するための完全な設定項目は、<a href="https://artifacthub.io/packages/helm/apache/pulsar/2.7.8?modal=values">values.yaml</a> をご覧ください。前述の例に示すように、<code translate="no">pulsar.inCluster.values</code> の下に必要に応じて設定項目を追加してください。</div>
 <p>設定ファイルの名前を<code translate="no">milvuscluster.yaml</code> とする場合、次のコマンドを実行して設定を適用します。</p>
 <pre><code translate="no" class="language-Shell">kubectl apply -f milvuscluster.yaml
 <button class="copy-code-btn"></button></code></pre>
@@ -279,9 +279,9 @@ summary: Milvus Operator を使用してメッセージストレージを設定�
         ></path>
       </svg>
     </button></h3><p><code translate="no">external</code> は、外部の Kafka サービスを使用することを示します。</p>
-<p>外部Kafkaサービスを設定するために使用されるフィールドは次のとおりです：</p>
+<p>外部Kafkaサービスの設定に使用されるフィールドは次のとおりです：</p>
 <ul>
-<li><code translate="no">external</code>:<code translate="no">true</code> の値が設定されている場合、Milvus は外部 Kafka サービスを使用することを示します。</li>
+<li><code translate="no">external</code>:<code translate="no">true</code> の値が設定されている場合、Milvus は外部の Kafka サービスを使用することを示します。</li>
 <li><code translate="no">brokerList</code>: メッセージを送信するブローカーのリスト。</li>
 </ul>
 <h4 id="Example" class="common-anchor-header">例</h4><p>以下の例は、外部Kafkaサービスを設定するものです。</p>

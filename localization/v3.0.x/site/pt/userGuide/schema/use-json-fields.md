@@ -79,7 +79,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Para utilizar um campo JSON, defina-o explicitamente no esquema da coleção, especificando o <code translate="no">DataType</code> como <code translate="no">JSON</code>.</p>
+    </button></h2><p>Para utilizar um campo JSON, defina-o explicitamente no esquema da coleção, especificando <code translate="no">DataType</code> como <code translate="no">JSON</code>.</p>
 <p>O exemplo abaixo cria uma coleção cujo esquema contém estes campos:</p>
 <ul>
 <li><p>A chave primária (<code translate="no">product_id</code>)</p></li>
@@ -455,7 +455,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Para acelerar a filtragem escalar em campos JSON, o Milvus suporta <strong>a indexação de percursos JSON</strong>, que indexa percursos JSON específicos com um tipo escalar declarado.</p>
+    </button></h2><p>Para acelerar a filtragem escalar em campos JSON, o Milvus suporta <strong>a indexação de caminhos JSON</strong>, que indexa caminhos JSON específicos com um tipo escalar declarado.</p>
 <div class="alert note">
 <p>A indexação de campos JSON é <strong>opcional</strong>. Ainda é possível efetuar consultas ou filtrar por caminhos JSON sem um índice, mas isso pode resultar num desempenho mais lento devido à pesquisa por força bruta.</p>
 </div>
@@ -476,7 +476,7 @@ curl --request POST \
       </svg>
     </button></h3><p>Para criar um índice de caminho JSON, especifique:</p>
 <ul>
-<li><p><strong>Caminho JSON</strong> (<code translate="no">json_path</code>): O caminho para a chave ou campo aninhado dentro do seu objeto JSON que pretende indexar.</p>
+<li><p><strong>Caminho JSON</strong> (<code translate="no">json_path</code>): O caminho para a chave ou campo aninhado no seu objeto JSON que pretende indexar.</p>
 <ul>
 <li><p>Exemplo:</p>
 <ul>
@@ -722,7 +722,7 @@ indexOpt3 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;p
 <div class="alert note">
 <ul>
 <li><p>O parâmetro « <code translate="no">json_cast_type</code> » é obrigatório e deve corresponder ao tipo de saída da função de conversão.</p></li>
-<li><p>Se a conversão falhar (por exemplo, uma string não numérica), o valor é ignorado e não é indexado.</p></li>
+<li><p>Se a conversão falhar (por exemplo, string não numérica), o valor é ignorado e não é indexado.</p></li>
 </ul>
 </div>
 <h3 id="Apply-indexes-to-the-collection" class="common-anchor-header">Aplicar índices à coleção<button data-href="#Apply-indexes-to-the-collection" class="anchor-icon" translate="no">
@@ -814,7 +814,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Após inserir e indexar campos JSON, pode filtrá-los utilizando expressões de filtro padrão com sintaxe de caminho JSON.</p>
+    </button></h2><p>Após inserir e indexar campos JSON, pode filtrá-los utilizando expressões de filtro padrão com sintaxe de caminho JSON. Os filtros de pertença seguem uma regra especial: se uma chave JSON estiver em falta numa entidade, tanto <code translate="no">in</code> como <code translate="no">not in</code> são avaliados como UNKNOWN ao abrigo da lógica de três valores do SQL, e a entidade não é devolvida — <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> não corresponde a entidades cujo campo <code translate="no">metadata</code> não possua a chave <code translate="no">k</code>. Para mais detalhes, consulte <a href="/docs/pt/nullable-and-default.md">Campos nulos</a>.</p>
 <p>Por exemplo:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -1025,7 +1025,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>O Milvus armazena todos os valores numéricos indexados como valores do tipo double.</p>
+    </button></h3><p>O Milvus armazena todos os valores numéricos indexados como «double».</p>
 <p>Se um valor numérico exceder <strong>2^53</strong>, poderá perder precisão. Esta perda de precisão pode fazer com que as consultas de filtragem não correspondam exatamente a valores fora do intervalo.</p>
 <h3 id="Can-I-create-multiple-indexes-on-the-same-JSON-path-with-different-cast-types" class="common-anchor-header">Posso criar vários índices no mesmo caminho JSON com tipos de conversão diferentes?<button data-href="#Can-I-create-multiple-indexes-on-the-same-JSON-path-with-different-cast-types" class="anchor-icon" translate="no">
       <svg translate="no"

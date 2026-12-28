@@ -64,7 +64,7 @@ summary: >-
 <li><p><code translate="no">&gt;=</code> (Lebih besar dari atau sama dengan)</p></li>
 <li><p><code translate="no">&lt;=</code> (Kurang dari atau sama dengan)</p></li>
 </ul>
-<h3 id="Example-1-Filtering-with-equal-to-" class="common-anchor-header">Contoh 1: Penyaringan dengan operator sama dengan (<code translate="no">==</code>)<button data-href="#Example-1-Filtering-with-equal-to-" class="anchor-icon" translate="no">
+<h3 id="Example-1-Filtering-with-equal-to-" class="common-anchor-header">Contoh 1: Penyaringan dengan "sama dengan" (<code translate="no">==</code>)<button data-href="#Example-1-Filtering-with-equal-to-" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -205,7 +205,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Untuk menemukan entitas di mana <code translate="no">price</code> kurang dari 100:</p>
+    </button></h3><p>Untuk menemukan entitas yang nilai <code translate="no">price</code> -nya kurang dari 100:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -359,6 +359,35 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;color in [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;]&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
+<p>Jika sisi kiri adalah kunci JSON yang tidak terdapat pada suatu entitas, baik ` <code translate="no">in</code> ` maupun ` <code translate="no">not in</code> ` akan dievaluasi menjadi `UNKNOWN` berdasarkan logika tiga nilai SQL, dan entitas tersebut tidak akan dikembalikan — ` <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> ` tidak akan mencocokkan entitas yang bidang ` <code translate="no">metadata</code> `-nya tidak memiliki kunci ` <code translate="no">k</code>`. Untuk detailnya, lihat <a href="/docs/id/nullable-and-default.md">Bidang yang Dapat Bernilai Nol</a>.</p>
+<p>Untuk mencocokkan entitas yang tidak memiliki kunci serta entitas yang nilai kuncinya berada di luar daftar, gabungkan pemeriksaan keberadaan kunci deng <code translate="no">not in</code>:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-type">String</span> <span class="hljs-variable">filter</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">filter := <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">filter</span> = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> filter = <span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-built_in">string</span> filter = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Operator ` <code translate="no">exists</code> ` menguji apakah kunci JSON terdapat dalam suatu entitas, sehingga filter ini mencocokkan entitas yang bidang ` <code translate="no">metadata</code> `-nya tidak memiliki kunci ` <code translate="no">k</code>`, serta entitas yang nilai ` <code translate="no">k</code> `-nya tidak terdapat dalam daftar.</p>
 <h2 id="Pattern-matching-operators" class="common-anchor-header">Operator pencocokan pola<button data-href="#Pattern-matching-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -461,7 +490,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;message !~ &quot;^DEBUG&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Untuk sintaks, escaping, dukungan bidang, dan opsi akselerasi seperti <code translate="no">NGRAM</code>, lihat <a href="/docs/id/pattern-matching.md">Pencocokan Pola</a>.</p>
+<p>Untuk sintaks, escaping, dukungan bidang, dan opsi percepatan seperti <code translate="no">NGRAM</code>, lihat <a href="/docs/id/pattern-matching.md">Pencocokan Pola</a>.</p>
 <h2 id="Arithmetic-operators" class="common-anchor-header">Operator aritmatika<button data-href="#Arithmetic-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -685,7 +714,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;(permissions &amp; 4) == 4&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Untuk menemukan entitas di mana pengaturan bit " <code translate="no">WRITE</code> " menghasilkan set izin " <code translate="no">READ + WRITE + SHARE</code> ", gunakan operasi bitwise OR (<code translate="no">|</code>):</p>
+<p>Untuk menemukan entitas di mana pengaturan bit " <code translate="no">WRITE</code> " menghasilkan izin " <code translate="no">READ + WRITE + SHARE</code> ", gunakan operasi bitwise OR (<code translate="no">|</code>):</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -796,7 +825,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Untuk menemukan semua produk di mana <code translate="no">price</code> lebih besar dari 100 dan <code translate="no">stock</code> lebih besar dari 50:</p>
+    </button></h3><p>Untuk menemukan semua produk di mana nilai " <code translate="no">price</code> " lebih besar dari 100 dan " <code translate="no">stock</code> " lebih besar dari 50:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -865,7 +894,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;color == &quot;red&quot; OR color == &quot;blue&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-3-Using-NOT-to-exclude-a-condition" class="common-anchor-header">Contoh 3: Menggunakan <code translate="no">NOT</code> untuk mengecualikan suatu kondisi<button data-href="#Example-3-Using-NOT-to-exclude-a-condition" class="anchor-icon" translate="no">
+<h3 id="Example-3-Using-NOT-to-exclude-a-condition" class="common-anchor-header">Contoh 3: Menggunakan ` <code translate="no">NOT</code> ` untuk mengecualikan suatu kondisi<button data-href="#Example-3-Using-NOT-to-exclude-a-condition" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -922,14 +951,14 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Gunakan ` <code translate="no">IS NULL</code> ` dan ` <code translate="no">IS NOT NULL</code> ` untuk menemukan entitas dengan nilai bidang yang hilang atau tersedia. Misalnya, Anda dapat menemukan produk tanpa kategori atau entitas yang embedding-nya siap untuk pencarian. Kedua operator ini berfungsi pada bidang skalar dan vektor yang didukung, dengan arti yang sama:</p>
+    </button></h2><p>Gunakan ` <code translate="no">IS NULL</code> ` dan ` <code translate="no">IS NOT NULL</code> ` untuk menemukan entitas dengan nilai bidang yang hilang atau tersedia. Misalnya, Anda dapat menemukan produk tanpa kategori atau entitas yang embedding-nya siap untuk dicari. Kedua operator ini berfungsi pada bidang skalar dan vektor yang didukung, dengan arti yang sama:</p>
 <table>
 <thead>
 <tr><th>Operator</th><th>Mencocokkan</th></tr>
 </thead>
 <tbody>
 <tr><td><code translate="no">&lt;field&gt; IS NULL</code></td><td>Entitas yang bidang yang ditentukan memiliki nilai NULL</td></tr>
-<tr><td><code translate="no">&lt;field&gt; IS NOT NULL</code></td><td>Entitas yang bidang yang ditentukan memiliki nilai non-NULL</td></tr>
+<tr><td><code translate="no">&lt;field&gt; IS NOT NULL</code></td><td>Entitas yang memiliki nilai non-NULL pada bidang yang ditentukan</td></tr>
 </tbody>
 </table>
 <p>Bidang skalar yang didukung meliputi bidang Boolean, numerik, <code translate="no">VARCHAR</code>, <code translate="no">JSON</code>, dan <code translate="no">ARRAY</code>. Operator-operator ini tidak mendukung <a href="/docs/id/text.md">bidang TEXT</a>.</p>
@@ -963,7 +992,7 @@ summary: >-
 </tbody>
 </table>
 <p>Pembuatan koleksi dan penyisipan data diabaikan. Untuk langkah-langkah tersebut, lihat <a href="/docs/id/nullable-and-default.md">Bidang yang Dapat Bernilai NULL</a>.</p>
-<p>Untuk menemukan produk yang masih memerlukan vektor, panggil ` <code translate="no">query()</code> ` dengan filter ` <code translate="no">embedding IS NULL</code>`. Ganti ` <code translate="no">embedding</code> ` dengan nama bidang vektor Anda dan sesuaikan pengaturan koneksi untuk server Anda. Dalam contoh ini, kueri mengembalikan ID ` <code translate="no">3</code> ` karena vektor produk tersebut bernilai NULL.</p>
+<p>Untuk menemukan produk yang masih memerlukan vektor, panggil <code translate="no">query()</code> dengan filter <code translate="no">embedding IS NULL</code>. Ganti <code translate="no">embedding</code> dengan nama bidang vektor Anda dan sesuaikan pengaturan koneksi untuk server Anda. Dalam contoh ini, kueri mengembalikan ID <code translate="no">3</code> karena vektor produk tersebut bernilai NULL.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -1138,17 +1167,17 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
 <p>Ganti <code translate="no">filter</code> dalam kueri yang sama untuk memeriksa salah satu bidang atau menggabungkan kondisi:</p>
 <table>
 <thead>
-<tr><th>Ekspresi filter</th><th>ID yang cocok</th><th>Tujuan</th></tr>
+<tr><th>Ekspresi filter</th><th>ID yang Cocok</th><th>Tujuan</th></tr>
 </thead>
 <tbody>
 <tr><td><code translate="no">category IS NULL</code></td><td><code translate="no">2</code></td><td>Temukan entitas tanpa kategori</td></tr>
-<tr><td><code translate="no">category IS NOT NULL</code></td><td><code translate="no">1</code>, <code translate="no">3</code></td><td>Temukan entitas yang memiliki kategori</td></tr>
+<tr><td><code translate="no">category IS NOT NULL</code></td><td><code translate="no">1</code>, <code translate="no">3</code></td><td>Temukan entitas dengan kategori</td></tr>
 <tr><td><code translate="no">embedding IS NULL</code></td><td><code translate="no">3</code></td><td>Menemukan entitas tanpa embedding</td></tr>
-<tr><td><code translate="no">embedding IS NOT NULL</code></td><td><code translate="no">1</code>, <code translate="no">2</code></td><td>Temukan entitas yang memiliki embedding</td></tr>
+<tr><td><code translate="no">embedding IS NOT NULL</code></td><td><code translate="no">1</code>, <code translate="no">2</code></td><td>Cari entitas dengan embedding</td></tr>
 <tr><td><code translate="no">category IS NOT NULL AND embedding IS NOT NULL</code></td><td><code translate="no">1</code></td><td>Temukan entitas yang memiliki kedua nilai tersebut</td></tr>
 </tbody>
 </table>
-<p>Jika setiap produk memiliki beberapa chunk dan setiap chunk menyimpan vektornya sendiri, gunakan <a href="/docs/id/struct-array-operators.md#Find-entities-with-missing-vectors-in-StructArray-elements">filter StructArray untuk mencari produk yang vektor chunk-nya hilang</a>.</p>
+<p>Jika setiap produk memiliki beberapa chunk dan setiap chunk menyimpan vektornya sendiri, gunakan <a href="/docs/id/struct-array-operators.md#Find-entities-with-missing-vectors-in-StructArray-elements">filter StructArray untuk menemukan produk dengan vektor chunk yang hilang</a>.</p>
 <p><a id="Regular-scalar-fields-with-null-values"></a>
 <a id="JSON-fields-with-null-values"></a>
 <a id="ARRAY-fields-with-null-values"></a></p>
@@ -1176,7 +1205,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
 <tr><td><code translate="no">VARCHAR</code></td><td>String kosong <code translate="no">&quot;&quot;</code> adalah nilai non-NULL.</td></tr>
 <tr><td><code translate="no">JSON</code></td><td>Nilai NULL untuk seluruh bidang sesuai dengan <code translate="no">IS NULL</code>. Objek JSON seperti <code translate="no">{&quot;category&quot;: null}</code> bukanlah NULL, meskipun nilai di dalamnya adalah NULL.</td></tr>
 <tr><td><code translate="no">ARRAY</code></td><td>Nilai NULL untuk seluruh bidang cocok dengan <code translate="no">IS NULL</code>. Elemen individual tidak boleh NULL, dan <code translate="no">IS NULL</code> / <code translate="no">IS NOT NULL</code> tidak mendukung akses elemen array seperti <code translate="no">tags[0]</code>. Lihat <a href="/docs/id/array_data_type.md">Bidang Array</a>.</td></tr>
-<tr><td>Tipe vektor biasa</td><td>NULL berarti nilai vektor tidak ada. Vektor yang komponennya bernilai nol bukanlah NULL.</td></tr>
+<tr><td>Tipe vektor biasa</td><td>NULL berarti nilai vektor tidak ada. Vektor yang komponennya nol bukanlah NULL.</td></tr>
 </tbody>
 </table>
 <p>Untuk bidang yang didukung yang didefinisikan dengan <code translate="no">nullable=False</code>, <code translate="no">IS NULL</code> tidak cocok dengan entitas apa pun dan <code translate="no">IS NOT NULL</code> cocok dengan semua entitas yang terlihat. Kondisi lain dalam filter tetap berlaku.</p>
@@ -1207,7 +1236,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
 <tbody>
 <tr><td><code translate="no">category IS NULL</code></td><td><code translate="no">2</code></td><td>Entitas <code translate="no">2</code> tidak memiliki kategori, tetapi memiliki vektor <code translate="no">embedding</code>.</td></tr>
 <tr><td><code translate="no">embedding IS NULL</code></td><td>Tidak ada</td><td>Entitas <code translate="no">3</code> sesuai dengan filter, tetapi tidak memiliki vektor <code translate="no">embedding</code> untuk dibandingkan dengan vektor kueri.</td></tr>
-<tr><td><code translate="no">embedding IS NOT NULL</code></td><td><code translate="no">1</code>, <code translate="no">2</code></td><td>Kedua entitas memiliki vektor <code translate="no">embedding</code>.</td></tr>
+<tr><td><code translate="no">embedding IS NOT NULL</code></td><td><code translate="no">1</code>, <code translate="no">2</code></td><td>Kedua entitas memiliki vektor ` <code translate="no">embedding</code> `.</td></tr>
 </tbody>
 </table>
 <p>Untuk mengambil embedding yang hilang, gunakan ` <code translate="no">query()</code>`; pencarian pada ` <code translate="no">embedding</code> ` dengan ` <code translate="no">embedding IS NULL</code> ` sah, tetapi tidak menghasilkan hasil apa pun. Pencarian vektor sudah melewati embedding `NULL`, sehingga ` <code translate="no">embedding IS NOT NULL</code> ` tidak mempersempit kandidat lebih lanjut. Peringkat, filter lain, dan batas pencarian tetap menentukan hasil yang dikembalikan.</p>
@@ -1226,7 +1255,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Rujuk kunci JSON atau elemen ARRAY secara langsung dalam ekspresi. Misalnya, untuk menyaring kunci <code translate="no">price</code> dalam bidang JSON bernama <code translate="no">product</code>:</p>
+    </button></h2><p>Rujuk kunci JSON atau elemen ARRAY secara langsung dalam ekspresi. Misalnya, untuk menyaring kunci ` <code translate="no">price</code> ` dalam bidang JSON bernama ` <code translate="no">product</code>`:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -1281,7 +1310,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;history_temperatures[0] &gt; 30&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p><a id="Conclusion"></a></p>
-<h2 id="FAQ" class="common-anchor-header">Pertanyaan Umum<button data-href="#FAQ" class="anchor-icon" translate="no">
+<h2 id="FAQ" class="common-anchor-header">FAQ<button data-href="#FAQ" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1296,6 +1325,6 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><strong>Apakah ada batasan panjang daftar nilai pencocokan dalam kondisi filter (misalnya, filter=’color in ["red", "green", “blue”]')? Apa yang harus saya lakukan jika daftar tersebut terlalu panjang?</strong></p>
+    </button></h2><p><strong>Apakah ada batasan panjang daftar nilai pencocokan dalam kondisi filter (misalnya, filter='color in ["red", "green", “blue”]')? Apa yang harus saya lakukan jika daftar tersebut terlalu panjang?</strong></p>
 <p>Milvus tidak memberlakukan batasan panjang pada daftar nilai pencocokan dalam kondisi filter. Namun, daftar yang terlalu panjang dapat berdampak signifikan terhadap kinerja kueri.
-Jika kondisi filter Anda mencakup daftar nilai pencocokan yang panjang atau ekspresi kompleks dengan banyak elemen, kami menyarankan untuk menggunakan <a href="/docs/id/filtering-templating.md">Filter Templating</a> guna meningkatkan kinerja kueri.</p>
+Jika kondisi filter Anda mencakup daftar nilai pencocokan yang panjang atau ekspresi kompleks dengan banyak elemen, kami menyarankan penggunaan <a href="/docs/id/filtering-templating.md">Filter Templating</a> untuk meningkatkan kinerja kueri.</p>

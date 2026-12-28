@@ -126,7 +126,7 @@ beta: Milvus 3.0.0+
 <tr><td><code translate="no">IVF64,PQ8x4,RFlat</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code></td><td><code translate="no">nprobe</code>, <code translate="no">k_factor</code></td><td>Utilizza un raffinatore piatto dopo il recupero dei candidati PQ.</td></tr>
 <tr><td><code translate="no">PQ8x4</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code></td><td>Nessuno</td><td>Integra i test di rilascio. La ricerca con filtro scalare fallisce perché l’indice rifiuta il selettore; verificare separatamente l’utilizzo senza filtro.</td></tr>
 <tr><td><code translate="no">BFlat</code></td><td><code translate="no">BINARY_VECTOR</code></td><td><code translate="no">HAMMING</code></td><td>Nessuno</td><td>Ricerca esatta per vettori binari.</td></tr>
-<tr><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>, <code translate="no">IP</code>, <code translate="no">COSINE</code></td><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td>Indice grafico SVS Vamana con compressione LeanVec. Richiede una build di Milvus con SVS abilitato e una CPU Intel per l'archiviazione LeanVec. Vedere <a href="/docs/it/../../integrations/search_with_svs_vamana.md">Ricerca con SVS Vamana e Milvus</a>.</td></tr>
+<tr><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>, <code translate="no">IP</code>, <code translate="no">COSINE</code></td><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td>Indice grafico SVS Vamana con compressione LeanVec. Richiede una build di Milvus con SVS abilitato e una CPU Intel per l'archiviazione LeanVec. Vedere <a href="/docs/it/search_with_svs_vamana.md">Ricerca con SVS Vamana e Milvus</a>.</td></tr>
 </tbody>
 </table>
 <p>Le voci " <code translate="no">COSINE</code> " indicano la copertura dei test di verifica della build e della ricerca. Per Milvus 3.0.0, non garantiscono la correttezza del punteggio o della ricerca per intervallo dopo il ricaricamento dell'indice. Vedi <a href="#limits">Limiti</a>.</p>
@@ -145,7 +145,7 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>L’esempio seguente crea 3.000 vettori a 128 dimensioni. Ciò fornisce dati di addestramento sufficienti per la ricetta “ <code translate="no">IVF64,Flat</code> ” utilizzata nell’esempio. Espandi il blocco di configurazione ed eseguilo prima di creare e cercare nell’indice.</p>
+    </button></h2><p>L’esempio seguente crea 3.000 vettori a 128 dimensioni. Ciò fornisce dati di addestramento sufficienti per la ricetta “ <code translate="no">IVF64,Flat</code> ” utilizzata nell’esempio. Espandi il blocco di configurazione ed eseguilo prima di compilare ed effettuare la ricerca nell’indice.</p>
 <p><details></p>
 <p><summary>Preparare la raccolta di vettori in formato float</summary></p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> random
@@ -210,7 +210,7 @@ client.create_index(collection_name=collection_name, index_params=index_params)
 client.load_collection(collection_name=collection_name)
 <button class="copy-code-btn"></button></code></pre>
 <p>La stringa di fabbrica <code translate="no">IVF64,Flat</code> crea un indice IVF con 64 liste invertite e memorizza i vettori non compressi in ciascuna lista.</p>
-<h3 id="Search-the-index" class="common-anchor-header">Eseguire la ricerca nell’indice<button data-href="#Search-the-index" class="anchor-icon" translate="no">
+<h3 id="Search-the-index" class="common-anchor-header">Esegui la ricerca nell’indice<button data-href="#Search-the-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -380,10 +380,10 @@ results = client.search(
 <tr><td><code translate="no">nprobe</code></td><td><code translate="no">IVF64,Flat</code></td><td>Numero di elenchi invertiti da cercare.</td></tr>
 <tr><td><code translate="no">efSearch</code></td><td><code translate="no">HNSW16,Flat</code></td><td>Dimensione dell'elenco dei candidati alla ricerca HNSW.</td></tr>
 <tr><td><code translate="no">k_factor</code></td><td><code translate="no">IVF64,PQ8x4,RFlat</code></td><td>Numero di candidati forniti al rifinatore in relazione al top-K richiesto.</td></tr>
-<tr><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td>Dimensione della finestra di ricerca SVS Vamana e capacità del buffer. Vedere <a href="/docs/it/../../integrations/search_with_svs_vamana.md">Ricerca con SVS Vamana e Milvus</a>.</td></tr>
+<tr><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td>Dimensione della finestra di ricerca SVS Vamana e capacità del buffer. Vedere <a href="/docs/it/search_with_svs_vamana.md">Ricerca con SVS Vamana e Milvus</a>.</td></tr>
 </tbody>
 </table>
-<p>Milvus inoltra solo i parametri aggiuntivi riconosciuti dall’adattatore. Le chiavi di build e di ricerca sconosciute che la famiglia di factory specifica non supporta vengono rifiutate. Milvus non gestisce uno schema di parametri universale per ogni possibile factory. Consultare la documentazione di Faiss relativa al factory selezionato, quindi verificare che l’intero flusso di compilazione e ricerca sia compatibile con l’esatta versione e immagine di Milvus che si intende distribuire.</p>
+<p>Milvus inoltra solo i parametri aggiuntivi riconosciuti dall’adattatore. Le chiavi di build e di ricerca sconosciute che la famiglia di factory specifica non supporta vengono scartate. Milvus non gestisce uno schema di parametri universale per ogni possibile factory. Consultare la documentazione di Faiss relativa al factory selezionato, quindi verificare che l’intero flusso di compilazione e ricerca sia compatibile con l’esatta versione e immagine di Milvus che si intende distribuire.</p>
 <h2 id="Handle-errors-and-unsupported-operations" class="common-anchor-header">Gestione degli errori e delle operazioni non supportate<button data-href="#Handle-errors-and-unsupported-operations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

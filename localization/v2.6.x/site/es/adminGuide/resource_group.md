@@ -90,7 +90,7 @@ title: Gestionar grupos de recursos
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>Todos los ejemplos de código de esta página están en PyMilvus 2.6.18. Actualiza tu instalación de PyMilvus antes de ejecutarlos.</p>
+<p>Todos los ejemplos de código de esta página están en PyMilvus 2.6.19. Actualiza tu instalación de PyMilvus antes de ejecutarlos.</p>
 </div>
 <ol>
 <li><p>Crea un grupo de recursos.</p>
@@ -137,7 +137,7 @@ node_num = <span class="hljs-number">0</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>Trasladar nodos entre grupos de recursos.</p>
 <p>Es posible que observes que el grupo de recursos descrito aún no tiene ningún nodo de consulta. Mueve algunos nodos del grupo de recursos predeterminado al que has creado de la siguiente manera:
-Supongamos que actualmente hay 1 QueryNode en el <strong>__default_resource_group</strong> del clúster y que queremos transferir un nodo al <strong>grupo de recursos</strong> creado.<code translate="no">update_resource_groups</code> garantiza la atomicidad de los cambios de configuración múltiples, por lo que Milvus no verá ningún estado intermedio.</p>
+Supongamos que actualmente hay 1 QueryNode en el <strong>__default_resource_group</strong> del clúster y que queremos transferir un nodo al <strong>grupo de recursos</strong> creado.<code translate="no">update_resource_groups</code> garantiza la atomicidad de los cambios de configuración múltiples, por lo que Milvus no detectará ningún estado intermedio.</p>
 <pre><code translate="no" class="language-python">source = <span class="hljs-string">&#x27;__default_resource_group&#x27;</span>
 target = <span class="hljs-string">&#x27;rg&#x27;</span>
 expected_num_nodes_in_default = <span class="hljs-number">0</span>
@@ -233,7 +233,7 @@ except Exception:
     </button></h2><p>Actualmente, Milvus no puede escalar de forma independiente (aumentar o reducir) en entornos nativos de la nube. Sin embargo, al utilizar la <strong>API de grupos de recursos declarativos</strong> junto con la orquestación de contenedores, Milvus puede lograr fácilmente el aislamiento y la gestión de recursos para los QueryNodes.
 A continuación se presenta una buena práctica para gestionar los QueryNodes en un entorno de nube:</p>
 <ol>
-<li><p>Por defecto, Milvus crea un <strong>__default_resource_group</strong>. Este grupo de recursos no se puede eliminar y, además, sirve como grupo de recursos de carga predeterminado para todas las colecciones; los QueryNodes redundantes siempre se le asignan a él. Por lo tanto, podemos crear un grupo de recursos «pendiente» para albergar los recursos de QueryNode que no se estén utilizando, evitando así que el grupo <strong> de recursos __default_resource_group</strong> ocupe dichos recursos.</p>
+<li><p>Por defecto, Milvus crea un <strong>__default_resource_group</strong>. Este grupo de recursos no se puede eliminar y, además, sirve como grupo de recursos de carga predeterminado para todas las colecciones, por lo que siempre se le asignan QueryNodes redundantes. Por lo tanto, podemos crear un grupo de recursos «pendiente» para albergar los recursos de QueryNode que no se estén utilizando, evitando así que el grupo <strong> de recursos __default_resource_group</strong> ocupe dichos recursos.</p>
 <p>Además, si aplicamos estrictamente la restricción <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code>, podemos controlar con precisión la asignación de QueryNodes en el clúster. Supongamos que actualmente solo hay un QueryNode en el clúster e inicialicemos el clúster.
 A continuación se muestra un ejemplo de configuración:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.client.types <span class="hljs-keyword">import</span> ResourceGroupConfig

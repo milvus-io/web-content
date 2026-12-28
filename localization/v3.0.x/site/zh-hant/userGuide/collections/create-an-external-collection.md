@@ -156,12 +156,12 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">format</code></p></td>
-     <td><p>目標來源資料的格式。對於 Parquet 檔案，請使用<code translate="no">parquet</code> ；對於 Lance 資料集目錄，請使用<code translate="no">lance-table</code> ；對於 Vortex 檔案，請使用<code translate="no">vortex</code> ；對於 Iceberg 資料表，請使用<code translate="no">iceberg-table</code> 。對於 Iceberg，<code translate="no">external_source</code> 必須指向該資料表的 JSON 元資料檔案。</p></td>
+     <td><p>目標來源資料的格式。對於 Parquet 檔案，請使用<code translate="no">parquet</code> ；對於 Lance 資料集目錄，請使用<code translate="no">lance-table</code> ；對於 Vortex 檔案，請使用<code translate="no">vortex</code> ；對於 Iceberg 資料表，請使用<code translate="no">iceberg-table</code> 。針對 Iceberg，<code translate="no">external_source</code> 必須指向該資料表的 JSON 元資料檔案。</p></td>
      <td><p><code translate="no">parquet</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">snapshot_id</code></p></td>
-     <td><p>來自來源資料表元資料的有效快照 ID。對於 Iceberg（<code translate="no">iceberg-table</code> ），此參數會鎖定要讀取的 Iceberg 快照；對於 Lance（<code translate="no">lance-table</code> ），則會鎖定特定的 Lance 資料集版本，因此即使資料集已被覆寫，刷新操作仍會持續讀取該版本。 若省略此參數，則會始終讀取最新版本。此參數僅在您將 `<code translate="no">format</code> ` 設定為 `<code translate="no">iceberg-table</code> ` 或 `<code translate="no">lance-table</code>` 時適用。</p></td>
+     <td><p>來自來源資料表元資料的有效快照 ID。對於 Iceberg（<code translate="no">iceberg-table</code> ），此參數會鎖定要讀取的 Iceberg 快照：若省略此參數，則會讀取<code translate="no">external_source</code> 所指向的元資料 JSON 檔案中的當前快照，且該檔案寫入之後所建立的快照將不會被自動偵測到。 對於 Lance（<code translate="no">lance-table</code> ），此參數會鎖定特定的 Lance 資料集版本，因此即使資料集已被覆寫，刷新操作仍會持續讀取該版本；若省略此參數，則會始終讀取最新的 Lance 版本。此參數僅在您將<code translate="no">format</code> 設定為<code translate="no">iceberg-table</code> 或<code translate="no">lance-table</code> 時才適用。</p></td>
      <td><p><code translate="no">473984310232959286</code></p></td>
    </tr>
    <tr>
@@ -171,8 +171,8 @@ schema := entity.NewSchema().
    </tr>
 </table>
 <p><details summary="Iceberg table example"></p>
-<p>針對 AWS S3 上的 Iceberg 資料表，以下<code translate="no">external_spec</code> 會使用 IAM 驗證。Milvus 部署必須已具備存取權限，才能讀取該設定檔所引用的元資料 JSON 檔案、清單檔案及資料檔案。</p>
-<p>請將<code translate="no">external_source</code> 設定為您的元資料檔案，例如<code translate="no">s3://s3.us-west-2.amazonaws.com/my-bucket/my-table/metadata/v1.metadata.json</code> 。將<code translate="no">snapshot_id</code> 替換為該檔案中的現有快照 ID，並根據您的儲存環境調整<code translate="no">extfs</code> 。</p>
+<p>對於位於 AWS S3 上的 Iceberg 資料表，以下<code translate="no">external_spec</code> 會使用 IAM 驗證。Milvus 部署必須已具備存取權限，才能讀取該設定檔所引用的元資料 JSON 檔案、清單檔案及資料檔案。</p>
+<p>將<code translate="no">external_source</code> 設定為您的元資料檔案，例如<code translate="no">s3://s3.us-west-2.amazonaws.com/my-bucket/my-table/metadata/v1.metadata.json</code> 。將<code translate="no">snapshot_id</code> 替換為該檔案中的現有快照 ID，並根據您的儲存環境調整<code translate="no">extfs</code> 。若省略<code translate="no">snapshot_id</code> ，系統將讀取該元資料檔案的當前快照：使用<code translate="no">v1.metadata.json</code> 進行刷新時，不會自動偵測新的<code translate="no">v2.metadata.json</code> 。若要切換至較新的快照，請將<code translate="no">external_source</code> 指向較新的元資料檔案，並再次執行刷新。</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;iceberg-table&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;snapshot_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;473984310232959286&quot;</span><span class="hljs-punctuation">,</span>
@@ -183,7 +183,7 @@ schema := entity.NewSchema().
     <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>有關受支援的儲存供應商及 Iceberg 限制，請參閱《<a href="/docs/zh-hant/storage-v3.md">Storage V3</a>》。</p>
+<p>有關受支援的儲存供應商及 Iceberg 限制，請參閱《<a href="/docs/zh-hant/storage-v3.md">儲存 V3</a>》。</p>
 <p></details></p>
 <p><details summary="Lance dataset example"></p>
 <p>若要使用位於 AWS S3 上的 Lance 資料集目錄，請將<code translate="no">external_source</code> 設定為資料集目錄的 URI，並將<code translate="no">format</code> 設定為<code translate="no">lance-table</code> 。若要固定某個資料集版本（而非始終讀取最新版本），請在<code translate="no">snapshot_id</code> 中加入目標 Lance 版本號。</p>
@@ -197,11 +197,11 @@ schema := entity.NewSchema().
     <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">snapshot_id</code> 系統接受以 JSON 數值或數字字串形式的版本號，例如<code translate="no">&quot;1&quot;</code> 。刷新集合後，請透過比較資料列數（例如，透過查詢取得<code translate="no">count(*)</code> 或查閱集合的<code translate="no">row_count</code> 統計資料）與該版本資料集的資料列數，以確認系統確實讀取了固定版本。 無法解析為整數的值（例如<code translate="no">&quot;v2&quot;</code> ）將被拒絕：建立或刷新集合時會因「規格無效」錯誤而失敗，而非默默回退至最新版本。僅當省略<code translate="no">snapshot_id</code> 時，刷新時才會選取最新版本。</p>
+<p><code translate="no">snapshot_id</code> 系統接受以 JSON 數值或數字字串形式的版本號，例如<code translate="no">&quot;1&quot;</code> 。刷新集合後，請透過比較行數（例如透過查詢取得<code translate="no">count(*)</code> ，或查看集合的<code translate="no">row_count</code> 統計資料）與該版本資料集的行數，以確認系統確實讀取了固定版本。 無法解析為整數的值（例如<code translate="no">&quot;v2&quot;</code> ）將被拒絕：建立或刷新集合時會因「規格無效」錯誤而失敗，而非默默回退至最新版本。若要讀取最新 Lance 版本，請省略<code translate="no">snapshot_id</code> ：<code translate="no">0</code> 和<code translate="no">-1</code> 也會被視為最新版本。</p>
 <p></details></p>
 <p><details summary="Authentication Options"></p>
-<p>您可透過以下選項設定驗證設定：</p>
-<h3 id="Use-AWS-AKSK" class="common-anchor-header">使用 AWS AK/SK<button data-href="#Use-AWS-AKSK" class="anchor-icon" translate="no">
+<p>您可透過以下選項設定認證設定：</p>
+<h3 id="Use-AWS-AKSK" class="common-anchor-header">使用 AWS 存取金鑰 (AK)/秘密金鑰 (SK)<button data-href="#Use-AWS-AKSK" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -216,7 +216,7 @@ schema := entity.NewSchema().
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>此選項適用於自架設的 MinIO，或您已擁有工作用 AK/SK 的情境。</p>
+    </button></h3><p>此選項適用於自行託管的 MinIO，或您已擁有工作用 AK/SK 的情境。</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -364,10 +364,10 @@ schema := entity.NewSchema().
         ></path>
       </svg>
     </button></h3><p>當您的組織使用不同的 AWS 帳戶來管理 Milvus 叢集以及存放目標資料檔案的儲存桶時，此選項適用。</p>
-<p>在此情況下，儲存桶擁有者應建立一個 IAM 角色，該角色需</p>
+<p>在此情況下，儲存桶擁有者應建立一個 IAM 角色，該角色</p>
 <ul>
 <li><p>該角色應附加<code translate="no">AmazonS3FullAccess</code> 或更細粒度的儲存桶存取政策。</p></li>
-<li><p>在該角色的「信任政策」的「條件」欄位中包含一個自定義的<code translate="no">sts:ExternalId</code> 。</p></li>
+<li><p>在該角色的「信任政策」的「條件」欄位中包含自定義的<code translate="no">sts:ExternalId</code> 。</p></li>
 </ul>
 <p>接著，儲存桶擁有者應向您提供該 IAM 角色的 ARN 及外部識別碼 (External ID)，以便您能使用這些值呼叫 `<code translate="no">sts:AssumeRole</code> ` 來承接該 IAM 角色。</p>
 <p>以下是一個範例權限政策，可附加至 IAM 角色並包含允許的權限。您可以根據需求調整此政策。</p>
@@ -394,7 +394,7 @@ schema := entity.NewSchema().
     <span class="hljs-punctuation">]</span>
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>此外，與該 IAM 角色相關聯的信任政策會定義哪些使用者被允許承接該角色。</p>
+<p>而與該 IAM 角色相關聯的信任政策，則定義了哪些使用者被允許承接該角色。</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;Version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2012-10-17&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;Statement&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
@@ -485,7 +485,7 @@ schema := entity.NewSchema().
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>與其在 `<code translate="no">external_spec</code>` 中嵌入靜態憑證，您可讓 Milvus 從憑證中介服務擷取有效期有限的儲存憑證。 將 `<code translate="no">extfs.credential_endpoint</code> ` 設定為憑證中介服務的 HTTP(S) 端點 URL；該服務所回傳的憑證將用於存取外部資料，且該端點本身必須由叢集管理員列入白名單。Milvus 會在每次刷新時重新驗證外部來源與規格，因此若該端點日後從 `<code translate="no">common.security.credentialBrokerAllowedEndpoints</code>` 中移除，後續的刷新工作將因 `<code translate="no">external source/spec failed revalidation</code> ` 錯誤而失敗。</p>
+    </button></h3><p>與其在 `<code translate="no">external_spec</code>` 中嵌入靜態憑證，您可讓 Milvus 從憑證中介服務擷取有效期有限的儲存憑證。將 `<code translate="no">extfs.credential_endpoint</code> ` 設定為中介服務的 HTTP(S) 端點 URL；該服務回傳的憑證將用於存取外部資料，且中介服務端點本身必須由叢集操作員列入允許清單。 Milvus 會在每次刷新時重新驗證外部來源及規格。當運維人員將端點從 `<code translate="no">common.security.credentialBrokerAllowedEndpoints</code> ` 中移除並重新啟動所有 Milvus 元件後，若刷新工作仍沿用已儲存的端點，將因 `<code translate="no">external source/spec failed revalidation</code> ` 錯誤而無法通過重新驗證。</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -499,8 +499,8 @@ schema := entity.NewSchema().
 <p>所需設定因儲存供應商而異：</p>
 <table>
    <tr>
-      <th><p>供應商</p></th>
-      <th><p>必須搭配的設定<code translate="no">credential_endpoint</code></p></th>
+      <th><p>儲存供應商</p></th>
+      <th><p>所需的設定以及<code translate="no">credential_endpoint</code></p></th>
       <th><p>被拒絕的設定</p></th>
    </tr>
    <tr>
@@ -521,8 +521,8 @@ schema := entity.NewSchema().
 </table>
 <div class="alert note">
 <ul>
-<li>憑證中介並非獨立運作的憑證模式：除了<code translate="no">credential_endpoint</code> 之外，該規格還必須包含其供應商的雲端身分設定——對於相容於 S3 的供應商為<code translate="no">role_arn</code> 或<code translate="no">use_iam: &quot;true&quot;</code> ，對於 GCP 則為<code translate="no">use_iam: &quot;true&quot;</code> 或<code translate="no">gcp_target_service_account</code> ，以及前述的 Azure 設定。這些身分設定彼此之間互斥，且與靜態 AK/SK 及<code translate="no">anonymous=true</code> 亦互斥：一個<code translate="no">external_spec</code> 只能使用其中一種。</li>
-<li>可選的<code translate="no">load_frequency</code> 設定是臨時憑證的請求有效期 (TTL)，單位為秒。對於 S3 相容型和 GCP 憑證中介，以及 Azure 中介的 IAM 模式，此值必須為 900 至 3600 之間的整數；Azure 非 IAM 中介模式則不強制此範圍。</li>
+<li>憑證中介並非獨立運作的憑證模式：除了<code translate="no">credential_endpoint</code> 之外，該規格還必須包含其供應商的雲端身分識別設定——對於相容於 S3 的供應商為<code translate="no">role_arn</code> 或<code translate="no">use_iam: &quot;true&quot;</code> ，對於 GCP 則為<code translate="no">use_iam: &quot;true&quot;</code> 或<code translate="no">gcp_target_service_account</code> ，以及前述的 Azure 設定。這些身分識別設定彼此之間互斥，且與靜態 AK/SK 及<code translate="no">anonymous=true</code> 亦互斥：一個<code translate="no">external_spec</code> 只能使用其中一種。</li>
+<li>可選的<code translate="no">load_frequency</code> 設定值代表臨時憑證的請求有效期 (TTL)，單位為秒。對於 S3 相容型及 GCP 憑證中介程式，以及 Azure 中介程式的 IAM 模式，此值必須為 900 至 3600 之間的整數；Azure 非 IAM 中介程式模式則不強制此範圍限制。</li>
 <li>叢集操作員必須在 `<code translate="no">common.security.credentialBrokerAllowedEndpoints</code>` 中將憑證中介服務端點加入允許清單。此設定預設為空清單，這表示所有憑證中介服務請求均會被拒絕。詳細資訊請參閱 `<a href="/docs/zh-hant/configure_common.md#commonsecuritycredentialBrokerAllowedEndpoints">common.security.credentialBrokerAllowedEndpoints</a>`。</li>
 </ul>
 </div>
@@ -686,7 +686,7 @@ schema.<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-bui
 </thead>
 <tbody>
 <tr><td>Arrow<code translate="no">map&lt;index, weight&gt;</code></td><td>具有整數索引與浮點數權重的 Arrow Map 欄位。</td></tr>
-<tr><td>Arrow<code translate="no">struct&lt;indices: list&lt;I&gt;, values: list&lt;V&gt;&gt;</code></td><td>一個結構體欄位，包含並列的索引與權重清單。子清單可以是<code translate="no">list</code> 或<code translate="no">large_list</code> 。</td></tr>
+<tr><td>Arrow<code translate="no">struct&lt;indices: list&lt;I&gt;, values: list&lt;V&gt;&gt;</code></td><td>一個結構體欄位，包含並行的索引與權重清單。子清單可以是<code translate="no">list</code> 或<code translate="no">large_list</code> 。</td></tr>
 <tr><td>二進位</td><td>以原始位元組編碼連續的<code translate="no">(uint32, float32)</code> 索引-權重對。無需另行提供<code translate="no">dim</code> 。</td></tr>
 </tbody>
 </table>
@@ -698,7 +698,7 @@ schema.<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-bui
 <li>權重為負數、非有限數值，或無法以 float32 型別表示的資料列。</li>
 <li>未包含完整<code translate="no">(uint32, float32)</code> 配對的二進位資料列。</li>
 </ul>
-<p>對整行而言，Null 處理較為寬鬆，但在行內則較為嚴格：可為 Null 的欄位會接受 Null 行，空行仍維持為空的稀疏向量，而兩個子清單皆為 Null 的非 Null Struct 亦代表空向量。然而，僅有一個子清單為 Null，或清單內含有 Null 索引或權重的 Struct 則會被拒絕。</p>
+<p>對整行而言，Null 處理較為寬鬆，但在行內則較為嚴格：可為 Null 的欄位接受 Null 行，空行仍維持為空的稀疏向量，而其兩個子清單皆為 Null 的非 Null Struct 亦代表空向量。然而，僅有一個子清單為 Null，或清單內含有 Null 索引或權重的 Struct 將被拒絕。</p>
 <div class="alert note">
 <ul>
 <li>將稀疏向量欄位新增至已建立的外部集合時，須遵循與其他欄位相同的模式演進規則：使用 `<code translate="no">external_field</code> ` 進行映射，並刷新該集合。有關演進限制，請參閱「<a href="/docs/zh-hant/alter-external-collection-schema.md">變更外部集合模式</a>」。</li>
@@ -1032,7 +1032,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>當集合準備就緒後，請刷新該集合以建立資料的元資料和索引。</p>
+    </button></h2><p>當集合準備就緒後，請刷新該集合以建立資料的元資料與索引。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -1207,6 +1207,6 @@ status = client-&gt;<span class="hljs-built_in">RefreshExternalCollection</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>刷新外部集合後，您可以載入和釋放該集合，並在外部集合中執行相似度搜尋和查詢，其操作方式與任何受管集合相同，惟用於隨需運算的資料庫中的集合必須附加至隨需運算叢集，才能進行搜尋和查詢。</p>
+    </button></h2><p>刷新外部集合後，您可以載入和釋放該集合，並在外部集合中執行相似度搜尋和查詢，其操作方式與任何受管集合相同，惟用於隨需運算的資料庫中的集合，必須附加至隨需運算叢集才能進行搜尋和查詢。</p>
 <p>在執行 DQL 操作（例如搜尋、查詢、取得及混合搜尋）之前，您需要建立一個工作階段，以附加隨需運算叢集的運算資源。</p>
 <p>若外部資料來源日後包含您希望在 Milvus 中公開的另一個欄位，請在外部集合的資料結構中新增該欄位，並再次刷新外部集合。詳細資訊請參閱《<a href="/docs/zh-hant/alter-external-collection-schema.md">變更外部集合資料結構》</a>。</p>

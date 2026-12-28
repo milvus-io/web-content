@@ -2,8 +2,8 @@
 id: basic-operators.md
 title: 基本的な演算子
 summary: >-
-  比較演算子、範囲演算子、算術演算子、論理演算子、およびNULL演算子を使用して、エンティティをフィルタリングします。Milvus 3.0.3以降では、IS
-  NULLおよびIS NOT NULLも通常のベクトルフィールドに対応しています。
+  比較演算子、範囲演算子、算術演算子、論理演算子、およびNULL演算子を使用して、エンティティをフィルタリングします。Milvus 3.0.3以降では、「IS
+  NULL」および「IS NOT NULL」も通常のベクトルフィールドに対応しています。
 ---
 <h1 id="Basic-Operators" class="common-anchor-header">基本的な演算子<button data-href="#Basic-Operators" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -189,7 +189,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;age &gt; 30&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-4-Filtering-with-less-than" class="common-anchor-header">例 4: 「より小さい」条件でのフィルタリング<button data-href="#Example-4-Filtering-with-less-than" class="anchor-icon" translate="no">
+<h3 id="Example-4-Filtering-with-less-than" class="common-anchor-header">例 4: 未満（less than）によるフィルタリング<button data-href="#Example-4-Filtering-with-less-than" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -204,7 +204,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">price</code> が100未満のエンティティを検索するには：</p>
+    </button></h3><p><code translate="no">price</code> が 100 未満のエンティティを検索するには：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -358,6 +358,35 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;color in [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;]&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
+<p>左辺がエンティティに存在しないJSONキーである場合、<code translate="no">in</code> および<code translate="no">not in</code> は、SQLの3値論理の下でUNKNOWNと評価され、そのエンティティは返されません。<code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> は、<code translate="no">metadata</code> フィールドにキー<code translate="no">k</code> が存在しないエンティティとは一致しません。詳細については、<a href="/docs/ja/nullable-and-default.md">「Nullable Fields</a>」を参照してください。</p>
+<p>キーが存在しないエンティティと、キーの値がリストの範囲外にあるエンティティの両方に一致させるには、キーの存在チェックと<code translate="no">not in</code> を組み合わせて使用します：</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-type">String</span> <span class="hljs-variable">filter</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">filter := <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">filter</span> = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> filter = <span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-built_in">string</span> filter = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p><code translate="no">exists</code> 演算子は、JSONキーがエンティティ内に存在するかどうかを判定するため、このフィルターは、<code translate="no">metadata</code> フィールドにキー<code translate="no">k</code> が存在しないエンティティに加え、<code translate="no">k</code> の値がリストに含まれていないエンティティにも一致します。</p>
 <h2 id="Pattern-matching-operators" class="common-anchor-header">パターンマッチング演算子<button data-href="#Pattern-matching-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -375,9 +404,9 @@ summary: >-
       </svg>
     </button></h2><p>パターンマッチング演算子は、ワイルドカードパターンや正規表現に基づいて文字列値をフィルタリングするのに役立ちます。</p>
 <ul>
-<li><p><code translate="no">LIKE</code>: 文字列値に対する単純なワイルドカードパターンに一致させるために使用されます。たとえば、<code translate="no">name LIKE &quot;Prod%&quot;</code> は、<code translate="no">Prod</code> で始まる値に一致します。</p></li>
-<li><p><code translate="no">=~</code>: 文字列値を RE2 正規表現と照合するために使用します。たとえば、<code translate="no">code =~ &quot;E[0-9]{4}&quot;</code> は、<code translate="no">E1001</code> のようなエラーコードを含む値に一致します。</p></li>
-<li><p><code translate="no">!~</code>: RE2正規表現に一致する文字列値を除外するために使用します。これは `<code translate="no">NOT (field =~ &quot;pattern&quot;)</code>` と同等です。</p></li>
+<li><p><code translate="no">LIKE</code>: 文字列値に対する単純なワイルドカードパターンに一致させるために使用します。たとえば、<code translate="no">name LIKE &quot;Prod%&quot;</code> は、<code translate="no">Prod</code> で始まる値に一致します。</p></li>
+<li><p><code translate="no">=~</code>: 文字列値を RE2 正規表現と照合するために使用します。たとえば、<code translate="no">code =~ &quot;E[0-9]{4}&quot;</code> は、<code translate="no">E1001</code> などのエラーコードを含む値に一致します。</p></li>
+<li><p><code translate="no">!~</code>: RE2正規表現に一致する文字列値を除外するために使用します。これは、<code translate="no">NOT (field =~ &quot;pattern&quot;)</code> と同等です。</p></li>
 </ul>
 <p><code translate="no">name</code> の先頭が<code translate="no">Prod</code> で始まるエンティティを検索するには：</p>
 <div class="multipleCode">
@@ -585,7 +614,7 @@ summary: >-
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;price ** 2 &gt; 1000&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>算術演算子は、<strong>単一のフィールドと定数を含む</strong>式のみをサポートしています。<code translate="no">price * quantity &gt; 100</code> のように、2つのフィールドを算術的に組み合わせた式は現在サポートされておらず、エラーが返されます。複数のフィールドから計算された派生値でフィルタリングする必要がある場合は、挿入時に事前に計算された値を別のスカラーフィールドとして保存することを検討してください。</p>
+<p>算術演算子は、<strong>単一のフィールドと定数を含む</strong>式のみをサポートしています。<code translate="no">price * quantity &gt; 100</code> のように、2 つのフィールドを算術的に組み合わせた式は現在サポートされておらず、エラーが返されます。複数のフィールドから計算された派生値でフィルタリングする必要がある場合は、挿入時に事前に計算された値を別のスカラーフィールドとして保存することを検討してください。</p>
 </div>
 <h2 id="Bitwise-operators" class="common-anchor-header">ビット演算子<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Bitwise-operators" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -684,7 +713,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;(permissions &amp; 4) == 4&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">WRITE</code><code translate="no">|</code> ビットを設定することで 権限セットが生成されるエンティティを検索するには、ビット単位のAND演算（ ）を使用します：<code translate="no">READ + WRITE + SHARE</code> </p>
+<p><code translate="no">WRITE</code><code translate="no">|</code> ビットを設定することで の権限セットが生成されるエンティティを検索するには、ビット単位のOR演算（ ）を使用します：<code translate="no">READ + WRITE + SHARE</code> </p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -739,7 +768,7 @@ summary: >-
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;(permissions ^ 7) == 2&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p><code translate="no">(permissions &amp; 4) == 4</code> のように、結果を比較する前に、ビット演算は常に括弧で囲んでください。Milvusは、フィルタ式において<code translate="no">&amp;</code> 、<code translate="no">|</code> 、および<code translate="no">^</code> をサポートしています。ビット演算のNOT (<code translate="no">~</code>) およびシフト演算子 (<code translate="no">&lt;&lt;</code> および<code translate="no">&gt;&gt;</code>) はサポートされていません。</p>
+<p><code translate="no">(permissions &amp; 4) == 4</code> のように、結果を比較する前に、ビット演算を必ず括弧で囲んでください。Milvusは、フィルタ式において<code translate="no">&amp;</code> 、<code translate="no">|</code> 、および<code translate="no">^</code> をサポートしています。ビット単位のNOT演算子（<code translate="no">~</code> ）およびシフト演算子（<code translate="no">&lt;&lt;</code> および<code translate="no">&gt;&gt;</code> ）はサポートされていません。</p>
 </div>
 <h2 id="Logical-operators" class="common-anchor-header">論理演算子<button data-href="#Logical-operators" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -921,7 +950,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">IS NULL</code> および<code translate="no">IS NOT NULL</code> を使用すると、フィールド値が欠落している、または利用可能なエンティティを検索できます。たとえば、カテゴリがない商品や、検索可能な状態の埋め込みデータを持つエンティティを検索できます。両方の演算子は、サポートされているスカラーおよびベクトルフィールドで機能し、意味は同じです:</p>
+    </button></h2><p><code translate="no">IS NULL</code> および<code translate="no">IS NOT NULL</code> を使用すると、フィールド値が欠落している、または利用可能なエンティティを検索できます。たとえば、カテゴリがない商品や、検索可能な状態の埋め込みデータを持つエンティティを検索できます。どちらの演算子も、サポートされているスカラーおよびベクトルフィールドで機能し、意味は同じです:</p>
 <table>
 <thead>
 <tr><th>演算子</th><th>一致条件</th></tr>
@@ -932,7 +961,7 @@ summary: >-
 </tbody>
 </table>
 <p>サポートされているスカラーフィールドには、Boolean、numeric、<code translate="no">VARCHAR</code> 、<code translate="no">JSON</code> 、および<code translate="no">ARRAY</code> フィールドが含まれます。<a href="/docs/ja/text.md">これらの演算子はTEXTフィールドをサポート</a>していません。</p>
-<p>Milvus 3.0.3 以降、これらの演算子は通常のベクトルフィールドもサポートするようになりました：<code translate="no">FLOAT_VECTOR</code> 、<code translate="no">BINARY_VECTOR</code> 、<code translate="no">FLOAT16_VECTOR</code> 、<code translate="no">BFLOAT16_VECTOR</code> 、<code translate="no">SPARSE_FLOAT_VECTOR</code> 、および<code translate="no">INT8_VECTOR</code> 。</p>
+<p>Milvus 3.0.3 以降、これらの演算子は通常のベクトル型フィールドもサポートするようになりました：<code translate="no">FLOAT_VECTOR</code> 、<code translate="no">BINARY_VECTOR</code> 、<code translate="no">FLOAT16_VECTOR</code> 、<code translate="no">BFLOAT16_VECTOR</code> 、<code translate="no">SPARSE_FLOAT_VECTOR</code> 、および<code translate="no">INT8_VECTOR</code> 。</p>
 <p>演算子は大文字小文字を区別しません。つまり、<code translate="no">IS NULL</code> と<code translate="no">is null</code> は同等であり、<code translate="no">IS NOT NULL</code> と<code translate="no">is not null</code> も同様です。</p>
 <p><a id="Example-Find-entities-with-missing-or-available-values"></a></p>
 <h3 id="Example-Find-entities-with-missing-vectors" class="common-anchor-header">例：ベクトルが欠落しているエンティティを検索する<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.3</span><button data-href="#Example-Find-entities-with-missing-vectors" class="anchor-icon" translate="no">
@@ -950,7 +979,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>ベクトルを生成する前にコレクションに商品を追加したと仮定します。この例では、<code translate="no">products</code> コレクションがインデックス登録され、読み込まれています。このコレクションには、<code translate="no">id</code> という名前の<code translate="no">INT64</code> 主キー、<code translate="no">category</code> という名前の null 許容の<code translate="no">VARCHAR</code> フィールド、および<code translate="no">embedding</code> という名前の null 許容の 3 次元<code translate="no">FLOAT_VECTOR</code> フィールドがあります。次の表は、ベクトルを持つ商品を示しています。</p>
+    </button></h3><p>ベクトルを生成する前にコレクションに商品を追加したと仮定します。この例では、<code translate="no">products</code> コレクションがインデックス化され、読み込まれています。このコレクションには、<code translate="no">id</code> という名前の<code translate="no">INT64</code> 主キー、<code translate="no">category</code> という名前の null 許容の<code translate="no">VARCHAR</code> フィールド、および<code translate="no">embedding</code> という名前の null 許容の 3 次元<code translate="no">FLOAT_VECTOR</code> フィールドがあります。次の表は、ベクトルを持つ商品を示しています。</p>
 <table>
 <thead>
 <tr><th><code translate="no">id</code></th><th><code translate="no">category</code></th><th><code translate="no">embedding</code></th></tr>
@@ -1151,7 +1180,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
 <p><a id="Regular-scalar-fields-with-null-values"></a>
 <a id="JSON-fields-with-null-values"></a>
 <a id="ARRAY-fields-with-null-values"></a></p>
-<h3 id="How-field-values-are-treated" class="common-anchor-header">フィールド値の扱い<button data-href="#How-field-values-are-treated" class="anchor-icon" translate="no">
+<h3 id="How-field-values-are-treated" class="common-anchor-header">フィールド値の取り扱い<button data-href="#How-field-values-are-treated" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1166,7 +1195,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>演算子は、格納されたフィールド値をチェックします。デフォルト値のないNull許容フィールドの場合、挿入時にフィールドを省略するか、明示的にNULLに設定すると、NULLが格納されます。設定されたデフォルト値によって、格納される値が変わる場合があります。詳細については、「<a href="/docs/ja/nullable-and-default.md">Null許容フィールドと</a> <a href="/docs/ja/default-values.md">デフォルト値</a>」を参照してください。</p>
+    </button></h3><p>演算子は、格納されたフィールド値をチェックします。デフォルト値のないNull可能フィールドの場合、挿入時にフィールドを省略するか、明示的にNULLに設定すると、NULLが格納されます。設定されたデフォルト値によって、格納される値が変わる場合があります。詳細については、「<a href="/docs/ja/nullable-and-default.md">Null可能フィールドと</a> <a href="/docs/ja/default-values.md">デフォルト値</a>」を参照してください。</p>
 <table>
 <thead>
 <tr><th>フィールド型</th><th>NULL の挙動</th></tr>
@@ -1174,13 +1203,13 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
 <tbody>
 <tr><td><code translate="no">VARCHAR</code></td><td>空の文字列 `<code translate="no">&quot;&quot;</code> ` は NULL 以外の値です。</td></tr>
 <tr><td><code translate="no">JSON</code></td><td>フィールド全体がNULL値の場合、<code translate="no">IS NULL</code> と一致します。<code translate="no">{&quot;category&quot;: null}</code> のようなJSONオブジェクトは、内部の値がNULLであっても非NULLです。</td></tr>
-<tr><td><code translate="no">ARRAY</code></td><td>フィールド全体の値が NULL の場合、<code translate="no">IS NULL</code> と一致します。個々の要素は NULL にできません。また、<code translate="no">IS NULL</code> や<code translate="no">IS NOT NULL</code> では、<code translate="no">tags[0]</code> のような配列要素へのアクセスはサポートされていません。<a href="/docs/ja/array_data_type.md">配列フィールドを</a>参照してください。</td></tr>
+<tr><td><code translate="no">ARRAY</code></td><td>フィールド全体の値が NULL の場合、<code translate="no">IS NULL</code> と一致します。個々の要素は NULL にできません。また、<code translate="no">IS NULL</code> や<code translate="no">IS NOT NULL</code> は、<code translate="no">tags[0]</code> のような配列要素へのアクセスをサポートしていません。<a href="/docs/ja/array_data_type.md">配列フィールドを</a>参照してください。</td></tr>
 <tr><td>通常のベクトル型</td><td>NULLは、ベクトルの値が存在しないことを意味します。成分がすべてゼロのベクトルはNULLではありません。</td></tr>
 </tbody>
 </table>
 <p><code translate="no">nullable=False</code> で定義されたサポート対象のフィールドの場合、<code translate="no">IS NULL</code> はどのエンティティにも一致せず、<code translate="no">IS NOT NULL</code> はすべての可視エンティティに一致します。フィルタ内のその他の条件は引き続き適用されます。</p>
 <div class="alert note">
-<p>スカラーNULLフィルタは、適格なインデックスまたはフィールドデータからの有効性情報を使用します。特定のスカラーインデックス型を必要としません。NULL不可のフィールドは、定数の結果を生成する場合があります。</p>
+<p>スカラーNULLフィルタは、適格なインデックスまたはフィールドデータからの有効性情報を使用します。特定のスカラーインデックス型を必要としません。NULL不可のフィールドは、定数の結果を生成することがあります。</p>
 </div>
 <h3 id="Use-NULL-filters-in-vector-search" class="common-anchor-header">ベクトル検索でのNULLフィルターの使用<button data-href="#Use-NULL-filters-in-vector-search" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -1209,7 +1238,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
 <tr><td><code translate="no">embedding IS NOT NULL</code></td><td><code translate="no">1</code>,<code translate="no">2</code></td><td>両方のエンティティに<code translate="no">embedding</code> ベクトルがあります。</td></tr>
 </tbody>
 </table>
-<p>欠落している埋め込みを取得するには、<code translate="no">query()</code> を使用してください。<code translate="no">embedding</code> での<code translate="no">embedding IS NULL</code> による検索は有効ですが、ヒットは返されません。ベクトル検索ではすでに NULL の埋め込みがスキップされるため、<code translate="no">embedding IS NOT NULL</code> を使用しても候補はさらに絞り込まれません。ランキング、その他のフィルター、および検索制限によって、返されるヒットが決定されます。</p>
+<p>欠落している埋め込みを取得するには、<code translate="no">query()</code> を使用してください。<code translate="no">embedding</code> での<code translate="no">embedding IS NULL</code> による検索は有効ですが、ヒットは返されません。ベクトル検索ではすでに NULL の埋め込みがスキップされるため、<code translate="no">embedding IS NOT NULL</code> を実行しても候補はさらに絞り込まれません。ランキング、その他のフィルター、および検索制限によって、返されるヒットが決定されます。</p>
 <h2 id="Tips-on-using-basic-operators-with-JSON-and-ARRAY-fields" class="common-anchor-header">JSONおよびARRAYフィールドでの基本演算子の使用に関するヒント<button data-href="#Tips-on-using-basic-operators-with-JSON-and-ARRAY-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1295,6 +1324,6 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><strong>フィルタ条件（例: filter='color in ["red", "green", "blue"]'）における一致値リストの長さに制限はありますか？リストが長すぎる場合はどうすればよいですか？</strong></p>
+    </button></h2><p><strong>フィルタ条件における一致値リストの長さに制限はありますか（例：filter=’color in ["red", "green", “blue”]’）？リストが長すぎる場合はどうすればよいですか？</strong></p>
 <p>Milvusでは、フィルタ条件における一致値リストの長さに制限を設けていません。ただし、リストが過度に長いと、クエリのパフォーマンスに大きな影響を与える可能性があります。
 フィルタ条件に長い一致値リストや、多くの要素を含む複雑な式が含まれている場合は、クエリのパフォーマンスを向上させるために、<a href="/docs/ja/filtering-templating.md">フィルタテンプレートの</a>使用をお勧めします。</p>

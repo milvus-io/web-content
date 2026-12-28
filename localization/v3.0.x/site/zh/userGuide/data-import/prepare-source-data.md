@@ -43,13 +43,13 @@ summary: 本页面介绍了在开始向Collection中批量插入数据之前，�
   
  </span></p>
 <p>您应仔细检查数据，并据此设计目标Collection的Schema。</p>
-<p>以上图中的 JSON 数据为例，行列表中有两个实体，每行包含六个字段。Collection Schema 有选择地包含了其中的四个：<strong>id</strong>、<strong>向量</strong>、<strong>scalar_1</strong> 和<strong>scalar_2</strong>。</p>
+<p>以上图中的 JSON 数据为例，行列表中有两个实体，每行包含六个字段。Collection Schema 有选择地包含了其中四个：<strong>id</strong>、<strong>向量</strong>、<strong>scalar_1</strong> 和<strong>scalar_2</strong>。</p>
 <p>设计Schema时还需考虑以下两点：</p>
 <ul>
 <li><p><strong>是否启用 AutoID</strong></p>
-<p><strong>id</strong>字段作为 Collection 的主键字段。若要使主键字段自动递增，可在 Schema 中启用<strong>AutoID</strong>。此时，应将源数据中各行中的<strong>id</strong>字段排除在外。</p></li>
+<p><strong>id</strong>字段作为 Collection 的主键字段。若要使主键字段自动递增，可在 Schema 中启用<strong>AutoID</strong>。此时，应将源数据中每行中的<strong>id</strong>字段排除在外。</p></li>
 <li><p><strong>是否启用 Dynamic Field</strong></p>
-<p>如果Schema启用了Dynamic Field，目标Collection还可以存储其预定义Schema中未包含的字段。<strong>$meta</strong>字段是一个保留的 JSON 字段，用于以键值对的形式存储 Dynamic Field 和其值。在上图中，字段<strong>dynamic_field_1</strong>和<strong>dynamic_field_2</strong>及其值将作为键值对保存在<strong>$meta</strong>字段中。</p></li>
+<p>如果Schema启用了Dynamic Field，目标Collection还可以存储其预定义Schema中未包含的字段。<strong>$meta</strong>字段是一个保留的 JSON 字段，用于以键值对的形式存储 Dynamic Field 字段及其值。在上图中，<strong>dynamic_field_1</strong>和<strong>dynamic_field_2</strong>字段及其值将作为键值对保存在<strong>$meta</strong>字段中。</p></li>
 </ul>
 <p>以下代码展示了如何为上图所示的Collection设置Schema。</p>
 <ul>
@@ -238,7 +238,7 @@ schema.verify()
 <li><p>在每个 Struct 元素内部应使用子字段名称，而非路径（例如<code translate="no">chunks[text]</code> ）。名称为<code translate="no">chunks[text]</code> 的扁平列或键将被拒绝。</p></li>
 <li><p>Struct 元素本身不能为空，例如<code translate="no">[null, {...}]</code> 。只有当 StructArray 字段允许为空时，整个 StructArray 值才可为空。在 Milvus 3.0.6 之前，每个 Struct 元素必须提供所有子字段。</p></li>
 <li><p>不属于 Collection 子字段的键或 Parquet 子节点（包括已删除的子字段）将被忽略。</p></li>
-<li><p>从 Milvus 3.0.6 开始，对于元素可为空的子字段，缺失的键或<code translate="no">null</code> 值在导入时将作为该 Struct 元素的空值处理，因此子字段添加之前写入的文件在导入时将不包含该子字段。 在其他任何位置出现的 `<code translate="no">null</code> ` 都会导致导入失败。对于数组子字段，当子字段允许时，`<code translate="no">null</code> ` 表示一个空的内部数组，而内部数组中的 `<code translate="no">null</code> ` 表示一个空的内部值。</p></li>
+<li><p>从 Milvus 3.0.6 开始，对于元素可为空的子字段，缺失的键或<code translate="no">null</code> 值将作为该 Struct 元素的空值进行导入，因此子字段添加之前写入的文件在导入时将不包含该子字段。 在其他任何位置出现的 `<code translate="no">null</code> ` 都会导致导入失败。对于数组子字段，当子字段允许时，`<code translate="no">null</code> ` 表示一个空的内部数组，而内部数组中的 `<code translate="no">null</code> ` 则表示一个空的内部值。</p></li>
 <li><p>从 Milvus 3.0.8 开始，二进制日志导入（即从备份中恢复）支持包含元素可为空子字段、标量数组子字段以及已添加或已删除子字段的 Collections。请参阅<a href="#Backup-restore-sources">“备份恢复源”</a>。</p></li>
 </ul>
 <p>pymilvus<a href="#Set-up-BulkWriter">BulkWriter</a>在所有受支持的格式中均支持上述 StructArray 结构，包括元素可为空的子字段和可为空的 StructArray 值。在写入器的<code translate="no">add_row()</code> 调用中，请使用相同的行结构。</p>
@@ -257,25 +257,22 @@ schema.verify()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>二进制日志导入（Binlog import）从存储的分段中复制数据，而非读取行文件，因此其遵循的规则与上述文件格式不同。从 Milvus 3.0.8 开始，二进制日志导入支持包含元素可为空子字段、标量数组子字段以及已添加或已删除子字段的 Collections。</p>
+    </button></h3><p>二进制日志导入（Binlog import）从存储的分段中复制数据，而非读取行文件，因此其遵循的规则与上述文件格式不同。从 Milvus 3.0.8 开始，二进制日志导入支持包含元素可为空子字段、标量数组子字段以及已添加或已删除子字段的 Collection。</p>
 <table>
 <thead>
 <tr><th>源</th><th>允许为空的元素和标量数组子字段</th><th>已添加或已删除的子字段</th><th>源数据中的删除操作</th></tr>
 </thead>
 <tbody>
-<tr><td>Storage V1 分段的二进制日志还原</td><td>自 3.0.8 起支持。V1 分段无法存储这些子字段，但可以将旧版 V1 备份还原到包含这些子字段的目标 Collection 中。</td><td>自 3.0.8 起支持，但需满足以下条件</td><td>备份中存储的删除记录会被重放；而最近的删除操作（尚未合并到备份数据文件中）则不会被重放，因此某些已删除的实体可能会重新出现</td></tr>
-<tr><td>Storage V2 分段的二进制日志还原</td><td>自 3.0.8 起支持</td><td>自 3.0.8 起支持，但须满足以下条件</td><td>备份中存储的删除记录会被重放；而最近的删除操作（尚未合并到备份数据文件中）则不会被重放，因此某些已删除的实体可能会重新出现</td></tr>
+<tr><td>Storage V1 分段的二进制日志还原</td><td>自 3.0.8 起支持。V1 分段无法存储这些子字段，但可以将旧版 V1 备份还原到包含这些子字段的目标 Collection 中。</td><td>自 3.0.8 起支持，但需满足以下条件</td><td>备份时记录的删除操作将在还原后生效</td></tr>
+<tr><td>Storage V2 分段的二进制日志还原</td><td>自 3.0.8 起支持</td><td>自 3.0.8 起支持，但须满足以下条件</td><td>恢复后，将执行备份时记录的删除操作</td></tr>
 </tbody>
 </table>
 <p>还原此类Collection时，需满足以下条件：</p>
 <ul>
-<li><p><strong>使用源 Collection 的字段 ID 重建目标 Collection。</strong>两个源 Collection 均通过与数据一同存储的物理字段 ID 来标识列，绝不使用字段名称。备份工具在重建 Collection 时会保留原始字段 ID；否则，需在完全相同的初始 Schema 上重放相同的 Schema 变更序列。</p></li>
-<li><p><strong>需了解读取前的检查机制。</strong>二进制日志恢复不会将 Schema 与目标进行比对：对于 Storage V1 备份，缺失列检查在前期进行；而对于 Storage V2 段，前期检查仅涵盖向量字段，若缺失必需的标量列，则会引发读取失败。</p></li>
-<li><p><strong>新增子字段时会填充空值。</strong>在子字段添加之前写入的分段不会存储该列。当缺失的子字段为元素可为空类型时，导入过程会根据已存储的同级子字段的元素个数重建每个 Struct 元素，并填充相应数量的空值——对于嵌套数组子字段，则填充相应数量的空内部数组。 若某个可为空的 StructArray 字段的所有子字段在分段中均不存在，则恢复时将填充为空值。</p></li>
-<li><p><strong>了解导入被拒绝的情况。</strong>当必填列没有源数据时<strong>，</strong>导入将失败：目标字段不可为空、没有默认值且不是Dynamic Field（包括函数输出字段，因为恢复过程中不会重新运行函数）； 当向量列既不可为空，其元素也不可为空时；或者当 StructArray 字段的存储数据缺少某个不可为空的子字段时。如果 StructArray 字段的所有子字段均未被存储，且该字段不可为空，则该字段将被拒绝。</p></li>
-<li><p><strong>需考虑删除操作。</strong>备份还原会重放备份中包含的删除记录，但不会重放尚未合并到备份数据文件中的最新删除操作，因此源端已删除的行在还原后可能会重新出现。为缩短此时间窗口，请在备份前对源数据进行压缩。</p></li>
+<li><p><strong>新增子字段将填充为空值。</strong>在子字段添加之前写入的分段不会存储该列。当缺失的子字段为元素可为空时，导入过程会根据已存储的同级子字段的元素个数重建每个 Struct 元素，并填充相应数量的空值——对于嵌套数组子字段，则填充相应数量的空内部数组。 若某个可为空的 StructArray 字段在分段中所有子字段均不存在，则恢复时将显示为空值。</p></li>
+<li><p><strong>了解导入被拒绝的情况。</strong>当必填列没有源数据时<strong>，</strong>导入将失败：目标字段不可为空、没有默认值且不是Dynamic Field（包括函数输出字段，因为恢复过程中不会重新运行函数）； 既不可为空也不允许元素为空的向量列；或者 StructArray 字段的存储数据中缺少某个不可为空的子字段。如果 StructArray 字段的所有子字段均未被存储，且该字段不可为空，则该字段将被拒绝。</p></li>
 </ul>
-<p>有关 Schema 层面的限制，请参阅《<a href="/docs/zh/structarray-limits.md#Import-and-storage-limits">StructArray 限制</a>》。</p>
+<p>有关 Schema 侧的限制，请参阅<a href="/docs/zh/structarray-limits.md#Import-and-storage-limits">StructArray 限制</a>。</p>
 <h2 id="Set-up-BulkWriter" class="common-anchor-header">配置 BulkWriter<button data-href="#Set-up-BulkWriter" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -291,7 +288,7 @@ schema.verify()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><strong>BulkWriter</strong>是一款专为将原始数据集转换为适合通过 RESTful 导入 API 导入的格式而设计的工具。它提供两种类型的写入器：</p>
+    </button></h2><p><strong>BulkWriter</strong>是一款旨在将原始数据集转换为适合通过 RESTful 导入 API 导入格式的工具。它提供两种类型的写入器：</p>
 <ul>
 <li><strong>LocalBulkWriter</strong>：读取指定的数据集，并将其转换为易于使用的格式。</li>
 <li><strong>RemoteBulkWriter</strong>：执行与 LocalBulkWriter 相同的任务，但额外将转换后的数据文件传输到指定的远程对象存储桶中。</li>
@@ -312,7 +309,7 @@ schema.verify()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><strong>LocalBulkWriter</strong>会将源数据集中的行追加到指定格式的本地文件中，并将其提交保存。</p>
+    </button></h3><p><strong>LocalBulkWriter</strong>会将源数据集中的行追加到指定格式的本地文件中，并将其提交。</p>
 <div class="multipleCode">
  <a href="#python">Python</a>
  <a href="#java"> Java</a>
@@ -464,7 +461,7 @@ writer = RemoteBulkWriter(
         ></path>
       </svg>
     </button></h2><ul>
-<li><strong>Python</strong>：<strong>BulkWriter</strong>提供<code translate="no">append_row()</code> 方法，用于从源数据集添加一行数据，并提供<code translate="no">commit()</code> 方法，用于将添加的行提交到本地文件或远程存储桶。</li>
+<li><strong>Python</strong>：<strong>BulkWriter</strong>提供<code translate="no">append_row()</code> 用于从源数据集添加一行，并提供<code translate="no">commit()</code> 用于将添加的行提交到本地文件或远程存储桶。</li>
 <li><strong>Java</strong>：<strong>BulkWriter</strong>提供<code translate="no">appendRow()</code> 用于从源数据集添加一行，并提供<code translate="no">commit()</code> 用于将添加的行提交到本地文件或远程存储桶。</li>
 </ul>
 <p>为便于演示，以下代码将随机生成的数据追加到数据集后。</p>

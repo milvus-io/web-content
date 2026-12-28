@@ -21,7 +21,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Deduplikasi yang efisien dan pencarian kesamaan sangat penting untuk dataset pembelajaran mesin berskala besar, terutama untuk tugas-tugas seperti membersihkan korpus pelatihan untuk Model Bahasa Besar (LLMs). Saat menangani jutaan atau miliaran dokumen, pencocokan eksak tradisional menjadi terlalu lambat dan mahal.</p>
+    </button></h1><p>Deduplikasi yang efisien dan pencarian kesamaan sangat penting untuk dataset pembelajaran mesin berskala besar, terutama untuk tugas-tugas seperti membersihkan korpus pelatihan untuk Model Bahasa Besar (LLM). Saat menangani jutaan atau miliaran dokumen, pencocokan eksak tradisional menjadi terlalu lambat dan mahal.</p>
 <p>Indeks <strong>MINHASH_LSH</strong> di Milvus memungkinkan deduplikasi perkiraan yang cepat, skalabel, dan akurat dengan menggabungkan dua teknik yang kuat:</p>
 <ul>
 <li><p><a href="https://en.wikipedia.org/wiki/MinHash">MinHash</a>: Dengan cepat menghasilkan tanda tangan (atau “sidik jari”) yang ringkas untuk memperkirakan kemiripan dokumen.</p></li>
@@ -118,7 +118,7 @@ summary: >-
 <ol>
 <li><p><strong>Segmentasi tanda tangan:</strong></p>
 <p>Tanda tangan MinHash <em>n-dimensi</em> dibagi menjadi <em>b</em> band. Setiap band berisi <em>r</em> nilai hash berturut-turut, sehingga panjang total tanda tangan memenuhi: <em>n = b × r</em>.</p>
-<p>Misalnya, jika Anda memiliki tanda tangan MinHash 128 dimensi (<em>n = 128</em>) dan membaginya menjadi 32 band (<em>b = 32</em>), maka setiap band berisi 4 nilai hash (<em>r = 4</em>).</p></li>
+<p>Misalnya, jika Anda memiliki tanda tangan MinHash 128 dimensi (<em>n = 128</em>) dan membaginya menjadi 32 pita (<em>b = 32</em>), maka setiap pita berisi 4 nilai hash (<em>r = 4</em>).</p></li>
 <li><p><strong>Penghashing tingkat pita:</strong></p>
 <p>Setelah segmentasi, setiap band diproses secara independen menggunakan fungsi hash standar untuk menetapkannya ke sebuah bucket. Jika dua tanda tangan menghasilkan nilai hash yang sama dalam sebuah band—yaitu, keduanya masuk ke bucket yang sama—maka keduanya dianggap sebagai kecocokan potensial.</p></li>
 <li><p><strong>Pemilihan kandidat:</strong></p>
@@ -141,7 +141,7 @@ summary: >-
    <span>Alur Kerja LSH 1</span>
   
  </span></p>
-<p>Pertama, LSH membagi tanda tangan berdimensi 128 tersebut menjadi 32 rentang yang masing-masing terdiri dari 4 nilai berturut-turut:</p>
+<p>Pertama, LSH membagi tanda tangan berdimensi 128 menjadi 32 rentang yang masing-masing terdiri dari 4 nilai berturut-turut:</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="/docs/v3.0.x/assets/lsh-workflow-2.png" alt="Lsh Workflow 2" class="doc-image" id="lsh-workflow-2" /> 
@@ -173,7 +173,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Tanda tangan MinHash mendekati kemiripan Jaccard antar himpunan menggunakan vektor biner berpanjang tetap. Namun, karena tanda tangan ini tidak mempertahankan himpunan aslinya, metrik standar seperti <code translate="no">JACCARD</code>, <code translate="no">L2</code>, atau <code translate="no">COSINE</code> tidak dapat diterapkan secara langsung untuk membandingkannya.</p>
+    </button></h3><p>Tanda tangan MinHash mendekati kemiripan Jaccard antar himpunan menggunakan vektor biner berpanjang tetap. Namun, karena tanda tangan ini tidak mempertahankan himpunan aslinya, metrik standar seperti <code translate="no">JACCARD</code>, <code translate="no">L2</code>, atau <code translate="no">COSINE</code> tidak dapat langsung diterapkan untuk membandingkannya.</p>
 <p>Untuk mengatasi hal ini, Milvus memperkenalkan jenis metrik khusus yang disebut <code translate="no">MHJACCARD</code>, yang dirancang khusus untuk membandingkan tanda tangan MinHash.</p>
 <p>Saat menggunakan MinHash di Milvus:</p>
 <ul>
@@ -182,7 +182,7 @@ summary: >-
 <li><p><code translate="no">metric_type</code> harus disetel ke <code translate="no">MHJACCARD</code></p></li>
 </ul>
 <p>Penggunaan metrik lain akan dianggap tidak valid atau menghasilkan hasil yang salah.</p>
-<p>Untuk informasi lebih lanjut mengenai jenis metrik ini, lihat <a href="/docs/id/metric.md#MHJACCARD">MHJACCARD</a>.</p>
+<p>Untuk informasi lebih lanjut mengenai tipe metrik ini, lihat <a href="/docs/id/metric.md#MHJACCARD">MHJACCARD</a>.</p>
 <h3 id="Deduplication-workflow" class="common-anchor-header">Alur kerja deduplikasi<button data-href="#Deduplication-workflow" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -206,7 +206,7 @@ summary: >-
   
  </span></p>
 <ol>
-<li><p><strong>Chunk &amp; praproses</strong>: Pisahkan data teks atau data terstruktur yang masuk (misalnya, catatan, bidang) menjadi beberapa bagian; normalisasi teks (ubah menjadi huruf kecil, hapus tanda baca), dan hapus kata-kata yang tidak relevan sesuai kebutuhan.</p></li>
+<li><p><strong>Chunk &amp; praproses</strong>: Pisahkan data teks atau data terstruktur yang masuk (misalnya, catatan, bidang) menjadi beberapa bagian; normalisasi teks (ubah menjadi huruf kecil, hapus tanda baca), dan hapus kata-kata pengisi sesuai kebutuhan.</p></li>
 <li><p><strong>Pembuatan fitur</strong>: Membangun kumpulan token yang digunakan untuk MinHash (misalnya, shingles dari teks; token bidang yang digabungkan untuk data terstruktur).</p></li>
 <li><p><strong>Pembuatan tanda tangan MinHash</strong>: Hitung tanda tangan MinHash untuk setiap potongan atau catatan.</p></li>
 <li><p><strong>Konversi vektor biner</strong>: Konversi tanda tangan menjadi vektor biner yang kompatibel dengan Milvus.</p></li>
@@ -254,7 +254,7 @@ summary: >-
     </button></h3><p>Tergantung pada beban kerja Anda, Anda dapat memilih:</p>
 <ul>
 <li><p>Gunakan Python’s <a href="https://ekzhu.github.io/datasketch/"><code translate="no">datasketch</code></a> untuk kemudahan (disarankan untuk pembuatan prototipe)</p></li>
-<li><p>Gunakan alat terdistribusi (misalnya, Spark, Ray) untuk dataset berskala besar</p></li>
+<li><p>Gunakan alat terdistribusi (misalnya, Spark, Ray) untuk kumpulan data berskala besar</p></li>
 <li><p>Menerapkan logika khusus (NumPy, C++, dll.) jika penyempurnaan kinerja sangat penting</p></li>
 </ul>
 <p>Dalam panduan ini, kami menggunak <code translate="no">datasketch</code> demi kesederhanaan dan kompatibilitas dengan format input Milvus.</p>
@@ -320,11 +320,11 @@ HASH_BIT_WIDTH = <span class="hljs-number">64</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Secara default, Milvus hanya menggunakan tanda tangan MinHash dan indeks LSH untuk menemukan tetangga yang mendekati. Cara ini cepat, tetapi mungkin menghasilkan hasil positif palsu atau melewatkan kecocokan yang dekat.</p>
+    </button></h3><p>Secara default, Milvus hanya menggunakan tanda tangan MinHash dan indeks LSH untuk menemukan tetangga yang mendekati. Cara ini cepat tetapi mungkin menghasilkan hasil positif palsu atau melewatkan kecocokan yang dekat.</p>
 <p>Jika Anda menginginkan <strong>kesamaan Jaccard yang akurat</strong>, Milvus mendukung pencarian terperinci yang menggunakan kumpulan token asli. Untuk mengaktifkannya:</p>
 <ul>
 <li><p>Simpan kumpulan token sebagai bidang terpisah " <code translate="no">VARCHAR</code> "</p></li>
-<li><p>Tentukan <code translate="no">&quot;with_raw_data&quot;: True</code> saat <a href="/docs/id/minhash-lsh.md#Build-index-parameters-and-create-collection">membuat parameter indeks</a></p></li>
+<li><p>Tentukan <code translate="no">&quot;with_raw_data&quot;: True</code> saat <a href="/docs/id/minhash-lsh.md#Build-index-parameters-and-create-collection">membangun parameter indeks</a></p></li>
 <li><p>Dan aktifkan ` <code translate="no">&quot;mh_search_with_jaccard&quot;: True</code> ` saat <a href="/docs/id/minhash-lsh.md#Perform-similarity-search">melakukan pencarian kesamaan</a></p></li>
 </ul>
 <p><strong>Contoh ekstraksi kumpulan token</strong>:</p>
@@ -347,8 +347,8 @@ HASH_BIT_WIDTH = <span class="hljs-number">64</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Setelah vektor MinHash dan kumpulan token asli Anda siap, Anda dapat menyimpan, mengindeks, dan mencarinya menggunakan Milvus dengan <code translate="no">MINHASH_LSH</code>.</p>
-<h3 id="Connect-to-your-cluster" class="common-anchor-header">Hubungkan ke cluster Anda<button data-href="#Connect-to-your-cluster" class="anchor-icon" translate="no">
+    </button></h2><p>Setelah vektor MinHash dan kumpulan token asli Anda siap, Anda dapat menyimpannya, mengindeksnya, dan mencarinya menggunakan Milvus dengan <code translate="no">MINHASH_LSH</code>.</p>
+<h3 id="Connect-to-your-cluster" class="common-anchor-header">Hubungkan ke klaster Anda<button data-href="#Connect-to-your-cluster" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1415,13 +1415,13 @@ curl --request POST \
    <tr>
      <td><p><code translate="no">mh_lsh_shared_bloom_filter</code></p></td>
      <td><p>Apakah semua band LSH berbagi satu filter Bloom (<code translate="no">true</code>) alih-alih satu filter Bloom per band (<code translate="no">false</code>). Berbagi satu filter mengurangi memori yang digunakan oleh filter Bloom sebanding dengan jumlah band. Berlaku saat indeks dimuat.</p></td>
-     <td><p>true, false<p><strong>Nilai default</strong>: <code translate="no">false</code></p></td>
+     <td><p>true, false</p><p><strong>Nilai default</strong>: <code translate="no">false</code></p></td>
      <td><p>Atur ke <code translate="no">true</code> untuk kumpulan data besar dengan banyak band guna mengurangi memori yang digunakan oleh filter Bloom. Pertahankan nilai default <code translate="no">false</code> untuk mengurangi beban pencarian pada kumpulan data yang lebih kecil.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_aligned_block_size</code></p></td>
      <td><p>Ukuran blok (dalam byte) yang digunakan untuk mengatur data band LSH saat menulis berkas indeks. Menentukan format data indeks di disk.</p></td>
-     <td><p>[4096, <em>int_max</em>]<p><strong>Nilai default</strong>: <code translate="no">4096</code></p></td>
+     <td><p>[4096, <em>int_max</em>]</p><p><strong>Nilai default</strong>: <code translate="no">4096</code></p></td>
      <td><p>Pertahankan nilai default <code translate="no">4096</code>, yang menyelaraskan berkas indeks dengan ukuran halaman penyimpanan 4 KB. Nilai yang lebih besar dapat mengurangi pembacaan halaman parsial dengan mengorbankan ukuran berkas indeks yang lebih besar.</p></td>
    </tr>
    <tr>
@@ -1433,7 +1433,7 @@ curl --request POST \
    <tr>
      <td><p><code translate="no">mh_lsh_bloom_false_positive_prob</code></p></td>
      <td><p>Probabilitas positif palsu untuk filter Bloom yang digunakan dalam optimasi bucket LSH.</p></td>
-     <td><p>[0,0; 1,0]<p><strong>Nilai default</strong>: <code translate="no">0.01</code></p></td>
+     <td><p>[0,0; 1,0]</p><p><strong>Nilai default</strong>: <code translate="no">0.01</code></p></td>
      <td><p>Gunakan <code translate="no">0.01</code> untuk keseimbangan antara penggunaan memori dan akurasi. Nilai yang lebih rendah (<code translate="no">0.001</code>) mengurangi false positive tetapi meningkatkan penggunaan memori. Nilai yang lebih tinggi (<code translate="no">0.05</code>) menghemat memori tetapi mungkin mengurangi presisi.</p></td>
    </tr>
 </table>
@@ -1469,8 +1469,8 @@ curl --request POST \
    <tr>
      <td><p><code translate="no">refine_k</code></p></td>
      <td><p>Jumlah kandidat yang akan diambil sebelum penyempurnaan Jaccard. Hanya efektif jika <code translate="no">mh_search_with_jaccard</code> adalah <code translate="no">true</code>.</p></td>
-     <td><p>[1, <em>int_max</em>]<p><strong>Nilai default</strong>: <code translate="no">1</code></p></td>
-     <td><p>Atur ke 2-5 kali <em>top_k</em> yang diinginkan untuk keseimbangan recall-kinerja yang baik. Nilai yang lebih tinggi meningkatkan recall tetapi meningkatkan biaya komputasi.</p></td>
+     <td><p>[1, <em>int_max</em>]</p><p><strong>Nilai default</strong>: <code translate="no">1</code></p></td>
+     <td><p>Atur ke 2-5 kali nilai <em>top_k</em> yang diinginkan untuk keseimbangan recall-kinerja yang baik. Nilai yang lebih tinggi meningkatkan recall tetapi meningkatkan biaya komputasi.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_batch_search</code></p></td>

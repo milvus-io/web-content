@@ -43,9 +43,9 @@ summary: >-
         ></path>
       </svg>
     </button></h2><ul>
-<li><p>Ab Milvus 3.0.0 kann das übergeordnete <a href="/docs/de/array-of-structs.md">StructArray-Feld</a> nullfähig sein. Setzen Sie „ <code translate="no">nullable=True</code> “ für das übergeordnete StructArray-Feld, nicht für einzelne Unterfelder. NULL gilt für das gesamte StructArray-Feld, nicht für ein einzelnes Struct-Element, und Milvus überträgt die Nullfähigkeit des übergeordneten Feldes intern auf dessen Unterfelder. Ein StructArray-Feld, das einer bestehenden Sammlung hinzugefügt wird, muss nullfähig sein, damit bestehende Entitäten für das neue Feld den Wert NULL zurückgeben können. Ab Milvus 3.0.6 kann ein Unterfeld zusätzlich einen NULL-Wert in einem einzelnen Struct-Element zulassen: „ <code translate="no">nullable=True</code> “ für ein skalares oder vektorales Unterfeld, „ <code translate="no">element_nullable=True</code> “ für ein Array-Unterfeld; ein Struct-Element selbst kann weiterhin nicht NULL sein. Weitere Informationen finden Sie unter <a href="/docs/de/structarray-limits.md#Nullable-and-dynamic-schema-limits">„StructArray-Beschränkungen</a>“.</p></li>
-<li><p>Das Attribut „nullable“ wird beim Anlegen eines Feldes festgelegt und kann anschließend nicht mehr geändert werden. Sie können die Nullbarkeit für ein bestehendes Feld weder aktivieren noch deaktivieren.</p></li>
-<li><p>Als nullfähig markierte Felder können nicht als Partitionsschlüssel verwendet werden. Partitionsschlüsselfelder müssen immer gültige, nicht-nullwerte Werte enthalten. Weitere Informationen finden Sie unter <a href="/docs/de/use-partition-key.md">„Partitionsschlüssel verwenden</a>“.</p></li>
+<li><p>Ab Milvus 3.0.0 kann das übergeordnete <a href="/docs/de/array-of-structs.md">StructArray-Feld</a> nullfähig sein. Setzen Sie „ <code translate="no">nullable=True</code> “ für das übergeordnete StructArray-Feld, nicht für einzelne Unterfelder. NULL gilt für das gesamte StructArray-Feld, nicht für ein einzelnes Struct-Element, und Milvus überträgt die Nullfähigkeit des übergeordneten Feldes intern auf dessen Unterfelder. Ein StructArray-Feld, das einer bestehenden Sammlung hinzugefügt wird, muss nullfähig sein, damit bestehende Entitäten für das neue Feld NULL zurückgeben können. Ab Milvus 3.0.6 kann ein Unterfeld zusätzlich einen NULL-Wert in einem einzelnen Struct-Element zulassen: „ <code translate="no">nullable=True</code> “ für ein skalares oder vektorales Unterfeld, „ <code translate="no">element_nullable=True</code> “ für ein Array-Unterfeld; ein Struct-Element selbst kann weiterhin nicht NULL sein. Weitere Informationen finden Sie unter <a href="/docs/de/structarray-limits.md#Nullable-and-dynamic-schema-limits">„StructArray-Beschränkungen</a>“.</p></li>
+<li><p>Die Attribute „ <code translate="no">nullable</code> “ und „ <code translate="no">element_nullable</code> “ werden beim Anlegen eines Feldes festgelegt und können anschließend nicht mehr geändert werden. Sie können die Nullbarkeit auf Zeilen- oder Elementebene für ein bestehendes Feld nicht aktivieren oder deaktivieren.</p></li>
+<li><p>Als nullfähig markierte Felder können nicht als Partitionsschlüssel verwendet werden. Partitionsschlüsselfelder müssen stets gültige, nicht-nullwerte Werte enthalten. Weitere Informationen finden Sie unter <a href="/docs/de/use-partition-key.md">„Partitionsschlüssel verwenden</a>“.</p></li>
 </ul>
 <h2 id="What-is-a-nullable-field" class="common-anchor-header">Was ist ein nullfähiges Feld?<button data-href="#What-is-a-nullable-field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -69,7 +69,7 @@ summary: >-
 <li>Das Feld wird explizit auf NULL gesetzt (z. B. ` <code translate="no">None</code> ` in Python).</li>
 </ul>
 <p>Wenn ein Feld nicht als nullfähig definiert ist (Standardverhalten), muss jede Entität einen gültigen Wert für dieses Feld bereitstellen. Das Weglassen des Feldes oder die explizite Zuweisung eines NULL-Werts führt dazu, dass der Einfüge- oder Importvorgang fehlschlägt.</p>
-<p>Das Attribut „nullable“ wird sowohl für <strong>Skalar- als auch für Vektorfelder</strong> in einem Sammlungsschema unterstützt. Ab Milvus 3.0.0 wird es auch für das übergeordnete StructArray-Feld unterstützt. Konfigurieren Sie Struct-Unterfelder nicht unabhängig voneinander als auf Zeilenebene nullfähig; definieren Sie die Nullfähigkeit auf Zeilenebene für das übergeordnete StructArray, und Milvus überträgt diese Einstellung intern auf dessen Unterfelder. Um NULL für einen Unterfeldwert innerhalb einzelner „Struct“-Elemente zuzulassen (Null auf Elementebene), setzen Sie in Milvus 3.0.6 und höher „ <code translate="no">nullable=True</code> “ für ein skalares oder Vektor-Unterfeld oder „ <code translate="no">element_nullable=True</code> “ für ein Array-Unterfeld; siehe <a href="/docs/de/create-structarray-field.md#allow-null-values-in-struct-elements--milvus-306">„Erstellen eines StructArray-Feldes</a>“.</p>
+<p>Das Attribut „nullable“ wird sowohl für <strong>Skalar- als auch</strong> für <strong>Vektorfelder</strong> in einem Sammlungsschema unterstützt. Ab Milvus 3.0.0 wird es auch für das übergeordnete StructArray-Feld unterstützt. Konfigurieren Sie Struct-Unterfelder nicht unabhängig voneinander als auf Zeilenebene nullfähig; definieren Sie die Nullfähigkeit auf Zeilenebene für das übergeordnete StructArray, und Milvus überträgt diese Einstellung intern auf dessen Unterfelder. Um NULL für einen Unterfeldwert innerhalb einzelner „Struct“-Elemente zuzulassen (Nullbarkeit auf Elementebene), setzen Sie in Milvus 3.0.6 und höher „ <code translate="no">nullable=True</code> “ für ein skalares oder Vektor-Unterfeld oder „ <code translate="no">element_nullable=True</code> “ für ein Array-Unterfeld; siehe <a href="/docs/de/create-structarray-field.md#allow-null-values-in-struct-elements--milvus-306">„Erstellen eines StructArray-Feldes</a>“.</p>
 <div class="alert note">
 <p>Die Nullbarkeit legt fest, ob ein Feldwert fehlen darf; sie definiert nicht, welcher Wert verwendet wird, wenn ein Feld fehlt.</p>
 <ul>
@@ -328,7 +328,7 @@ curl --request POST \
 <li>Entitäten können das Feld „ <code translate="no">embedding</code> “ weglassen oder ihm beim Einfügen einen NULL-Wert zuweisen.</li>
 <li>Die Entscheidung, NULL-Werte zuzulassen, wird bei der Erstellung der Sammlung festgelegt.</li>
 </ul>
-<p>Der Übersichtlichkeit halber konzentrieren sich die folgenden Beispiele auf ein nullfähiges Vektorfeld (<code translate="no">embedding</code>). Die Definition nullfähiger Skalarfelder ist optional und für die weitere Anwendung dieses Leitfadens nicht erforderlich.</p>
+<p>Der Übersichtlichkeit halber konzentrieren sich die folgenden Beispiele auf ein nullfähiges Vektorfeld (<code translate="no">embedding</code>). Die Definition nullfähiger Skalarfelder ist optional und für die weitere Verwendung dieses Leitfadens nicht erforderlich.</p>
 <p><details>
 <summary>Optional: Definieren eines nullfähigen Skalarfelds</summary></p>
 <p>Skalarfelder können ebenfalls mithilfe desselben Attributs „ <code translate="no">nullable</code> “ als nullfähig definiert werden und unterliegen bei der Erfassung denselben Regeln. Beispiel:</p>
@@ -935,11 +935,11 @@ Console.WriteLine(res);
       </svg>
     </button></h2><div class="alert note">
 <p>Ab Milvus 3.0.3 können Sie „ <code translate="no">IS NULL</code> “ und „ <code translate="no">IS NOT NULL</code> “ in Abfrage- und Suchfiltern für gewöhnliche Vektorfelder verwenden, um Entitäten auszuwählen, deren Vektorfeld jeweils NULL oder nicht NULL ist.</p>
-<p>Um Entitäten zu finden, deren Feld „ <code translate="no">embedding</code> “ den Wert NULL hat, verwenden Sie „ <code translate="no">query()</code> “ mit dem Filter „ <code translate="no">embedding IS NULL</code> “. Dieser Filter ist auch in „ <code translate="no">search()</code> “ gültig. Die Suche nach „ <code translate="no">embedding</code> “ mit diesem Filter liefert jedoch keine Treffer: Entitäten ohne einen Wert für „ <code translate="no">embedding</code> “ haben keinen Vektor, der mit dem Abfragevektor verglichen werden könnte.</p>
+<p>Um Entitäten zu finden, deren Feld „ <code translate="no">embedding</code> “ den Wert NULL hat, verwenden Sie „ <code translate="no">query()</code> “ mit dem Filter „ <code translate="no">embedding IS NULL</code> “. Dieser Filter ist auch in „ <code translate="no">search()</code> “ gültig. Eine Suche nach „ <code translate="no">embedding</code> “ mit diesem Filter liefert jedoch keine Treffer: Entitäten ohne einen Wert für „ <code translate="no">embedding</code> “ haben keinen Vektor, der mit dem Abfragevektor verglichen werden könnte.</p>
 <p>Informationen zu unterstützten Typen, zur Syntax und zu Beispielen finden Sie unter <a href="/docs/de/basic-operators.md#IS-NULL-and-IS-NOT-NULL-operators">den Operatoren „IS NULL“ und „IS NOT NULL</a>“.</p>
 </div>
-<p>Bei skalaren Feldern, die mit „ <code translate="no">nullable=True</code> “ definiert sind, treffen Vergleichsbedingungen wie „ <code translate="no">age &gt; 18</code> “ oder „ <code translate="no">status == &quot;active&quot;</code> “ nicht auf Entitäten zu, bei denen das verglichene Feld NULL ist.</p>
-<p>Beispiel: Bei einem nullfähigen Skalarfeld ` <code translate="no">age</code>` wählt der folgende Filter Entitäten aus, deren Alter größer als 18 ist:</p>
+<p>Bei skalaren Feldern, die mit „ <code translate="no">nullable=True</code> “ definiert sind, stimmen Vergleichsbedingungen wie „ <code translate="no">age &gt; 18</code> “ oder „ <code translate="no">status == &quot;active&quot;</code> “ nicht mit Entitäten überein, bei denen das verglichene Feld NULL ist. Milvus-Filterausdrücke folgen der dreipoligen SQL-Logik: Ein Prädikat wird zu TRUE, FALSE oder UNKNOWN ausgewertet, und ein Vergleich mit einem NULL-Wert – oder mit einem fehlenden JSON-Schlüssel – wird zu UNKNOWN ausgewertet. In der abschließenden Filterphase werden nur Entitäten zurückgegeben, deren Prädikat den Wert TRUE ergibt; sowohl FALSE als auch UNKNOWN werden ausgeschlossen.</p>
+<p>Beispiel: Bei einem nullfähigen Skalarfeld „ <code translate="no">age</code> “ wählt der folgende Filter Entitäten aus, deren Alter größer als 18 ist:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -974,7 +974,7 @@ Console.WriteLine(res);
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># Use in query/search filter parameter, for example:</span>
 <span class="hljs-comment"># &quot;filter&quot;: &quot;age &gt; 18&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Entitäten, bei denen „ <code translate="no">age</code> “ den Wert NULL hat, werden aus den Ergebnissen ausgeschlossen, da ein NULL-Wert die Filterbedingung nicht erfüllt.</p>
+<p>Entitäten, bei denen „ <code translate="no">age</code> “ den Wert NULL hat, werden aus den Ergebnissen ausgeschlossen, da der Vergleich den Wert „UNKNOWN“ statt „TRUE“ ergibt.</p>
 <p>Ebenso stimmen Gleichheitsprüfungen nicht mit NULL-Werten überein. Zum Beispiel:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -1010,7 +1010,9 @@ Console.WriteLine(res);
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># &quot;filter&quot;: &quot;status == \&quot;active\&quot;&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Entitäten, bei denen „ <code translate="no">status</code> “ NULL ist, werden aus den Ergebnissen ausgeschlossen.</p>
-<h2 id="Nullable-fields-and-default-values" class="common-anchor-header">Nullfähige Felder und Standardwerte<button data-href="#Nullable-fields-and-default-values" class="anchor-icon" translate="no">
+<p>Die Negation eines Prädikats führt nicht dazu, dass NULL-Werte als Übereinstimmung gelten. „ <code translate="no">NOT UNKNOWN</code> “ ergibt weiterhin „UNKNOWN“, sodass negierte Prädikate wie „ <code translate="no">!=</code> “ und „ <code translate="no">not in</code> “ keine Entitäten zurückgeben, deren Wert NULL ist oder deren JSON-Schlüssel fehlt. Beispielsweise findet der Filter „ <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> “ keine Entität, bei der im Feld „ <code translate="no">metadata</code> “ der Schlüssel „ <code translate="no">k</code> “ fehlt: Die Zugehörigkeitsprüfung ergibt „UNKNOWN“, und die Negation von „UNKNOWN“ ergibt weiterhin „UNKNOWN“.</p>
+<p>„UNKNOWN“ gilt über nullfähige Skalarfelder hinaus: <a href="/docs/de/array_data_type.md#Nullable-elements-in-ARRAY-fields">Nullfähige Elemente in ARRAY-Feldern</a> und <a href="/docs/de/struct-array-operators.md#Null-values-in-element-level-predicates--Milvus-306">NULL-Werte in Prädikaten auf Elementebene</a> beschreiben, wie nullfähige ARRAY-Elemente und NULL-Werte in StructArray-Unterfeldern ausgewertet werden.</p>
+<h2 id="Element-level-nullability-for-ARRAY-fields" class="common-anchor-header">Nullbarkeit auf Elementebene für ARRAY-Felder<button data-href="#Element-level-nullability-for-ARRAY-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1025,10 +1027,23 @@ Console.WriteLine(res);
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Wenn für ein Feld sowohl „ <code translate="no">nullable</code> “ als auch „ <code translate="no">default_value</code> “ konfiguriert sind, legen die folgenden Regeln fest, wie Milvus bei der Einfügung mit NULL-Eingaben oder fehlenden Feldwerten umgeht.</p>
+    </button></h2><p>Ab Milvus v3.0.8 kann zusätzlich zur Nullfähigkeit auf Zeilenebene ( <code translate="no">nullable</code>) ein skalares Ein-Ebenen- <code translate="no">ARRAY</code> -Feld auf oberster Ebene „ <code translate="no">element_nullable=True</code> “ (<code translate="no">element_nullable=True</code> in PyMilvus v3.0.3 und höher, <code translate="no">WithElementNullable(true)</code> im Go-SDK, <code translate="no">&quot;elementNullable&quot;: true</code> in der RESTful-API v2) festlegen, um zu ermöglichen, dass einzelne Elemente innerhalb eines nicht-nullfähigen Arrays nullfähig sind ( <code translate="no">NULL</code>).</p>
+<p><code translate="no">nullable</code> und <code translate="no">element_nullable</code> werden unabhängig voneinander konfiguriert:</p>
 <table>
 <thead>
-<tr><th>Null-Zulassung aktiviert</th><th>Standardwert</th><th>Benutzereingabe (NULL oder weggelassen)</th><th>Ergebnis</th></tr>
+<tr><th><code translate="no">nullable</code></th><th><code translate="no">element_nullable</code></th><th>Verhalten</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">True</code></td><td><code translate="no">False</code></td><td>Das gesamte Array-Feld kann „ <code translate="no">NULL</code> “ sein oder weggelassen werden; Elemente innerhalb eines nicht-null-Arrays dürfen nicht „ <code translate="no">NULL</code> “ sein.</td></tr>
+<tr><td><code translate="no">False</code></td><td><code translate="no">True</code></td><td>Jede Entität muss ein Array ohne Null-Werte bereitstellen, und einzelne Elemente innerhalb des Arrays können „ <code translate="no">NULL</code> “ sein (zum Beispiel „ <code translate="no">[10, None, 30]</code> “).</td></tr>
+<tr><td><code translate="no">True</code></td><td><code translate="no">True</code></td><td>Sowohl das gesamte Array-Feld als auch einzelne Elemente innerhalb eines nicht-null-Arrays können „ <code translate="no">NULL</code> “ sein.</td></tr>
+</tbody>
+</table>
+<p>Wenn „ <code translate="no">element_nullable=True</code> “ gilt, sind eine Null-Zeile (<code translate="no">None</code> / <code translate="no">null</code>), ein leeres Array (<code translate="no">[]</code>) und ein Array, das Null-Elemente enthält (<code translate="no">[None]</code> / <code translate="no">[null]</code>), unterschiedliche Zustände, und „ <code translate="no">max_capacity</code> “ zählt alle logischen Slots einschließlich der Null-Elemente. Die Teilaktualisierungsoperatoren „ <code translate="no">ARRAY_APPEND</code> “ / „ <code translate="no">ARRAY_REMOVE</code> “ werden für „ <code translate="no">element_nullable=True</code> “-Array-Felder nicht unterstützt, ebenso wenig wie skalare Indizes (Filter auf Elementebene für diese Felder werden immer anhand der Rohdaten ausgewertet). Beispiele für Schemata ( <code translate="no">PATH_REPLACE</code>), Filtersemantik, Massenimport und Begrenzungen finden Sie unter <a href="/docs/de/array_data_type.md#Nullable-elements-in-ARRAY-fields">„Nullable elements in ARRAY fields</a>“.</p>
+<p>Wenn für ein Feld sowohl „ <code translate="no">nullable</code> “ als auch „ <code translate="no">default_value</code> “ konfiguriert sind, legen die folgenden Regeln fest, wie Milvus bei der Einfügung mit NULL-Eingaben oder fehlenden Feldwerten umgeht.</p>
+<table>
+<thead>
+<tr><th>Nullable aktiviert</th><th>Standardwert</th><th>Benutzereingabe (NULL oder weggelassen)</th><th>Ergebnis</th></tr>
 </thead>
 <tbody>
 <tr><td>Ja</td><td>Ja (nicht NULL)</td><td>NULL oder nicht angegeben</td><td>Verwendet den Standardwert</td></tr>

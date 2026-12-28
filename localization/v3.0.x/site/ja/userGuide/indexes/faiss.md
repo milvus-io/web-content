@@ -43,12 +43,12 @@ beta: Milvus 3.0.0+
       </svg>
     </button></h2><ul>
 <li><p><code translate="no">FAISS</code> <code translate="no">FLOAT_VECTOR</code> および フィールドをサポートしています。 、 、 、 フィールドはサポートしていません。<code translate="no">BINARY_VECTOR</code> <code translate="no">FLOAT16_VECTOR</code> <code translate="no">BFLOAT16_VECTOR</code> <code translate="no">INT8_VECTOR</code> <code translate="no">SPARSE_FLOAT_VECTOR</code> </p></li>
-<li><p>汎用<code translate="no">FAISS</code> アダプターはCPU上で動作します。これはFaissのGPUインデックス型ではありません。</p></li>
+<li><p>汎用<code translate="no">FAISS</code> アダプターはCPU上で実行されます。これはFaissのGPUインデックス型ではありません。</p></li>
 <li><p><code translate="no">faiss_index_name</code> ビルドパラメータは必須です。Milvusは、レシピをMilvus専用のインデックス型に変換することなく、その値をFaissに渡します。</p></li>
 <li><p>ビルドおよび検索パラメータはファクトリごとに異なります。あるファクトリでサポートされているパラメータでも、別のファクトリでは拒否される場合があります。</p></li>
 <li><p>スカラーフィルタリングを行うには、基盤となる Faiss インデックスが ID セレクタをサポートしている必要があります。Milvus 3.0.0 のテストでは、浮動小数点ファクトリである<code translate="no">Flat</code> 、<code translate="no">IVF64,Flat</code> 、および<code translate="no">HNSW16,Flat</code> を使用したフィルタリング検索がカバーされています。すべてのファクトリがフィルタをサポートしている、あるいはバイナリ<code translate="no">FAISS</code> インデックスがスカラーフィルタリングをサポートしていると想定しないでください。</p></li>
 <li><p>検索イテレータはサポートされていません。</p></li>
-<li><p>このアダプタは、生のベクトルの取得機能を提供しません。</p></li>
+<li><p>このアダプタは、生ベクトルの取得機能を提供しません。</p></li>
 <li><p>範囲検索のサポートはファクトリによって異なります。Float<code translate="no">Flat</code> にはリリースカバレッジがあります。バイナリ<code translate="no">FAISS</code> インデックスでは範囲検索を使用しないでください。</p></li>
 <li><p>ファクトリは正常に構築されても、一部の Milvus 検索操作を拒否する場合があります。たとえば、スタンドアロンの<code translate="no">PQ8x4</code> は、スカラーフィルタリング検索で使用されるセレクタを拒否します。フィルタリングされていない使用については、別途検証を行ってください。</p></li>
 <li><p>Milvus 3.0.0 では、インデックスの再読み込み後に、<code translate="no">COSINE</code> のスコアおよび範囲検索のしきい値を検証してください。Knowhere v3.0.6 では、逆シリアル化時に<code translate="no">FAISS</code> アダプターのコサイン正規化状態が復元されません。</p></li>
@@ -112,7 +112,7 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>ファクトリ文字列は、Faissインデックスをコンポーネントのシーケンスとして記述したものです。以下の例は、Milvus 3.0.0のリリース・テストで検証済みです。このリストは網羅的なものではありません。</p>
+    </button></h2><p>ファクトリ文字列は、Faiss インデックスをコンポーネントのシーケンスとして記述したものです。以下の例は、Milvus 3.0.0 のリリース・テストで検証済みです。このリストは網羅的なものではありません。</p>
 <table>
 <thead>
 <tr><th>ファクトリ文字列</th><th>フィールド型</th><th>リリーステストで検証されたメトリクス</th><th>検索パラメータ</th><th>備考</th></tr>
@@ -125,10 +125,10 @@ beta: Milvus 3.0.0+
 <tr><td><code translate="no">IVF64,PQ8x4,RFlat</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code></td><td><code translate="no">nprobe</code>,<code translate="no">k_factor</code></td><td>PQ候補の抽出後にフラットリファイナーを使用します。</td></tr>
 <tr><td><code translate="no">PQ8x4</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code></td><td>なし</td><td>リリーステストが組み込まれています。インデックスがセレクタを拒否するため、スカラーフィルタリングされた検索は失敗します。フィルタリングなしでの使用については別途検証してください。</td></tr>
 <tr><td><code translate="no">BFlat</code></td><td><code translate="no">BINARY_VECTOR</code></td><td><code translate="no">HAMMING</code></td><td>なし</td><td>バイナリベクトルの完全一致検索。</td></tr>
-<tr><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>,<code translate="no">IP</code>,<code translate="no">COSINE</code></td><td><code translate="no">search_window_size</code>,<code translate="no">search_buffer_capacity</code></td><td>LeanVec圧縮を適用したSVS Vamanaグラフインデックス。SVSを有効にしたMilvusビルドと、LeanVecストレージ用のIntel CPUが必要です。「<a href="/docs/ja/../../integrations/search_with_svs_vamana.md">SVS VamanaとMilvusを使用した検索</a>」を参照してください。</td></tr>
+<tr><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>,<code translate="no">IP</code>,<code translate="no">COSINE</code></td><td><code translate="no">search_window_size</code>,<code translate="no">search_buffer_capacity</code></td><td>LeanVec圧縮を適用したSVS Vamanaグラフインデックス。SVSを有効にしたMilvusビルドと、LeanVecストレージ用のIntel CPUが必要です。「<a href="/docs/ja/search_with_svs_vamana.md">SVS VamanaとMilvusを使用した検索</a>」を参照してください。</td></tr>
 </tbody>
 </table>
-<p><code translate="no">COSINE</code> のエントリは、ビルドおよび検索のスモークテストのカバレッジを示しています。Milvus 3.0.0の場合、インデックスの再読み込み後のスコアや範囲検索の正確性は保証されません。「<a href="#limits">制限事項</a>」を参照してください。</p>
+<p><code translate="no">COSINE</code> のエントリは、ビルドおよび検索のスモークテストのカバレッジを示しています。Milvus 3.0.0では、インデックスの再読み込み後のスコアや範囲検索の正確性は保証されません。「<a href="#limits">制限事項</a>」を参照してください。</p>
 <h2 id="Build-and-search-a-float-index" class="common-anchor-header">浮動小数点型インデックスの構築と検索<button data-href="#Build-and-search-a-float-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -379,7 +379,7 @@ results = client.search(
 <tr><td><code translate="no">nprobe</code></td><td><code translate="no">IVF64,Flat</code></td><td>検索対象の反転リストの数。</td></tr>
 <tr><td><code translate="no">efSearch</code></td><td><code translate="no">HNSW16,Flat</code></td><td>HNSW 検索候補リストのサイズ。</td></tr>
 <tr><td><code translate="no">k_factor</code></td><td><code translate="no">IVF64,PQ8x4,RFlat</code></td><td>要求されたトップKに対して、リファイナーに供給される候補の数。</td></tr>
-<tr><td><code translate="no">search_window_size</code>,<code translate="no">search_buffer_capacity</code></td><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td>SVS Vamanaの検索ウィンドウサイズおよびバッファ容量。「<a href="/docs/ja/../../integrations/search_with_svs_vamana.md">SVS VamanaおよびMilvusを使用した検索</a>」を参照してください。</td></tr>
+<tr><td><code translate="no">search_window_size</code>,<code translate="no">search_buffer_capacity</code></td><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td>SVS Vamanaの検索ウィンドウサイズおよびバッファ容量。「<a href="/docs/ja/search_with_svs_vamana.md">SVS VamanaおよびMilvusを使用した検索</a>」を参照してください。</td></tr>
 </tbody>
 </table>
 <p>Milvus は、アダプタが認識する追加パラメータのみを転送します。具体的なファクトリファミリーがサポートしていない未知のビルドキーや検索キーは拒否されます。Milvus は、考えられるすべてのファクトリに対する汎用的なパラメータスキーマを維持していません。 選択したファクトリに関する Faiss のドキュメントを確認し、展開を予定している Milvus の正確なバージョンおよびイメージに対して、ビルドおよび検索フロー全体を検証してください。</p>

@@ -4,7 +4,7 @@ title: Operadores básicos
 summary: >-
   Utiliza operadores de comparación, de rango, aritméticos, lógicos y de NULL
   para filtrar entidades. A partir de Milvus 3.0.3, los operadores IS NULL e IS
-  NOT NULL también admiten campos vectoriales ordinarios.
+  NOT NULL también son compatibles con campos vectoriales ordinarios.
 ---
 <h1 id="Basic-Operators" class="common-anchor-header">Operadores básicos<button data-href="#Basic-Operators" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -21,7 +21,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus proporciona operadores de comparación, de rango, aritméticos, lógicos y de valor NULL para filtrar entidades. Cada operador admite tipos de campo específicos.</p>
+    </button></h1><p>Milvus ofrece operadores de comparación, de rango, aritméticos, lógicos y de valor NULL para filtrar entidades. Cada operador admite tipos de campo específicos.</p>
 <div class="alert note">
 <p>El operando de la izquierda puede ser un campo de colección, como <code translate="no">status</code>, o un subcampo de StructArray en un índice de elemento específico, como <code translate="no">struct[0][subfield] &gt; 10</code>. Véase <a href="/docs/es/struct-array-operators.md">Operadores de StructArray</a>.</p>
 </div>
@@ -359,6 +359,35 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;color in [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;]&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
+<p>Si el lado izquierdo es una clave JSON que no aparece en una entidad, tanto « <code translate="no">in</code> » como « <code translate="no">not in</code> » se evalúan como «UNKNOWN» según la lógica de tres valores de SQL, y la entidad no se devuelve: « <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> » no coincide con entidades cuyo campo « <code translate="no">metadata</code> » carezca de la clave « <code translate="no">k</code> ». Para más detalles, consulta <a href="/docs/es/nullable-and-default.md">«Campos nulos</a>».</p>
+<p>Para encontrar entidades que carezcan de la clave, así como aquellas cuyo valor de clave no figure en la lista, combina una comprobación de existencia de la clave con ` <code translate="no">not in</code>`:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-type">String</span> <span class="hljs-variable">filter</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">filter := <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">filter</span> = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> filter = <span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-built_in">string</span> filter = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>El operador « <code translate="no">exists</code> » comprueba si una clave JSON está presente en una entidad, por lo que este filtro coincide con las entidades cuyo campo « <code translate="no">metadata</code> » carece de la clave « <code translate="no">k</code> », además de las entidades cuyo valor « <code translate="no">k</code> » no se encuentra en la lista.</p>
 <h2 id="Pattern-matching-operators" class="common-anchor-header">Operadores de coincidencia de patrones<button data-href="#Pattern-matching-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -376,7 +405,7 @@ summary: >-
       </svg>
     </button></h2><p>Los operadores de coincidencia de patrones ayudan a filtrar valores de cadena basándose en patrones con comodines o expresiones regulares.</p>
 <ul>
-<li><p><code translate="no">LIKE</code>: Se utiliza para buscar patrones simples con comodines en valores de cadena. Por ejemplo, « <code translate="no">name LIKE &quot;Prod%&quot;</code> » coincide con valores que empiezan por « <code translate="no">Prod</code> ».</p></li>
+<li><p><code translate="no">LIKE</code>: Se utiliza para buscar patrones simples con comodines en valores de cadena. Por ejemplo, <code translate="no">name LIKE &quot;Prod%&quot;</code> coincide con valores que comienzan por <code translate="no">Prod</code>.</p></li>
 <li><p><code translate="no">=~</code>: Se utiliza para buscar coincidencias entre un valor de cadena y una expresión regular RE2. Por ejemplo, « <code translate="no">code =~ &quot;E[0-9]{4}&quot;</code> » encuentra valores que contienen un código de error como « <code translate="no">E1001</code> ».</p></li>
 <li><p><code translate="no">!~</code>: Se utiliza para excluir valores de cadena que coincidan con una expresión regular RE2. Esto equivale a « <code translate="no">NOT (field =~ &quot;pattern&quot;)</code> ».</p></li>
 </ul>
@@ -407,7 +436,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;name LIKE &quot;Prod%&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Para buscar entidades cuyo « <code translate="no">code</code> » contenga un código de error como « <code translate="no">E1001</code> »:</p>
+<p>Para encontrar entidades cuyo « <code translate="no">code</code> » contenga un código de error como « <code translate="no">E1001</code> »:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -604,7 +633,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>Los operadores bit a bit resultan útiles cuando un campo entero codifica varios indicadores, como permisos, indicadores de características o bits de estado. Puede utilizar estos operadores en expresiones de filtro para comprobar, combinar o comparar bits individuales de un valor entero.</p>
-<p>En el caso de los campos escalares, los operadores bit a bit se aplican a los tipos de campo enteros, como <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code> y <code translate="no">INT64</code>.</p>
+<p>En el caso de los campos escalares, los operadores bit a bit se aplican a los tipos de campo entero, como <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code> y <code translate="no">INT64</code>.</p>
 <h3 id="Supported-bitwise-operators" class="common-anchor-header">Operadores bit a bit admitidos<button data-href="#Supported-bitwise-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -626,7 +655,7 @@ summary: >-
 </thead>
 <tbody>
 <tr><td><code translate="no">&amp;</code></td><td>Y bit a bit</td><td>Comprueba si están activados determinados bits.</td></tr>
-<tr><td><code translate="no">|</code></td><td>OR bit a bit</td><td>Combinar bits antes de la comparación.</td></tr>
+<tr><td><code translate="no">|</code></td><td>OR bit a bit</td><td>Combina los bits antes de la comparación.</td></tr>
 <tr><td><code translate="no">^</code></td><td>XOR bit a bit</td><td>Compara las diferencias de bits entre dos valores.</td></tr>
 </tbody>
 </table>
@@ -740,7 +769,7 @@ summary: >-
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;(permissions ^ 7) == 2&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Envuelve siempre la operación bit a bit entre paréntesis antes de comparar el resultado, como en <code translate="no">(permissions &amp; 4) == 4</code>. Milvus admite <code translate="no">&amp;</code>, <code translate="no">|</code> y <code translate="no">^</code> en expresiones de filtro. No se admiten el NOT bit a bit (<code translate="no">~</code>) ni los operadores de desplazamiento (<code translate="no">&lt;&lt;</code> y <code translate="no">&gt;&gt;</code>).</p>
+<p>Encerra siempre la operación bit a bit entre paréntesis antes de comparar el resultado, como en <code translate="no">(permissions &amp; 4) == 4</code>. Milvus admite <code translate="no">&amp;</code>, <code translate="no">|</code> y <code translate="no">^</code> en expresiones de filtro. No se admiten el NOT bit a bit (<code translate="no">~</code>) ni los operadores de desplazamiento (<code translate="no">&lt;&lt;</code> y <code translate="no">&gt;&gt;</code>).</p>
 </div>
 <h2 id="Logical-operators" class="common-anchor-header">Operadores lógicos<button data-href="#Logical-operators" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -1138,7 +1167,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
 <p>Sustituye « <code translate="no">filter</code> » en la misma consulta para comprobar un campo o combinar condiciones:</p>
 <table>
 <thead>
-<tr><th>Expresión de filtro</th><th>ID coincidentes</th><th>Objetivo</th></tr>
+<tr><th>Expresión de filtro</th><th>ID coincidentes</th><th>Finalidad</th></tr>
 </thead>
 <tbody>
 <tr><td><code translate="no">category IS NULL</code></td><td><code translate="no">2</code></td><td>Buscar entidades sin categoría</td></tr>
@@ -1167,7 +1196,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Los operadores comprueban el valor almacenado del campo. En el caso de un campo nulo sin valor por defecto, si se omite el campo durante la inserción o se establece explícitamente en NULL, se almacena NULL. Un valor por defecto configurado puede modificar lo que se almacena. Para más detalles, consulta <a href="/docs/es/nullable-and-default.md">«Campos nulos</a> y <a href="/docs/es/default-values.md">valores por defecto</a>».</p>
+    </button></h3><p>Los operadores comprueban el valor del campo almacenado. En el caso de un campo nulo sin valor por defecto, si se omite el campo durante la inserción o se establece explícitamente en NULL, se almacena NULL. Un valor por defecto configurado puede modificar lo que se almacena. Para más detalles, consulta <a href="/docs/es/nullable-and-default.md">«Campos nulos</a> y <a href="/docs/es/default-values.md">valores por defecto</a>».</p>
 <table>
 <thead>
 <tr><th>Tipo de campo</th><th>Comportamiento de NULL</th></tr>
@@ -1175,11 +1204,11 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
 <tbody>
 <tr><td><code translate="no">VARCHAR</code></td><td>Una cadena vacía <code translate="no">&quot;&quot;</code> es un valor no NULL.</td></tr>
 <tr><td><code translate="no">JSON</code></td><td>Un valor NULL para todo el campo coincide con <code translate="no">IS NULL</code>. Un objeto JSON como <code translate="no">{&quot;category&quot;: null}</code> no es NULL, aunque un valor en su interior sea NULL.</td></tr>
-<tr><td><code translate="no">ARRAY</code></td><td>Un valor NULL para todo el campo coincide con <code translate="no">IS NULL</code>. Los elementos individuales no pueden ser NULL, y <code translate="no">IS NULL</code> / <code translate="no">IS NOT NULL</code> no admiten el acceso a elementos de matriz como <code translate="no">tags[0]</code>. Véase <a href="/docs/es/array_data_type.md">«Campo de matriz</a>».</td></tr>
+<tr><td><code translate="no">ARRAY</code></td><td>Un valor NULL para todo el campo coincide con <code translate="no">IS NULL</code>. Los elementos individuales no pueden ser NULL, y <code translate="no">IS NULL</code> / <code translate="no">IS NOT NULL</code> no admiten el acceso a elementos de matriz, como <code translate="no">tags[0]</code>. Véase <a href="/docs/es/array_data_type.md">«Campo de matriz</a>».</td></tr>
 <tr><td>Tipos de vectores comunes</td><td>NULL significa que el valor del vector está ausente. Un vector cuyos componentes sean cero no es NULL.</td></tr>
 </tbody>
 </table>
-<p>Para un campo compatible definido con <code translate="no">nullable=False</code>, <code translate="no">IS NULL</code> no encuentra ninguna entidad y <code translate="no">IS NOT NULL</code> encuentra todas las entidades visibles. El resto de condiciones del filtro siguen siendo aplicables.</p>
+<p>Para un campo compatible definido con <code translate="no">nullable=False</code>, <code translate="no">IS NULL</code> no encuentra ninguna entidad y <code translate="no">IS NOT NULL</code> encuentra todas las entidades visibles. Las demás condiciones del filtro siguen siendo aplicables.</p>
 <div class="alert note">
 <p>Los filtros escalares NULL utilizan la información de validez de un índice o datos de campo elegibles; no requieren un tipo de índice escalar concreto. Un campo no nulo puede producir un resultado constante.</p>
 </div>
@@ -1198,7 +1227,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Se pueden utilizar los mismos operadores en los filtros de búsqueda, pero una entidad también necesita un vector en el campo que se está buscando para participar en la búsqueda por similitud.</p>
+    </button></h3><p>Se pueden utilizar los mismos operadores en los filtros de búsqueda, pero una entidad también necesita un vector en el campo en el que se realiza la búsqueda para participar en la búsqueda por similitud.</p>
 <p>Utilizando los datos de ejemplo anteriores, consideremos una búsqueda con « <code translate="no">anns_field=&quot;embedding&quot;</code> »:</p>
 <table>
 <thead>
@@ -1210,7 +1239,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
 <tr><td><code translate="no">embedding IS NOT NULL</code></td><td><code translate="no">1</code>, <code translate="no">2</code></td><td>Ambas entidades tienen un vector « <code translate="no">embedding</code> ».</td></tr>
 </tbody>
 </table>
-<p>Para recuperar incrustaciones que faltan, utilice « <code translate="no">query()</code> »; una búsqueda en « <code translate="no">embedding</code> » con « <code translate="no">embedding IS NULL</code> » es válida, pero no devuelve resultados. La búsqueda vectorial ya omite las incrustaciones NULL, por lo que « <code translate="no">embedding IS NOT NULL</code> » no reduce aún más el número de candidatos. La clasificación, otros filtros y el límite de búsqueda siguen determinando los resultados devueltos.</p>
+<p>Para recuperar incrustaciones que faltan, utilice « <code translate="no">query()</code> »; una búsqueda en « <code translate="no">embedding</code> » con « <code translate="no">embedding IS NULL</code> » es válida, pero no devuelve ningún resultado. La búsqueda vectorial ya omite las incrustaciones NULL, por lo que « <code translate="no">embedding IS NOT NULL</code> » no reduce aún más el número de candidatos. La clasificación, otros filtros y el límite de búsqueda siguen determinando los resultados devueltos.</p>
 <h2 id="Tips-on-using-basic-operators-with-JSON-and-ARRAY-fields" class="common-anchor-header">Consejos para utilizar operadores básicos con campos JSON y ARRAY<button data-href="#Tips-on-using-basic-operators-with-JSON-and-ARRAY-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

@@ -134,7 +134,7 @@ client = MilvusClient(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在以<code translate="no">root</code> 身份连接时，使用<code translate="no">create_user()</code> 创建用户。请选择长度为 6–72 个 UTF-8 字节的密码，除非您的部署使用了自定义的<a href="/docs/zh/authenticate.md#Password-requirements">密码长度限制</a>。</p>
+    </button></h2><p>以<code translate="no">root</code> 身份登录后，使用<code translate="no">create_user()</code> 创建用户。密码长度应为 6–72 个 UTF-8 字节，除非您的部署使用了自定义的<a href="/docs/zh/authenticate.md#Password-requirements">密码长度限制</a>。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># create a user</span>
 client.create_user(
     user_name=<span class="hljs-string">&quot;user_1&quot;</span>,
@@ -197,7 +197,7 @@ client.update_password(
 )
 <button class="copy-code-btn"></button></code></pre>
 <p>有关更新用户密码的更多信息，请参阅<a href="https://milvus.io/api-reference/pymilvus/v3.0.x/MilvusClient/Authentication/update_password.md">update_password()</a>。</p>
-<p>如果您忘记了旧密码，Milvus 提供了一个配置项，允许您将特定用户指定为超级用户。这样在重置密码时，就无需提供旧密码了。</p>
+<p>如果您忘记了旧密码，Milvus 提供了一个配置项，允许您将某些用户指定为超级用户。这样在重置密码时，就无需提供旧密码了。</p>
 <p>默认情况下，Milvus 配置文件中的 `<code translate="no">common.security.superUsers</code> ` 字段为空，这意味着所有用户在重置密码时都必须提供旧密码。不过，您可以将特定用户指定为超级用户，这些用户无需提供旧密码。在下面的代码片段中，<code translate="no">root</code> 和<code translate="no">foo</code> 被指定为超级用户。</p>
 <p>您应在管理 Milvus 实例运行的 Milvus 配置文件中添加以下配置项。</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">common:</span>
@@ -260,7 +260,7 @@ client.list_users()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>指標端口（預設<code translate="no">9091</code> ）提供<code translate="no">/management/*</code> 、<code translate="no">/log/level</code> 、<code translate="no">/eventlog</code> 、<code translate="no">/telemetry</code> 、<code translate="no">/debug/pprof/*</code> 以及 Web 控制台的服务。<code translate="no">common.security.adminAuthEnabled</code> 設定控制这些端点是否需要<code translate="no">root</code> HTTP 基本身份验证。其預設值为<code translate="no">false</code> 。要启用该功能，请在 Milvus 配置文件中添加以下内容：</p>
+    </button></h2><p>指标端口（默认<code translate="no">9091</code> ）提供<code translate="no">/management/*</code> 、<code translate="no">/log/level</code> 、<code translate="no">/eventlog</code> 、<code translate="no">/telemetry</code> 、<code translate="no">/debug/pprof/*</code> 以及 Web 控制台的服务。<code translate="no">common.security.adminAuthEnabled</code> 设置控制这些端点是否需要<code translate="no">root</code> HTTP 基本身份验证。其默认值为<code translate="no">false</code> 。要启用该功能，请在 Milvus 配置文件中添加以下内容：</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">common:</span>
   <span class="hljs-attr">security:</span>
     <span class="hljs-attr">adminAuthEnabled:</span> <span class="hljs-literal">true</span>
@@ -292,13 +292,14 @@ client.list_users()
 <tr><td>Web控制台的诊断路由位于指标端口上，路径为<code translate="no">/api/v1</code> ：<code translate="no">/api/v1/_cluster/info</code> 、<code translate="no">/api/v1/_qc/*</code> 、<code translate="no">/api/v1/_qn/*</code> 、<code translate="no">/api/v1/_dc/*</code> 、<code translate="no">/api/v1/_dn/*</code> 、<code translate="no">/api/v1/_index/list</code></td><td>QueryCoord、QueryNode、DataCoord 和 DataNode 的分布、目标、副本、资源组、分段、任务和索引</td></tr>
 </tbody>
 </table>
-<p>当<code translate="no">common.security.authorizationEnabled</code> 为<code translate="no">true</code> 时，上述所有操作均需要 cluster-admin 权限。调用者需使用以下任一用户身份进行操作：</p>
+<p>从 Milvus v3.0.8 开始，当<code translate="no">common.security.authorizationEnabled</code> 设置为<code translate="no">true</code> 时，上述所有操作均需要 cluster-admin 权限。调用方在以下任一情况下都会通过：</p>
 <ul>
-<li><code translate="no">root</code> 用户。</li>
-<li>属于内置的<code translate="no">ClusterAdmin</code> 权限组，该组具有<code translate="no">ManageOwnership</code> 权限。</li>
-<li>任何全局授予了<code translate="no">ManageOwnership</code> 权限的角色。</li>
+<li>调用者是<code translate="no">root</code> （默认值为<code translate="no">common.security.rootShouldBindRole: false</code> ）。</li>
+<li>调用者拥有内置的<code translate="no">admin</code> 角色。</li>
+<li>调用者拥有被授予“<code translate="no">ClusterAdmin</code> ”权限组或“<code translate="no">ManageOwnership</code> ”权限的角色，且其“<code translate="no">db_name</code> ”和“<code translate="no">collection_name</code> ”均设置为“<code translate="no">*</code> ”。</li>
 </ul>
-<p>即使<code translate="no">adminAuthEnabled</code> 的权限为<code translate="no">false</code> ，此检查仍会执行。当管理门禁关闭时，指标端口会对任何已配置的用户进行身份验证：未携带有效用户凭据的请求将在端口的身份验证层被以HTTP 401状态码拒绝；而通过身份验证但未持有cluster-admin权限的请求，则会由此检查以HTTP 403状态码拒绝。 当启用“<code translate="no">adminAuthEnabled</code> ”时，只有<code translate="no">root</code> 请求才能首先通过管理网关，此类请求随后会通过此检查。当授权被禁用时，情况保持不变。</p>
+<p>此检查仅涵盖上述列出的端点。</p>
+<p>即使<code translate="no">adminAuthEnabled</code> 的值为<code translate="no">false</code> ，此检查仍会运行。 如果管理网关关闭，指标端口上的 Web 控制台 API（<code translate="no">/api/v1/_*</code> ）将对任何已配置的用户进行身份验证：不包含有效用户凭据的请求将在该端口的身份验证层被 HTTP 401 拒绝，而通过身份验证但未获得 cluster-admin 授权的请求将由此检查以 HTTP 403 拒绝。 当启用“<code translate="no">adminAuthEnabled</code> ”时，只有<code translate="no">root</code> 请求才能首先通过管理网关，此类请求随后才能通过此检查。当授权被禁用时，情况保持不变。</p>
 <p>Web 控制台的诊断功能与 Prometheus 抓取功能相互独立：无论此设置如何，针对指标端口的健康探针和指标抓取始终保持开放。</p>
 <h2 id="Limitations" class="common-anchor-header">限制<button data-href="#Limitations" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -330,7 +331,7 @@ client.list_users()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>用户名不能为空，且长度不得超过 32 个字符。用户名必须以字母或下划线开头，且仅包含字母、数字、下划线（<code translate="no">_</code> ），以及在<code translate="no">proxy.nameValidation.allowedChars</code> 中配置的任何额外字符（默认值为<code translate="no">$</code> ）。</p>
+    </button></h3><p>用户名不能为空，且长度不得超过 32 个字符。用户名必须以字母或下划线开头，且仅包含字母、数字、下划线（<code translate="no">_</code> ）以及在<code translate="no">proxy.nameValidation.allowedChars</code> 中配置的任何额外字符（默认值为<code translate="no">$</code> ）。</p>
 <h3 id="Password-requirements" class="common-anchor-header">密码要求<button data-href="#Password-requirements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

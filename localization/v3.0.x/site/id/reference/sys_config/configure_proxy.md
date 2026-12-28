@@ -44,7 +44,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Aktifkan penyimpanan dalam cache untuk pohon parsing ekspresi dan kesalahan parsing. Pengaturan ini berlaku untuk semua komponen yang menggunakan parser ekspresi, tidak hanya Proxy; setiap proses mengelola cache-nya sendiri. Data disimpan saat parsing ekspresi pertama kali; inisialisasi paramtable dengan konfigurasi yang diinginkan sebelum melakukan parsing. Diperlukan restart; menonaktifkan cache tidak akan menolak ekspresi.      </td>
+      <td>        Aktifkan penyimpanan dalam cache untuk pohon parsing ekspresi dan kesalahan parsing. Pengaturan ini berlaku untuk semua komponen yang menggunakan parser ekspresi, bukan hanya Proxy; setiap proses mengelola cache-nya sendiri. Data disimpan saat parsing ekspresi pertama kali; inisialisasi paramtable dengan konfigurasi yang diinginkan sebelum melakukan parsing. Diperlukan restart; menonaktifkan cache tidak akan menolak ekspresi.      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -73,7 +73,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Jumlah maksimum pohon parsing ekspresi dan kesalahan parsing yang disimpan dalam cache per proses. Nilai non-positif atau tidak valid akan menggunakan 1024. Entri mempertahankan TTL 10 menit yang ada. Ditangkap pada parsing ekspresi pertama; inisialisasi paramtable dengan konfigurasi yang diinginkan sebelum parsing. Diperlukan restart.      </td>
+      <td>        Jumlah maksimum pohon parsing ekspresi dan kesalahan parsing yang disimpan dalam cache per proses. Nilai non-positif atau tidak valid menggunakan 1024. Entri mempertahankan TTL 10 menit yang ada. Ditangkap pada parsing ekspresi pertama; inisialisasi paramtable dengan konfigurasi yang diinginkan sebelum parsing. Diperlukan restart.      </td>
       <td>1024</td>
     </tr>
   </tbody>
@@ -392,7 +392,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Ukuran byte maksimum dari satu badan filter membership_match yang telah dibuat sebelumnya oleh klien yang diterima oleh proxy (header MBF1/MRB1 tetap berukuran 32 byte diperbolehkan di bagian atas). Blob disematkan ke dalam rencana kueri dan disebarkan ke setiap QueryNode, sehingga hal ini membatasi amplifikasi memori/jaringan per-filter keanggotaan. Tidak boleh melebihi batas format (128 MiB). Tubuh SBBF Bloom merupakan pangkat dua, sehingga nilai default mengizinkan tubuh hingga 64 MiB: ~48,6 juta anggota int64 pada fpr default=0,005, ~55,4 juta pada fpr=0,01. Meningkatkan jumlah anggota melampaui batas tingkatan memerlukan peningkatan nilai fpr juga, bukan hanya batas ini. Filter Roaring tetap dibatasi secara independen hingga 262.144 kontainer tinggi dan perkiraan memori terdekodasi sebesar 64 MiB per filter. Pastikan nilai proxy.grpc.serverMaxRecvSize tetap di atas batas ini ditambah sisa ukuran permintaan.      </td>
+      <td>        Ukuran byte maksimum dari satu badan filter membership_match yang telah dibuat sebelumnya oleh klien yang diterima oleh proxy (header MBF1/MRB1 tetap berukuran 32 byte diperbolehkan di bagian atas). Blob disematkan ke dalam rencana kueri dan disebarkan ke setiap QueryNode, sehingga hal ini membatasi amplifikasi memori/jaringan per-filter keanggotaan. Tidak boleh melebihi batas format (128 MiB). Tubuh SBBF Bloom merupakan pangkat dua, sehingga nilai default mengizinkan tubuh hingga 64 MiB: ~48,6 juta anggota int64 pada fpr default=0,005, ~55,4 juta pada fpr=0,01. Meningkatkan jumlah anggota melampaui batas tingkatan memerlukan peningkatan nilai fpr juga, bukan hanya batas ini. Filter Roaring tetap dibatasi secara independen hingga 262.144 kontainer tinggi dan perkiraan memori terdekodasi sebesar 64 MiB per filter. Pastikan nilai proxy.grpc.serverMaxRecvSize tetap di atas batas ini ditambah sisa permintaan.      </td>
       <td>67.108.864</td>
     </tr>
   </tbody>
@@ -421,7 +421,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Anggaran filter besar untuk seluruh permintaan dalam byte. Anggaran ini secara independen membatasi ukuran serialisasi agregat dari rencana yang menggunakan filter keanggotaan, serta ukuran terdekodasi yang diperkirakan secara agregat dari filter Roaring. Proksi memeriksa rencana yang telah disusun dengan proto.Size sebelum proto.Marshal, dan sub-pencarian hibrida serta filter penilai berbagi total yang berlaku. Harus bernilai positif; nilai yang tidak valid akan dialihkan ke 128 MiB.      </td>
+      <td>        Anggaran filter besar untuk seluruh permintaan dalam byte. Anggaran ini secara independen membatasi ukuran serialisasi agregat dari rencana yang menggunakan filter keanggotaan, serta ukuran terdekodasi yang diperkirakan secara agregat dari filter Roaring. Proxy memeriksa rencana yang telah disusun dengan proto.Size sebelum proto.Marshal, dan sub-pencarian hibrida serta filter penilai berbagi total yang berlaku. Harus bernilai positif; nilai yang tidak valid akan dialihkan ke 128 MiB.      </td>
       <td>134217728</td>
     </tr>
   </tbody>
@@ -747,7 +747,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Konstanta waktu peluruhan statistik latensi yang disimpan per saluran, kelas permintaan, dan replika: sampel latensi, serta penalti kegagalan, memiliki bobot 1/e setelah jangka waktu ini.      </td>
+      <td>        Konstanta waktu peluruhan statistik latensi yang disimpan per saluran, kelas permintaan, dan replika: sampel latensi, dan penalti kegagalan, memiliki bobot 1/e setelah jangka waktu ini.      </td>
       <td>10s</td>
     </tr>
   </tbody>
@@ -807,8 +807,8 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
     <tr>
       <td>
         <li>Aktifkan upaya pencarian/kueri yang dilindungi (hedged) di seluruh replika, terlepas dari pengaturan " <code translate="no">proxy.replicaSelectionPolicy</code>". Nilai default berubah dari " <code translate="no">false</code> " menjadi " <code translate="no">true</code> " pada Milvus 3.0.8.</li>
-        <li>Ketika permintaan saluran telah menunggu lebih lama dari penundaan lindung nilai (lihat <code translate="no">proxy.hedging.minDelay</code>) dan ada replika alternatif yang memenuhi syarat, proxy akan mengirimkan paling banyak satu upaya tambahan ke replika tersebut; upaya pertama yang menerbitkan hasil akan dimenangkan dan yang lainnya akan dibuang.</li>
-        <li>Satu kali "hedge" dihitung secara kumulatif di seluruh putaran percobaan ulang permintaan saluran. Ketika hedges terbaru jarang menang (tingkat kemenangan di bawah 30%), hedges ditekan kecuali untuk tingkat probe sebesar 10%, sehingga lalu lintas yang sehat hanya menanggung sedikit overhead; permintaan ekor yang telah menunggu lebih lama dari <code translate="no">max(minDelay, p99)</code> tetap di-hedge. Saluran dengan satu replika mengambil jalur cepat tanpa timer hedge.</li>
+        <li>Ketika permintaan saluran telah menunggu lebih lama dari penundaan lindung nilai (lihat <code translate="no">proxy.hedging.minDelay</code>) dan terdapat replika alternatif yang memenuhi syarat, proxy akan mengirimkan paling banyak satu upaya tambahan ke replika tersebut; upaya pertama yang menerbitkan hasil akan menang, sedangkan yang lain dibuang.</li>
+        <li>Satu kali penundaan dihitung di seluruh putaran percobaan ulang permintaan saluran. Ketika penundaan terbaru jarang menang (tingkat kemenangan di bawah 30%), penundaan ditekan kecuali untuk tingkat pengujian 10%, sehingga lalu lintas yang sehat hanya menanggung sedikit beban tambahan. Saluran dengan satu replika mengambil jalur cepat tanpa timer penundaan.</li>
       </td>
       <td>true</td>
     </tr>
@@ -838,7 +838,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Waktu tunggu minimum sebelum mengirimkan upaya yang dilindungi; penundaan sebenarnya adalah max(minDelay, latensi p99 terbaru dari saluran dan kelas permintaan yang sama).      </td>
+      <td>        Waktu tunggu minimum sebelum mengirimkan upaya yang dilindungi; penundaan aktual adalah max(minDelay, latensi p99 terbaru dari saluran dan kelas permintaan yang sama).      </td>
       <td>200 ms</td>
     </tr>
   </tbody>
@@ -867,7 +867,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        opsi untuk menentukan apakah proxy harus menggunakan kunci partisi untuk koleksi tersebut      </td>
+      <td>        switch untuk menentukan apakah proxy harus menggunakan kunci partisi untuk koleksi tersebut      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -1513,7 +1513,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Rasio data minimum yang diperlukan untuk mengembalikan hasil pencarian parsial alih-alih gagal. Nilai default <code translate="no">1</code> menonaktifkan hasil parsial: pencarian akan gagal jika distribusi shard tidak sepenuhnya dapat dilayani. Nilai apa pun di bawah 1, termasuk <code translate="no">0</code>, mengaktifkan hasil parsial. Ketika nilai ini di bawah 1, pencarian tidak menunggu data streaming terbaru menjadi terlihat dan sebaliknya membaca pada timestamp saat ini. Cakupan diperiksa terhadap jumlah baris segmen tertutup yang dimuat dalam dua tahap: penerimaan shard mengharuskan rasio yang dimuat di seluruh saluran mencapai nilai ini, dan ketika subtugas pencarian segmen gagal atau segmen tertutup yang diperlukan sedang offline atau masih dimuat, hasil parsial akan dikembalikan jika segmen yang diperlukan, setelah penyaringan dan pemangkasan partisi, memenuhi rasio tersebut (dievaluasi per sub-permintaan dalam pencarian hibrida). Pencarian hanya pada segmen yang sedang tumbuh tetap gagal bahkan pada ` <code translate="no">0</code>`. Meskipun memiliki awalan ` <code translate="no">proxy.</code> `, parameter ini didefinisikan dalam konfigurasi QueryNode dan dibaca oleh QueryNodes; parameter ini dapat diperbarui secara dinamis.      </td>
+      <td>        Rasio data minimum yang diperlukan untuk mengembalikan hasil pencarian parsial alih-alih gagal. Nilai default <code translate="no">1</code> menonaktifkan hasil parsial: pencarian akan gagal jika distribusi shard tidak sepenuhnya tersedia. Nilai apa pun di bawah 1, termasuk <code translate="no">0</code>, mengaktifkan hasil parsial. Ketika nilai ini di bawah 1, pencarian tidak menunggu data streaming terbaru menjadi terlihat dan sebaliknya membaca pada timestamp saat ini. Cakupan diperiksa terhadap jumlah baris segmen tersegel yang dimuat dalam dua tahap: penerimaan shard mengharuskan rasio yang dimuat di seluruh saluran mencapai nilai ini, dan ketika subtugas pencarian segmen gagal atau segmen tertutup yang diperlukan sedang offline atau masih dimuat, hasil parsial akan dikembalikan jika segmen yang diperlukan, setelah penyaringan dan pemangkasan partisi, memenuhi rasio tersebut (dievaluasi per sub-permintaan dalam pencarian hibrida). Pencarian hanya pada segmen yang sedang tumbuh tetap gagal bahkan pada ` <code translate="no">0</code>`. Meskipun memiliki awalan ` <code translate="no">proxy.</code> `, parameter ini didefinisikan dalam konfigurasi QueryNode dan dibaca oleh QueryNodes; parameter ini dapat diperbarui secara dinamis.      </td>
       <td>1</td>
     </tr>
   </tbody>
@@ -1822,7 +1822,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   <tbody>
     <tr>
       <td>
-        <li>API RESTful tingkat tinggi, menolak permintaan pencarian/kueri dengan status HTTP 429 saat antrian tugas DQL proxy</li>      
+        <li>API RESTful tingkat tinggi, menolak permintaan pencarian/kueri dengan status HTTP 429 saat antrian tugas DQL</li>      
         <li>penuh, sebelum isi permintaan (request body) didekode. Penjadwal (scheduler) tetap akan menolak permintaan tersebut dengan kesalahan</li>      
         <li>TooManyRequests, tetapi hanya setelah isi permintaan telah didekode; fitur admission menerapkan keputusan yang sama sebelum proses tersebut</li>      
         <li>biaya. Menonaktifkan fitur ini akan mengembalikan perilaku lama yaitu selalu mendekode.</li>      </td>
@@ -1855,7 +1855,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   <tbody>
     <tr>
       <td>        Batas waktu server HTTP untuk membaca header permintaan      </td>
-      <td>5 detik</td>
+      <td>5s</td>
     </tr>
   </tbody>
 </table>

@@ -40,7 +40,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Los operadores de comparación se utilizan para filtrar datos en función de la igualdad, la desigualdad o el tamaño. Se pueden aplicar a campos numéricos y de texto.</p>
+    </button></h2><p>Los operadores de comparación se utilizan para filtrar datos en función de la igualdad, la desigualdad o el tamaño. Son aplicables a campos numéricos y de texto.</p>
 <h3 id="Supported-Comparison-Operators" class="common-anchor-header">Operadores de comparación admitidos:<button data-href="#Supported-Comparison-Operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -115,7 +115,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Si quieres buscar todas las entidades con un <code translate="no">age</code> mayor que 30:</p>
+    </button></h3><p>Si quieres buscar todas las entidades con un « <code translate="no">age</code> » mayor que 30:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;age &gt; 30&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="Example-4-Filtering-with-Less-Than" class="common-anchor-header">Ejemplo 4: Filtrar con «menor que»<button data-href="#Example-4-Filtering-with-Less-Than" class="anchor-icon" translate="no">
@@ -222,10 +222,11 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Si desea encontrar todas las entidades en las que el « <code translate="no">color</code> » sea «red», «green» o «blue»:</p>
+    </button></h3><p>Si desea encontrar todas las entidades en las que el « <code translate="no">color</code> » sea «rojo», «verde» o «azul»:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;color in [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;]&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Esto resulta útil cuando se desea comprobar si un valor forma parte de una lista de valores.</p>
+<p>Si el lado izquierdo es una clave JSON que no está presente en una entidad, tanto ` <code translate="no">in</code> ` como ` <code translate="no">not in</code> ` se evalúan como `UNKNOWN` según la lógica de tres valores de SQL, y la entidad no se devuelve: ` <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> ` no coincide con entidades cuyo campo ` <code translate="no">metadata</code> ` carezca de la clave ` <code translate="no">k</code>`. Para obtener más información, consulta <a href="/docs/es/v2.6.x/nullable-and-default.md">«Campos nulos</a>».</p>
 <h3 id="Example-2-Using-LIKE-for-Pattern-Matching" class="common-anchor-header">Ejemplo 2: Uso de « <code translate="no">LIKE</code> » para la coincidencia de patrones<button data-href="#Example-2-Using-LIKE-for-Pattern-Matching" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -241,7 +242,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>El operador « <code translate="no">LIKE</code> » se utiliza para la coincidencia de patrones en campos de cadena. Puede coincidir con subcadenas en diferentes posiciones dentro del texto: como <strong>prefijo</strong>, <strong>infijo</strong> o <strong>sufijo</strong>. El operador « <code translate="no">LIKE</code> » utiliza el símbolo « <code translate="no">%</code> » como comodín, que puede coincidir con cualquier número de caracteres (incluido cero).</p>
+    </button></h3><p>El operador « <code translate="no">LIKE</code> » se utiliza para la coincidencia de patrones en campos de cadena. Puede hacer coincidir subcadenas en diferentes posiciones dentro del texto: como <strong>prefijo</strong>, <strong>infijo</strong> o <strong>sufijo</strong>. El operador « <code translate="no">LIKE</code> » utiliza el símbolo « <code translate="no">%</code> » como comodín, que puede coincidir con cualquier número de caracteres (incluido cero).</p>
 <div class="alert note">
 <p>En la mayoría de los casos, la coincidencia <strong>de infijos</strong> o <strong>sufijos</strong> es considerablemente más lenta que la coincidencia de prefijos. Úsalos con precaución si el rendimiento es fundamental.</p>
 </div>
@@ -264,7 +265,7 @@ summary: >-
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;name LIKE &quot;Prod%&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Esto coincidirá con cualquier producto cuyo nombre comience por «Prod», como «Producto A», «Producto B», etc.</p>
-<h3 id="Suffix-Match-Ends-With" class="common-anchor-header">Búsqueda por sufijo (termina en)<button data-href="#Suffix-Match-Ends-With" class="anchor-icon" translate="no">
+<h3 id="Suffix-Match-Ends-With" class="common-anchor-header">Búsqueda de sufijo (termina en)<button data-href="#Suffix-Match-Ends-With" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -508,7 +509,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Milvus permite filtrar en campos escalares normales, como cadenas o números, con valores nulos.</p>
+    </button></h3><p>Milvus permite filtrar por campos escalares normales, como cadenas o números, que contengan valores nulos.</p>
 <div class="alert note">
 <p>Una cadena vacía <code translate="no">&quot;&quot;</code> no se considera un valor nulo para un campo <code translate="no">VARCHAR</code>.</p>
 </div>
@@ -610,7 +611,7 @@ summary: >-
 <div class="alert note">
 <p>Un campo ARRAY no puede contener valores nulos parciales, ya que todos los elementos de un campo ARRAY deben tener el mismo tipo de datos. Para más detalles, consulta <a href="/docs/es/v2.6.x/array_data_type.md">«Campo ARRAY</a>».</p>
 </div>
-<p>Para ilustrar mejor cómo gestiona Milvus los campos ARRAY con valores nulos, considere los siguientes datos de ejemplo con un campo ARRAY « <code translate="no">tags</code> »:</p>
+<p>Para ilustrar mejor cómo gestiona Milvus los campos ARRAY con valores nulos, considere los siguientes datos de ejemplo con un campo ARRAY <code translate="no">tags</code>:</p>
 <pre><code translate="no" class="language-python">data = [
   {
       <span class="hljs-string">&quot;tags&quot;</span>: [<span class="hljs-string">&quot;pop&quot;</span>, <span class="hljs-string">&quot;rock&quot;</span>, <span class="hljs-string">&quot;classic&quot;</span>],
@@ -667,7 +668,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>Aunque los operadores básicos de Milvus son versátiles y pueden aplicarse a campos escalares, también pueden utilizarse de forma eficaz con las claves y los índices de los campos JSON y ARRAY.</p>
-<p>Por ejemplo, si tienes un campo « <code translate="no">product</code> » que contiene varias claves, como « <code translate="no">price</code> », « <code translate="no">model</code> » y « <code translate="no">tags</code> », haz siempre referencia directa a la clave:</p>
+<p>Por ejemplo, si tienes un campo « <code translate="no">product</code> » que contiene varias claves como « <code translate="no">price</code> », « <code translate="no">model</code> » y « <code translate="no">tags</code> », haz siempre referencia directa a la clave:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;product[&quot;price&quot;] &gt; 1000&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Para buscar registros en los que la primera temperatura de una matriz de temperaturas registradas supere un valor determinado, utiliza:</p>

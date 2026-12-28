@@ -3,8 +3,8 @@ id: prepare-source-data.md
 order: 0
 title: Préparation des données source
 summary: >-
-  Cette page aborde un point que vous devriez prendre en compte avant de
-  commencer à insérer des données en masse dans votre collection.
+  Cette page aborde un point que vous devez prendre en compte avant de commencer
+  à insérer des données en masse dans votre collection.
 ---
 <h1 id="Prepare-Source-Data" class="common-anchor-header">Préparation des données source<button data-href="#Prepare-Source-Data" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -37,7 +37,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>La collection cible nécessite un mappage des données source vers son schéma. Le diagramme ci-dessous illustre comment les données source valides sont mappées au schéma d’une collection cible.</p>
+    </button></h2><p>La collection cible nécessite un mappage des données source vers son schéma. Le schéma ci-dessous illustre comment les données source valides sont mappées au schéma d'une collection cible.</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/map-data-to-schema.png" alt="Map data to schema" class="doc-image" id="map-data-to-schema" /> 
@@ -230,7 +230,7 @@ schema.verify()
 </thead>
 <tbody>
 <tr><td>JSON, JSONL</td><td>La valeur du champ est une liste d’objets, à raison d’un par élément Struct, indexée par le nom du sous-champ : <code translate="no">&quot;chunks&quot;: [{&quot;text&quot;: &quot;...&quot;, &quot;section&quot;: &quot;index&quot;, &quot;emb&quot;: [0.1, 0.2]}, ...]</code>.</td></tr>
-<tr><td>CSV</td><td>La cellule contient le même texte JSON que le format JSON. La chaîne « <code translate="no">nullkey</code> » configurée pour la tâche d’importation ou une chaîne JSON de type « <code translate="no">null</code> » indique une valeur StructArray nulle.</td></tr>
+<tr><td>CSV</td><td>La cellule contient le même texte JSON que le format JSON. La chaîne « <code translate="no">nullkey</code> » configurée pour la tâche d’importation ou une <code translate="no">null</code> JSON indique une valeur StructArray nulle.</td></tr>
 <tr><td>Parquet</td><td>Une colonne par champ StructArray de type <code translate="no">list&lt;struct&lt;...&gt;&gt;</code>, un enfant struct par sous-champ. Un sous-champ scalaire est un enfant scalaire, un sous-champ vectoriel est une liste de son type d’élément, tel que <code translate="no">list&lt;float32&gt;</code>, et un sous-champ de type tableau (Milvus 3.0.6 et versions ultérieures) est un enfant de type <code translate="no">list&lt;T&gt;</code>.</td></tr>
 <tr><td>NumPy</td><td>Non pris en charge. Les fichiers NumPy contiennent un fichier par champ de niveau supérieur et ne disposent d’aucune représentation pour un champ StructArray. Utilisez des fichiers JSON, CSV ou Parquet pour les collections comportant un champ StructArray.</td></tr>
 </tbody>
@@ -265,19 +265,16 @@ schema.verify()
 <tr><th>Source</th><th>Sous-champs pouvant contenir des éléments nuls et sous-champs de tableaux scalaires</th><th>Sous-champs ajoutés ou supprimés</th><th>Suppressions dans les données source</th></tr>
 </thead>
 <tbody>
-<tr><td>Restauration via le binlog des segments Storage V1</td><td>Prise en charge depuis la version 3.0.8. Les segments V1 ne peuvent pas stocker ces sous-champs, mais une sauvegarde V1 héritée peut être restaurée dans une collection cible qui les contient.</td><td>Prise en charge depuis la version 3.0.8, sous réserve des conditions ci-dessous</td><td>Les enregistrements de suppression stockés avec la sauvegarde sont reproduits ; les suppressions les plus récentes (qui n’ont pas encore été fusionnées dans les fichiers de données sauvegardés) ne le sont pas, de sorte que certaines entités supprimées peuvent réapparaître</td></tr>
-<tr><td>Restauration à partir du journal binaire des segments de stockage V2</td><td>Prise en charge à partir de la version 3.0.8</td><td>Prise en charge à partir de la version 3.0.8, sous réserve des conditions suivantes</td><td>Les enregistrements de suppression stockés avec la sauvegarde sont reproduits ; les suppressions les plus récentes (qui n’ont pas encore été fusionnées dans les fichiers de données sauvegardés) ne le sont pas, ce qui peut entraîner la réapparition de certaines entités supprimées</td></tr>
+<tr><td>Restauration via le binlog des segments Storage V1</td><td>Prise en charge depuis la version 3.0.8. Les segments V1 ne peuvent pas stocker ces sous-champs, mais une sauvegarde V1 héritée peut être restaurée dans une collection cible qui les contient.</td><td>Pris en charge depuis la version 3.0.8, sous réserve des conditions ci-dessous</td><td>Les suppressions enregistrées au moment de la sauvegarde sont prises en compte après la restauration</td></tr>
+<tr><td>Restauration via le journal binaire des segments de stockage V2</td><td>Prise en charge à partir de la version 3.0.8</td><td>Prise en charge depuis la version 3.0.8, sous réserve des conditions ci-dessous</td><td>Les suppressions enregistrées au moment de la sauvegarde sont prises en compte après la restauration</td></tr>
 </tbody>
 </table>
 <p>Les conditions suivantes s’appliquent lorsque vous restaurez une telle collection :</p>
 <ul>
-<li><p><strong>Recréez la cible avec les identifiants de champ de la source.</strong> Les deux sources identifient les colonnes par l’identifiant de champ physique stocké avec les données, jamais par le nom du champ. Les outils de sauvegarde conservent les identifiants de champ d’origine lorsqu’ils recréent la collection ; sinon, rejouez la même séquence de modifications de schéma sur un schéma initial identique.</p></li>
-<li><p><strong>Vérifiez ce qui est contrôlé avant la lecture.</strong> La restauration à partir du journal binaire (binlog) ne compare pas les schémas avec la cible : pour les sauvegardes Storage V1, la vérification des colonnes manquantes s’effectue en amont, tandis que pour les segments Storage V2, la vérification en amont ne porte que sur les champs vectoriels, et l’absence d’une colonne scalaire obligatoire se traduit par un échec de lecture.</p></li>
-<li><p><strong>Attendez-vous à des remplissages par des valeurs null pour les sous-champs ajoutés.</strong> Les segments écrits avant l’ajout d’un sous-champ ne stockent pas sa colonne. Lorsque le sous-champ manquant est de type « élément nullable », l’importation reconstruit chaque élément Struct en utilisant le nombre d’éléments d’un sous-champ frère stocké et remplit ce nombre de valeurs null — pour un sous-champ de type tableau imbriqué, ce nombre de tableaux internes null. Un champ StructArray pouvant prendre la valeur null dont tous les sous-champs sont absents d’un segment est restauré avec des valeurs null.</p></li>
-<li><p><strong>Sachez dans quels cas l’importation est rejetée.</strong> L’importation échoue lorsqu’une colonne obligatoire ne dispose d’aucune donnée source : un champ cible qui n’est pas nul, qui n’a pas de valeur par défaut et qui n’est pas un champ dynamique — y compris les champs de sortie de fonction, car les fonctions ne sont pas réexécutées lors d’une restauration ; une colonne vectorielle qui n’est ni nulle ni dont les éléments ne peuvent être nuls ; ou un champ StructArray dont les données stockées ne comportent pas un sous-champ dont les éléments ne peuvent être nuls. Un champ StructArray dont aucun des sous-champs n’est stocké est rejeté lorsque le champ n’est pas nul.</p></li>
-<li><p><strong>Tenez compte des suppressions.</strong> Une restauration de sauvegarde reproduit les enregistrements supprimés inclus dans la sauvegarde, mais pas les suppressions les plus récentes qui n’avaient pas encore été fusionnées dans les fichiers de données sauvegardés ; par conséquent, des lignes supprimées à la source peuvent réapparaître après la restauration. Pour réduire cette fenêtre, compactez la source avant d’effectuer la sauvegarde.</p></li>
+<li><p><strong>Attendez-vous à des remplissages par des valeurs null pour les sous-champs ajoutés.</strong> Les segments écrits avant l’ajout d’un sous-champ ne stockent pas sa colonne. Lorsque le sous-champ manquant est un élément pouvant prendre la valeur null, l’importation reconstruit chaque élément Struct avec le nombre d’éléments d’un sous-champ frère stocké et remplit ce nombre de valeurs null — pour un sous-champ de type tableau imbriqué, ce nombre de tableaux internes null. Un champ StructArray pouvant prendre la valeur null dont tous les sous-champs sont absents d’un segment est restauré avec des valeurs null.</p></li>
+<li><p><strong>Sachez dans quels cas l’importation est rejetée.</strong> L’importation échoue lorsqu’une colonne obligatoire ne dispose d’aucune donnée source : un champ cible qui n’est pas nul, qui n’a pas de valeur par défaut et qui n’est pas un champ dynamique — y compris les champs de sortie de fonction, car les fonctions ne sont pas réexécutées lors d’une restauration ; une colonne vectorielle qui n’est ni autorisant la valeur nulle ni autorisant la valeur nulle au niveau des éléments ; ou un champ StructArray dont les données stockées ne comportent pas un sous-champ qui n’autorise pas la valeur nulle au niveau des éléments. Un champ StructArray dont aucun des sous-champs n’est stocké est rejeté lorsque le champ n’autorise pas la valeur nulle.</p></li>
 </ul>
-<p>Pour les limites liées au schéma, consultez la section « <a href="/docs/fr/structarray-limits.md#Import-and-storage-limits">Limites de StructArray</a> ».</p>
+<p>Pour les limites au niveau du schéma, voir <a href="/docs/fr/structarray-limits.md#Import-and-storage-limits">Limites de StructArray</a>.</p>
 <h2 id="Set-up-BulkWriter" class="common-anchor-header">Configurer BulkWriter<button data-href="#Set-up-BulkWriter" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

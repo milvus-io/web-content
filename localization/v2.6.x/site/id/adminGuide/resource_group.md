@@ -37,7 +37,7 @@ title: Mengelola Grup Sumber Daya
       </svg>
     </button></h2><p>Sebuah grup sumber daya dapat menampung beberapa atau seluruh node kueri dalam sebuah kluster Milvus. Anda dapat menentukan sendiri bagaimana Anda ingin mengalokasikan node kueri di antara kelompok sumber daya berdasarkan apa yang paling sesuai bagi Anda. Misalnya, dalam skenario multi-koleksi, Anda dapat mengalokasikan jumlah node kueri yang sesuai ke setiap kelompok sumber daya dan memuat koleksi ke dalam kelompok sumber daya yang berbeda, sehingga operasi di dalam setiap koleksi secara fisik terpisah dari operasi di koleksi lainnya.</p>
 <p>Perhatikan bahwa sebuah instance Milvus mempertahankan grup sumber daya default untuk menampung semua node kueri saat startup dan menamainya <strong>__default_resource_group</strong>.</p>
-<p>Mulai versi 2.4.1, Milvus menyediakan API grup sumber daya deklaratif, sementara API grup sumber daya lama telah dihentikan penggunaannya. API deklaratif baru ini memungkinkan pengguna mencapai idempotensi, sehingga pengembangan lanjutan di lingkungan cloud-native menjadi lebih mudah.</p>
+<p>Mulai versi 2.4.1, Milvus menyediakan API grup sumber daya deklaratif, sementara API grup sumber daya lama telah dihentikan penggunaannya. API deklaratif baru ini memungkinkan pengguna mencapai idempotensi, sehingga pengembangan sekunder di lingkungan cloud-native menjadi lebih mudah.</p>
 <h2 id="Concepts-of-resource-group" class="common-anchor-header">Konsep kelompok sumber daya<button data-href="#Concepts-of-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -90,7 +90,7 @@ title: Mengelola Grup Sumber Daya
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>Semua contoh kode di halaman ini menggunakan PyMilvus 2.6.18. Perbarui instalasi PyMilvus Anda sebelum menjalankannya.</p>
+<p>Semua contoh kode di halaman ini menggunakan PyMilvus 2.6.19. Perbarui instalasi PyMilvus Anda sebelum menjalankannya.</p>
 </div>
 <ol>
 <li><p>Buat grup sumber daya.</p>
@@ -199,7 +199,7 @@ num_replicas = <span class="hljs-number">1</span>
 <span class="hljs-comment"># Succeeded in moving 1 replica(s) of c from __default_resource_group to rg.</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>Hapus grup sumber daya.</p>
-<p>Anda dapat menghapus grup sumber daya yang tidak memiliki node kueri (<code translate="no">limits.node_num = 0</code>) kapan saja. Dalam panduan ini, grup sumber daya <code translate="no">rg</code> saat ini memiliki satu node kueri. Anda perlu mengubah konfigurasi <code translate="no">limits.node_num</code> grup sumber daya tersebut menjadi nol terlebih dahulu.</p>
+<p>Anda dapat menghapus grup sumber daya yang tidak memiliki node kueri (<code translate="no">limits.node_num = 0</code>) kapan saja. Dalam panduan ini, grup sumber daya <code translate="no">rg</code> saat ini memiliki satu node kueri. Anda perlu mengubah konfigurasi <code translate="no">limits.node_num</code> grup sumber daya menjadi nol terlebih dahulu.</p>
 <pre><code translate="no" class="language-python">resource_group = <span class="hljs-string">&quot;rg
 try:
     milvus_client.update_resource_groups({

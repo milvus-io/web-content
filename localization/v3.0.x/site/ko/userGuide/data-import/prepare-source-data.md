@@ -229,19 +229,19 @@ schema.verify()
 <tbody>
 <tr><td>JSON, JSONL</td><td>필드 값은 Struct 요소마다 하나씩, 하위 필드 이름( <code translate="no">&quot;chunks&quot;: [{&quot;text&quot;: &quot;...&quot;, &quot;section&quot;: &quot;index&quot;, &quot;emb&quot;: [0.1, 0.2]}, ...]</code>)을 키로 하는 객체 목록입니다.</td></tr>
 <tr><td>CSV</td><td>셀에는 JSON 형식과 동일한 JSON 텍스트가 포함됩니다. 가져오기 작업에 대해 구성된 <code translate="no">nullkey</code> 또는 JSON <code translate="no">null</code> 는 null StructArray 값을 표시합니다.</td></tr>
-<tr><td>Parquet</td><td>StructArray 필드당 하나의 열이 있으며, 유형은 <code translate="no">list&lt;struct&lt;...&gt;&gt;</code> 이고, 하위 필드당 하나의 struct 자식 노드가 있습니다. 스칼라 하위 필드는 스칼라 자식 노드이고, 벡터 하위 필드는 <code translate="no">list&lt;float32&gt;</code> 와 같은 해당 요소 유형의 리스트이며, 배열 하위 필드(Milvus 3.0.6 이상)는 <code translate="no">list&lt;T&gt;</code> 자식 노드입니다.</td></tr>
+<tr><td>Parquet</td><td>StructArray 필드당 하나의 열이 있으며, 유형은 <code translate="no">list&lt;struct&lt;...&gt;&gt;</code> 이고, 하위 필드당 하나의 struct 자식 노드가 있습니다. 스칼라 하위 필드는 스칼라 자식 노드이고, 벡터 하위 필드는 <code translate="no">list&lt;float32&gt;</code> 와 같은 해당 요소 유형의 목록이며, 배열 하위 필드(Milvus 3.0.6 이상)는 <code translate="no">list&lt;T&gt;</code> 자식 노드입니다.</td></tr>
 <tr><td>NumPy</td><td>지원되지 않습니다. NumPy 파일은 최상위 필드당 하나의 파일을 저장하며, StructArray 필드를 표현할 수 없습니다. StructArray 필드가 포함된 컬렉션의 경우 JSON, CSV 또는 Parquet 파일을 사용하십시오.</td></tr>
 </tbody>
 </table>
 <p>지원되는 모든 형식의 StructArray 값에는 다음 규칙이 적용됩니다.</p>
 <ul>
-<li><p>각 Struct 요소 내부에서는 <code translate="no">chunks[text]</code> 와 같은 경로가 아닌 서브필드 이름을 사용해야 합니다. <code translate="no">chunks[text]</code> 와 같은 평면 열이나 키는 허용되지 않습니다.</p></li>
+<li><p>각 Struct 요소 내부에서는 <code translate="no">chunks[text]</code> 와 같은 경로가 아닌 서브필드 이름을 사용해야 합니다. <code translate="no">chunks[text]</code> 와 같이 명명된 플랫 컬럼이나 키는 허용되지 않습니다.</p></li>
 <li><p><code translate="no">[null, {...}]</code> 과 같이 Struct 요소 자체가 null일 수는 없습니다. StructArray 필드가 null 허용형인 경우에만 전체 StructArray 값이 null일 수 있습니다. Milvus 3.0.6 이전 버전에서는 모든 Struct 요소가 모든 하위 필드를 제공해야 했습니다.</p></li>
 <li><p>삭제된 하위 필드를 포함하여 컬렉션의 하위 필드가 아닌 키나 Parquet 자식 요소는 무시됩니다.</p></li>
 <li><p>Milvus 3.0.6부터, 요소가 null일 수 있는 하위 필드에 대한 키나 <code translate="no">null</code> 값이 누락된 경우, 해당 Struct 요소에 대해 null 값으로 가져오기되므로, 하위 필드가 추가되기 전에 작성된 파일은 해당 필드 없이 가져오기됩니다. 다른 위치에서 ` <code translate="no">null</code> `가 있으면 가져오기가 실패합니다. 배열 하위 필드의 경우, ` <code translate="no">null</code> `는 null 내부 배열이며, 하위 필드가 허용하는 경우 내부 배열 내의 ` <code translate="no">null</code> `는 null 내부 값입니다.</p></li>
 <li><p>Milvus 3.0.8부터 바이너리 로그 가져오기(백업에서 복원)는 요소 null 허용 서브필드, 스칼라 배열 서브필드, 추가되거나 삭제된 서브필드가 포함된 컬렉션을 허용합니다. <a href="#Backup-restore-sources">‘백업 복원 소스’를</a> 참조하십시오.</p></li>
 </ul>
-<p>pymilvus <a href="#Set-up-BulkWriter">BulkWriter는</a> 요소 null 허용 하위 필드 및 null 허용 StructArray 값을 포함하여, 지원되는 모든 형식에서 위의 StructArray 형식을 지원합니다. 라이터의 ` <code translate="no">add_row()</code> ` 호출에서 동일한 행 형식을 사용하십시오.</p>
+<p>pymilvus <a href="#Set-up-BulkWriter">BulkWriter는</a> 요소가 null일 수 있는 하위 필드 및 null일 수 있는 StructArray 값을 포함하여, 지원되는 모든 형식에서 위의 StructArray 형식을 지원합니다. 라이터의 ` <code translate="no">add_row()</code> ` 호출에서 동일한 행 형식을 사용하십시오.</p>
 <h3 id="Backup-restore-sources" class="common-anchor-header">백업 복원 소스<button data-href="#Backup-restore-sources" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -257,25 +257,22 @@ schema.verify()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Binlog 가져오기는 행 파일을 읽는 대신 저장된 세그먼트에서 데이터를 복사하므로, 위의 파일 형식과 다른 규칙을 따릅니다. Milvus 3.0.8부터 Binlog 가져오기는 요소가 null일 수 있는 하위 필드, 스칼라 배열 하위 필드, 추가되거나 삭제된 하위 필드가 포함된 컬렉션을 허용합니다.</p>
+    </button></h3><p>Binlog 가져오기는 행 파일을 읽는 대신 저장된 세그먼트에서 데이터를 복사하므로, 위의 파일 형식과 다른 규칙을 따릅니다. Milvus 3.0.8부터 Binlog 가져오기는 요소가 null일 수 있는 하위 필드, 스칼라 배열 하위 필드, 추가되거나 삭제된 하위 필드를 포함하는 컬렉션을 허용합니다.</p>
 <table>
 <thead>
 <tr><th>소스</th><th>null 허용 요소 및 스칼라 배열 하위 필드</th><th>추가되거나 삭제된 하위 필드</th><th>소스 데이터의 삭제</th></tr>
 </thead>
 <tbody>
-<tr><td>Storage V1 세그먼트의 바이너리 로그 복원</td><td>3.0.8부터 지원됩니다. V1 세그먼트는 이러한 하위 필드를 저장할 수 없지만, 레거시 V1 백업을 해당 하위 필드가 포함된 대상 컬렉션으로 복원할 수 있습니다.</td><td>3.0.8부터 아래 조건 하에서 지원됩니다.</td><td>백업과 함께 저장된 레코드의 삭제는 재현되지만, 가장 최근의 삭제(아직 백업된 데이터 파일에 병합되지 않은)는 재현되지 않으므로 일부 삭제된 엔티티가 다시 나타날 수 있습니다.</td></tr>
-<tr><td>Storage V2 세그먼트의 바이너리 로그 복원</td><td>3.0.8부터 지원됩니다.</td><td>3.0.8부터 아래 조건 하에서 지원됩니다.</td><td>백업과 함께 저장된 삭제 레코드는 재현되지만, 가장 최근의 삭제(아직 백업된 데이터 파일에 병합되지 않은)는 재현되지 않으므로 일부 삭제된 엔티티가 다시 나타날 수 있습니다.</td></tr>
+<tr><td>Storage V1 세그먼트의 바이너리 로그 복원</td><td>3.0.8부터 지원됩니다. V1 세그먼트는 이러한 하위 필드를 저장할 수 없지만, 레거시 V1 백업을 해당 하위 필드가 포함된 대상 컬렉션으로 복원할 수 있습니다.</td><td>3.0.8부터 아래 조건 하에서 지원됩니다.</td><td>백업 시점에 기록된 삭제 작업은 복원 후에도 반영됩니다</td></tr>
+<tr><td>스토리지 V2 세그먼트의 바이너리 로그 복원</td><td>3.0.8부터 지원됩니다.</td><td>3.0.8부터 지원되며, 다음 조건이 충족되어야 합니다.</td><td>백업 시점에 기록된 삭제 작업은 복원 후에도 반영됩니다</td></tr>
 </tbody>
 </table>
 <p>이러한 컬렉션을 복원할 때는 다음 조건이 적용됩니다:</p>
 <ul>
-<li><p><strong>소스의 필드 ID를 사용하여 대상을 재구성하십시오.</strong> 두 소스 모두 필드 이름이 아닌 데이터와 함께 저장된 물리적 필드 ID로 열을 식별합니다. 백업 도구는 컬렉션을 재구성할 때 원래의 필드 ID를 보존합니다. 그렇지 않은 경우, 동일한 초기 스키마에서 동일한 순서의 스키마 변경 사항을 재실행하십시오.</p></li>
-<li><p><strong>읽기 전에 어떤 항목이 확인되는지 파악해야 합니다.</strong> 빈로그 복원은 대상과 스키마를 비교하지 않습니다. Storage V1 백업의 경우 누락된 열 검사가 사전에 실행되는 반면, Storage V2 세그먼트의 경우 사전 검사는 벡터 필드만 다루며, 필수 스칼라 열이 누락된 경우 읽기 실패로 나타납니다.</p></li>
-<li><p><strong>추가된 하위 필드에 대해서는 null 값이 채워질 것으로 예상하십시오.</strong> 하위 필드가 추가되기 전에 기록된 세그먼트에는 해당 열이 저장되지 않습니다. 누락된 하위 필드가 요소 null 허용형인 경우, 가져오기 과정에서 저장된 형제 하위 필드의 요소 수만큼 각 Struct 요소를 재구성하고 그 수만큼 null 값을 채웁니다. 중첩된 배열 하위 필드의 경우, 그 수만큼의 null 내부 배열이 채워집니다. 세그먼트에 하위 필드가 모두 없는 nullable StructArray 필드는 null 값으로 복원됩니다.</p></li>
-<li><p><strong>가져오기가 거부되는 경우를 파악하십시오.</strong> 다음의 경우 가져오기가 실패합니다: 필수 열에 소스 데이터가 없는 경우(즉, null 허용되지 않고, 기본값이 없으며, 동적 필드가 아닌 대상 필드인 경우 — 함수 출력 필드도 포함되며, 복원 중에 함수가 다시 실행되지 않기 때문); null 허용 가능하거나 요소별 null 허용 가능하지 않은 벡터 열; 또는 저장된 데이터에 요소별 null 허용 불가능한 하위 필드가 누락된 StructArray 필드. 하위 필드가 하나도 저장되지 않은 StructArray 필드는 해당 필드가 null 허용 불가능한 경우 거부됩니다.</p></li>
-<li><p><strong>삭제 처리를 고려하십시오.</strong> 백업 복원은 백업에 포함된 삭제 레코드를 재현하지만, 백업된 데이터 파일에 아직 병합되지 않은 가장 최근의 삭제 레코드는 재현하지 않으므로, 소스에서 삭제된 행이 복원 후 다시 나타날 수 있습니다. 이러한 간격을 줄이려면 백업을 수행하기 전에 소스를 압축하십시오.</p></li>
+<li><p><strong>추가된 하위 필드에 대해서는 null 값이 채워집니다.</strong> 하위 필드가 추가되기 전에 기록된 세그먼트에는 해당 열이 저장되지 않습니다. 누락된 하위 필드가 요소 nullable인 경우, 가져오기 과정에서 저장된 형제 하위 필드의 요소 수를 기준으로 각 Struct 요소를 재구성하고 해당 수만큼의 null 값을 채웁니다. 중첩된 배열 하위 필드의 경우, 해당 수만큼의 null 내부 배열이 채워집니다. 세그먼트에 하위 필드가 모두 없는 nullable StructArray 필드는 null 값으로 복원됩니다.</p></li>
+<li><p><strong>가져오기가 거부되는 경우를 파악하십시오.</strong> 다음의 경우 가져오기가 실패합니다<strong>:</strong> 필수 열에 소스 데이터가 없는 경우: null 허용되지 않고, 기본값이 없으며, 동적 필드가 아닌 대상 필드(복원 중에 함수가 다시 실행되지 않으므로 함수 출력 필드 포함); null 허용 가능하거나 요소별 null 허용 가능하지 않은 벡터 열; 또는 저장된 데이터에 요소별 null 허용 불가능한 하위 필드가 누락된 StructArray 필드. 하위 필드가 하나도 저장되지 않은 StructArray 필드는 해당 필드가 null 허용 불가능한 경우 거부됩니다.</p></li>
 </ul>
-<p>스키마 측면의 제한 사항에 대해서는 <a href="/docs/ko/structarray-limits.md#Import-and-storage-limits">StructArray 제한 사항을</a> 참조하십시오.</p>
+<p>스키마 측 제한 사항에 대해서는 <a href="/docs/ko/structarray-limits.md#Import-and-storage-limits">StructArray 제한 사항을</a> 참조하십시오.</p>
 <h2 id="Set-up-BulkWriter" class="common-anchor-header">BulkWriter 설정<button data-href="#Set-up-BulkWriter" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -291,7 +288,7 @@ schema.verify()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><strong>BulkWriter는</strong> 원시 데이터 세트를 RESTful 가져오기 API를 통해 가져오기에 적합한 형식으로 변환하도록 설계된 도구입니다. 이 도구는 두 가지 유형의 라이터를 제공합니다:</p>
+    </button></h2><p><strong>BulkWriter는</strong> 원시 데이터셋을 RESTful 가져오기 API를 통해 가져오기에 적합한 형식으로 변환하도록 설계된 도구입니다. 이 도구는 두 가지 유형의 라이터를 제공합니다:</p>
 <ul>
 <li><strong>LocalBulkWriter</strong>: 지정된 데이터셋을 읽어와 사용하기 쉬운 형식으로 변환합니다.</li>
 <li><strong>RemoteBulkWriter</strong>: LocalBulkWriter와 동일한 작업을 수행하지만, 변환된 데이터 파일을 지정된 원격 객체 스토리지 버킷으로 추가로 전송합니다.</li>

@@ -63,11 +63,11 @@ title: Exécuter Milvus dans Docker (Linux)
 <span class="hljs-meta prompt_">$ </span><span class="language-bash">bash standalone_embed.sh start</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p><strong>Nouveautés de la version 2.6.27 :</strong></p>
+<p><strong>Nouveautés de la version 2.6.28 :</strong></p>
 <ul>
 <li><strong>Nœud de streaming</strong>: capacités de traitement des données améliorées</li>
 <li><strong>Woodpecker MQ</strong>: file d’attente de messages améliorée avec une charge de maintenance réduite ; voir « <a href="/docs/fr/v2.6.x/use-woodpecker.md">Utiliser Woodpecker</a> » pour plus de détails</li>
-<li><strong>Architecture optimisée</strong>: composants consolidés pour de meilleures performances</li>
+<li><strong>Architecture optimisée</strong>: composants regroupés pour de meilleures performances</li>
 </ul>
 <p>Téléchargez toujours le script le plus récent pour bénéficier des dernières configurations et améliorations architecturales.</p>
 <p>Si vous souhaitez utiliser <a href="https://milvus.io/docs/milvus_backup_overview.md">Backup</a> en mode de déploiement autonome, il est recommandé d’utiliser la méthode de déploiement <a href="https://milvus.io/docs/install_standalone-docker-compose.md">Docker Compose</a>.</p>

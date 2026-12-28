@@ -102,7 +102,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Maximales Gesamt-Byte-Budget für zwischengespeicherte Ausdrucksparse-Bäume und Parsing-Fehler pro Prozess. Bei nicht-positiven oder ungültigen Werten wird 67108864 (64 MiB) verwendet. Einträge behalten die bestehenden „maxEntries“- und 10-Minuten-TTL-Grenzen bei. Neustart erforderlich.      </td>
+      <td>        Maximales Gesamt-Byte-Budget für zwischengespeicherte Ausdrucksparsebäume und Parsing-Fehler pro Prozess. Bei nicht-positiven oder ungültigen Werten wird der Wert 67108864 (64 MiB) verwendet. Einträge behalten die bestehenden Grenzen für „maxEntries“ und die 10-minütige TTL bei. Neustart erforderlich.      </td>
       <td>67108864</td>
     </tr>
   </tbody>
@@ -218,7 +218,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Die maximale Anzahl an Nachrichten, die beim Erzeugen von Nachrichten im timeTick-Nachrichtenstrom des Proxys gepuffert werden können.      </td>
+      <td>        Die maximale Anzahl an Nachrichten, die beim Erzeugen von Nachrichten im „timeTick“-Nachrichtenstrom des Proxys gepuffert werden können.      </td>
       <td>512</td>
     </tr>
   </tbody>
@@ -392,7 +392,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Die maximale Byte-Größe eines vom Proxy akzeptierten, vom Client vorab erstellten „membership_match“-Filterkörpers (der feste 32-Byte-MBF1/MRB1-Header ist zusätzlich zulässig). Der Blob wird in den Abfrageplan eingebettet und an jeden QueryNode weitergeleitet, wodurch die Speicher- und Netzwerkauslastung pro Mitgliedschaftsfilter begrenzt wird. Darf die Formatgrenze (128 MiB) nicht überschreiten. Bloom-SBBF-Körper sind Zweierpotenzen, daher lässt der Standardkörpergrößen von bis zu 64 MiB zu: ~48,6 Mio. int64-Mitglieder bei der Standard-fpr=0,005, ~55,4 Mio. bei fpr=0,01. Um die Mitgliederanzahl über eine Stufengrenze hinaus zu erhöhen, muss nicht nur diese Grenze, sondern auch der fpr-Wert erhöht werden. Roaring-Filter unterliegen weiterhin unabhängig voneinander einer Begrenzung auf 262.144 High-Container und einer geschätzten dekodierten Speichergröße von 64 MiB pro Filter. Halten Sie den Wert von `proxy.grpc.serverMaxRecvSize` über diesem Wert plus dem Rest der Anfrage.      </td>
+      <td>        Die maximale Byte-Größe eines vom Proxy akzeptierten, vom Client vorab erstellten „membership_match“-Filterkörpers (der feste 32-Byte-MBF1/MRB1-Header ist zusätzlich zulässig). Der Blob wird in den Abfrageplan eingebettet und an jeden QueryNode verteilt, wodurch die Speicher- und Netzwerkauslastung pro Mitgliedschaftsfilter begrenzt wird. Darf die Formatgrenze (128 MiB) nicht überschreiten. Bloom-SBBF-Körper sind Zweierpotenzen, daher lässt der Standardkörpergrößen von bis zu 64 MiB zu: ~48,6 Mio. int64-Mitglieder bei der Standard-fpr=0,005, ~55,4 Mio. bei fpr=0,01. Um die Mitgliederanzahl über eine Stufengrenze hinaus zu erhöhen, muss nicht nur diese Grenze, sondern auch der fpr-Wert erhöht werden. Roaring-Filter unterliegen weiterhin unabhängig voneinander einer Begrenzung auf 262.144 High-Container und einer geschätzten dekodierten Speichergröße von 64 MiB pro Filter. Halten Sie den Wert von `proxy.grpc.serverMaxRecvSize` über diesem Wert plus dem Rest der Anfrage.      </td>
       <td>67.108.864</td>
     </tr>
   </tbody>
@@ -481,7 +481,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
     <tr>
       <td>
         <li>Ob Gin-Protokolle erstellt werden sollen.\n</li>      
-        <li>Bitte in Milvus anpassen: false</li>      </td>
+        <li>Bitte im eingebetteten Milvus anpassen: false</li>      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -807,8 +807,8 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
     <tr>
       <td>
         <li>Aktiviert „Hedged“-Such-/Abfrageversuche über Replikate hinweg, unabhängig von „ <code translate="no">proxy.replicaSelectionPolicy</code> “. Der Standardwert wurde in Milvus 3.0.8 von „ <code translate="no">false</code> “ auf „ <code translate="no">true</code> “ geändert.</li>
-        <li>Wenn eine Kanal-Anfrage länger als die Hedge-Verzögerung (siehe <code translate="no">proxy.hedging.minDelay</code>) gewartet hat und eine qualifizierte alternative Replik existiert, sendet der Proxy höchstens einen zusätzlichen Versuch an diese; der erste Versuch, ein Ergebnis zu veröffentlichen, gewinnt, und der andere wird verworfen.</li>
-        <li>Dieser eine Hedge-Versuch wird über alle Wiederholungsrunden der Kanal-Anfrage hinweg gezählt. Wenn aktuelle Hedge-Versuche selten erfolgreich sind (Erfolgsquote unter 30 %), werden Hedge-Versuche bis auf eine Probe-Rate von 10 % unterdrückt, sodass der reguläre Datenverkehr nur geringen Overhead verursacht; Tail-Anfragen, die bereits länger als <code translate="no">max(minDelay, p99)</code> gewartet haben, werden weiterhin mit Hedge-Versuchen abgedeckt. Kanäle mit einer einzigen Replik nehmen einen Fast-Path ohne Hedge-Timer.</li>
+        <li>Wenn eine Kanal-Anfrage länger als die Hedge-Verzögerung gewartet hat (siehe <code translate="no">proxy.hedging.minDelay</code>) und eine qualifizierte alternative Replik existiert, sendet der Proxy höchstens einen zusätzlichen Versuch an diese; der erste Versuch, ein Ergebnis zu veröffentlichen, gewinnt, und der andere wird verworfen.</li>
+        <li>Die eine Hedge-Möglichkeit wird über alle Wiederholungsrunden der Kanal-Anfrage hinweg gezählt. Wenn aktuelle Hedges selten gewinnen (Gewinnrate unter 30 %), werden Hedges bis auf eine Probe-Rate von 10 % unterdrückt, sodass der normale Datenverkehr nur geringen Overhead verursacht. Kanäle mit einer einzigen Replik nehmen einen schnellen Pfad ohne Hedge-Timer.</li>
       </td>
       <td>true</td>
     </tr>
@@ -838,7 +838,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Mindestwartezeit vor dem Versand eines abgesicherten Versuchs; die tatsächliche Verzögerung beträgt max(minDelay, die aktuelle p99-Latenz desselben Kanals und derselben Anfrageklasse).      </td>
+      <td>        Mindestwartezeit vor dem Versand eines mit Hedge versehenen Versuchs; die tatsächliche Verzögerung beträgt max(minDelay, die aktuelle p99-Latenz desselben Kanals und derselben Anfrageklasse).      </td>
       <td>200 ms</td>
     </tr>
   </tbody>
@@ -1513,7 +1513,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Das erforderliche Mindestdatenverhältnis, um ein Teilergebnis zurückzugeben, anstatt die Suche abzubrechen. Der Standardwert „ <code translate="no">1</code> “ deaktiviert Teilergebnisse: Eine Suche schlägt fehl, wenn die Shard-Verteilung nicht vollständig verfügbar ist. Jeder Wert unter 1, einschließlich „ <code translate="no">0</code> “, aktiviert Teilergebnisse. Liegt dieser Wert unter 1, warten Suchvorgänge nicht darauf, dass die neuesten Streaming-Daten sichtbar werden, sondern lesen stattdessen zum aktuellen Zeitstempel. Die Abdeckung wird in zwei Stufen anhand der Anzahl der geladenen Zeilen in versiegelten Segmenten überprüft: Die Shard-Zulassung erfordert, dass die kanalweite Ladequote diesen Wert erreicht, und wenn Segment-Such-Teilaufgaben fehlschlagen oder erforderliche versiegelte Segmente offline sind oder noch geladen werden, wird ein Teilergebnis zurückgegeben, sofern die erforderlichen Segmente nach Partitionsfilterung und -bereinigung die Quote erfüllen (bewertet pro Teilanfrage bei der hybriden Suche). Eine Suche nur über wachsende Segmente schlägt jedoch selbst bei „ <code translate="no">0</code> “ weiterhin fehl. Trotz des Präfixes „ <code translate="no">proxy.</code> “ wird dieser Parameter in der QueryNode-Konfiguration definiert und von QueryNodes gelesen; er ist im laufenden Betrieb aktualisierbar.      </td>
+      <td>        Das erforderliche Mindestdatenverhältnis, um ein Teilergebnis zurückzugeben, anstatt die Suche abzubrechen. Der Standardwert „ <code translate="no">1</code> “ deaktiviert Teilergebnisse: Eine Suche schlägt fehl, wenn die Shard-Verteilung nicht vollständig verfügbar ist. Jeder Wert unter 1, einschließlich „ <code translate="no">0</code> “, aktiviert Teilergebnisse. Liegt dieser Wert unter 1, warten Suchvorgänge nicht darauf, dass die neuesten Streaming-Daten sichtbar werden, sondern lesen stattdessen den aktuellen Zeitstempel. Die Abdeckung wird in zwei Stufen anhand der Anzahl der geladenen Zeilen in versiegelten Segmenten überprüft: Die Shard-Zulassung erfordert, dass die kanalweite Ladequote diesen Wert erreicht, und wenn Segment-Such-Teilaufgaben fehlschlagen oder erforderliche versiegelte Segmente offline sind oder noch geladen werden, wird ein Teilergebnis zurückgegeben, sofern die erforderlichen Segmente nach Partitionsfilterung und -bereinigung die Quote erfüllen (bewertet pro Teilanfrage bei der hybriden Suche). Eine Suche nur über wachsende Segmente schlägt selbst bei „ <code translate="no">0</code> “ weiterhin fehl. Trotz des Präfixes „ <code translate="no">proxy.</code> “ wird dieser Parameter in der QueryNode-Konfiguration definiert und von QueryNodes gelesen; er ist im laufenden Betrieb aktualisierbar.      </td>
       <td>1</td>
     </tr>
   </tbody>
@@ -1729,7 +1729,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
         <li>High-Level-RESTful-API, die tiefste Verschachtelung, die ein Ausdrucksvorlagenparameter verwenden darf. Bei der Konvertierung eines</li>      
         <li>Parameters durchläuft dessen Arrays und Objekte rekursiv, daher muss die Tiefe, die ein Aufrufer übermitteln darf, begrenzt sein; Anfragen, die diese</li>      
         <li>Grenze werden als ungültig zurückgewiesen und nicht bearbeitet. Werte über 1024 werden als 1024 interpretiert, da ab diesem Wert die Rekursion</li>      
-        <li>selbst das Risiko darstellt, das durch diese Einstellung beseitigt werden soll; Werte unter 1 werden als 1 interpretiert.</li>      </td>
+        <li>selbst das Risiko darstellt, das mit dieser Einstellung beseitigt werden soll; Werte unter 1 werden als 1 interpretiert.</li>      </td>
       <td>100</td>
     </tr>
   </tbody>
@@ -1822,7 +1822,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   <tbody>
     <tr>
       <td>
-        <li>High-Level-RESTful-API: Eine Such-/Abfrageanforderung wird mit dem HTTP-Status 429 abgelehnt, solange die DQL-Warteschlange des Proxys</li>      
+        <li>High-Level-RESTful-API: Eine Such-/Abfrageanforderung mit dem HTTP-Status 429 zurückweisen, solange die DQL-Warteschlange des Proxys</li>      
         <li>Warteschlange des Proxys voll ist, noch bevor der Anfragetext dekodiert wird. Der Scheduler lehnt eine solche Anfrage ohnehin mit demselben</li>      
         <li>„TooManyRequests“-Fehler ab, allerdings erst, nachdem der Request-Body dekodiert wurde; die Zugangssteuerung trifft dieselbe Entscheidung bereits vorher</li>      
         <li>. Durch Deaktivieren wird das alte Verhalten („immer dekodieren“) wiederhergestellt.</li>      </td>

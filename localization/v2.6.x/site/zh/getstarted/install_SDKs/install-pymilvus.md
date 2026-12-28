@@ -61,7 +61,7 @@ title: 安装 Milvus Python SDK
 <div class="alert note">
 建议安装与您已安装的 Milvus 服务器版本相匹配的 PyMilvus 版本。有关更多信息，请参阅《<a href="/docs/zh/v2.6.x/release_notes.md">发行说明》</a>。
 </div>
-<pre><code translate="no"><span class="hljs-variable">$ </span>python3 -m pip install pymilvus==<span class="hljs-number">2.6</span>.<span class="hljs-number">18</span>
+<pre><code translate="no"><span class="hljs-variable">$ </span>python3 -m pip install pymilvus==<span class="hljs-number">2.6</span>.<span class="hljs-number">19</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Verify-installation" class="common-anchor-header">验证安装<button data-href="#Verify-installation" class="anchor-icon" translate="no">
       <svg translate="no"

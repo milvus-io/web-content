@@ -2,8 +2,8 @@
 id: basic-operators.md
 title: 基本操作符
 summary: >-
-  使用比较操作符、范围操作符、算术操作符、逻辑操作符和 NULL 操作符来筛选实体。从 Milvus 3.0.3 开始，IS NULL 和 IS NOT
-  NULL 也支持普通向量字段。
+  使用比较运算符、范围运算符、算术运算符、逻辑运算符和NULL运算符来筛选实体。从 Milvus 3.0.3 开始，IS NULL 和 IS NOT NULL
+  也支持普通向量字段。
 ---
 <h1 id="Basic-Operators" class="common-anchor-header">基本操作符<button data-href="#Basic-Operators" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -162,7 +162,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>若要查找所有<code translate="no">age</code> 值大于 30 的实体：</p>
+    </button></h3><p>若要查找所有<code translate="no">age</code> 大于 30 的实体：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -231,7 +231,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;price &lt; 100&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-5-Filtering-with-greater-than-or-equal-to-" class="common-anchor-header">示例 5：使用“大于或等于”条件进行筛选 (<code translate="no">&gt;=</code>)<button data-href="#Example-5-Filtering-with-greater-than-or-equal-to-" class="anchor-icon" translate="no">
+<h3 id="Example-5-Filtering-with-greater-than-or-equal-to-" class="common-anchor-header">示例 5：使用“大于或等于”进行筛选 (<code translate="no">&gt;=</code>)<button data-href="#Example-5-Filtering-with-greater-than-or-equal-to-" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -358,6 +358,35 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;color in [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;]&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
+<p>如果左侧是一个实体中缺失的 JSON 键，那么在 SQL 三值逻辑下，<code translate="no">in</code> 和<code translate="no">not in</code> 都会被评估为 UNKNOWN，且该实体不会被返回——<code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> 不会匹配那些<code translate="no">metadata</code> 字段中缺少键<code translate="no">k</code> 的实体。有关详细信息，请参阅<a href="/docs/zh/nullable-and-default.md">“可为空字段”</a>。</p>
+<p>若要匹配既缺少该键，又键值不在列表范围内的实体，请将键存在性检查与<code translate="no">not in</code> 结合使用：</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-type">String</span> <span class="hljs-variable">filter</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">filter := <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">filter</span> = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> filter = <span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-built_in">string</span> filter = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p><code translate="no">exists</code> 运算符用于检测 JSON 实体中是否存在某个键，因此该过滤器既会匹配<code translate="no">metadata</code> 字段中缺少键<code translate="no">k</code> 的实体，也会匹配<code translate="no">k</code> 值不在列表中的实体。</p>
 <h2 id="Pattern-matching-operators" class="common-anchor-header">模式匹配操作符<button data-href="#Pattern-matching-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -375,11 +404,11 @@ summary: >-
       </svg>
     </button></h2><p>模式匹配操作符可帮助根据通配符模式或正则表达式过滤字符串值。</p>
 <ul>
-<li><p><code translate="no">LIKE</code>: 用于根据字符串值匹配简单的通配符模式。例如，<code translate="no">name LIKE &quot;Prod%&quot;</code> 可匹配以<code translate="no">Prod</code> 开头的值。</p></li>
+<li><p><code translate="no">LIKE</code>: 用于根据字符串值匹配简单的通配符模式。例如，<code translate="no">name LIKE &quot;Prod%&quot;</code> 匹配以<code translate="no">Prod</code> 开头的值。</p></li>
 <li><p><code translate="no">=~</code>: 用于使用 RE2 正则表达式匹配字符串值。例如，<code translate="no">code =~ &quot;E[0-9]{4}&quot;</code> 会匹配包含错误代码的值，如<code translate="no">E1001</code> 。</p></li>
 <li><p><code translate="no">!~</code>: 用于排除匹配 RE2 正则表达式的字符串值。这等同于<code translate="no">NOT (field =~ &quot;pattern&quot;)</code> 。</p></li>
 </ul>
-<p>要查找以<code translate="no">Prod</code> 开头的<code translate="no">name</code> 实体：</p>
+<p>要查找<code translate="no">name</code> 以<code translate="no">Prod</code> 开头的实体：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -585,7 +614,7 @@ summary: >-
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;price ** 2 &gt; 1000&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>算术运算符仅支持包含<strong>单个字段和常量的</strong>表达式。目前不支持将两个字段进行算术运算的表达式（例如<code translate="no">price * quantity &gt; 100</code> ），此类表达式将返回错误。如果您需要根据由多个字段计算得出的派生值进行筛选，请考虑在插入数据时将预先计算好的值作为单独的标量字段进行存储。</p>
+<p>算术运算符仅支持涉及<strong>单个字段和常量的</strong>表达式。将两个字段进行算术运算的表达式（例如<code translate="no">price * quantity &gt; 100</code> ）目前不被支持，并将返回错误。如果您需要根据由多个字段计算得出的派生值进行筛选，请考虑在插入数据时将预先计算好的值作为单独的标量字段进行存储。</p>
 </div>
 <h2 id="Bitwise-operators" class="common-anchor-header">位操作符<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Bitwise-operators" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -603,7 +632,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>当整数字段编码了多个标志（例如权限、功能标志或状态位）时，位操作符非常有用。您可以在筛选表达式中使用这些操作符来检查、组合或比较整数值中的单个位。</p>
-<p>对于标量字段，位操作符适用于整数字段类型，例如<code translate="no">INT8</code> 、<code translate="no">INT16</code> 、<code translate="no">INT32</code> 和<code translate="no">INT64</code> 。</p>
+<p>对于标量字段，位运算符适用于整数字段类型，例如<code translate="no">INT8</code> 、<code translate="no">INT16</code> 、<code translate="no">INT32</code> 和<code translate="no">INT64</code> 。</p>
 <h3 id="Supported-bitwise-operators" class="common-anchor-header">支持的位操作符<button data-href="#Supported-bitwise-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -624,8 +653,8 @@ summary: >-
 <tr><th>操作符</th><th>名称</th><th>典型用法</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">&amp;</code></td><td>位与</td><td>检查特定位是否已设置。</td></tr>
-<tr><td><code translate="no">|</code></td><td>位或</td><td>在比较前对位进行组合。</td></tr>
+<tr><td><code translate="no">&amp;</code></td><td>位与</td><td>检查特定位是否被置位。</td></tr>
+<tr><td><code translate="no">|</code></td><td>位或</td><td>在比较前组合位。</td></tr>
 <tr><td><code translate="no">^</code></td><td>位异或</td><td>比较两个值之间的位差异。</td></tr>
 </tbody>
 </table>
@@ -644,7 +673,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>假设有一个名为<code translate="no">permissions</code> 的整数字段，该整数中的每个位代表一个权限标志：</p>
+    </button></h3><p>假设有一个名为<code translate="no">permissions</code> 的整数字段，该整数的每个位代表一个权限标志：</p>
 <table>
 <thead>
 <tr><th>权限标志</th><th>位值</th></tr>
@@ -756,9 +785,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>逻辑运算符用于将多个条件组合成更复杂的过滤表达式。这些操作符包括<code translate="no">AND</code> 、<code translate="no">OR</code> 和<code translate="no">NOT</code> 。</p>
+    </button></h2><p>逻辑操作符用于将多个条件组合成更复杂的过滤表达式。这些操作符包括<code translate="no">AND</code> 、<code translate="no">OR</code> 和<code translate="no">NOT</code> 。</p>
 <div class="alert note">
-<p>每个条件均可使用其自身的适用索引或扫描路径；无需一种索引类型同时满足整个表达式的需求。请参阅<a href="/docs/zh/scalar_index.md">“标量索引”</a>。</p>
+<p>每个条件均可使用其自身的适用索引或扫描路径；无需由一种索引类型同时满足整个表达式的需求。请参阅<a href="/docs/zh/scalar_index.md">“标量索引”</a>。</p>
 </div>
 <h3 id="Supported-logical-operators" class="common-anchor-header">支持的逻辑操作符<button data-href="#Supported-logical-operators" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -795,7 +824,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>要查找所有<code translate="no">price</code> 大于100且<code translate="no">stock</code> 大于50的产品：</p>
+    </button></h3><p>查找所有<code translate="no">price</code> 大于100且<code translate="no">stock</code> 大于50的产品：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -864,7 +893,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;color == &quot;red&quot; OR color == &quot;blue&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-3-Using-NOT-to-exclude-a-condition" class="common-anchor-header">示例 3：使用 `<code translate="no">NOT</code> ` 排除某个条件<button data-href="#Example-3-Using-NOT-to-exclude-a-condition" class="anchor-icon" translate="no">
+<h3 id="Example-3-Using-NOT-to-exclude-a-condition" class="common-anchor-header">示例 3：使用 `<code translate="no">NOT</code> ` 排除条件<button data-href="#Example-3-Using-NOT-to-exclude-a-condition" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -921,14 +950,14 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>使用<code translate="no">IS NULL</code> 和<code translate="no">IS NOT NULL</code> 来查找字段值缺失或已有的实体。例如，您可以查找没有分类的产品，或其Embeddings已准备好供搜索的实体。这两个操作符均适用于受支持的标量和向量字段，且含义相同：</p>
+    </button></h2><p>使用<code translate="no">IS NULL</code> 和<code translate="no">IS NOT NULL</code> 来查找字段值缺失或已有的实体。例如，您可以查找没有分类的产品，或其Embeddings已准备好进行搜索的实体。这两个操作符均适用于受支持的标量和向量字段，且含义相同：</p>
 <table>
 <thead>
 <tr><th>操作符</th><th>匹配条件</th></tr>
 </thead>
 <tbody>
 <tr><td><code translate="no">&lt;field&gt; IS NULL</code></td><td>指定字段值为 NULL 的实体</td></tr>
-<tr><td><code translate="no">&lt;field&gt; IS NOT NULL</code></td><td>指定字段值为非NULL的实体</td></tr>
+<tr><td><code translate="no">&lt;field&gt; IS NOT NULL</code></td><td>指定字段值为非 NULL 的实体</td></tr>
 </tbody>
 </table>
 <p>支持的标量字段包括布尔型、数值型、<code translate="no">VARCHAR</code> 、<code translate="no">JSON</code> 以及<code translate="no">ARRAY</code> 字段。这些操作符不支持<a href="/docs/zh/text.md">TEXT 字段</a>。</p>
@@ -961,8 +990,8 @@ summary: >-
 <tr><td><code translate="no">3</code></td><td><code translate="no">&quot;book&quot;</code></td><td>NULL</td></tr>
 </tbody>
 </table>
-<p>此处省略了Collection的创建和数据插入步骤。有关这些步骤，请参阅《<a href="/docs/zh/nullable-and-default.md">可空字段</a>》。</p>
-<p>要查找仍需向量字段的产品，请调用<code translate="no">query()</code> ，并使用过滤条件<code translate="no">embedding IS NULL</code> 。将<code translate="no">embedding</code> 替换为您的向量字段名称，并根据您的服务器调整连接设置。在此示例中，查询返回ID为<code translate="no">3</code> ，因为该产品的向量字段为NULL。</p>
+<p>此处省略了Collection的创建和数据插入步骤。有关这些步骤，请参阅<a href="/docs/zh/nullable-and-default.md">“可空字段”</a>。</p>
+<p>要查找仍需要向量的产品，请调用<code translate="no">query()</code> ，并使用过滤条件<code translate="no">embedding IS NULL</code> 。将<code translate="no">embedding</code> 替换为您的向量字段名称，并根据您的服务器调整连接设置。在此示例中，查询返回ID<code translate="no">3</code> ，因为该产品的向量为NULL。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -1166,14 +1195,14 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>操作符会检查存储的字段值。对于没有默认值的可为空字段，在插入时省略该字段或将其显式设置为NULL，都会存储NULL。已配置的默认值可能会改变实际存储的内容。有关详细信息，请参阅<a href="/docs/zh/nullable-and-default.md">《可为空字段与</a> <a href="/docs/zh/default-values.md">默认值</a> <a href="/docs/zh/nullable-and-default.md">》</a>。</p>
+    </button></h3><p>操作符会检查存储的字段值。对于没有默认值的可为空字段，在插入时省略该字段或将其显式设置为NULL，都会存储NULL。已配置的默认值可能会改变存储的内容。有关详细信息，请参阅<a href="/docs/zh/nullable-and-default.md">《</a> <a href="/docs/zh/default-values.md">可为空</a> <a href="/docs/zh/nullable-and-default.md">字段和</a> <a href="/docs/zh/default-values.md">默认值</a> <a href="/docs/zh/nullable-and-default.md">》</a>。</p>
 <table>
 <thead>
 <tr><th>字段类型</th><th>NULL 行为</th></tr>
 </thead>
 <tbody>
 <tr><td><code translate="no">VARCHAR</code></td><td>空字符串<code translate="no">&quot;&quot;</code> 属于非 NULL 值。</td></tr>
-<tr><td><code translate="no">JSON</code></td><td>整个字段为NULL值时，其匹配条件为<code translate="no">IS NULL</code> 。例如，JSON对象<code translate="no">{&quot;category&quot;: null}</code> 即使内部某个值为NULL，该对象本身仍被视为非NULL。</td></tr>
+<tr><td><code translate="no">JSON</code></td><td>整个字段为NULL值时，与<code translate="no">IS NULL</code> 匹配。诸如<code translate="no">{&quot;category&quot;: null}</code> 这样的JSON对象即使内部某个值为NULL，仍被视为非NULL。</td></tr>
 <tr><td><code translate="no">ARRAY</code></td><td>整个字段的 NULL 值与<code translate="no">IS NULL</code> 匹配。单个元素不能为 NULL，且<code translate="no">IS NULL</code> /<code translate="no">IS NOT NULL</code> 不支持诸如<code translate="no">tags[0]</code> 之类的数组元素访问。请参阅<a href="/docs/zh/array_data_type.md">“数组字段”</a>。</td></tr>
 <tr><td>普通向量类型</td><td>NULL 表示向量值不存在。各分量均为零的向量不被视为 NULL。</td></tr>
 </tbody>
@@ -1201,7 +1230,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
 <p>以上面的示例数据为例，考虑使用<code translate="no">anns_field=&quot;embedding&quot;</code> 进行搜索：</p>
 <table>
 <thead>
-<tr><th>筛选表达式</th><th>符合相似性搜索条件的实体</th><th>原因</th></tr>
+<tr><th>筛选表达式</th><th>符合相似度搜索条件的实体</th><th>原因</th></tr>
 </thead>
 <tbody>
 <tr><td><code translate="no">category IS NULL</code></td><td><code translate="no">2</code></td><td>实体<code translate="no">2</code> 没有类别，但拥有一个<code translate="no">embedding</code> 向量。</td></tr>
@@ -1225,7 +1254,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在表达式中直接引用 JSON 键或 ARRAY 元素。例如，要过滤名为<code translate="no">product</code> 的 JSON 字段中的<code translate="no">price</code> 键：</p>
+    </button></h2><p>在表达式中直接引用 JSON 键或 ARRAY 元素。例如，要筛选名为<code translate="no">product</code> 的 JSON 字段中的<code translate="no">price</code> 键：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -1252,7 +1281,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;product[&quot;price&quot;] &gt; 1000&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>要查找记录温度数组中第一个温度超过特定值的记录，请使用：</p>
+<p>若要查找记录温度数组中第一个温度超过特定值的记录，请使用：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>

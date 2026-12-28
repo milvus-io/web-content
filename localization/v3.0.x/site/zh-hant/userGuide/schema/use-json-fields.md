@@ -812,7 +812,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在插入並建立 JSON 欄位的索引後，您可以使用符合 JSON 路徑語法的標準篩選表達式，根據這些欄位進行篩選。</p>
+    </button></h2><p>在插入並為 JSON 欄位建立索引後，您可以使用符合 JSON 路徑語法的標準篩選表達式，根據這些欄位進行篩選。 成員資格篩選遵循一項特殊規則：若實體中缺少某個 JSON 鍵，在 SQL 三值邏輯下，無論是 `<code translate="no">in</code> ` 還是 `<code translate="no">not in</code> ` 都會評估為 `UNKNOWN`，且該實體不會被回傳 — `<code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> ` 不會匹配那些 `<code translate="no">metadata</code> ` 欄位缺少鍵 `<code translate="no">k</code>` 的實體。詳細資訊請參閱《<a href="/docs/zh-hant/nullable-and-default.md">可為空欄位</a>》。</p>
 <p>例如：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>

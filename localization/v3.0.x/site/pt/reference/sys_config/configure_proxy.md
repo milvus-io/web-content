@@ -510,7 +510,7 @@ summary: Saiba como configurar o proxy para o Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Ignorar caminho da URL para o registo do gin      </td>
+      <td>        Ignorar caminho da URL para o registo do Gin      </td>
       <td>/</td>
     </tr>
   </tbody>
@@ -807,8 +807,8 @@ summary: Saiba como configurar o proxy para o Milvus.
     <tr>
       <td>
         <li>Ativa tentativas de pesquisa/consulta com proteção entre réplicas, independentemente de ` <code translate="no">proxy.replicaSelectionPolicy</code>`. O valor por predefinição mudou de ` <code translate="no">false</code> ` para ` <code translate="no">true</code> ` no Milvus 3.0.8.</li>
-        <li>Quando um pedido de canal espera mais tempo do que o atraso de proteção (ver <code translate="no">proxy.hedging.minDelay</code>) e existe uma réplica alternativa qualificada, o proxy envia, no máximo, uma tentativa adicional para essa réplica; a primeira tentativa de publicar um resultado prevalece e a outra é descartada.</li>
-        <li>Essa única tentativa de hedge é contabilizada ao longo de todas as rondas de repetição da solicitação de canal. Quando as proteções recentes raramente prevalecem (taxa de sucesso inferior a 30%), as proteções são suprimidas, exceto por uma taxa de sondagem de 10%, de modo que o tráfego normal suporta pouca sobrecarga; as solicitações de cauda que já esperaram mais tempo do que <code translate="no">max(minDelay, p99)</code> continuam a ser protegidas. Os canais com uma única réplica seguem um caminho rápido sem temporizador de proteção.</li>
+        <li>Quando um pedido de canal espera mais tempo do que o atraso de hedge (ver <code translate="no">proxy.hedging.minDelay</code>) e existe uma réplica alternativa qualificada, o proxy envia, no máximo, uma tentativa adicional para essa réplica; a primeira tentativa de publicar um resultado prevalece e a outra é descartada.</li>
+        <li>Essa única tentativa de hedge é contabilizada ao longo de todas as rondas de repetição da solicitação do canal. Quando os hedges recentes raramente vencem (taxa de sucesso inferior a 30%), os hedges são suprimidos, exceto por uma taxa de sondagem de 10%, de modo que o tráfego saudável suporta pouca sobrecarga. Os canais com uma única réplica seguem um caminho rápido sem um temporizador de hedge.</li>
       </td>
       <td>true</td>
     </tr>
@@ -985,7 +985,7 @@ summary: Saiba como configurar o proxy para o Milvus.
     <tr>
       <td>
         <li>Número máximo de entradas de resultados, normalmente Nq * TopK * GroupSize. </li>      
-        <li>O processamento de um grande número de entradas de resultados implica um custo adicional em termos de memória e tempo. </li>      
+        <li>O processamento de um grande número de entradas de resultados implica custos adicionais em termos de memória e tempo. </li>      
         <li>Se o número de entradas de resultados exceder este limite, a pesquisa será rejeitada.</li>      
         <li>Desativado se o valor for menor ou igual a 0.</li>      </td>
       <td>-1</td>
@@ -1252,7 +1252,7 @@ summary: Saiba como configurar o proxy para o Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        O intervalo de tempo permitido para o carregamento de ficheiros de registo de acesso. Se o tempo de carregamento de um ficheiro de registo exceder este intervalo, o ficheiro será eliminado. Definir o valor como 0 desativa esta funcionalidade.      </td>
+      <td>        O intervalo de tempo permitido para o carregamento de ficheiros de registo de acesso. Se o tempo de carregamento de um ficheiro de registo exceder este intervalo, o ficheiro será eliminado. Definir o valor para 0 desativa esta funcionalidade.      </td>
       <td>0</td>
     </tr>
   </tbody>
@@ -1310,7 +1310,7 @@ summary: Saiba como configurar o proxy para o Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Intervalo de tempo para a limpeza automática da cache de escrita, em segundos. (Desativar a limpeza automática se o intervalo for 0)      </td>
+      <td>        Intervalo de tempo para a limpeza automática da cache de gravação, em segundos. (Desativar a limpeza automática se o intervalo for 0)      </td>
       <td>3</td>
     </tr>
   </tbody>
@@ -1339,7 +1339,7 @@ summary: Saiba como configurar o proxy para o Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        o intervalo de tempo (em segundos) durante o qual o gestor de ligações analisa as informações dos clientes inativos      </td>
+      <td>        O intervalo de tempo (em segundos) durante o qual o gestor de ligações analisa as informações dos clientes inativos      </td>
       <td>120</td>
     </tr>
   </tbody>
@@ -1513,7 +1513,7 @@ summary: Saiba como configurar o proxy para o Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        A proporção mínima de dados necessária para devolver um resultado de pesquisa parcial em vez de falhar. O valor predefinido de « <code translate="no">1</code> » desativa os resultados parciais: uma pesquisa falha quando a distribuição dos fragmentos não está totalmente operacional. Qualquer valor inferior a 1, incluindo « <code translate="no">0</code> », ativa os resultados parciais. Quando este valor é inferior a 1, as pesquisas não aguardam que os dados de streaming mais recentes fiquem visíveis, optando por ler os dados com o carimbo de data/hora atual. A cobertura é verificada em relação ao número de linhas de segmentos selados carregados em duas fases: a admissão de fragmentos requer que a taxa de carregamento em todo o canal atinja este valor e, quando as subtarefas de pesquisa de segmentos falham ou os segmentos selados necessários estão offline ou ainda a carregar, é devolvido um resultado parcial se os segmentos necessários, após a filtragem e poda de partições, cumprirem a taxa (avaliada por sub-pedido na pesquisa híbrida). Uma pesquisa apenas em segmentos em crescimento continua a falhar mesmo com ` <code translate="no">0</code>`. Apesar do prefixo ` <code translate="no">proxy.</code> `, este parâmetro é definido na configuração do QueryNode e lido pelos QueryNodes; é atualizável em tempo real.      </td>
+      <td>        A proporção mínima de dados necessária para devolver um resultado de pesquisa parcial em vez de falhar. O valor predefinido de « <code translate="no">1</code> » desativa os resultados parciais: uma pesquisa falha quando a distribuição dos fragmentos não está totalmente operacional. Qualquer valor inferior a 1, incluindo « <code translate="no">0</code> », ativa os resultados parciais. Quando este valor é inferior a 1, as pesquisas não aguardam que os dados de streaming mais recentes fiquem visíveis, optando por ler os dados com o carimbo de data/hora atual. A cobertura é verificada em relação à contagem de linhas de segmentos selados carregados em duas fases: a admissão de fragmentos requer que a taxa de carregamento em todo o canal atinja este valor e, quando as subtarefas de pesquisa de segmentos falham ou os segmentos selados necessários estão offline ou ainda a carregar, é devolvido um resultado parcial se os segmentos necessários, após a filtragem e poda de partições, cumprirem a taxa (avaliada por sub-pedido na pesquisa híbrida). Uma pesquisa apenas em segmentos em crescimento continua a falhar mesmo com ` <code translate="no">0</code>`. Apesar do prefixo ` <code translate="no">proxy.</code> `, este parâmetro é definido na configuração do QueryNode e lido pelos QueryNodes; é atualizável em tempo real.      </td>
       <td>1</td>
     </tr>
   </tbody>
@@ -1693,7 +1693,7 @@ summary: Saiba como configurar o proxy para o Milvus.
     <tr>
       <td>
         <li>API RESTful de alto nível, restaura o tratamento de valores das versões anteriores à validação de inserção REST</li>      
-        <li>. Quando definido como «true», o servidor mantém o comportamento tolerante anterior: um campo não nulo ausente ou nulo é</li>      
+        <li>. Quando definido como «true», o servidor mantém o comportamento tolerante anterior: um campo não nulo em falta ou nulo é</li>      
         <li>armazenado como um valor vazio; os inteiros fora do intervalo são reiniciados em vez de serem rejeitados; os números atingem os campos VarChar e JSON</li>      
         <li>através da sua representação float64, e os inteiros demasiado grandes para o motor JSON tornam-se 0. Trata-se de uma solução temporária</li>      
         <li>para clientes que ainda não foram corrigidos: cada um desses comportamentos altera silenciosamente o que é armazenado.</li>      </td>
@@ -1824,7 +1824,7 @@ summary: Saiba como configurar o proxy para o Milvus.
       <td>
         <li>API RESTful de alto nível, rejeita um pedido de pesquisa/consulta com o código de estado HTTP 429 enquanto a fila de tarefas DQL do proxy</li>      
         <li>está cheia, antes de o corpo da solicitação ser descodificado. O agendador rejeita essa solicitação com o mesmo</li>      
-        <li>erro «TooManyRequests» de qualquer forma, mas apenas depois de o corpo ter sido descodificado; a admissão antecipa essa decisão antes desse</li>      
+        <li>erro «TooManyRequests» de qualquer forma, mas apenas depois de o corpo ter sido descodificado; a admissão antecipa essa decisão para antes desse</li>      
         <li>custo. A desativação restaura o antigo comportamento de descodificação automática.</li>      </td>
       <td>true</td>
     </tr>

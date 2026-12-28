@@ -77,7 +77,7 @@ summary: MinHash LSH インデックスを使用して、大規模なテキス�
     </button></h3><p><a href="https://en.wikipedia.org/wiki/MinHash">MinHashは</a>、ジャカード類似度を効率的に推定する確率的手法です。これは、各集合をコンパクトな<strong>シグネチャベクトル</strong>に変換し、集合間の類似度を効率的に近似するのに十分な情報を保持することで機能します。</p>
 <p><strong>中核となる考え方</strong>：</p>
 <p>2つの集合が類似しているほど、それらのMinHashシグネチャが同じ位置で一致する可能性が高くなります。この特性により、MinHashは集合間のジャッカード類似度を近似することが可能になります。</p>
-<p>この特性により、MinHashは集合全体を直接比較することなく、集合間の<strong>ジャッカード類似度を近似</strong>することができます。</p>
+<p>この特性により、MinHashは集合全体を直接比較することなく、集合間の<strong>ジャカード類似度を近似</strong>することができます。</p>
 <p>MinHashの処理には以下が含まれます：</p>
 <ol>
 <li><p><strong>シンギング</strong>：ドキュメントを、重複するトークンシーケンスの集合（シングル）に変換する</p></li>
@@ -117,7 +117,7 @@ summary: MinHash LSH インデックスを使用して、大規模なテキス�
 <p><em>n次元のMinHash</em> <em>署名をb個の</em>バンドに分割します。各バンド<em>にはr個の</em>連続したハッシュ値が含まれるため、署名の全長は次の式を満たします：<em>n = b × r</em>。</p>
 <p>例えば、128次元のMinHashシグネチャ（<em>n = 128</em>）を32のバンド（<em>b = 32</em>）に分割した場合、各バンドには4つのハッシュ値（<em>r = 4</em>）が含まれます。</p></li>
 <li><p><strong>バンドレベルでのハッシュ処理：</strong></p>
-<p>セグメンテーション後、各バンドは標準的なハッシュ関数を用いて個別に処理され、バケットに割り当てられます。あるバンド内で2つの署名が同じハッシュ値を生成した場合、すなわち同じバケットに分類された場合、それらは潜在的な一致候補とみなされます。</p></li>
+<p>セグメンテーション後、各バンドは標準的なハッシュ関数を用いて個別に処理され、バケットに割り当てられます。あるバンド内で2つの署名が同じハッシュ値を生成した場合、つまり同じバケットに分類された場合、それらは潜在的な一致候補とみなされます。</p></li>
 <li><p><strong>候補の選定：</strong></p>
 <p>少なくとも1つのバンドで衝突したペアが、類似性の候補として選択される。</p></li>
 </ol>
@@ -170,7 +170,7 @@ summary: MinHash LSH インデックスを使用して、大規模なテキス�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>MinHashシグネチャは、固定長のバイナリベクトルを用いて、集合間のジャッカード類似度を近似します。しかし、これらのシグネチャは元の集合を保持していないため、<code translate="no">JACCARD</code> 、<code translate="no">L2</code> 、または<code translate="no">COSINE</code> といった標準的なメトリクスを直接適用して比較することはできません。</p>
+    </button></h3><p>MinHashシグネチャは、固定長のバイナリベクトルを用いて、集合間のジャッカード類似度を近似します。しかし、これらのシグネチャは元の集合を保持していないため、<code translate="no">JACCARD</code> 、<code translate="no">L2</code> 、または<code translate="no">COSINE</code> などの標準的なメトリクスを直接適用して比較することはできません。</p>
 <p>この問題に対処するため、Milvusでは、MinHash署名の比較に特化して設計された「<code translate="no">MHJACCARD</code> 」という専用のメトリックタイプを導入しています。</p>
 <p>MilvusでMinHashを使用する場合：</p>
 <ul>
@@ -225,11 +225,11 @@ summary: MinHash LSH インデックスを使用して、大規模なテキス�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>MilvusでMinHash LSHを使用する前に、<strong>まずMinHash署名を</strong>生成する必要があります。これらのコンパクトなバイナリ署名は、集合間のジャカード類似度を近似するものであり、Milvusにおける<code translate="no">MHJACCARD</code> ベースの検索に必須です。</p>
+    </button></h2><p>MilvusでMinHash LSHを使用する前に、<strong>まずMinHash署名を</strong>生成する必要があります。これらのコンパクトなバイナリ署名は、集合間のジャッカード類似度を近似するものであり、Milvusにおける<code translate="no">MHJACCARD</code> ベースの検索に必須です。</p>
 <div class="alert note">
 <p><code translate="no">MINHASH_LSH</code> インデックス用のMinHashシグネチャは、次の2つの方法で準備できます。</p>
 <ul>
-<li><p>外部ツールを使用してシグネチャを独自に生成し、それらを BINARY_VECTOR フィールドに挿入するか、</p></li>
+<li><p>外部ツールを使用してシグネチャを独自に生成し、それらを BINARY_VECTOR フィールドに挿入する方法、または</p></li>
 <li><p>組み込みの MinHash 関数を使用して、テキストから互換性のあるバイナリベクトルを自動的に生成する方法。MinHash 関数のエンドツーエンドのワークフローおよび設定オプションについては、「<a href="/docs/ja/minhash-function.md">MinHash 関数</a>」を参照してください。</p></li>
 </ul>
 </div>
@@ -288,7 +288,7 @@ summary: MinHash LSH インデックスを使用して、大規模なテキス�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>256次元のMinHashシグネチャを生成します。各ハッシュ値は64ビット整数として表現されます。これは、<code translate="no">MINHASH_LSH</code> で想定されているベクトル形式に準拠しています。</p>
+    </button></h3><p>256次元のMinHashシグネチャを生成します。各ハッシュ値は64ビット整数として表現されます。これは、<code translate="no">MINHASH_LSH</code> で想定されるベクトル形式に準拠しています。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> datasketch <span class="hljs-keyword">import</span> MinHash
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -317,7 +317,7 @@ HASH_BIT_WIDTH = <span class="hljs-number">64</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>デフォルトでは、Milvusは近似的な近傍を検索するためにMinHashシグネチャとLSHインデックスのみを使用します。これは高速ですが、誤検出が発生したり、類似性の高い結果を見逃したりする可能性があります。</p>
+    </button></h3><p>デフォルトでは、Milvusは近似的な近傍を検索するためにMinHashシグネチャとLSHインデックスのみを使用します。これは高速ですが、誤検出が発生したり、類似度の高い結果が見落とされたりする可能性があります。</p>
 <p><strong>正確なジャカード類似度</strong>を求める場合、Milvusでは元のトークンセットを使用する精緻化検索をサポートしています。これを有効にするには：</p>
 <ul>
 <li><p>トークンセットを独立した<code translate="no">VARCHAR</code> フィールドとして保存する</p></li>
@@ -1412,26 +1412,26 @@ curl --request POST \
    <tr>
      <td><p><code translate="no">mh_lsh_shared_bloom_filter</code></p></td>
      <td><p>すべての LSH バンドが、バンドごとに 1 つのブルームフィルタ (<code translate="no">false</code>) を使用するのではなく、1 つのブルームフィルタ (<code translate="no">true</code>) を共有するかどうか。1 つのフィルタを共有すると、ブルームフィルタが使用するメモリはバンド数に比例して削減されます。インデックスの読み込み時に有効になります。</p></td>
-     <td><p>true、false<p><strong>デフォルト値</strong>：<code translate="no">false</code></p></td>
+     <td><p>true、false</p><p><strong>デフォルト値</strong>：<code translate="no">false</code></p></td>
      <td><p>バンド数の多い大規模なデータセットでは、<code translate="no">true</code> に設定して、ブルームフィルタが使用するメモリを削減します。小規模なデータセットでは、検索のオーバーヘッドを抑えるために、デフォルトの<code translate="no">false</code> を維持してください。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_aligned_block_size</code></p></td>
      <td><p>インデックスファイルの書き込み時に、LSHバンドデータを整理するために使用されるブロックサイズ（バイト単位）。インデックスのディスク上のデータ形式を決定します。</p></td>
-     <td><p>[4096,<em>int_max</em>]<p><strong>デフォルト値</strong>：<code translate="no">4096</code></p></td>
+     <td><p>[4096,<em>int_max</em>]</p><p><strong>デフォルト値</strong>：<code translate="no">4096</code></p></td>
      <td><p>デフォルト値の<code translate="no">4096</code> を維持してください。これにより、インデックスファイルが4 KBのストレージページサイズにアラインされます。より大きな値を設定すると、インデックスファイルのサイズが大きくなる代わりに、部分ページ読み取りが減少する可能性があります。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">with_raw_data</code></p></td>
      <td><p>精緻化のために、LSHコードとともに元のMinHashシグネチャを保存するかどうか。</p></td>
      <td><p>true, false</p></td>
-     <td><p>高精度が必要で、ストレージコストが許容範囲内である場合は、<code translate="no">true</code> を使用します。精度をわずかに犠牲にしてストレージのオーバーヘッドを最小限に抑えるには、<code translate="no">false</code> を使用します。</p></td>
+     <td><p>高精度が求められ、ストレージコストが許容範囲内である場合は、<code translate="no">true</code> を使用します。精度をわずかに犠牲にしてストレージのオーバーヘッドを最小限に抑えるには、<code translate="no">false</code> を使用します。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_bloom_false_positive_prob</code></p></td>
      <td><p>LSHバケットの最適化に使用されるブルームフィルタの誤検知確率。</p></td>
-     <td><p>[0.0, 1.0]<p><strong>デフォルト値</strong>：<code translate="no">0.01</code></p></td>
-     <td><p>メモリ使用量と精度のバランスをとるには、<code translate="no">0.01</code> を使用してください。値を小さくする（<code translate="no">0.001</code> ）と偽陽性は減少しますが、メモリ使用量は増加します。値を大きくする（<code translate="no">0.05</code> ）とメモリを節約できますが、精度が低下する可能性があります。</p></td>
+     <td><p>[0.0, 1.0]</p><p><strong>デフォルト値</strong>：<code translate="no">0.01</code></p></td>
+     <td><p>メモリ使用量と精度のバランスをとるには、<code translate="no">0.01</code> を使用してください。値を小さくする（<code translate="no">0.001</code> ）と誤検知は減少しますが、メモリ使用量が増加します。値を大きくする（<code translate="no">0.05</code> ）とメモリを節約できますが、精度が低下する可能性があります。</p></td>
    </tr>
 </table>
 <h3 id="Index-specific-search-params" class="common-anchor-header">インデックス固有の検索パラメータ<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
@@ -1466,7 +1466,7 @@ curl --request POST \
    <tr>
      <td><p><code translate="no">refine_k</code></p></td>
      <td><p>ジャカード精緻化の前に取得する候補の数。<code translate="no">mh_search_with_jaccard</code> が<code translate="no">true</code> の場合にのみ有効です。</p></td>
-     <td><p>[1,<em>int_max</em>]<p><strong>デフォルト値</strong>：<code translate="no">1</code></p></td>
+     <td><p>[1,<em>int_max</em>]</p><p><strong>デフォルト値</strong>：<code translate="no">1</code></p></td>
      <td><p>リコールとパフォーマンスのバランスを最適化するには、目標とする<em>top_k</em>の 2～5 倍に設定してください。値を大きくするとリコールは向上しますが、計算コストも増加します。</p></td>
    </tr>
    <tr>

@@ -22,7 +22,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus consente di memorizzare e indicizzare dati strutturati all'interno di un singolo campo utilizzando il tipo di dati <code translate="no">JSON</code>. Ciò permette di creare schemi flessibili con attributi annidati, garantendo al contempo un filtraggio efficiente tramite l'indicizzazione JSON.</p>
+    </button></h1><p>Milvus consente di memorizzare e indicizzare dati strutturati all'interno di un singolo campo utilizzando il tipo di dati <code translate="no">JSON</code>. Ciò permette di utilizzare schemi flessibili con attributi annidati, garantendo al contempo un filtraggio efficiente tramite l'indicizzazione JSON.</p>
 <h2 id="What-is-a-JSON-field" class="common-anchor-header">Che cos'è un campo JSON?<button data-href="#What-is-a-JSON-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -814,7 +814,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Dopo aver inserito e indicizzato i campi JSON, è possibile filtrarli utilizzando espressioni di filtro standard con la sintassi JSON Path.</p>
+    </button></h2><p>Dopo aver inserito e indicizzato i campi JSON, è possibile filtrarli utilizzando espressioni di filtro standard con la sintassi JSON Path. I filtri di appartenenza seguono una regola speciale: se in un'entità manca una chiave JSON, sia <code translate="no">in</code> che <code translate="no">not in</code> restituiscono il valore UNKNOWN secondo la logica a tre valori di SQL e l'entità non viene restituita — <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> non trova corrispondenze con entità il cui campo <code translate="no">metadata</code> non contiene la chiave <code translate="no">k</code>. Per ulteriori dettagli, consultare <a href="/docs/it/nullable-and-default.md">Campi nullabili</a>.</p>
 <p>Ad esempio:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -847,7 +847,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <p>Per utilizzare queste espressioni in una ricerca o in una query, assicurarsi che:</p>
 <ul>
 <li><p>Di aver creato un indice su ciascun campo vettoriale.</p></li>
-<li><p>La collezione sia caricata in memoria.</p></li>
+<li><p>La raccolta sia caricata in memoria.</p></li>
 </ul>
 <p>Per un elenco completo degli operatori e delle espressioni supportati, consultare <a href="/docs/it/json-operators.md">Operatori JSON</a>.</p>
 <h2 id="Pull-it-all-together" class="common-anchor-header">Mettiamo tutto insieme<button data-href="#Pull-it-all-together" class="anchor-icon" translate="no">
@@ -872,7 +872,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <p>Fare riferimento a <a href="/docs/it/create-collection.md#Optional-Set-Index-Parameters">Impostazione dei parametri di indice</a></p></li>
 <li><p><strong>Caricare la collezione</strong></p>
 <p>Consultare <a href="/docs/it/load-and-release.md">Carica e rilascia</a></p></li>
-<li><p><strong>Effettuare ricerche o query utilizzando i filtri JSON path</strong></p>
+<li><p><strong>Effettuare ricerche o query utilizzando i filtri JSON Path</strong></p>
 <p>Vedi " <a href="/docs/it/filtered-search.md">Ricerca filtrata</a> e <a href="/docs/it/json-operators.md">operatori JSON</a>"</p></li>
 </ul>
 <h2 id="FAQ" class="common-anchor-header">Domande frequenti<button data-href="#FAQ" class="anchor-icon" translate="no">
@@ -910,7 +910,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <li><p><strong>Il campo dinamico</strong> è un oggetto JSON nascosto (<code translate="no">$meta</code>) che memorizza automaticamente qualsiasi campo non definito nello schema.</p></li>
 </ul>
 <p>Entrambi supportano strutture annidate e l'indicizzazione tramite percorso JSON, ma i campi dinamici sono più adatti a strutture di dati opzionali o in evoluzione.</p>
-<p>Per ulteriori dettagli, consultare la sezione <a href="/docs/it/enable-dynamic-field.md">Campi dinamici</a>.</p>
+<p>Per ulteriori dettagli, consultare la sezione " <a href="/docs/it/enable-dynamic-field.md">Campo dinamico</a> ".</p>
 <h3 id="Are-there-any-limitations-on-the-size-of-a-JSON-field" class="common-anchor-header">Esistono limitazioni relative alle dimensioni di un campo JSON?<button data-href="#Are-there-any-limitations-on-the-size-of-a-JSON-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -980,7 +980,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Milvus memorizza i valori stringa esattamente come appaiono nell’input JSON, senza alcuna trasformazione semantica. Le stringhe non racchiuse correttamente tra virgolette possono causare errori durante l’analisi.</p>
+    </button></h3><p>Milvus memorizza i valori stringa esattamente come appaiono nell’input JSON, senza alcuna trasformazione semantica. Le stringhe non racchiuse correttamente tra virgolette potrebbero causare errori durante l’analisi.</p>
 <p><strong>Esempi di stringhe valide</strong>:</p>
 <pre><code translate="no" class="language-plaintext">&quot;a\&quot;b&quot;, &quot;a&#x27;b&quot;, &quot;a\\b&quot;
 <button class="copy-code-btn"></button></code></pre>
@@ -1008,7 +1008,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <li><p><strong>Indicizzazione delle stringhe</strong>:</p>
 <p>Se un indice utilizza <code translate="no">json_cast_type=&quot;varchar&quot;</code>, solo le condizioni di filtro basate su stringhe trarranno vantaggio dall’indice; gli altri tipi potrebbero ricorrere a una scansione brute-force.</p></li>
 <li><p><strong>Indicizzazione booleana</strong>:</p>
-<p>L'indicizzazione booleana funziona in modo simile a quella delle stringhe, con l'utilizzo dell'indice solo quando la condizione corrisponde esattamente a vero o falso.</p></li>
+<p>L'indicizzazione booleana funziona in modo simile a quella delle stringhe, con l'utilizzo dell'indice solo quando la condizione corrisponde rigorosamente a vero o falso.</p></li>
 </ul>
 <h3 id="What-about-numeric-precision-when-indexing-JSON-fields" class="common-anchor-header">E per quanto riguarda la precisione numerica durante l’indicizzazione dei campi JSON?<button data-href="#What-about-numeric-precision-when-indexing-JSON-fields" class="anchor-icon" translate="no">
       <svg translate="no"

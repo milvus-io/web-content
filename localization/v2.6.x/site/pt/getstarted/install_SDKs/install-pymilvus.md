@@ -3,9 +3,9 @@ id: install-pymilvus.md
 label: Install PyMilvus
 related_key: SDK
 summary: Saiba como instalar o SDK do Milvus para Python.
-title: Instalar o SDK Python do Milvus
+title: Instalar o SDK do Milvus para Python
 ---
-<h1 id="Install-Milvus-Python-SDK" class="common-anchor-header">Instalar o SDK Python do Milvus<button data-href="#Install-Milvus-Python-SDK" class="anchor-icon" translate="no">
+<h1 id="Install-Milvus-Python-SDK" class="common-anchor-header">Instalar o SDK do Milvus para Python<button data-href="#Install-Milvus-Python-SDK" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -61,7 +61,7 @@ title: Instalar o SDK Python do Milvus
 <div class="alert note">
 Recomenda-se instalar uma versão do PyMilvus que corresponda à versão do servidor Milvus que instalou. Para mais informações, consulte <a href="/docs/pt/v2.6.x/release_notes.md">as Notas de Lançamento</a>.
 </div>
-<pre><code translate="no"><span class="hljs-variable">$ </span>python3 -m pip install pymilvus==<span class="hljs-number">2.6</span>.<span class="hljs-number">18</span>
+<pre><code translate="no"><span class="hljs-variable">$ </span>python3 -m pip install pymilvus==<span class="hljs-number">2.6</span>.<span class="hljs-number">19</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Verify-installation" class="common-anchor-header">Verifique a instalação<button data-href="#Verify-installation" class="anchor-icon" translate="no">
       <svg translate="no"

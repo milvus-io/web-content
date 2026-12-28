@@ -205,7 +205,7 @@ summary: >-
   
  </span></p>
 <ol>
-<li><p><strong>Divisão em blocos e pré-processamento</strong>: Dividir os dados de texto ou dados estruturados recebidos (por exemplo, registos, campos) em blocos; normalizar o texto (converter para minúsculas, remover pontuação) e remover palavras vazias, conforme necessário.</p></li>
+<li><p><strong>Divisão em blocos e pré-processamento</strong>: Dividir os dados de texto ou dados estruturados recebidos (por exemplo, registos, campos) em blocos; normalizar o texto (converter para minúsculas, remover pontuação) e remover palavras irrelevantes, conforme necessário.</p></li>
 <li><p><strong>Construção de características</strong>: Construa o conjunto de tokens utilizado para o MinHash (por exemplo, fragmentos de texto; tokens de campos concatenados para dados estruturados).</p></li>
 <li><p><strong>Geração de assinaturas MinHash</strong>: Calcular as assinaturas MinHash para cada fragmento ou registo.</p></li>
 <li><p><strong>Conversão para vetor binário</strong>: Converter a assinatura num vetor binário compatível com o Milvus.</p></li>
@@ -1409,18 +1409,18 @@ curl --request POST \
      <td><p><code translate="no">mh_lsh_code_in_mem</code></p></td>
      <td><p>Se deve armazenar os códigos hash LSH na memória anónima (<code translate="no">true</code>) ou utilizar o mapeamento de memória (<code translate="no">false</code>).</p></td>
      <td><p>true, false</p></td>
-     <td><p>Utilize <code translate="no">false</code> para conjuntos de dados de grande dimensão (&gt;1M conjuntos) para reduzir o consumo de memória. Utilize <code translate="no">true</code> para conjuntos de dados mais pequenos que exijam a máxima velocidade de pesquisa.</p></td>
+     <td><p>Utilize <code translate="no">false</code> para conjuntos de dados de grande dimensão (&gt;1 milhão de conjuntos) para reduzir o consumo de memória. Utilize <code translate="no">true</code> para conjuntos de dados mais pequenos que exijam a máxima velocidade de pesquisa.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_shared_bloom_filter</code></p></td>
      <td><p>Se todas as bandas LSH partilham um único filtro de Bloom (<code translate="no">true</code>) em vez de um filtro de Bloom por banda (<code translate="no">false</code>). A partilha de um único filtro reduz a memória utilizada pelos filtros de Bloom proporcionalmente ao número de bandas. Entra em vigor quando o índice é carregado.</p></td>
-     <td><p>true, false<p><strong>Valor predefinido</strong>: <code translate="no">false</code></p></td>
+     <td><p>true, false</p><p><strong>Valor predefinido</strong>: <code translate="no">false</code></p></td>
      <td><p>Defina como <code translate="no">true</code> para conjuntos de dados grandes com muitas bandas, a fim de reduzir a memória utilizada pelos filtros de Bloom. Mantenha o valor predefinido <code translate="no">false</code> para uma menor sobrecarga de pesquisa em conjuntos de dados mais pequenos.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_aligned_block_size</code></p></td>
      <td><p>Tamanho do bloco (em bytes) utilizado para organizar os dados das bandas LSH ao escrever ficheiros de índice. Determina o formato dos dados do índice no disco.</p></td>
-     <td><p>[4096, <em>int_max</em>]<p><strong>Valor predefinido</strong>: <code translate="no">4096</code></p></td>
+     <td><p>[4096, <em>int_max</em>]</p><p><strong>Valor predefinido</strong>: <code translate="no">4096</code></p></td>
      <td><p>Mantenha o valor predefinido <code translate="no">4096</code>, que alinha os ficheiros de índice ao tamanho da página de armazenamento de 4 KB. Valores maiores podem reduzir as leituras parciais de páginas, mas resultam em ficheiros de índice maiores.</p></td>
    </tr>
    <tr>
@@ -1432,7 +1432,7 @@ curl --request POST \
    <tr>
      <td><p><code translate="no">mh_lsh_bloom_false_positive_prob</code></p></td>
      <td><p>Probabilidade de falso positivo para o filtro de Bloom utilizado na otimização dos buckets LSH.</p></td>
-     <td><p>[0,0; 1,0]<p><strong>Valor predefinido</strong>: <code translate="no">0.01</code></p></td>
+     <td><p>[0,0; 1,0]</p><p><strong>Valor predefinido</strong>: <code translate="no">0.01</code></p></td>
      <td><p>Utilize « <code translate="no">0.01</code> » para um equilíbrio entre utilização de memória e precisão. Valores mais baixos (<code translate="no">0.001</code>) reduzem os falsos positivos, mas aumentam a utilização de memória. Valores mais elevados (<code translate="no">0.05</code>) poupam memória, mas podem reduzir a precisão.</p></td>
    </tr>
 </table>
@@ -1468,7 +1468,7 @@ curl --request POST \
    <tr>
      <td><p><code translate="no">refine_k</code></p></td>
      <td><p>Número de candidatos a recuperar antes do refinamento de Jaccard. Apenas eficaz quando <code translate="no">mh_search_with_jaccard</code> é <code translate="no">true</code>.</p></td>
-     <td><p>[1, <em>int_max</em>]<p><strong>Valor predefinido</strong>: <code translate="no">1</code></p></td>
+     <td><p>[1, <em>int_max</em>]</p><p><strong>Valor predefinido</strong>: <code translate="no">1</code></p></td>
      <td><p>Defina para 2 a 5 vezes o valor <em>top_k</em> pretendido, para obter um bom equilíbrio entre recall e desempenho. Valores mais elevados melhoram o recall, mas aumentam o custo computacional.</p></td>
    </tr>
    <tr>

@@ -8,7 +8,7 @@ summary: >-
   dei documenti JSON, permettendo di recuperare entità in base a elementi,
   valori o condizioni specifici all'interno dei campi JSON. Questa sezione ti
   guiderà nell’utilizzo degli operatori specifici per JSON in Milvus, fornendo
-  esempi pratici per illustrarne il funzionamento.
+  esempi pratici per illustrarne le funzionalità.
 ---
 <h1 id="JSON-Operators" class="common-anchor-header">Operatori JSON<button data-href="#JSON-Operators" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -48,8 +48,11 @@ summary: >-
 <ul>
 <li><p><a href="#JSONCONTAINS"><code translate="no">JSON_CONTAINS(identifier, expr)</code></a>: Filtra le entità in cui l’espressione JSON specificata è presente all’interno del campo.</p></li>
 <li><p><a href="#JSONCONTAINSALL"><code translate="no">JSON_CONTAINS_ALL(identifier, expr)</code></a>: Assicura che tutti gli elementi dell’espressione JSON specificata siano presenti nel campo.</p></li>
-<li><p><a href="#JSONCONTAINSANY"><code translate="no">JSON_CONTAINS_ANY(identifier, expr)</code></a>: Filtra le entità in cui almeno un membro dell’espressione JSON è presente all’interno del campo.</p></li>
+<li><p><a href="#JSONCONTAINSANY"><code translate="no">JSON_CONTAINS_ANY(identifier, expr)</code></a>: Filtra le entità in cui almeno un membro dell’espressione JSON è presente nel campo.</p></li>
 </ul>
+<div class="alert note">
+<p>Anche gli operatori di appartenenza generali <code translate="no">in</code> e <code translate="no">not in</code> funzionano sulle chiavi JSON. Se una chiave manca nel campo JSON di un’entità, entrambi gli operatori restituiscono il valore UNKNOWN secondo la logica a tre valori di SQL e l’entità non viene restituita — <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> non trova corrispondenze con entità il cui campo <code translate="no">metadata</code> non contiene la chiave <code translate="no">k</code>. Per ulteriori dettagli, consultare la sezione <a href="/docs/it/nullable-and-default.md">Campi nullabili</a>.</p>
+</div>
 <p>Esploriamo questi operatori con alcuni esempi per vedere come possono essere applicati in scenari reali.</p>
 <h2 id="JSONCONTAINS" class="common-anchor-header">JSON_CONTAINS<button data-href="#JSONCONTAINS" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -66,9 +69,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>L’operatore <code translate="no">json_contains</code> verifica se un elemento specifico o un sottoarray è presente all’interno di un campo JSON. È utile quando si desidera assicurarsi che un array o un oggetto JSON contenga un valore particolare.</p>
+    </button></h2><p>L’operatore ` <code translate="no">json_contains</code> ` verifica se un elemento o un sottoarray specifico esiste all’interno di un campo JSON. È utile quando si desidera assicurarsi che un array o un oggetto JSON contenga un valore particolare.</p>
 <p><strong>Esempio</strong></p>
-<p>Immaginate di avere una raccolta di prodotti, ciascuno con un campo ` <code translate="no">tags</code> ` che contiene un array JSON di stringhe, ad esempio ` <code translate="no">[&quot;electronics&quot;, &quot;sale&quot;, &quot;new&quot;]</code>`. Volete filtrare i prodotti che hanno il tag ` <code translate="no">&quot;sale&quot;</code>`.</p>
+<p>Immaginate di avere una raccolta di prodotti, ciascuno con un campo ` <code translate="no">tags</code> ` che contiene un array JSON di stringhe, ad esempio <code translate="no">[&quot;electronics&quot;, &quot;sale&quot;, &quot;new&quot;]</code>. Volete filtrare i prodotti che hanno il tag <code translate="no">&quot;sale&quot;</code>.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -172,7 +175,7 @@ filter=<span class="hljs-string">&#x27;json_contains_all(product[&quot;tags&quot
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>L'operatore <code translate="no">json_contains_any</code> filtra le entità in cui nel campo è presente almeno un membro dell'espressione JSON. Ciò è utile quando si desidera trovare corrispondenze tra entità in base a uno qualsiasi di diversi valori possibili.</p>
+    </button></h2><p>L'operatore <code translate="no">json_contains_any</code> filtra le entità in cui nel campo è presente almeno un membro dell'espressione JSON. Ciò è utile quando si desidera trovare entità corrispondenti in base a uno qualsiasi di diversi valori possibili.</p>
 <p><strong>Esempio</strong></p>
 <p>Supponiamo di voler filtrare i prodotti che presentano almeno uno dei tag <code translate="no">&quot;electronics&quot;</code>, <code translate="no">&quot;sale&quot;</code> o <code translate="no">&quot;new&quot;</code>. È possibile utilizzare l’operatore <code translate="no">json_contains_any</code> per ottenere questo risultato.</p>
 <div class="multipleCode">

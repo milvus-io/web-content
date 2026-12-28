@@ -43,9 +43,9 @@ summary: >-
         ></path>
       </svg>
     </button></h2><ul>
-<li><p>Начиная с версии Milvus 3.0.0, родительское поле <a href="/docs/ru/array-of-structs.md">StructArray</a> может быть допускающим значение NULL. Установите флаг « <code translate="no">nullable=True</code> » для родительского поля StructArray, а не для отдельных подполей. Значение NULL применяется ко всему полю StructArray, а не к отдельному элементу Struct, и Milvus внутренне распространяет допускаемость значения NULL родительского поля на его подполя. Поле StructArray, добавленное в существующую коллекцию, должно быть допускать значение NULL, чтобы существующие сущности могли возвращать NULL для нового поля. Начиная с Milvus 3.0.6, подполе может дополнительно допускать значение NULL в отдельном элементе Struct: <code translate="no">nullable=True</code> для скалярного или векторного подполя, <code translate="no">element_nullable=True</code> для массивного подполя; сам элемент Struct по-прежнему не может принимать значение NULL. Подробности см. в разделе <a href="/docs/ru/structarray-limits.md#Nullable-and-dynamic-schema-limits">«Ограничения StructArray</a>».</p></li>
-<li><p>Атрибут «nullable» задается при создании поля и впоследствии не может быть изменен. Невозможно включить или отключить возможность принятия значения NULL для существующего поля.</p></li>
-<li><p>Поля, помеченные как допускающие значение null, не могут использоваться в качестве ключей разбиения. Поля ключа разбиения всегда должны содержать допустимые значения, отличные от null. Дополнительные сведения см. в разделе <a href="/docs/ru/use-partition-key.md">«Использование ключа разбиения</a>».</p></li>
+<li><p>Начиная с версии Milvus 3.0.0, родительское поле <a href="/docs/ru/array-of-structs.md">StructArray</a> может быть допускающим значение NULL. Установите флаг « <code translate="no">nullable=True</code> » для родительского поля StructArray, а не для отдельных подполей. Значение NULL применяется ко всему полю StructArray, а не к отдельному элементу Struct, и Milvus внутренне распространяет допускаемость значения NULL родительского поля на его подполя. Поле StructArray, добавленное в существующую коллекцию, должно быть допускать значение NULL, чтобы существующие сущности могли возвращать NULL для нового поля. Начиная с Milvus 3.0.6, подполе может дополнительно допускать значение NULL в отдельном элементе Struct: атрибут « <code translate="no">nullable=True</code> » для скалярного или векторного подполя, атрибут « <code translate="no">element_nullable=True</code> » для массивного подполя; сам элемент Struct по-прежнему не может принимать значение NULL. Подробности см. в разделе <a href="/docs/ru/structarray-limits.md#Nullable-and-dynamic-schema-limits">«Ограничения StructArray</a>».</p></li>
+<li><p>Атрибуты « <code translate="no">nullable</code> » и « <code translate="no">element_nullable</code> » задаются при создании поля и впоследствии не могут быть изменены. Невозможно включить или отключить допускаемость значений NULL на уровне строк или элементов для существующего поля.</p></li>
+<li><p>Поля, помеченные как допускающие значение NULL, не могут использоваться в качестве ключей разбиения. Поля ключа разбиения всегда должны содержать допустимые значения, отличные от NULL. Дополнительные сведения см. в разделе <a href="/docs/ru/use-partition-key.md">«Использование ключа разбиения</a>».</p></li>
 </ul>
 <h2 id="What-is-a-nullable-field" class="common-anchor-header">Что такое поле, допускающее значение NULL?<button data-href="#What-is-a-nullable-field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -69,7 +69,7 @@ summary: >-
 <li>Поле явно установлено в значение NULL (например, ` <code translate="no">None</code> ` в Python).</li>
 </ul>
 <p>Если поле не определено как допускающее значение NULL (поведение по умолчанию), каждая сущность должна предоставлять допустимое значение для этого поля. Пропуск поля или явное присвоение ему значения NULL приведёт к сбою операции вставки или импорта.</p>
-<p>Атрибут «nullable» поддерживается как для <strong>скалярных, так и</strong> для <strong>векторных полей</strong> в схеме коллекции. Начиная с Milvus 3.0.0, он также поддерживается для родительского поля StructArray. Не настраивайте подполя Struct как допускающие значение NULL на уровне строки независимо; определите возможность принятия значения NULL на уровне строки для родительского поля StructArray, и Milvus внутренне распространит этот параметр на его подполя. Чтобы разрешить значение NULL для подполя внутри отдельных элементов Struct (допустимость значения NULL на уровне элемента), установите атрибут « <code translate="no">nullable=True</code> » для скалярного или векторного подполя либо атрибут « <code translate="no">element_nullable=True</code> » для массивного подполя в Milvus 3.0.6 и более поздних версиях; см. раздел <a href="/docs/ru/create-structarray-field.md#allow-null-values-in-struct-elements--milvus-306">«Создание поля StructArray</a>».</p>
+<p>Атрибут «nullable» поддерживается как для <strong>скалярных, так и</strong> для <strong>векторных полей</strong> в схеме коллекции. Начиная с версии Milvus 3.0.0, он также поддерживается для родительского поля StructArray. Не настраивайте подполя Struct как допускающие значение NULL на уровне строки независимо; определите возможность принятия значения NULL на уровне строки для родительского поля StructArray, и Milvus внутренне распространит этот параметр на его подполя. Чтобы разрешить значение NULL для подполя внутри отдельных элементов Struct (допустимость значения NULL на уровне элемента), установите атрибут « <code translate="no">nullable=True</code> » для скалярного или векторного подполя либо атрибут « <code translate="no">element_nullable=True</code> » для массивного подполя в Milvus версии 3.0.6 и более поздних; см. раздел <a href="/docs/ru/create-structarray-field.md#allow-null-values-in-struct-elements--milvus-306">«Создание поля StructArray</a>».</p>
 <div class="alert note">
 <p>Возможность принятия значения NULL определяет, может ли значение поля отсутствовать; она не определяет, какое значение используется в случае отсутствия поля.</p>
 <ul>
@@ -92,8 +92,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Чтобы использовать поля, допускающие значение null, необходимо включить атрибут «nullable» при определении схемы коллекции.</p>
-<p>В этом примере схема коллекции определяет векторное поле с именем ` <code translate="no">embedding</code> ` и значением ` <code translate="no">nullable=True</code>`. Это позволяет сущностям в коллекции опускать значение вектора или явно устанавливать его равным `NULL` во время загрузки данных.</p>
+    </button></h2><p>Чтобы использовать поля, допускающие значение null, необходимо включить атрибут nullable при определении схемы коллекции.</p>
+<p>В этом примере схема коллекции определяет векторное поле с именем « <code translate="no">embedding</code> » и значением « <code translate="no">nullable=True</code> ». Это позволяет сущностям в коллекции опускать значение вектора или явно устанавливать его равным NULL во время загрузки данных.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -331,7 +331,7 @@ curl --request POST \
 <p>Для наглядности в приведенных ниже примерах основное внимание уделяется векторному полю, допускающему значение NULL (<code translate="no">embedding</code>). Определение скалярных полей, допускающих значение NULL, является необязательным и не требуется для понимания остальной части данного руководства.</p>
 <p><details>
 <summary>Необязательно: определение скалярного поля, допускающего значение NULL</summary></p>
-<p>Скалярные поля также можно определить как допускающие значение NULL с помощью того же атрибута ` <code translate="no">nullable</code> ` и при их загрузке будут соблюдаться те же правила. Например:</p>
+<p>Скалярные поля также можно определить как допускающие значение NULL с помощью того же атрибута ` <code translate="no">nullable</code> ` и при их импорте будут соблюдаться те же правила. Например:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -402,7 +402,7 @@ schema.Fields.Add(<span class="hljs-keyword">new</span> FieldSchema(<span class=
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Как только поле определено как допускающее значение NULL в схеме коллекции, Milvus позволяет, чтобы значение поля отсутствовало или явно устанавливалось в NULL во время импорта данных.</p>
+    </button></h2><p>Как только поле определено как допускающее значение null в схеме коллекции, Milvus позволяет, чтобы значение поля отсутствовало или явно устанавливалось в NULL во время импорта данных.</p>
 <p>В приведенном ниже примере в коллекцию, созданную в разделе <a href="#Define-a-nullable-field-in-the-collection-schema">«Определение поля, допускающего значение NULL, в схеме коллекции»</a>, вставляются три сущности, что демонстрирует эти различные случаи.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -567,7 +567,7 @@ status = client-&gt;<span class="hljs-built_in">Insert</span>(milvus::<span clas
 <li>Сущность <strong>с id = 2</strong> явно присваивает значение NULL полю ` <code translate="no">embedding</code> `.</li>
 <li>Сущность <strong>с id = 3</strong> полностью опускает поле ` <code translate="no">embedding</code> `; Milvus сохраняет его как NULL.</li>
 </ul>
-<h2 id="Index-behavior-on-nullable-fields" class="common-anchor-header">Поведение индекса при наличии полей, допускающих значение NULL<button data-href="#Index-behavior-on-nullable-fields" class="anchor-icon" translate="no">
+<h2 id="Index-behavior-on-nullable-fields" class="common-anchor-header">Поведение индекса при полях, допускающих значение NULL<button data-href="#Index-behavior-on-nullable-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -587,7 +587,7 @@ status = client-&gt;<span class="hljs-built_in">Insert</span>(milvus::<span clas
 <li>В индекс добавляются только сущности со значениями, отличными от NULL.</li>
 <li>Сущности со значениями NULL пропускаются и не участвуют в построении индекса.</li>
 </ul>
-<p>Для векторного поля, допускающего значение NULL, это означает, что поиск по векторному сходству будет доступен только для сущностей с допустимыми векторами.</p>
+<p>Для векторного поля, допускающего значение NULL, это означает, что поиск по векторному сходству будет возможен только для сущностей с допустимыми векторами.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -915,7 +915,7 @@ Console.WriteLine(res);
 <p>В этом поиске:</p>
 <ul>
 <li>В качестве кандидатов рассматриваются только сущности с непустыми значениями <code translate="no">embedding</code>.</li>
-<li>Объекты со значениями <code translate="no">embedding</code>, равными NULL, исключаются из оценки.</li>
+<li>Объекты со значениями ` <code translate="no">embedding</code> `, равными `NULL`, исключаются из оценки.</li>
 <li>Количество возвращаемых результатов зависит от того, сколько допустимых векторов существует в коллекции.</li>
 </ul>
 <h2 id="Query-and-filtering-implications" class="common-anchor-header">Последствия для запросов и фильтрации<button data-href="#Query-and-filtering-implications" class="anchor-icon" translate="no">
@@ -935,11 +935,11 @@ Console.WriteLine(res);
       </svg>
     </button></h2><div class="alert note">
 <p>Начиная с версии Milvus 3.0.3, вы можете использовать <code translate="no">IS NULL</code> и <code translate="no">IS NOT NULL</code> в запросах и фильтрах поиска по обычным векторным полям, чтобы выбрать сущности, векторное поле которых соответственно равно NULL или не равно NULL.</p>
-<p>Чтобы найти объекты, у которых поле <code translate="no">embedding</code> равно NULL, используйте <code translate="no">query()</code> с фильтром <code translate="no">embedding IS NULL</code>. Этот фильтр также действителен в <code translate="no">search()</code>. Однако поиск по <code translate="no">embedding</code> с этим фильтром не возвращает результатов: у объектов без значения <code translate="no">embedding</code> нет вектора для сравнения с вектором запроса.</p>
+<p>Чтобы найти объекты, у которых поле <code translate="no">embedding</code> равно NULL, используйте <code translate="no">query()</code> с фильтром <code translate="no">embedding IS NULL</code>. Этот фильтр также действителен в <code translate="no">search()</code>. Однако поиск по <code translate="no">embedding</code> с этим фильтром не возвращает результатов: объекты без значения <code translate="no">embedding</code> не имеют вектора для сравнения с вектором запроса.</p>
 <p>Информацию о поддерживаемых типах, синтаксисе и примерах см. в разделах <a href="/docs/ru/basic-operators.md#IS-NULL-and-IS-NOT-NULL-operators">«Операторы IS NULL и IS NOT NULL</a>».</p>
 </div>
-<p>Для скалярных полей, определённых с помощью <code translate="no">nullable=True</code>, условия сравнения, такие как <code translate="no">age &gt; 18</code> или <code translate="no">status == &quot;active&quot;</code>, не соответствуют сущностям, у которых сравниваемое поле равно NULL.</p>
-<p>Например, для скалярного поля, допускающего значение NULL, <code translate="no">age</code>, следующий фильтр выбирает сущности, возраст которых превышает 18 лет:</p>
+<p>Для скалярных полей, определённых с помощью <code translate="no">nullable=True</code>, условия сравнения, такие как <code translate="no">age &gt; 18</code> или <code translate="no">status == &quot;active&quot;</code>, не соответствуют сущностям, в которых сравниваемое поле равно NULL. Выражения фильтрации Milvus следуют трёхзначной логике SQL: предикат принимает значение TRUE, FALSE или UNKNOWN, а сравнение со значением NULL — или с отсутствующим ключом JSON — возвращает значение UNKNOWN. На заключительном этапе фильтрации возвращаются только сущности, предикат которых принимает значение TRUE; значения FALSE и UNKNOWN исключаются.</p>
+<p>Например, если имеется скалярное поле, допускающее значение NULL, <code translate="no">age</code>, следующий фильтр выбирает сущности, возраст которых превышает 18 лет:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -974,7 +974,7 @@ Console.WriteLine(res);
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># Use in query/search filter parameter, for example:</span>
 <span class="hljs-comment"># &quot;filter&quot;: &quot;age &gt; 18&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Сущности, у которых <code translate="no">age</code> равно NULL, исключаются из результатов, поскольку значение NULL не удовлетворяет условию фильтра.</p>
+<p>Сущности, у которых <code translate="no">age</code> равно NULL, исключаются из результатов, поскольку сравнение возвращает значение UNKNOWN, а не TRUE.</p>
 <p>Аналогично, проверки на равенство не сопоставляются со значениями NULL. Например:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -1009,8 +1009,10 @@ Console.WriteLine(res);
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># &quot;filter&quot;: &quot;status == \&quot;active\&quot;&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Элементы, у которых поле ` <code translate="no">status</code> ` имеет значение NULL, исключаются из результатов.</p>
-<h2 id="Nullable-fields-and-default-values" class="common-anchor-header">Поля, допускающие значение NULL, и значения по умолчанию<button data-href="#Nullable-fields-and-default-values" class="anchor-icon" translate="no">
+<p>Элементы, у которых <code translate="no">status</code> равно NULL, исключаются из результатов.</p>
+<p>Отрицание предиката не приводит к сопоставлению значений NULL. Выражение ` <code translate="no">NOT UNKNOWN</code> ` по-прежнему возвращает значение `UNKNOWN`, поэтому отрицательные предикаты, такие как ` <code translate="no">!=</code> ` и ` <code translate="no">not in</code> `, не возвращают сущности, значение которых равно NULL или у которых отсутствует ключ JSON. Например, фильтр <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> не находит сущность, у которой в поле <code translate="no">metadata</code> отсутствует ключ <code translate="no">k</code>: проверка принадлежности возвращает UNKNOWN, а отрицание UNKNOWN оставляет UNKNOWN.</p>
+<p>UNKNOWN применяется не только к скалярным полям, допускающим значение null: <a href="/docs/ru/array_data_type.md#Nullable-elements-in-ARRAY-fields">в разделах «Элементы полей ARRAY, допускающие значение null»</a> и <a href="/docs/ru/struct-array-operators.md#Null-values-in-element-level-predicates--Milvus-306">«Значения null в предикатах на уровне элементов»</a> описано, как оцениваются элементы ARRAY со значением null и значения подполей StructArray со значением null.</p>
+<h2 id="Element-level-nullability-for-ARRAY-fields" class="common-anchor-header">Возможность принятия значения null на уровне элементов для полей ARRAY<button data-href="#Element-level-nullability-for-ARRAY-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1025,7 +1027,20 @@ Console.WriteLine(res);
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Если для поля настроены как « <code translate="no">nullable</code> », так и « <code translate="no">default_value</code> », следующие правила определяют, как Milvus обрабатывает ввод значений NULL или отсутствующие значения полей при вставке.</p>
+    </button></h2><p>Начиная с Milvus v3.0.8, в дополнение к « <code translate="no">nullable</code> » на уровне строк, одноуровневое скалярное поле верхнего уровня <code translate="no">ARRAY</code> может устанавливать « <code translate="no">element_nullable=True</code> » (<code translate="no">element_nullable=True</code> в PyMilvus v3.0.3 и более поздних версиях, <code translate="no">WithElementNullable(true)</code> в Go SDK, <code translate="no">&quot;elementNullable&quot;: true</code> в RESTful API v2), чтобы позволить отдельным элементам внутри массива, допускающего нулевые значения, быть « <code translate="no">NULL</code> ».</p>
+<p><code translate="no">nullable</code> и <code translate="no">element_nullable</code> настраиваются независимо:</p>
+<table>
+<thead>
+<tr><th><code translate="no">nullable</code></th><th><code translate="no">element_nullable</code></th><th>Поведение</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">True</code></td><td><code translate="no">False</code></td><td>Поле массива в целом может быть <code translate="no">NULL</code> или опущено; элементы внутри массива, не равного null, не могут быть <code translate="no">NULL</code>.</td></tr>
+<tr><td><code translate="no">False</code></td><td><code translate="no">True</code></td><td>Каждая сущность должна предоставлять массив, не равный null, а отдельные элементы внутри массива могут быть <code translate="no">NULL</code> (например, <code translate="no">[10, None, 30]</code>).</td></tr>
+<tr><td><code translate="no">True</code></td><td><code translate="no">True</code></td><td>Как поле массива целиком, так и отдельные элементы внутри массива, не содержащего нулевых значений, могут быть <code translate="no">NULL</code>.</td></tr>
+</tbody>
+</table>
+<p>Когда значение « <code translate="no">element_nullable=True</code> », строка с нулевыми значениями (<code translate="no">None</code> / <code translate="no">null</code>), пустой массив (<code translate="no">[]</code>) и массив, содержащий нулевые элементы (<code translate="no">[None]</code> / <code translate="no">[null]</code>), являются отдельными состояниями, а <code translate="no">max_capacity</code> учитывает все логические слоты, включая нулевые элементы. Операторы частичного обновления <code translate="no">ARRAY_APPEND</code> / <code translate="no">ARRAY_REMOVE</code> не поддерживаются для полей типа массива <code translate="no">element_nullable=True</code>, а скалярные индексы для них также не поддерживаются (фильтры на уровне элементов для этих полей всегда оцениваются по исходным данным). Примеры схем, <code translate="no">PATH_REPLACE</code>, семантика фильтрации, массовый импорт и ограничения см. в разделе <a href="/docs/ru/array_data_type.md#Nullable-elements-in-ARRAY-fields">«Элементы с допустимым значением NULL в полях ARRAY</a>».</p>
+<p>Если для поля настроены как параметр « <code translate="no">nullable</code> », так и « <code translate="no">default_value</code> », при вставке данных Milvus обрабатывает входные значения NULL или отсутствующие значения полей в соответствии со следующими правилами.</p>
 <table>
 <thead>
 <tr><th>Включена возможность принятия значений NULL</th><th>Значение по умолчанию</th><th>Пользовательский ввод (NULL или пропущено)</th><th>Результат</th></tr>

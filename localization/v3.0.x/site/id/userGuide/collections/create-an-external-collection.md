@@ -44,7 +44,7 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h2><p>Dalam pipa data AI pada umumnya, pengguna mungkin telah menyimpan data mereka dalam format Parquet atau format lain di sistem penyimpanan mereka, seperti AWS S3. Agar Milvus dapat menggunakan data yang disimpan secara eksternal ini, pengguna biasanya perlu mengimpornya ke penyimpanan Milvus sendiri menggunakan pipa Extract-Transform-Load (ETL).</p>
-<p>Alur kerja "bawa data Anda ke Milvus" ini menciptakan data redundan yang sulit disinkronkan dan menambah beban pemeliharaan teknis untuk memastikan konsistensi data.</p>
+<p>Alur kerja "bawa data Anda ke Milvus" ini menciptakan data berlebih yang sulit disinkronkan dan menambah beban pemeliharaan teknis untuk memastikan konsistensi data.</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="/docs/v3.0.x/assets/external-collection-bring-data-to-compute.png" alt="Bring data to compute workflow" class="doc-image" id="bring-data-to-compute-workflow" /> 
@@ -164,18 +164,18 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">snapshot_id</code></p></td>
-     <td><p>ID snapshot yang valid dari metadata tabel sumber. Untuk Iceberg (<code translate="no">iceberg-table</code>), parameter ini mengunci snapshot Iceberg yang akan dibaca. Untuk Lance (<code translate="no">lance-table</code>), parameter ini mengunci versi dataset Lance tertentu, sehingga pembaruan tetap membaca versi tersebut bahkan setelah dataset ditimpa. Abaikan parameter ini untuk selalu membaca versi terbaru. Parameter ini hanya berlaku jika Anda mengatur ` <code translate="no">format</code> ` ke ` <code translate="no">iceberg-table</code> ` atau ` <code translate="no">lance-table</code>`.</p></td>
+     <td><p>ID snapshot yang valid dari metadata tabel sumber. Untuk Iceberg (<code translate="no">iceberg-table</code>), ini mengunci snapshot Iceberg yang akan dibaca: jika diabaikan, sistem akan membaca snapshot terkini dari berkas JSON metadata yang dituju oleh <code translate="no">external_source</code>, dan snapshot yang ditulis setelah berkas tersebut tidak akan terdeteksi secara otomatis. Untuk Lance (<code translate="no">lance-table</code>), parameter ini mengunci versi dataset Lance tertentu, sehingga pembaruan akan terus membaca versi tersebut bahkan setelah dataset ditimpa: jika diabaikan, sistem akan selalu membaca versi Lance terbaru. Parameter ini hanya berlaku jika Anda mengatur <code translate="no">format</code> menjadi <code translate="no">iceberg-table</code> atau <code translate="no">lance-table</code>.</p></td>
      <td><p><code translate="no">473984310232959286</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">extfs</code></p></td>
-     <td><p>Pengaturan sistem berkas eksternal dalam struktur JSON yang diubah menjadi string.</p></td>
+     <td><p>Pengaturan sistem file eksternal dalam struktur JSON yang diubah menjadi string.</p></td>
      <td><p>--</p></td>
    </tr>
 </table>
 <p><details summary="Iceberg table example"></p>
-<p>Untuk tabel Iceberg di AWS S3, <code translate="no">external_spec</code> berikut ini menggunakan otentikasi IAM. Deploymen Milvus harus sudah memiliki akses ke file JSON metadata serta file manifest dan data yang dirujuknya.</p>
-<p>Atur ` <code translate="no">external_source</code> ` ke berkas metadata Anda, seperti ` <code translate="no">s3://s3.us-west-2.amazonaws.com/my-bucket/my-table/metadata/v1.metadata.json</code>`. Ganti ` <code translate="no">snapshot_id</code> ` dengan ID snapshot yang sudah ada dari berkas tersebut dan sesuaikan ` <code translate="no">extfs</code> ` sesuai dengan lingkungan penyimpanan Anda.</p>
+<p>Untuk tabel Iceberg di AWS S3, <code translate="no">external_spec</code> berikut menggunakan otentikasi IAM. Penyebaran Milvus harus sudah memiliki akses ke JSON metadata serta file manifest dan data yang dirujuknya.</p>
+<p>Atur ` <code translate="no">external_source</code> ` ke berkas metadata Anda, seperti ` <code translate="no">s3://s3.us-west-2.amazonaws.com/my-bucket/my-table/metadata/v1.metadata.json</code>`. Ganti ` <code translate="no">snapshot_id</code> ` dengan ID snapshot yang sudah ada dari berkas tersebut dan sesuaikan ` <code translate="no">extfs</code> ` sesuai lingkungan penyimpanan Anda. Jika ` <code translate="no">snapshot_id</code> ` diabaikan, sistem akan membaca snapshot terkini dari berkas metadata tersebut: penyegaran dengan ` <code translate="no">v1.metadata.json</code> ` tidak akan secara otomatis mendeteksi ` <code translate="no">v2.metadata.json</code> ` baru. Untuk beralih ke snapshot yang lebih baru, arahkan ` <code translate="no">external_source</code> ` ke berkas metadata yang lebih baru dan segarkan kembali.</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;iceberg-table&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;snapshot_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;473984310232959286&quot;</span><span class="hljs-punctuation">,</span>
@@ -200,7 +200,7 @@ schema := entity.NewSchema().
     <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">snapshot_id</code> Menerima nomor versi sebagai angka JSON atau string numerik, seperti <code translate="no">&quot;1&quot;</code>. Setelah menyegarkan koleksi, pastikan versi yang dikunci dibaca dengan membandingkan jumlah baris — misalnya, <code translate="no">count(*)</code> melalui kueri atau statistik <code translate="no">row_count</code> koleksi — dengan jumlah baris pada versi dataset tersebut. Nilai yang tidak dapat diparsing sebagai bilangan bulat, seperti <code translate="no">&quot;v2&quot;</code>, akan ditolak: pembuatan koleksi atau penyegaran akan gagal dengan kesalahan spesifikasi tidak valid, alih-alih secara diam-diam beralih ke versi terbaru. Hanya dengan menghilangkan <code translate="no">snapshot_id</code>, versi terbaru akan dipilih saat penyegaran.</p>
+<p><code translate="no">snapshot_id</code> Menerima nomor versi sebagai angka JSON atau string numerik, seperti <code translate="no">&quot;1&quot;</code>. Setelah menyegarkan koleksi, pastikan versi yang dikunci dibaca dengan membandingkan jumlah baris — misalnya, <code translate="no">count(*)</code> melalui kueri atau statistik <code translate="no">row_count</code> koleksi — dengan jumlah baris dalam versi dataset tersebut. Nilai yang tidak dapat diparsing sebagai bilangan bulat, seperti <code translate="no">&quot;v2&quot;</code>, akan ditolak: pembuatan koleksi atau penyegaran akan gagal dengan kesalahan spesifikasi tidak valid, alih-alih secara diam-diam beralih ke versi terbaru. Hilangkan <code translate="no">snapshot_id</code> untuk membaca versi Lance terbaru: <code translate="no">0</code> dan <code translate="no">-1</code> juga diperlakukan sebagai versi terbaru.</p>
 <p></details></p>
 <p><details summary="Authentication Options"></p>
 <p>Anda memiliki opsi berikut untuk mengatur pengaturan otentikasi:</p>
@@ -284,7 +284,7 @@ schema := entity.NewSchema().
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Opsi ini berlaku untuk skenario di mana Milvus berjalan pada instance EC2 atau klaster EKS. Dalam hal ini, Anda tidak perlu mengkodekan AK/SK secara permanen.</p>
+    </button></h3><p>Opsi ini berlaku untuk skenario di mana Milvus berjalan di instance EC2 atau klaster EKS. Dalam hal ini, Anda tidak perlu mengkodekan AK/SK secara permanen.</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -324,7 +324,7 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">extfs.use_ssl</code></p></td>
-     <td><p>Apakah SSL digunakan untuk membangun koneksi.</p></td>
+     <td><p>Apakah SSL digunakan untuk membuat koneksi.</p></td>
      <td><p><code translate="no">true</code></p></td>
    </tr>
 </table>
@@ -488,7 +488,7 @@ schema := entity.NewSchema().
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Alih-alih menyematkan kredensial statis di <code translate="no">external_spec</code>, Anda dapat meminta Milvus untuk mengambil kredensial penyimpanan berbatas waktu dari layanan broker kredensial. Atur ` <code translate="no">extfs.credential_endpoint</code> ` ke URL titik akhir HTTP(S) broker; kredensial yang dikembalikannya digunakan untuk mengakses data eksternal, dan titik akhir broker itu sendiri harus dimasukkan ke dalam daftar putih oleh operator kluster. Milvus memvalidasi ulang sumber eksternal dan spesifikasinya pada setiap penyegaran, jadi jika titik akhir tersebut kemudian dihapus dari ` <code translate="no">common.security.credentialBrokerAllowedEndpoints</code>`, tugas penyegaran berikutnya akan gagal dengan kesalahan ` <code translate="no">external source/spec failed revalidation</code> `.</p>
+    </button></h3><p>Alih-alih menyematkan kredensial statis di ` <code translate="no">external_spec</code>`, Anda dapat meminta Milvus mengambil kredensial penyimpanan berbatas waktu dari layanan broker kredensial. Atur ` <code translate="no">extfs.credential_endpoint</code> ` ke URL titik akhir HTTP(S) broker; kredensial yang dikembalikannya digunakan untuk mengakses data eksternal, dan titik akhir broker itu sendiri harus dimasukkan ke dalam daftar putih oleh operator kluster. Milvus memvalidasi ulang sumber eksternal dan spesifikasinya pada setiap penyegaran. Setelah operator menghapus titik akhir dari <code translate="no">common.security.credentialBrokerAllowedEndpoints</code> dan memulai ulang semua komponen Milvus, pekerjaan penyegaran yang menggunakan kembali titik akhir yang disimpan akan gagal dalam validasi ulang dengan kesalahan " <code translate="no">external source/spec failed revalidation</code> ".</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -503,7 +503,7 @@ schema := entity.NewSchema().
 <table>
    <tr>
       <th><p>Penyedia</p></th>
-      <th><p>Pengaturan yang diperlukan beserta <code translate="no">credential_endpoint</code></p></th>
+      <th><p>Pengaturan yang diperlukan bersama dengan <code translate="no">credential_endpoint</code></p></th>
       <th><p>Pengaturan yang ditolak</p></th>
    </tr>
    <tr>
@@ -518,7 +518,7 @@ schema := entity.NewSchema().
    </tr>
    <tr>
       <td><p>Azure (<code translate="no">cloud_provider</code> dari <code translate="no">azure</code>, dengan URI sumber <code translate="no">azure://</code> )</p></td>
-      <td><p><code translate="no">access_key_id</code> yang memuat nama akun penyimpanan, ditambah <code translate="no">azure_client_id</code>, <code translate="no">azure_tenant_id</code>, dan <code translate="no">region</code>; dengan <code translate="no">use_iam: "true"</code>, hanya nama akun penyimpanan yang diperlukan ketika URI sumber menyebutkan otoritas Azure Storage (<code translate="no">azure://&lt;authority&gt;/&lt;container&gt;/&lt;path&gt;</code>). Dengan bentuk <code translate="no">azure://&lt;container&gt;/&lt;path&gt;</code>, <code translate="no">region</code> tetap diperlukan agar otoritas dapat diidentifikasi.</p></td>
+      <td><p><code translate="no">access_key_id</code> yang memuat nama akun penyimpanan, ditambah <code translate="no">azure_client_id</code>, <code translate="no">azure_tenant_id</code>, dan <code translate="no">region</code>; dengan <code translate="no">use_iam: "true"</code>, hanya nama akun penyimpanan yang diperlukan ketika URI sumber menyebutkan otoritas Azure Storage (<code translate="no">azure://&lt;authority&gt;/&lt;container&gt;/&lt;path&gt;</code>). Dengan bentuk <code translate="no">azure://&lt;container&gt;/&lt;path&gt;</code>, <code translate="no">region</code> tetap diperlukan agar otoritas dapat diselesaikan.</p></td>
       <td><p><code translate="no">access_key_value</code>, <code translate="no">role_arn</code>, <code translate="no">gcp_target_service_account</code>, <code translate="no">anonymous</code>; broker IAM juga menolak <code translate="no">external_id</code> dan <code translate="no">session_name</code></p></td>
    </tr>
 </table>
@@ -657,7 +657,7 @@ schema.<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-bui
 <div class="alert note">
 <ul>
 <li>Selain bidang tingkat atas, koleksi eksternal dapat menyertakan bidang StructArray yang elemen-elemennya dibaca dari kolom Struct atau daftar Struct di sumber data eksternal. Untuk detailnya, lihat <a href="/docs/id/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">Menggunakan bidang StructArray dalam koleksi eksternal</a>.</li>
-<li>Bidang dinamis hanya tersedia di koleksi eksternal yang menggunakan format " <code translate="no">milvus-table</code> ", di mana kolom tersembunyi " <code translate="no">$meta</code> " disediakan oleh snapshot sumber. Mengaktifkan bidang dinamis di koleksi eksternal dengan format lain akan gagal. Untuk detailnya, lihat <a href="/docs/id/enable-dynamic-field.md">"Aktifkan Bidang Dinamis</a>".</li>
+<li>Bidang dinamis hanya tersedia dalam koleksi eksternal yang menggunakan format " <code translate="no">milvus-table</code> ", di mana kolom tersembunyi " <code translate="no">$meta</code> " disediakan oleh snapshot sumber. Mengaktifkan bidang dinamis dalam koleksi eksternal dengan format lain akan gagal. Untuk detailnya, lihat <a href="/docs/id/enable-dynamic-field.md">"Mengaktifkan Bidang Dinamis</a>".</li>
 </ul>
 </div>
 <h3 id="Map-precomputed-sparse-vectors" class="common-anchor-header">Memetakan vektor langka yang telah dihitung sebelumnya<button data-href="#Map-precomputed-sparse-vectors" class="anchor-icon" translate="no">
@@ -675,7 +675,7 @@ schema.<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-bui
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Koleksi eksternal dapat menampilkan bidang vektor spars yang nilainya telah dihitung sebelumnya dalam data sumber. Nyatakan bidang tersebut sebagai " <code translate="no">SPARSE_FLOAT_VECTOR</code> " dan petakan ke kolom sumber dengan " <code translate="no">external_field</code> " seperti yang Anda lakukan untuk bidang lainnya:</p>
+    </button></h3><p>Koleksi eksternal dapat menampilkan bidang vektor jarang yang nilainya telah dihitung sebelumnya dalam data sumber. Nyatakan bidang tersebut sebagai " <code translate="no">SPARSE_FLOAT_VECTOR</code> " dan petakan ke kolom sumber dengan " <code translate="no">external_field</code> " seperti yang Anda lakukan untuk bidang lainnya:</p>
 <pre><code translate="no" class="language-python">schema.add_field(
     field_name=<span class="hljs-string">&quot;sparse_vec&quot;</span>,
     datatype=DataType.SPARSE_FLOAT_VECTOR,
@@ -694,7 +694,7 @@ schema.<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-bui
 </tbody>
 </table>
 <p>Indeks (<code translate="no">I</code>) dapat berupa <code translate="no">int32</code>, <code translate="no">uint32</code>, <code translate="no">int64</code>, atau <code translate="no">uint64</code>, sedangkan bobot (<code translate="no">V</code>) dapat berupa <code translate="no">float32</code> atau <code translate="no">float64</code>.</p>
-<p>Saat data eksternal dibaca, baris-baris dinormalisasi ke indeks yang diurutkan secara ascending tanpa mengubah file sumber. Baris-baris sumber berikut ditolak:</p>
+<p>Saat data eksternal dibaca, baris-baris dinormalisasi ke indeks yang naik tanpa mengubah file sumber. Baris-baris sumber berikut ditolak:</p>
 <ul>
 <li>Baris yang mengandung indeks duplikat.</li>
 <li>Baris dengan indeks di luar rentang <code translate="no">[0, UINT32_MAX)</code>.</li>
@@ -1211,5 +1211,5 @@ status = client-&gt;<span class="hljs-built_in">RefreshExternalCollection</span>
         ></path>
       </svg>
     </button></h2><p>Setelah Anda menyegarkan koleksi eksternal, Anda dapat memuat dan melepaskan koleksi tersebut serta melakukan pencarian kesamaan dan kueri dalam koleksi eksternal seperti yang Anda lakukan pada koleksi terkelola mana pun, kecuali bahwa koleksi dalam database untuk komputasi sesuai permintaan harus dilampirkan ke klaster sesuai permintaan untuk pencarian dan kueri.</p>
-<p>Sebelum melakukan operasi DQL, seperti pencarian, kueri, get, dan pencarian hibrida, Anda perlu membuat sesi untuk menghubungkan sumber daya komputasi dari kluster sesuai permintaan.</p>
+<p>Sebelum melakukan operasi DQL, seperti pencarian, kueri, get, dan pencarian hibrida, Anda perlu membuat sesi untuk menghubungkan sumber daya komputasi dari sebuah kluster sesuai permintaan.</p>
 <p>Jika sumber data eksternal nantinya mengandung bidang lain yang ingin Anda tampilkan di Milvus, tambahkan bidang ke skema koleksi eksternal dan segarkan kembali koleksi eksternal tersebut. Untuk detailnya, lihat <a href="/docs/id/alter-external-collection-schema.md">Mengubah Skema Koleksi Eksternal</a>.</p>

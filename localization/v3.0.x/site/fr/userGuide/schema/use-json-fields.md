@@ -22,7 +22,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus vous permet de stocker et d'indexer des données structurées au sein d'un seul champ à l'aide du type de données « <code translate="no">JSON</code> ». Cela permet de créer des schémas flexibles comportant des attributs imbriqués, tout en garantissant un filtrage efficace grâce à l'indexation JSON.</p>
+    </button></h1><p>Milvus vous permet de stocker et d'indexer des données structurées au sein d'un seul champ à l'aide du type de données « <code translate="no">JSON</code> ». Cela permet de créer des schémas flexibles avec des attributs imbriqués, tout en conservant un filtrage efficace grâce à l'indexation JSON.</p>
 <h2 id="What-is-a-JSON-field" class="common-anchor-header">Qu'est-ce qu'un champ JSON ?<button data-href="#What-is-a-JSON-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -644,7 +644,7 @@ indexOpt2 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;p
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h4 id="Use-JSON-cast-functions-for-type-conversion" class="common-anchor-header">Utilisez les fonctions de conversion JSON pour la conversion de types<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.5.14+</span></h4><p>Si la clé de votre champ JSON contient des valeurs dans un format incorrect (par exemple, des nombres stockés sous forme de chaînes de caractères), vous pouvez utiliser des fonctions de conversion pour convertir les valeurs lors de l'indexation.</p>
+<h4 id="Use-JSON-cast-functions-for-type-conversion" class="common-anchor-header">Utilisez les fonctions de conversion JSON pour la conversion de types<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.5.14+</span></h4><p>Si la clé de votre champ JSON contient des valeurs dans un format incorrect (par exemple, des nombres stockés sous forme de chaînes de caractères), vous pouvez utiliser des fonctions de conversion pour convertir les valeurs lors de l’indexation.</p>
 <h5 id="Supported-cast-functions" class="common-anchor-header">Fonctions de conversion prises en charge</h5><p>Les fonctions de conversion ne distinguent pas la casse. Les types suivants sont pris en charge :</p>
 <table>
    <tr>
@@ -814,7 +814,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Après avoir inséré et indexé des champs JSON, vous pouvez les filtrer à l'aide d'expressions de filtrage standard utilisant la syntaxe JSON Path.</p>
+    </button></h2><p>Après avoir inséré et indexé les champs JSON, vous pouvez les filtrer à l’aide d’expressions de filtrage standard utilisant la syntaxe JSON Path. Les filtres d’appartenance suivent une règle particulière : si une clé JSON est absente d’une entité, les expressions <code translate="no">in</code> et <code translate="no">not in</code> sont toutes deux évaluées à UNKNOWN selon la logique à trois valeurs SQL, et l’entité n’est pas renvoyée — <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> ne correspond pas aux entités dont le champ <code translate="no">metadata</code> ne contient pas la clé <code translate="no">k</code>. Pour plus de détails, consultez la section <a href="/docs/fr/nullable-and-default.md">Champs pouvant prendre la valeur NULL</a>.</p>
 <p>Par exemple :</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -846,7 +846,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <button class="copy-code-btn"></button></code></pre>
 <p>Pour utiliser ces expressions dans une recherche ou une requête, assurez-vous que :</p>
 <ul>
-<li><p>Vous ayez créé un index sur chaque champ vectoriel.</p></li>
+<li><p>Vous avez créé un index sur chaque champ vectoriel.</p></li>
 <li><p>La collection est chargée en mémoire.</p></li>
 </ul>
 <p>Pour obtenir la liste complète des opérateurs et expressions pris en charge, consultez la section <a href="/docs/fr/json-operators.md">Opérateurs JSON</a>.</p>
@@ -1074,4 +1074,4 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Si votre expression de filtrage utilise un type différent de celui de l’ <code translate="no">json_cast_type</code> de l’index, le système <strong>n’utilisera pas l’index</strong> et pourra recourir à un balayage par force brute plus lent, si les données le permettent. Pour des performances optimales, veillez à toujours aligner votre expression de filtrage sur le type de conversion de l’index.</p>
+    </button></h3><p>Si votre expression de filtrage utilise un type différent de celui de l’ <code translate="no">json_cast_type</code> de l’index, le système <strong>n’utilisera pas l’index</strong> et pourra recourir à un balayage par force brute, plus lent, si les données le permettent. Pour des performances optimales, veillez à toujours aligner votre expression de filtrage sur le type de conversion de l’index.</p>

@@ -20,7 +20,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus 提供比較運算子、範圍運算子、算術運算子、邏輯運算子及 NULL 運算子，用於篩選實體。每個運算子皆支援特定的欄位類型。</p>
+    </button></h1><p>Milvus 提供比較、範圍、算術、邏輯及 NULL 運算子，用於篩選實體。每個運算子皆支援特定的欄位類型。</p>
 <div class="alert note">
 <p>左側操作數可以是集合欄位（例如<code translate="no">status</code> ），或是 StructArray 子欄位中特定元素索引處的值（例如<code translate="no">struct[0][subfield] &gt; 10</code> ）。請參閱「<a href="/docs/zh-hant/struct-array-operators.md">StructArray 運算子</a>」。</p>
 </div>
@@ -40,7 +40,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>比較運算子用於根據相等、不等或大小來篩選資料。它們適用於數值和文字欄位。</p>
-<h3 id="Supported-comparison-operators" class="common-anchor-header">支援的比較運算子<button data-href="#Supported-comparison-operators" class="anchor-icon" translate="no">
+<h3 id="Supported-comparison-operators" class="common-anchor-header">受支援的比較運算子<button data-href="#Supported-comparison-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -78,7 +78,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>假設您有一個名為<code translate="no">status</code> 的欄位，且您想找出所有<code translate="no">status</code> 為「active」的實體。您可以使用等於運算子<code translate="no">==</code> ：</p>
+    </button></h3><p>假設您有一個名為<code translate="no">status</code> 的欄位，並希望找出所有<code translate="no">status</code> 為「active」的實體。您可以使用等於運算子<code translate="no">==</code> ：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -105,7 +105,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;status == &quot;active&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-2-Filtering-with-not-equal-to-" class="common-anchor-header">範例 2：使用「不等於」進行篩選 (<code translate="no">!=</code>)<button data-href="#Example-2-Filtering-with-not-equal-to-" class="anchor-icon" translate="no">
+<h3 id="Example-2-Filtering-with-not-equal-to-" class="common-anchor-header">範例 2：使用「不等於」 (<code translate="no">!=</code>) 進行篩選<button data-href="#Example-2-Filtering-with-not-equal-to-" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -120,7 +120,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>要找出<code translate="no">status</code> 並非「inactive」的實體：</p>
+    </button></h3><p>若要找出<code translate="no">status</code> 並非「inactive」的實體：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -231,7 +231,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;price &lt; 100&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-5-Filtering-with-greater-than-or-equal-to-" class="common-anchor-header">範例 5：使用「大於或等於」進行篩選 (<code translate="no">&gt;=</code>)<button data-href="#Example-5-Filtering-with-greater-than-or-equal-to-" class="anchor-icon" translate="no">
+<h3 id="Example-5-Filtering-with-greater-than-or-equal-to-" class="common-anchor-header">範例 5：使用「大於或等於」篩選 (<code translate="no">&gt;=</code>)<button data-href="#Example-5-Filtering-with-greater-than-or-equal-to-" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -358,6 +358,35 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;color in [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;]&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
+<p>若左側為實體中缺失的 JSON 鍵，根據 SQL 三值邏輯，無論使用<code translate="no">in</code> 或<code translate="no">not in</code> 都會評估為 UNKNOWN，且該實體不會被回傳 —<code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> 不會匹配那些<code translate="no">metadata</code> 欄位中缺少鍵<code translate="no">k</code> 的實體。詳細資訊請參閱「<a href="/docs/zh-hant/nullable-and-default.md">可為空欄位</a>」。</p>
+<p>若要同時匹配缺少該金鑰的實體，以及金鑰值不在清單範圍內的實體，請將金鑰存在性檢查與 `<code translate="no">not in</code>` 結合使用：</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-type">String</span> <span class="hljs-variable">filter</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">filter := <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">filter</span> = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> filter = <span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-built_in">string</span> filter = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p><code translate="no">exists</code> 運算子用於檢測 JSON 實體中是否存在某個鍵，因此此篩選器會匹配以下實體：其<code translate="no">metadata</code> 欄位缺少鍵<code translate="no">k</code> ，以及其<code translate="no">k</code> 值不在清單中的實體。</p>
 <h2 id="Pattern-matching-operators" class="common-anchor-header">模式匹配運算子<button data-href="#Pattern-matching-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -373,10 +402,10 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>模式匹配運算子可協助根據通配符模式或正規表達式過濾字串值。</p>
+    </button></h2><p>模式匹配運算子可協助根據通配符模式或正規表達式篩選字串值。</p>
 <ul>
 <li><p><code translate="no">LIKE</code>: 用於根據字串值匹配簡單的萬用字元模式。例如，<code translate="no">name LIKE &quot;Prod%&quot;</code> 會匹配以<code translate="no">Prod</code> 開頭的值。</p></li>
-<li><p><code translate="no">=~</code>: 用於根據 RE2 正規表達式匹配字串值。例如，<code translate="no">code =~ &quot;E[0-9]{4}&quot;</code> 會匹配包含錯誤代碼的值，例如<code translate="no">E1001</code> 。</p></li>
+<li><p><code translate="no">=~</code>: 用於透過 RE2 正規表達式匹配字串值。例如，<code translate="no">code =~ &quot;E[0-9]{4}&quot;</code> 會匹配包含錯誤代碼（如<code translate="no">E1001</code> ）的值。</p></li>
 <li><p><code translate="no">!~</code>: 用於排除與 RE2 正規表達式相符的字串值。這等同於<code translate="no">NOT (field =~ &quot;pattern&quot;)</code> 。</p></li>
 </ul>
 <p>若要找出以<code translate="no">Prod</code> 開頭且符合<code translate="no">name</code> 的實體：</p>
@@ -406,7 +435,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;name LIKE &quot;Prod%&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>若要找出其<code translate="no">code</code> 包含錯誤代碼（例如<code translate="no">E1001</code> ）的實體：</p>
+<p>若要查找<code translate="no">code</code> 中包含錯誤代碼（例如<code translate="no">E1001</code> ）的實體：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -460,7 +489,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;message !~ &quot;^DEBUG&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>有關語法、轉義、欄位支援以及<code translate="no">NGRAM</code> 等加速選項，請參閱「<a href="/docs/zh-hant/pattern-matching.md">模式匹配</a>」。</p>
+<p>有關語法、轉義、欄位支援以及如<code translate="no">NGRAM</code> 等加速選項，請參閱「<a href="/docs/zh-hant/pattern-matching.md">模式匹配</a>」。</p>
 <h2 id="Arithmetic-operators" class="common-anchor-header">算術運算子<button data-href="#Arithmetic-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -585,7 +614,7 @@ summary: >-
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;price ** 2 &gt; 1000&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>算術運算子僅支援涉及<strong>單一欄位與常數的</strong>運算式。目前不支援將兩個欄位進行算術運算的運算式（例如<code translate="no">price * quantity &gt; 100</code> ），此類運算式將返回錯誤。若需根據由多個欄位計算得出的衍生值進行篩選，請考慮在插入資料時，將預先計算好的值儲存為獨立的標量欄位。</p>
+<p>算術運算子僅支援涉及<strong>單一欄位與常數的</strong>運算式。目前不支援將兩個欄位進行算術運算的運算式（例如<code translate="no">price * quantity &gt; 100</code> ），此類運算式將返回錯誤。若需根據由多個欄位計算而得的衍生值進行篩選，請考慮在插入資料時，將預先計算好的值儲存為獨立的標量欄位。</p>
 </div>
 <h2 id="Bitwise-operators" class="common-anchor-header">位元運算子<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Bitwise-operators" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -644,7 +673,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>假設您有一個名為 `<code translate="no">permissions</code>` 的整數欄位，且該整數中的每個位元代表一個權限標誌：</p>
+    </button></h3><p>假設您有一個名為<code translate="no">permissions</code> 的整數欄位，且該整數中的每個位元代表一個權限標誌：</p>
 <table>
 <thead>
 <tr><th>權限標誌</th><th>位元值</th></tr>
@@ -711,7 +740,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;(permissions | 2) == 7&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>若要找出其權限位元與 `<code translate="no">READ + WRITE + SHARE</code> ` 僅在 `<code translate="no">WRITE</code> ` 位元上有所不同的實體，請使用位元異或 (<code translate="no">^</code>)：</p>
+<p>若要找出其權限位元與「<code translate="no">READ + WRITE + SHARE</code> 」僅在「<code translate="no">WRITE</code> 」位元上有所不同的實體，請使用位元異或 (<code translate="no">^</code>)：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -739,7 +768,7 @@ summary: >-
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;(permissions ^ 7) == 2&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>在比較結果（例如<code translate="no">(permissions &amp; 4) == 4</code> ）之前，請務必將位元運算用括號包起來。Milvus 在篩選表達式中支援<code translate="no">&amp;</code> 、<code translate="no">|</code> 以及<code translate="no">^</code> 。位元非（<code translate="no">~</code> ）與位移運算子（<code translate="no">&lt;&lt;</code> 和<code translate="no">&gt;&gt;</code> ）則不被支援。</p>
+<p>在比較結果之前，請務必將位元運算用括號包起來，例如<code translate="no">(permissions &amp; 4) == 4</code> 。Milvus 在篩選表達式中支援<code translate="no">&amp;</code> 、<code translate="no">|</code> 以及<code translate="no">^</code> 。位元非運算 (<code translate="no">~</code>) 以及位移運算子 (<code translate="no">&lt;&lt;</code> 和<code translate="no">&gt;&gt;</code>) 則不被支援。</p>
 </div>
 <h2 id="Logical-operators" class="common-anchor-header">邏輯運算子<button data-href="#Logical-operators" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -758,7 +787,7 @@ summary: >-
       </svg>
     </button></h2><p>邏輯運算子用於將多個條件組合成更複雜的篩選表達式。這些運算子包括<code translate="no">AND</code> 、<code translate="no">OR</code> 以及<code translate="no">NOT</code> 。</p>
 <div class="alert note">
-<p>每個條件均可使用其專屬的合資格索引或掃描路徑；無需由單一索引類型來處理整個表達式。請參閱「<a href="/docs/zh-hant/scalar_index.md">標量索引</a>」。</p>
+<p>每個條件均可使用其專屬的適用索引或掃描路徑；無需由單一索引類型來處理整個表達式。請參閱「<a href="/docs/zh-hant/scalar_index.md">標量索引</a>」。</p>
 </div>
 <h3 id="Supported-logical-operators" class="common-anchor-header">受支援的邏輯運算子<button data-href="#Supported-logical-operators" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -776,11 +805,11 @@ summary: >-
         ></path>
       </svg>
     </button></h3><ul>
-<li><p><code translate="no">AND</code>: 將多個條件組合起來，且所有條件都必須為真。</p></li>
+<li><p><code translate="no">AND</code>：將多個條件組合，且所有條件都必須為真。</p></li>
 <li><p><code translate="no">OR</code>: 組合多個條件，其中至少有一個必須為真。</p></li>
 <li><p><code translate="no">NOT</code>: 否定一個條件。</p></li>
 </ul>
-<h3 id="Example-1-Using-AND-to-combine-conditions" class="common-anchor-header">範例 1：使用 `<code translate="no">AND</code> ` 組合條件<button data-href="#Example-1-Using-AND-to-combine-conditions" class="anchor-icon" translate="no">
+<h3 id="Example-1-Using-AND-to-combine-conditions" class="common-anchor-header">範例 1：使用「<code translate="no">AND</code> 」組合條件<button data-href="#Example-1-Using-AND-to-combine-conditions" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -795,7 +824,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>要找出所有<code translate="no">price</code> 大於 100 且<code translate="no">stock</code> 大於 50 的產品：</p>
+    </button></h3><p>要找出所有「<code translate="no">price</code> 」大於 100 且「<code translate="no">stock</code> 」大於 50 的產品：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -921,21 +950,21 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>使用 `<code translate="no">IS NULL</code> ` 和 `<code translate="no">IS NOT NULL</code> ` 來查找字段值缺失或可用的實體。例如，您可以查找沒有類別的產品，或是其嵌入資料已準備好供搜尋的實體。這兩種運算子皆適用於受支援的標量和向量字段，且具有相同的含義：</p>
+    </button></h2><p>使用 `<code translate="no">IS NULL</code> ` 和 `<code translate="no">IS NOT NULL</code> ` 來查找字段值缺失或可用的實體。例如，您可以查找沒有類別的產品，或其嵌入已準備好供搜尋的實體。這兩種運算子皆適用於受支援的標量和向量字段，且具有相同的含義：</p>
 <table>
 <thead>
 <tr><th>運算子</th><th>匹配條件</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">&lt;field&gt; IS NULL</code></td><td>指定欄位為 NULL 值的實體</td></tr>
+<tr><td><code translate="no">&lt;field&gt; IS NULL</code></td><td>指定欄位值為 NULL 的實體</td></tr>
 <tr><td><code translate="no">&lt;field&gt; IS NOT NULL</code></td><td>指定欄位值為非 NULL 的實體</td></tr>
 </tbody>
 </table>
-<p>受支援的標量欄位包括布林型、數值型、<code translate="no">VARCHAR</code> 、<code translate="no">JSON</code> 以及<code translate="no">ARRAY</code> 欄位。這些運算子不支援<a href="/docs/zh-hant/text.md">TEXT 欄位</a>。</p>
-<p>自 Milvus 3.0.3 起，這些運算子亦支援一般向量欄位：<code translate="no">FLOAT_VECTOR</code> 、<code translate="no">BINARY_VECTOR</code> 、<code translate="no">FLOAT16_VECTOR</code> 、<code translate="no">BFLOAT16_VECTOR</code> 、<code translate="no">SPARSE_FLOAT_VECTOR</code> 以及<code translate="no">INT8_VECTOR</code> 。</p>
+<p>受支援的標量欄位包括布林值、數值、<code translate="no">VARCHAR</code> 、<code translate="no">JSON</code> 以及<code translate="no">ARRAY</code> 欄位。這些運算子不支援<a href="/docs/zh-hant/text.md">TEXT 欄位</a>。</p>
+<p>自 Milvus 3.0.3 起，這些運算子亦支援一般向量欄位：<code translate="no">FLOAT_VECTOR</code> 、<code translate="no">BINARY_VECTOR</code> 、<code translate="no">FLOAT16_VECTOR</code> 、<code translate="no">BFLOAT16_VECTOR</code> 、<code translate="no">SPARSE_FLOAT_VECTOR</code> 及<code translate="no">INT8_VECTOR</code> 。</p>
 <p>這些運算子不區分大小寫：<code translate="no">IS NULL</code> 與<code translate="no">is null</code> 是等效的，<code translate="no">IS NOT NULL</code> 與<code translate="no">is not null</code> 亦然。</p>
 <p><a id="Example-Find-entities-with-missing-or-available-values"></a></p>
-<h3 id="Example-Find-entities-with-missing-vectors" class="common-anchor-header">範例：查找缺少向量的實體<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.3</span><button data-href="#Example-Find-entities-with-missing-vectors" class="anchor-icon" translate="no">
+<h3 id="Example-Find-entities-with-missing-vectors" class="common-anchor-header">範例：尋找缺少向量的實體<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.3</span><button data-href="#Example-Find-entities-with-missing-vectors" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -962,7 +991,7 @@ summary: >-
 </tbody>
 </table>
 <p>本文省略了集合建立與資料插入的步驟。有關這些步驟，請參閱《<a href="/docs/zh-hant/nullable-and-default.md">可為空欄位</a>》。</p>
-<p>若要找出仍需向量的產品，請呼叫 `<code translate="no">query()</code> ` 並使用篩選條件 `<code translate="no">embedding IS NULL</code>`。請將 `<code translate="no">embedding</code> ` 替換為您的向量欄位名稱，並根據您的伺服器調整連線設定。在此範例中，查詢會傳回 ID 為 `<code translate="no">3</code> ` 的產品，因為該產品的向量為 NULL。</p>
+<p>若要找出仍需向量的產品，請呼叫 `<code translate="no">query()</code> ` 並使用篩選條件 `<code translate="no">embedding IS NULL</code>`。請將 `<code translate="no">embedding</code> ` 替換為您的向量欄位名稱，並根據您的伺服器調整連線設定。在此範例中，查詢會傳回 ID `<code translate="no">3</code> `，因為該產品的向量為 NULL。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -1134,10 +1163,10 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
     &quot;limit&quot;: 10
   }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>在同一查詢中將<code translate="no">filter</code> 替換為其他字段，以檢查單一字段或組合條件：</p>
+<p>請在同一查詢中將<code translate="no">filter</code> 替換為您要檢查的欄位，或組合多個條件：</p>
 <table>
 <thead>
-<tr><th>篩選表達式</th><th>匹配的 ID</th><th>目的</th></tr>
+<tr><th>篩選表達式</th><th>匹配的 ID</th><th>用途</th></tr>
 </thead>
 <tbody>
 <tr><td><code translate="no">category IS NULL</code></td><td><code translate="no">2</code></td><td>尋找沒有類別的實體</td></tr>
@@ -1147,7 +1176,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
 <tr><td><code translate="no">category IS NOT NULL AND embedding IS NOT NULL</code></td><td><code translate="no">1</code></td><td>搜尋同時具備兩項值的實體</td></tr>
 </tbody>
 </table>
-<p>若每個產品有數個片段，且每個片段皆儲存其專屬向量，請使用<a href="/docs/zh-hant/struct-array-operators.md#Find-entities-with-missing-vectors-in-StructArray-elements">StructArray 篩選器來尋找缺少片段向量的產品</a>。</p>
+<p>若每個產品有數個片段，且每個片段皆儲存其專屬向量，請使用<a href="/docs/zh-hant/struct-array-operators.md#Find-entities-with-missing-vectors-in-StructArray-elements">StructArray 篩選器來查找缺少片段向量的產品</a>。</p>
 <p><a id="Regular-scalar-fields-with-null-values"></a>
 <a id="JSON-fields-with-null-values"></a>
 <a id="ARRAY-fields-with-null-values"></a></p>
@@ -1173,14 +1202,14 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
 </thead>
 <tbody>
 <tr><td><code translate="no">VARCHAR</code></td><td>空字串<code translate="no">&quot;&quot;</code> 屬於非 NULL 值。</td></tr>
-<tr><td><code translate="no">JSON</code></td><td>整個欄位的 NULL 值會與<code translate="no">IS NULL</code> 相符。例如<code translate="no">{&quot;category&quot;: null}</code> 這樣的 JSON 物件，即使其中的某個值為 NULL，該物件本身仍為非 NULL 值。</td></tr>
+<tr><td><code translate="no">JSON</code></td><td>整個欄位的 NULL 值會與<code translate="no">IS NULL</code> 相符。例如<code translate="no">{&quot;category&quot;: null}</code> 這樣的 JSON 物件即使內部某個值為 NULL，仍屬非 NULL 值。</td></tr>
 <tr><td><code translate="no">ARRAY</code></td><td>整個欄位的 NULL 值會與<code translate="no">IS NULL</code> 相符。個別元素不能為 NULL，且<code translate="no">IS NULL</code> /<code translate="no">IS NOT NULL</code> 不支援如<code translate="no">tags[0]</code> 這類的陣列元素存取。請參閱「<a href="/docs/zh-hant/array_data_type.md">陣列欄位</a>」。</td></tr>
 <tr><td>一般向量類型</td><td>NULL 表示向量值不存在。其分量皆為零的向量不被視為 NULL。</td></tr>
 </tbody>
 </table>
-<p>對於以<code translate="no">nullable=False</code> 定義且受支援的欄位，<code translate="no">IS NULL</code> 將不匹配任何實體，而<code translate="no">IS NOT NULL</code> 則會匹配所有可見實體。篩選器中的其他條件仍會生效。</p>
+<p>對於以<code translate="no">nullable=False</code> 定義的受支援欄位，<code translate="no">IS NULL</code> 將不匹配任何實體，而<code translate="no">IS NOT NULL</code> 則會匹配所有可見實體。篩選器中的其他條件仍會生效。</p>
 <div class="alert note">
-<p>標量 NULL 篩選器會使用來自合資格索引或欄位資料的有效性資訊；它們不需要特定的標量索引類型。一個不可為空的欄位可能會產生恆定結果。</p>
+<p>標量 NULL 篩選器使用來自合資格索引或欄位資料的有效性資訊；它們不需要特定的標量索引類型。一個不可為空的欄位可以產生恆定結果。</p>
 </div>
 <h3 id="Use-NULL-filters-in-vector-search" class="common-anchor-header">在向量搜尋中使用 NULL 篩選器<button data-href="#Use-NULL-filters-in-vector-search" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -1204,12 +1233,12 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
 <tr><th>篩選表達式</th><th>符合相似度搜尋資格的實體</th><th>原因</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">category IS NULL</code></td><td><code translate="no">2</code></td><td>實體<code translate="no">2</code> 沒有類別，但擁有<code translate="no">embedding</code> 向量。</td></tr>
-<tr><td><code translate="no">embedding IS NULL</code></td><td>無</td><td>實體<code translate="no">3</code> 符合篩選條件，但沒有<code translate="no">embedding</code> 向量可用來與查詢向量進行比對。</td></tr>
+<tr><td><code translate="no">category IS NULL</code></td><td><code translate="no">2</code></td><td>實體<code translate="no">2</code> 雖無類別，但擁有<code translate="no">embedding</code> 向量。</td></tr>
+<tr><td><code translate="no">embedding IS NULL</code></td><td>無</td><td>實體<code translate="no">3</code> 符合篩選條件，但沒有<code translate="no">embedding</code> 向量可用於與查詢向量進行比對。</td></tr>
 <tr><td><code translate="no">embedding IS NOT NULL</code></td><td><code translate="no">1</code>,<code translate="no">2</code></td><td>兩個實體皆具有<code translate="no">embedding</code> 向量。</td></tr>
 </tbody>
 </table>
-<p>若要擷取缺失的嵌入向量，請使用 `<code translate="no">query()</code>`；在 `<code translate="no">embedding</code> ` 上使用 `<code translate="no">embedding IS NULL</code> ` 進行搜尋雖有效，但不會返回任何結果。向量搜尋已會跳過 `NULL` 嵌入向量，因此 `<code translate="no">embedding IS NOT NULL</code> ` 不會進一步縮小候選範圍。排序、其他篩選條件以及搜尋限制仍會決定返回的結果。</p>
+<p>若要擷取缺失的嵌入向量，請使用 `<code translate="no">query()</code>`；雖然以 `<code translate="no">embedding</code> ` 搭配 `<code translate="no">embedding IS NULL</code> ` 進行搜尋是有效的，但不會返回任何結果。向量搜尋已預先跳過 `NULL` 嵌入向量，因此 `<code translate="no">embedding IS NOT NULL</code> ` 不會進一步縮小候選範圍。排名、其他篩選條件以及搜尋限制仍會決定最終返回的結果。</p>
 <h2 id="Tips-on-using-basic-operators-with-JSON-and-ARRAY-fields" class="common-anchor-header">關於在 JSON 和 ARRAY 欄位中使用基本運算子的提示<button data-href="#Tips-on-using-basic-operators-with-JSON-and-ARRAY-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1252,7 +1281,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;product[&quot;price&quot;] &gt; 1000&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>若要查找記錄溫度陣列中首個溫度超過特定數值的記錄，請使用：</p>
+<p>若要查找記錄溫度陣列中第一個溫度超過特定值的記錄，請使用：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>

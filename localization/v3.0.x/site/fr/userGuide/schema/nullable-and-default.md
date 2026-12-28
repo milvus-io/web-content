@@ -2,7 +2,7 @@
 id: nullable-and-default.md
 title: Champs pouvant prendre la valeur NULL
 summary: >-
-  Configurer les champs pouvant prendre la valeur « null » et leurs valeurs par
+  Configurer les champs pouvant prendre la valeur « null » et les valeurs par
   défaut, y compris le schéma, l'insertion, l'indexation, la recherche et le
   filtrage.
 ---
@@ -44,11 +44,11 @@ summary: >-
         ></path>
       </svg>
     </button></h2><ul>
-<li><p>À partir de Milvus 3.0.0, le champ <a href="/docs/fr/array-of-structs.md">StructArray</a> parent peut être nullable. Définissez l’ <code translate="no">nullable=True</code> e sur le champ StructArray parent, et non sur les sous-champs individuels. La valeur NULL s’applique à l’ensemble du champ StructArray, et non à un élément Struct individuel, et Milvus propage en interne la nullabilité du parent à ses sous-champs. Un champ StructArray ajouté à une collection existante doit être non nul afin que les entités existantes puissent renvoyer la valeur NULL pour ce nouveau champ. À partir de Milvus 3.0.6, un sous-champ peut en outre autoriser une valeur NULL dans un élément Struct individuel : « <code translate="no">nullable=True</code> » sur un sous-champ scalaire ou vectoriel, « <code translate="no">element_nullable=True</code> » sur un sous-champ de type tableau ; un élément Struct lui-même ne peut toujours pas être NULL. Pour plus de détails, reportez-vous à la section « <a href="/docs/fr/structarray-limits.md#Nullable-and-dynamic-schema-limits">Limites de StructArray</a> ».</p></li>
-<li><p>L’attribut « nullable » est défini lors de la création d’un champ et ne peut pas être modifié par la suite. Vous ne pouvez pas activer ou désactiver la nullabilité pour un champ existant.</p></li>
-<li><p>Les champs marqués comme pouvant être nuls ne peuvent pas être utilisés comme clés de partition. Les champs de clé de partition doivent toujours contenir des valeurs valides et non nulles. Pour plus d’informations, reportez-vous à la section <a href="/docs/fr/use-partition-key.md">Utilisation d’une clé de partition</a>.</p></li>
+<li><p>À partir de Milvus 3.0.0, le champ <a href="/docs/fr/array-of-structs.md">StructArray</a> parent peut être nullable. Définissez l’ <code translate="no">nullable=True</code> e sur le champ StructArray parent, et non sur les sous-champs individuels. La valeur NULL s’applique à l’ensemble du champ StructArray, et non à un élément Struct individuel, et Milvus propage en interne la nullabilité du parent à ses sous-champs. Un champ StructArray ajouté à une collection existante doit être non nul afin que les entités existantes puissent renvoyer la valeur NULL pour ce nouveau champ. À partir de Milvus 3.0.6, un sous-champ peut en outre autoriser une valeur NULL dans un élément Struct individuel : « <code translate="no">nullable=True</code> » sur un sous-champ scalaire ou vectoriel, « <code translate="no">element_nullable=True</code> » sur un sous-champ de type tableau ; un élément Struct lui-même ne peut toujours pas être NULL. Pour plus de détails, reportez-vous à la section « <a href="/docs/fr/structarray-limits.md#Nullable-and-dynamic-schema-limits">StructArray Limits</a> ».</p></li>
+<li><p>Les attributs « <code translate="no">nullable</code> » et « <code translate="no">element_nullable</code> » sont définis lors de la création d’un champ et ne peuvent pas être modifiés par la suite. Vous ne pouvez pas activer ou désactiver la nullabilité au niveau de la ligne ou de l’élément pour un champ existant.</p></li>
+<li><p>Les champs marqués comme pouvant être nuls ne peuvent pas être utilisés comme clés de partition. Les champs de clé de partition doivent toujours contenir des valeurs valides et non nulles. Pour plus d’informations, consultez la section <a href="/docs/fr/use-partition-key.md">Utilisation d’une clé de partition</a>.</p></li>
 </ul>
-<h2 id="What-is-a-nullable-field" class="common-anchor-header">Qu’est-ce qu’un champ pouvant prendre la valeur NULL ?<button data-href="#What-is-a-nullable-field" class="anchor-icon" translate="no">
+<h2 id="What-is-a-nullable-field" class="common-anchor-header">Qu’est-ce qu’un champ pouvant accepter la valeur NULL ?<button data-href="#What-is-a-nullable-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -939,8 +939,8 @@ Console.WriteLine(res);
 <p>Pour trouver les entités dont le champ « <code translate="no">embedding</code> » est NULL, utilisez « <code translate="no">query()</code> » avec le filtre « <code translate="no">embedding IS NULL</code> ». Ce filtre est également valable dans « <code translate="no">search()</code> ». Cependant, une recherche sur « <code translate="no">embedding</code> » avec ce filtre ne renvoie aucun résultat : les entités sans valeur « <code translate="no">embedding</code> » n’ont pas de vecteur à comparer avec le vecteur de la requête.</p>
 <p>Pour connaître les types pris en charge, la syntaxe et des exemples, consultez <a href="/docs/fr/basic-operators.md#IS-NULL-and-IS-NOT-NULL-operators">les opérateurs IS NULL et IS NOT NULL</a>.</p>
 </div>
-<p>Pour les champs scalaires définis avec ` <code translate="no">nullable=True</code>`, les conditions de comparaison telles que ` <code translate="no">age &gt; 18</code> ` ou ` <code translate="no">status == &quot;active&quot;</code> ` ne correspondent pas aux entités pour lesquelles le champ comparé est NULL.</p>
-<p>Par exemple, pour un champ scalaire pouvant prendre la valeur NULL <code translate="no">age</code>, le filtre suivant sélectionne les entités dont l’âge est supérieur à 18 :</p>
+<p>Pour les champs scalaires définis avec ` <code translate="no">nullable=True</code>`, les conditions de comparaison telles que ` <code translate="no">age &gt; 18</code> ` ou ` <code translate="no">status == &quot;active&quot;</code> ` ne correspondent pas aux entités pour lesquelles le champ comparé est NULL. Les expressions de filtrage Milvus suivent la logique à trois valeurs SQL : un prédicat renvoie TRUE, FALSE ou UNKNOWN, et une comparaison avec une valeur NULL — ou avec une clé JSON manquante — renvoie UNKNOWN. Au cours de la dernière étape de filtrage, seules les entités dont le prédicat est évalué à VRAI sont renvoyées ; celles dont le prédicat est évalué à FAUX ou à INCONNU sont exclues.</p>
+<p>Par exemple, pour un champ scalaire pouvant prendre la valeur NULL « <code translate="no">age</code> », le filtre suivant sélectionne les entités dont l’âge est supérieur à 18 :</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -975,7 +975,7 @@ Console.WriteLine(res);
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># Use in query/search filter parameter, for example:</span>
 <span class="hljs-comment"># &quot;filter&quot;: &quot;age &gt; 18&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Les entités pour lesquelles <code translate="no">age</code> est NULL sont exclues des résultats, car une valeur NULL ne satisfait pas à la condition du filtre.</p>
+<p>Les entités pour lesquelles <code translate="no">age</code> est NULL sont exclues des résultats, car la comparaison donne UNKNOWN plutôt que TRUE.</p>
 <p>De même, les vérifications d’égalité ne correspondent pas aux valeurs NULL. Par exemple :</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -1010,8 +1010,10 @@ Console.WriteLine(res);
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># &quot;filter&quot;: &quot;status == \&quot;active\&quot;&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Les entités pour lesquelles « <code translate="no">status</code> » est NULL sont exclues des résultats.</p>
-<h2 id="Nullable-fields-and-default-values" class="common-anchor-header">Champs pouvant prendre la valeur NULL et valeurs par défaut<button data-href="#Nullable-fields-and-default-values" class="anchor-icon" translate="no">
+<p>Les entités pour lesquelles <code translate="no">status</code> est NULL sont exclues des résultats.</p>
+<p>La négation d’un prédicat ne rend pas les valeurs NULL compatibles. La valeur de « <code translate="no">NOT UNKNOWN</code> » reste « UNKNOWN » ; par conséquent, les prédicats négatifs tels que « <code translate="no">!=</code> » et « <code translate="no">not in</code> » ne renvoient pas les entités dont la valeur est NULL ou dont la clé JSON est manquante. Par exemple, le filtre <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> ne correspond pas à une entité dont le champ <code translate="no">metadata</code> ne contient pas la clé <code translate="no">k</code>: la vérification d’appartenance donne UNKNOWN, et la négation de UNKNOWN donne à nouveau UNKNOWN.</p>
+<p>UNKNOWN s’applique au-delà des champs scalaires pouvant prendre la valeur NULL : <a href="/docs/fr/array_data_type.md#Nullable-elements-in-ARRAY-fields">les éléments pouvant prendre la valeur NULL dans les champs ARRAY</a> et <a href="/docs/fr/struct-array-operators.md#Null-values-in-element-level-predicates--Milvus-306">les valeurs NULL dans les prédicats au niveau des éléments</a> décrivent comment les éléments ARRAY nuls et les valeurs nulles des sous-champs StructArray sont évalués.</p>
+<h2 id="Element-level-nullability-for-ARRAY-fields" class="common-anchor-header">Nullabilité au niveau des éléments pour les champs ARRAY<button data-href="#Element-level-nullability-for-ARRAY-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1026,7 +1028,20 @@ Console.WriteLine(res);
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Lorsqu’un champ est configuré à la fois avec « <code translate="no">nullable</code> » et « <code translate="no">default_value</code> », les règles suivantes déterminent comment Milvus gère les entrées NULL ou les valeurs de champ manquantes lors de l’insertion.</p>
+    </button></h2><p>À partir de Milvus v3.0.8, en plus de l’ <code translate="no">nullable</code> au niveau des lignes, un champ scalaire à un seul niveau de niveau supérieur <code translate="no">ARRAY</code> peut définir <code translate="no">element_nullable=True</code> (<code translate="no">element_nullable=True</code> dans PyMilvus v3.0.3 et versions ultérieures, <code translate="no">WithElementNullable(true)</code> dans le SDK Go, <code translate="no">&quot;elementNullable&quot;: true</code> dans l’API RESTful v2) pour permettre à des éléments individuels d’un tableau non nul d’être <code translate="no">NULL</code>.</p>
+<p><code translate="no">nullable</code> et <code translate="no">element_nullable</code> sont configurés indépendamment :</p>
+<table>
+<thead>
+<tr><th><code translate="no">nullable</code></th><th><code translate="no">element_nullable</code></th><th>Comportement</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">True</code></td><td><code translate="no">False</code></td><td>Le champ de tableau dans son ensemble peut être de type « <code translate="no">NULL</code> » ou omis ; les éléments d’un tableau non nul ne peuvent pas être de type « <code translate="no">NULL</code> ».</td></tr>
+<tr><td><code translate="no">False</code></td><td><code translate="no">True</code></td><td>Chaque entité doit fournir un tableau non nul, et les éléments individuels de ce tableau peuvent être « <code translate="no">NULL</code> » (par exemple, « <code translate="no">[10, None, 30]</code> »).</td></tr>
+<tr><td><code translate="no">True</code></td><td><code translate="no">True</code></td><td>Tant le champ de tableau dans son ensemble que les éléments individuels d’un tableau non nul peuvent être « <code translate="no">NULL</code> ».</td></tr>
+</tbody>
+</table>
+<p>Lorsque l’ <code translate="no">element_nullable=True</code>, une ligne nulle (<code translate="no">None</code> / <code translate="no">null</code>), un tableau vide (<code translate="no">[]</code>) et un tableau contenant des éléments nuls (<code translate="no">[None]</code> / <code translate="no">[null]</code>) constituent des états distincts, et <code translate="no">max_capacity</code> compte tous les emplacements logiques, y compris les éléments nuls. Les opérateurs de mise à jour partielle <code translate="no">ARRAY_APPEND</code> / <code translate="no">ARRAY_REMOVE</code> ne sont pas pris en charge sur les champs de type tableau <code translate="no">element_nullable=True</code>, et les index scalaires ne le sont pas non plus (les filtres au niveau des éléments sur ces champs sont toujours évalués par rapport aux données brutes). Pour des exemples de schémas, <code translate="no">PATH_REPLACE</code>, la sémantique de filtrage, l’importation en masse et les limites, reportez-vous à la <a href="/docs/fr/array_data_type.md#Nullable-elements-in-ARRAY-fields">section Éléments pouvant prendre la valeur NULL dans les champs ARRAY</a>.</p>
+<p>Lorsqu’une valeur « <code translate="no">nullable</code> » et une valeur « <code translate="no">default_value</code> » sont toutes deux configurées pour un champ, les règles suivantes déterminent la manière dont Milvus gère les entrées NULL ou les valeurs de champ manquantes lors de l’insertion.</p>
 <table>
 <thead>
 <tr><th>Nullable activé</th><th>Valeur par défaut</th><th>Saisie utilisateur (NULL ou omise)</th><th>Résultat</th></tr>

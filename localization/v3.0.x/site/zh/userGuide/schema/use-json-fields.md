@@ -77,7 +77,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>要使用 JSON 字段，请在 Schema 中显式定义它，将 `<code translate="no">DataType</code> ` 指定为 `<code translate="no">JSON</code>`。</p>
+    </button></h2><p>要使用 JSON 字段，请在 Collection Schema 中显式定义它，将 `<code translate="no">DataType</code> ` 指定为 `<code translate="no">JSON</code>`。</p>
 <p>下面的示例创建了一个Collection，其Schema包含以下字段：</p>
 <ul>
 <li><p>主键（<code translate="no">product_id</code> ）</p></li>
@@ -812,7 +812,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在插入并为 JSON 字段建立索引后，您可以使用符合 JSON 路径语法的标准过滤表达式，根据这些字段进行过滤。</p>
+    </button></h2><p>在插入并为 JSON 字段建立索引后，您可以使用符合 JSON 路径语法的标准过滤表达式，根据这些字段进行过滤。 成员资格过滤器遵循一条特殊规则：如果实体中缺少某个 JSON 键，则在 SQL 三值逻辑下，<code translate="no">in</code> 和<code translate="no">not in</code> 都会被评估为 UNKNOWN，且该实体不会被返回——<code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> 不会匹配<code translate="no">metadata</code> 字段中缺少键<code translate="no">k</code> 的实体。有关详细信息，请参阅《<a href="/docs/zh/nullable-and-default.md">可为空字段</a>》。</p>
 <p>例如：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -940,7 +940,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>不，JSON 字段不支持默认值。不过，您可以在定义字段时设置 `<code translate="no">nullable=True</code> `，以允许空条目。</p>
+    </button></h3><p>不，JSON字段不支持默认值。不过，您可以在定义字段时设置<code translate="no">nullable=True</code> ，以允许空条目。</p>
 <p>详情请参阅<a href="/docs/zh/nullable-and-default.md">“可为空与默认值</a>”。</p>
 <h3 id="Are-there-any-naming-conventions-for-JSON-field-keys" class="common-anchor-header">JSON 字段键名是否有命名规范？<button data-href="#Are-there-any-naming-conventions-for-JSON-field-keys" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -960,7 +960,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
     </button></h3><p>是的，为了确保与查询和索引的兼容性：</p>
 <ul>
 <li><p>JSON 键名中仅可使用字母、数字和下划线。</p></li>
-<li><p>请避免使用特殊字符、空格或句点（如<code translate="no">.</code> 、<code translate="no">/</code> 等）。</p></li>
+<li><p>请避免使用特殊字符、空格或句点（例如<code translate="no">.</code> 、<code translate="no">/</code> 等）。</p></li>
 <li><p>不兼容的键可能会导致过滤表达式中的解析问题。</p></li>
 </ul>
 <h3 id="How-does-Milvus-handle-string-values-in-JSON-fields" class="common-anchor-header">Milvus 如何处理 JSON 字段中的字符串值？<button data-href="#How-does-Milvus-handle-string-values-in-JSON-fields" class="anchor-icon" translate="no">
@@ -1056,7 +1056,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>实体间类型不一致可能会导致<strong>部分索引</strong>。例如，如果<code translate="no">metadata[&quot;price&quot;]</code> 同时以数字（<code translate="no">99.99</code> ）和字符串（<code translate="no">&quot;99.99&quot;</code> ）形式存储，且索引定义为<code translate="no">json_cast_type=&quot;double&quot;</code> ，则仅会索引数值。字符串形式的条目将被跳过，且不会出现在过滤结果中。</p>
+    </button></h3><p>实体间类型不一致可能会导致<strong>部分索引</strong>。例如，如果<code translate="no">metadata[&quot;price&quot;]</code> 同时以数字（<code translate="no">99.99</code> ）和字符串（<code translate="no">&quot;99.99&quot;</code> ）形式存储，且索引定义为<code translate="no">json_cast_type=&quot;double&quot;</code> ，则仅会索引数值。字符串形式的条目将被跳过，不会出现在过滤结果中。</p>
 <h3 id="Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="common-anchor-header">我可以使用与索引转换类型不同的过滤器类型吗？<button data-href="#Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1072,4 +1072,4 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>如果您的过滤表达式使用的类型与索引的<code translate="no">json_cast_type</code> 不同，系统将<strong>不会使用该索引</strong>，并可能回退到较慢的暴力扫描——前提是数据允许。为了获得最佳性能，请始终确保您的过滤表达式与索引的转换类型保持一致。</p>
+    </button></h3><p>如果您的过滤表达式使用的类型与索引的<code translate="no">json_cast_type</code> 不同，系统将<strong>不会使用该索引</strong>，并可能退而采用较慢的暴力扫描——前提是数据允许。为了获得最佳性能，请始终确保您的过滤表达式与索引的转换类型保持一致。</p>

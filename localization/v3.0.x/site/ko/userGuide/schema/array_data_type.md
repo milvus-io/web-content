@@ -1,11 +1,11 @@
 ---
 id: array_data_type.md
-title: 배열 필드
+title: Array Field
 summary: >-
   ARRAY 필드는 동일한 데이터 유형을 가진 요소들의 정렬된 집합을 저장합니다. 다음은 ARRAY 필드가 데이터를 저장하는 방식에 대한
   예시입니다:
 ---
-<h1 id="Array-Field" class="common-anchor-header">배열 필드<button data-href="#Array-Field" class="anchor-icon" translate="no">
+<h1 id="Array-Field" class="common-anchor-header">Array Field<button data-href="#Array-Field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,14 +20,14 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>ARRAY 필드는 동일한 데이터 유형을 가진 요소들의 정렬된 목록을 저장합니다.</p>
-<p>다음은 ARRAY 필드가 데이터를 저장하는 방식의 예시입니다:</p>
+    </button></h1><p>An ARRAY field stores an ordered list of elements of the same data type.</p>
+<p>Here’s an example of how ARRAY fields store data:</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;tags&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;pop&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;rock&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;classic&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;ratings&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">5</span><span class="hljs-punctuation">,</span> <span class="hljs-number">4</span><span class="hljs-punctuation">,</span> <span class="hljs-number">3</span><span class="hljs-punctuation">]</span>
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Limits" class="common-anchor-header">제한 사항<button data-href="#Limits" class="anchor-icon" translate="no">
+<h2 id="Limits" class="common-anchor-header">Limits<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -43,17 +43,22 @@ summary: >-
         ></path>
       </svg>
     </button></h2><ul>
-<li><strong>기본값</strong>: ARRAY 필드는 기본값을 지원하지 않습니다. 그러나 <code translate="no">nullable</code> 속성을 <code translate="no">True</code> 로 설정하여 null 값을 허용할 수 있습니다. 자세한 내용은 <a href="/docs/ko/nullable-and-default.md">‘Nullable 및 기본값’을</a> 참조하십시오.</li>
+<li><strong>Default Values</strong>: ARRAY fields do not support default values. However, you can set <code translate="no">nullable=True</code> to allow the entire array field to be <code translate="no">NULL</code>, or set <code translate="no">element_nullable=True</code> to allow individual elements inside a non-null array to be <code translate="no">NULL</code>. For details, refer to <a href="/docs/ko/nullable-and-default.md">Nullable Fields</a> and <a href="#Nullable-elements-in-ARRAY-fields">Nullable elements in ARRAY fields</a>.</li>
 </ul>
 <ul>
-<li><strong>데이터 유형:</strong> ARRAY 필드의 모든 요소는 <code translate="no">element_type</code> 매개변수로 정의된 동일한 데이터 유형을 가져야 합니다. <code translate="no">element_type</code> 가 <code translate="no">VARCHAR</code> 로 설정된 경우, 각 배열 요소에 허용되는 최대 바이트 수를 정의하는 <code translate="no">max_length</code> 도 함께 지정해야 합니다. <code translate="no">element_type</code> 는 <code translate="no">JSON</code> 을 제외하고 Milvus에서 지원하는 모든 스칼라 데이터 유형을 허용합니다. <code translate="no">element_type=STRUCT</code> 의 경우 StructArray 필드를 사용하고 <code translate="no">struct_schema</code> 를 지정해야 합니다. 자세한 내용은 <a href="/docs/ko/create-structarray-field.md">StructArray를</a> 참조하십시오. 최상위 ARRAY 필드는 벡터나 중첩 배열을 포함할 수 없으며, 각 요소가 개별적으로 null일 수 없습니다. 이러한 형식은 Milvus 3.0.6 및 이후 버전에서 StructArray 필드 내의 하위 필드에서만 사용할 수 있습니다.</li>
-</ul>
+<li><p><strong>Data Type:</strong> All elements in an ARRAY field must share the same data type, which is defined by the <code translate="no">element_type</code> parameter. When <code translate="no">element_type</code> is set to <code translate="no">VARCHAR</code>, you must also specify <code translate="no">max_length</code>, which defines the maximum number of bytes allowed for each array element. The <code translate="no">element_type</code> accepts any scalar data type supported by Milvus, with the exception of <code translate="no">JSON</code>. For <code translate="no">element_type=STRUCT</code>, use a StructArray field and provide a <code translate="no">struct_schema</code>; for details, refer to <a href="/docs/ko/create-structarray-field.md">StructArray</a>. A top-level ARRAY field cannot hold vectors or nested arrays. Starting in Milvus 3.0.8, top-level scalar <code translate="no">ARRAY</code> fields support null elements via <code translate="no">element_nullable=True</code> (null elements were previously available only inside StructArray fields, since Milvus 3.0.6).</p></li>
+<li><p><strong>Array Capacity</strong>: The number of elements in an ARRAY field must be less than or equal to the maximum capacity defined when the Array was created, as specified by <code translate="no">max_capacity</code>. The value must be greater than 0 and must not exceed <code translate="no">proxy.maxArrayCapacity</code>, which defaults to <strong>4096</strong>.</p></li>
+<li><p><strong>Text Match</strong>: <code translate="no">TEXT_MATCH</code>, <code translate="no">TEXT_MATCH_FUZZY</code>, and <code translate="no">PHRASE_MATCH</code> support only <code translate="no">VARCHAR</code> and <code translate="no">TEXT</code> fields; applying them to an ARRAY field returns an error. <code translate="no">enable_analyzer</code> and <code translate="no">enable_match</code> have no effect on ARRAY fields. For details on text match, refer to <a href="/docs/ko/keyword-match.md">Text Match</a>.</p></li>
+<li><p><strong>Nullable Elements (<code translate="no">element_nullable</code>)</strong>:</p>
 <ul>
-<li><p><strong>배열 용량</strong>: ARRAY 필드의 요소 수는 <code translate="no">max_capacity</code> 에 명시된 대로 배열 생성 시 정의된 최대 용량 이하여야 합니다. 이 값은 0보다 커야 하며, <code translate="no">proxy.maxArrayCapacity</code>(기본값은 <strong>4096</strong>)을 초과해서는 안 됩니다.</p></li>
-<li><p><strong>텍스트 일치</strong>: <code translate="no">TEXT_MATCH</code>, <code translate="no">TEXT_MATCH_FUZZY</code> 및 <code translate="no">PHRASE_MATCH</code> 는 <code translate="no">VARCHAR</code> 및 <code translate="no">TEXT</code> 필드만 지원하며, 이를 ARRAY 필드에 적용하면 오류가 발생합니다. <code translate="no">enable_analyzer</code> 및 <code translate="no">enable_match</code> 는 ARRAY 필드에 아무런 영향을 미치지 않습니다. 텍스트 일치에 대한 자세한 내용은 <a href="/docs/ko/keyword-match.md">텍스트 일치를</a> 참조하십시오.</p></li>
-<li><p><strong>문자열 처리</strong>: 배열 필드의 문자열 값은 의미론적 이스케이프 처리나 변환 없이 있는 그대로 저장됩니다. 예를 들어, <code translate="no">'a&quot;b'</code>, <code translate="no">&quot;a'b&quot;</code>, <code translate="no">'a\'b'</code> 및 <code translate="no">&quot;a\&quot;b&quot;</code> 는 입력된 그대로 저장되는 반면, <code translate="no">'a'b'</code> 및 <code translate="no">&quot;a&quot;b&quot;</code> 는 유효하지 않은 값으로 간주됩니다.</p></li>
+<li><code translate="no">element_nullable</code> applies to single-level scalar <code translate="no">ARRAY</code> fields and is configured independently of field-level <code translate="no">nullable</code>. Once set at field creation time, <code translate="no">element_nullable</code> cannot be changed afterward. Requires Milvus v3.0.8 or later.</li>
+<li>Do not create scalar indexes on <code translate="no">ARRAY</code> fields with <code translate="no">element_nullable=True</code>; Milvus does not support them. Filters on these fields are evaluated against raw data (subscript predicates such as <code translate="no">ratings[0]</code> never use a scalar index), and an index on such a field does not track null elements.</li>
+<li>The <code translate="no">ARRAY_APPEND</code> and <code translate="no">ARRAY_REMOVE</code> partial-update operators are not supported on <code translate="no">ARRAY</code> fields with <code translate="no">element_nullable=True</code>. Milvus rejects such requests. Use <code translate="no">PATH_REPLACE</code> or full-field replacement instead.</li>
+<li>Element-nullable <code translate="no">ARRAY</code> fields require Storage V2 or V3 (not Storage V1), are not supported when growing-source flush (<code translate="no">common.storage.enableGrowingSourceFlush</code>) is enabled with Storage V3 (<code translate="no">common.storage.useLoonFFI</code>), and are not supported in external collections.</li>
+</ul></li>
+<li><p><strong>String Handling</strong>: String values in Array fields are stored as-is, without semantic escaping or conversion. For example, <code translate="no">'a&quot;b'</code>, <code translate="no">&quot;a'b&quot;</code>, <code translate="no">'a\'b'</code>, and <code translate="no">&quot;a\&quot;b&quot;</code> are stored as entered, while <code translate="no">'a'b'</code> and <code translate="no">&quot;a&quot;b&quot;</code> are considered invalid values.</p></li>
 </ul>
-<h2 id="Add-ARRAY-field" class="common-anchor-header">ARRAY 필드 추가<button data-href="#Add-ARRAY-field" class="anchor-icon" translate="no">
+<h2 id="Add-ARRAY-field" class="common-anchor-header">Add ARRAY field<button data-href="#Add-ARRAY-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -68,25 +73,25 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>컬렉션 스키마에 ARRAY 필드를 추가하려면 다음 매개변수를 설정하십시오.</p>
+    </button></h2><p>To add an ARRAY field to the collection schema, set the following parameters:</p>
 <ol>
-<li><p>필드 데이터 유형을 ` <code translate="no">ARRAY</code>`로 설정합니다.</p></li>
-<li><p><code translate="no">element_type</code> 을 요소들의 공통 데이터 유형으로 설정합니다.</p></li>
-<li><p><code translate="no">max_capacity</code> 를 요소의 최대 개수로 설정하십시오.</p></li>
+<li><p>Set the field data type to <code translate="no">ARRAY</code>.</p></li>
+<li><p>Set <code translate="no">element_type</code> to the shared data type of the elements.</p></li>
+<li><p>Set <code translate="no">max_capacity</code> to the maximum number of elements.</p></li>
 </ol>
-<p>ARRAY 필드가 포함된 컬렉션 스키마를 정의하는 방법은 다음과 같습니다:</p>
+<p>Here’s how to define a collection schema that includes ARRAY fields:</p>
 <div class="alert note">
-<p>스키마에 정의되지 않은 필드를 삽입하려면 <a href="/docs/ko/enable-dynamic-field.md">동적 필드를</a> 활성화하십시오.</p>
+<p>To insert fields not defined in the schema, enable the <a href="/docs/ko/enable-dynamic-field.md">dynamic field</a>.</p>
 </div>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Import necessary libraries</span>
 <span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType
@@ -361,7 +366,7 @@ CollectionSchema schema = <span class="hljs-keyword">new</span>()
     ]
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Set-index-params" class="common-anchor-header">인덱스 매개변수 설정<button data-href="#Set-index-params" class="anchor-icon" translate="no">
+<h2 id="Set-index-params" class="common-anchor-header">Set index params<button data-href="#Set-index-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -376,21 +381,21 @@ CollectionSchema schema = <span class="hljs-keyword">new</span>()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>벡터 필드에는 인덱스가 필수이며, 스칼라 인덱스는 선택 사항입니다. 이 예제는 <code translate="no">embedding</code> 및 <code translate="no">tags</code> 에 대해 <code translate="no">AUTOINDEX</code> 를 요청합니다. 명시적인 ARRAY 인덱스 선택 및 필터 지원에 대해서는 <a href="#Array-index-support">배열 인덱스 지원을</a> 참조하십시오.</p>
+    </button></h2><p>Vector fields require indexes; scalar indexes are optional. This example requests <code translate="no">AUTOINDEX</code> on <code translate="no">embedding</code> and <code translate="no">tags</code>. For explicit ARRAY index choices and filter support, see <a href="#Array-index-support">Array index support</a>.</p>
 <div class="alert note">
 <blockquote>
-<p><code translate="no">AUTOINDEX</code> 을 포함한 스칼라 인덱스는 재귀적 ARRAY 필드나 null이 허용되는 요소를 가진 배열을 지원하지 않습니다. 일반 배열 필터에 대해서는 <a href="/docs/ko/array_data_type.md#Array-index-support">'배열 인덱스 지원'을</a>, 하위 필드 규칙에 대해서는 <a href="/docs/ko/index-structarray-fields.md#Create-scalar-indexes">'StructArray 필드 인덱스'를</a> 참조하십시오.</p>
+<p>Scalar indexes, including <code translate="no">AUTOINDEX</code>, do not support recursive ARRAY fields or arrays with nullable elements. See <a href="/docs/ko/array_data_type.md#Array-index-support">Array index support</a> for ordinary-array filters and <a href="/docs/ko/index-structarray-fields.md#Create-scalar-indexes">Index StructArray Fields</a> for subfield rules.</p>
 </blockquote>
 </div>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Set index params</span>
 index_params = client.prepare_index_params()
@@ -492,33 +497,33 @@ IndexParam[] indexes =
     ]&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p><details id="Array-index-support">
-<summary><strong>배열 인덱스 지원: 인덱스 유형 및 가속화된 필터</strong></summary></p>
-<p>일반 ARRAY 필드의 스칼라 인덱스는 해당 필드의 요소를 인덱싱합니다. 다음의 명시적 인덱스 유형 중에서 선택하십시오:</p>
+<summary><strong>Array index support: index types and accelerated filters</strong></summary></p>
+<p>Scalar indexes on an ordinary ARRAY field index its elements. Choose from the following explicit index types:</p>
 <table>
 <thead>
-<tr><th>요소 유형</th><th>명시적 인덱스 유형</th></tr>
+<tr><th>Element type</th><th>Explicit index types</th></tr>
 </thead>
 <tbody>
 <tr><td><code translate="no">BOOL</code>, <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">VARCHAR</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code></td></tr>
 <tr><td><code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code></td><td><code translate="no">INVERTED</code></td></tr>
 </tbody>
 </table>
-<p><code translate="no">AUTOINDEX</code> 도 요청할 수 있습니다. 기본 ARRAY 선택 항목에 대해서는 <a href="/docs/ko/scalar_index.md#AUTOINDEX-behavior">스칼라 인덱스를</a> 참조하십시오.</p>
-<p>다음 필터는 유효한 배열 인덱스를 사용할 수 있습니다:</p>
+<p>You can also request <code translate="no">AUTOINDEX</code>; see <a href="/docs/ko/scalar_index.md#AUTOINDEX-behavior">Scalar Index</a> for the default ARRAY selections.</p>
+<p>The following filters can use eligible array indexes:</p>
 <table>
 <thead>
-<tr><th>필터</th><th>인덱스 동작</th></tr>
+<tr><th>Filter</th><th>Index behavior</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">ARRAY_CONTAINS</code>, <code translate="no">ARRAY_CONTAINS_ANY</code>, <code translate="no">ARRAY_CONTAINS_ALL</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code> 또는 유효한 자동 선택은 위치에 관계없이 요소를 조회할 수 있습니다.</td></tr>
-<tr><td>부울, 정수 또는 VARCHAR 배열에 대한 전체 배열 <code translate="no">==</code> 또는 <code translate="no">!=</code> </td><td><code translate="no">INVERTED</code> 을 통해 후보를 찾은 다음, 원본 배열의 순서와 길이를 확인합니다. ` <code translate="no">BITMAP</code> `은 이 후보 경로를 처리하지 않습니다.</td></tr>
-<tr><td>부동 소수점 배열에 대한 전체 배열 비교</td><td>스캔으로 대체됩니다.</td></tr>
-<tr><td><code translate="no">tags[0]</code> 와 같은 요소 액세스 또는 배열 길이</td><td>이러한 연산에 대해서는 요소 소속 인덱싱을 통한 인덱스 조회가 제공되지 않습니다.</td></tr>
+<tr><td><code translate="no">ARRAY_CONTAINS</code>, <code translate="no">ARRAY_CONTAINS_ANY</code>, <code translate="no">ARRAY_CONTAINS_ALL</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code>, or an eligible automatic selection can look up elements regardless of position.</td></tr>
+<tr><td>Whole-array <code translate="no">==</code> or <code translate="no">!=</code> on Boolean, integer, or VARCHAR arrays</td><td><code translate="no">INVERTED</code> can find candidates, then check original arrays for order and length. <code translate="no">BITMAP</code> does not serve this candidate path.</td></tr>
+<tr><td>Whole-array comparisons on floating-point arrays</td><td>Fall back to scanning.</td></tr>
+<tr><td>Element access, such as <code translate="no">tags[0]</code>, or array length</td><td>Element-membership indexing does not provide index lookup for these operations.</td></tr>
 </tbody>
 </table>
-<p>식 구문에 대해서는 <a href="/docs/ko/array-operators.md">ARRAY 연산자를</a> 참조하십시오.</p>
+<p>For expression syntax, see <a href="/docs/ko/array-operators.md">ARRAY Operators</a>.</p>
 <p></details></p>
-<h2 id="Create-collection" class="common-anchor-header">컬렉션 생성<button data-href="#Create-collection" class="anchor-icon" translate="no">
+<h2 id="Create-collection" class="common-anchor-header">Create collection<button data-href="#Create-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -533,16 +538,16 @@ IndexParam[] indexes =
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>스키마와 인덱스가 정의되면 ARRAY 필드를 포함하는 컬렉션을 생성합니다.</p>
+    </button></h2><p>Once the schema and index are defined, create a collection that includes ARRAY fields.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.create_collection(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,
@@ -669,7 +674,7 @@ curl --request POST \
     &quot;collectionName&quot;: &quot;my_collection&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Insert-data" class="common-anchor-header">데이터 삽입<button data-href="#Insert-data" class="anchor-icon" translate="no">
+<h2 id="Insert-data" class="common-anchor-header">Insert data<button data-href="#Insert-data" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -684,16 +689,16 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>컬렉션을 생성한 후, ARRAY 필드가 포함된 데이터를 삽입할 수 있습니다.</p>
+    </button></h2><p>After creating the collection, you can insert data that includes ARRAY fields.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Sample data</span>
 data = [
@@ -874,9 +879,9 @@ status = client-&gt;<span class="hljs-built_in">Insert</span>(milvus::<span clas
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>전체 배열 삽입 외에도, Milvus v2.6.17 이상 버전의 <code translate="no">upsert</code> API에서 ` <code translate="no">ARRAY</code> ` 필드는 ` <code translate="no">ARRAY_APPEND</code> ` 및 ` <code translate="no">ARRAY_REMOVE</code> ` 부분 업데이트 연산자를 지원합니다. 이를 통해 기존 배열의 현재 값을 먼저 조회하지 않고도 요소를 추가하거나 일치하는 요소를 제거할 수 있어, 클라이언트 측의 읽기-수정-쓰기(read-modify-write) 패턴을 피할 수 있습니다. 자세한 내용은 <a href="/docs/ko/upsert-entities.md#Upsert-in-merge-mode--Milvus-v262">병합 모드에서 ARRAY 필드 업서트(Upsert)</a>를 참조하십시오.</p>
+<p>Beyond inserting full arrays, <code translate="no">ARRAY</code> fields also support the <code translate="no">ARRAY_APPEND</code> and <code translate="no">ARRAY_REMOVE</code> partial-update operators on the <code translate="no">upsert</code> API in Milvus v2.6.17 and later. These let you append elements to or remove matching elements from an existing array without first retrieving its current value, which avoids the client-side read-modify-write pattern. For details, see <a href="/docs/ko/upsert-entities.md#Upsert-in-merge-mode--Milvus-v262">Upsert ARRAY fields in merge mode</a>.</p>
 </div>
-<h2 id="Query-with-filter-expressions" class="common-anchor-header">필터 표현식을 사용한 쿼리<button data-href="#Query-with-filter-expressions" class="anchor-icon" translate="no">
+<h2 id="Query-with-filter-expressions" class="common-anchor-header">Query with filter expressions<button data-href="#Query-with-filter-expressions" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -891,17 +896,17 @@ status = client-&gt;<span class="hljs-built_in">Insert</span>(milvus::<span clas
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>엔티티를 삽입한 후, ` <code translate="no">query</code> ` 메서드를 사용하여 지정된 필터 표현식과 일치하는 엔티티를 검색할 수 있습니다.</p>
-<p><code translate="no">tags</code> 가 null이 아닌 엔티티를 검색하려면:</p>
+    </button></h2><p>After inserting entities, use the <code translate="no">query</code> method to retrieve entities that match the specified filter expressions.</p>
+<p>To retrieve entities where the <code translate="no">tags</code> is not null:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Query entities where `tags` is not null</span>
 <span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;tags IS NOT NULL&#x27;</span>
@@ -1008,16 +1013,16 @@ Console.WriteLine(res);
     &quot;outputFields&quot;: [&quot;tags&quot;, &quot;ratings&quot;, &quot;pk&quot;]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">ratings</code> 의 첫 번째 요소 값이 4보다 큰 엔티티를 검색하려면:</p>
+<p>To retrieve entities where the value of the first element of <code translate="no">ratings</code> is greater than 4:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;ratings[0] &gt; 4&#x27;</span>
 
@@ -1124,7 +1129,7 @@ curl --request POST \
   &quot;outputFields&quot;: [&quot;tags&quot;, &quot;ratings&quot;, &quot;embedding&quot;]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Vector-search-with-filter-expressions" class="common-anchor-header">필터 표현식을 사용한 벡터 검색<button data-href="#Vector-search-with-filter-expressions" class="anchor-icon" translate="no">
+<h2 id="Vector-search-with-filter-expressions" class="common-anchor-header">Vector search with filter expressions<button data-href="#Vector-search-with-filter-expressions" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1139,16 +1144,16 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>벡터 검색에서 ARRAY 필터를 사용하여 대상 엔티티를 제한합니다:</p>
+    </button></h2><p>Use ARRAY filters in vector search to restrict the eligible entities:</p>
 <div class="multipleCode">
-   <a href="#python">Python</a>
- <a href="#java">   Java</a>
- <a href="#go">   Go</a>
- <a href="#rust">   Rust</a>
- <a href="#cpp">   C++</a>
- <a href="#javascript">   NodeJS</a>
- <a href="#csharp">   C#</a>
- <a href="#bash">   cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;tags[0] == &quot;pop&quot;&#x27;</span>
 
@@ -1302,4 +1307,363 @@ SearchResp searchResp = <span class="hljs-keyword">await</span> client.SearchAsy
     &quot;outputFields&quot;: [&quot;tags&quot;, &quot;ratings&quot;, &quot;embedding&quot;]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>포함 및 길이 필터에 대해서는 <a href="/docs/ko/array-operators.md">ARRAY 연산자를</a> 참조하십시오.</p>
+<p>For containment and length filters, see <a href="/docs/ko/array-operators.md">ARRAY Operators</a>.</p>
+<p>Additionally, Milvus supports advanced Array filtering operators like <code translate="no">ARRAY_CONTAINS</code>, <code translate="no">ARRAY_CONTAINS_ALL</code>, <code translate="no">ARRAY_CONTAINS_ANY</code>, and <code translate="no">ARRAY_LENGTH</code> to further enhance query capabilities. For more details, refer to <a href="/docs/ko/array-operators.md">ARRAY Operators</a>.</p>
+<h2 id="Nullable-elements-in-ARRAY-fields" class="common-anchor-header">Nullable elements in ARRAY fields<button data-href="#Nullable-elements-in-ARRAY-fields" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Starting in Milvus v3.0.8, a single-level scalar <code translate="no">ARRAY</code> field can allow null elements by setting <code translate="no">element_nullable=True</code> (<code translate="no">element_nullable=True</code> in PyMilvus v3.0.3 and later, <code translate="no">WithElementNullable(true)</code> in the Go SDK, <code translate="no">&quot;elementNullable&quot;: true</code> in RESTful API v2). Element nullability is independent of field-level <code translate="no">nullable</code>:</p>
+<table>
+<thead>
+<tr><th><code translate="no">nullable</code></th><th><code translate="no">element_nullable</code></th><th>Null array row (<code translate="no">None</code> / <code translate="no">null</code>)</th><th>Null elements inside an array (e.g., <code translate="no">[10, None, 30]</code>)</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">False</code></td><td><code translate="no">False</code></td><td>Not allowed</td><td>Not allowed</td></tr>
+<tr><td><code translate="no">True</code></td><td><code translate="no">False</code></td><td>Allowed</td><td>Not allowed</td></tr>
+<tr><td><code translate="no">False</code></td><td><code translate="no">True</code></td><td>Not allowed</td><td>Allowed</td></tr>
+<tr><td><code translate="no">True</code></td><td><code translate="no">True</code></td><td>Allowed</td><td>Allowed</td></tr>
+</tbody>
+</table>
+<p>When <code translate="no">element_nullable=True</code>:</p>
+<ul>
+<li><strong>Distinct states</strong>: A null array row (<code translate="no">None</code> / <code translate="no">null</code> when <code translate="no">nullable=True</code>), an empty array (<code translate="no">[]</code>), and an array containing null elements (such as <code translate="no">[None]</code> / <code translate="no">[null]</code>) are distinct values.</li>
+<li><strong>Capacity counting</strong>: <code translate="no">max_capacity</code> counts all logical slots, including null elements. For example, <code translate="no">[None, 5, 3]</code> consumes 3 slots toward <code translate="no">max_capacity</code>.</li>
+<li><strong>Immutable setting</strong>: Neither <code translate="no">nullable</code> nor <code translate="no">element_nullable</code> can be changed after the field is created.</li>
+</ul>
+<h3 id="Define-and-insert-nullable-array-elements" class="common-anchor-header">Define and insert nullable array elements<button data-href="#Define-and-insert-nullable-array-elements" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>The following example creates a collection with a scalar <code translate="no">ARRAY&lt;INT64&gt;</code> field <code translate="no">ratings</code> that enables both <code translate="no">nullable=True</code> and <code translate="no">element_nullable=True</code>, indexes only the vector field (scalar indexes are not supported on element-nullable <code translate="no">ARRAY</code> fields), and inserts four rows demonstrating a null element (<code translate="no">[null, 5, 3]</code>), an empty array (<code translate="no">[]</code>), a single-null array (<code translate="no">[null]</code>), and a null array row (<code translate="no">null</code>):</p>
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, MilvusClient
+
+client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>)
+
+schema = client.create_schema(auto_id=<span class="hljs-literal">False</span>)
+schema.add_field(field_name=<span class="hljs-string">&quot;pk&quot;</span>, datatype=DataType.INT64, is_primary=<span class="hljs-literal">True</span>)
+schema.add_field(field_name=<span class="hljs-string">&quot;embedding&quot;</span>, datatype=DataType.FLOAT_VECTOR, dim=<span class="hljs-number">3</span>)
+schema.add_field(
+    field_name=<span class="hljs-string">&quot;ratings&quot;</span>,
+    datatype=DataType.ARRAY,
+    element_type=DataType.INT64,
+    max_capacity=<span class="hljs-number">5</span>,
+    nullable=<span class="hljs-literal">True</span>,
+<span class="highlighted-wrapper-line">    element_nullable=<span class="hljs-literal">True</span>,</span>
+)
+
+index_params = client.prepare_index_params()
+index_params.add_index(
+    field_name=<span class="hljs-string">&quot;embedding&quot;</span>,
+    index_type=<span class="hljs-string">&quot;AUTOINDEX&quot;</span>,
+    metric_type=<span class="hljs-string">&quot;COSINE&quot;</span>,
+)
+
+client.create_collection(
+    collection_name=<span class="hljs-string">&quot;nullable_array_demo&quot;</span>,
+    schema=schema,
+    index_params=index_params,
+)
+
+data = [
+    {<span class="hljs-string">&quot;pk&quot;</span>: <span class="hljs-number">1</span>, <span class="hljs-string">&quot;embedding&quot;</span>: [<span class="hljs-number">0.12</span>, <span class="hljs-number">0.34</span>, <span class="hljs-number">0.56</span>], <span class="hljs-string">&quot;ratings&quot;</span>: [<span class="hljs-literal">None</span>, <span class="hljs-number">5</span>, <span class="hljs-number">3</span>]},
+    {<span class="hljs-string">&quot;pk&quot;</span>: <span class="hljs-number">2</span>, <span class="hljs-string">&quot;embedding&quot;</span>: [<span class="hljs-number">0.78</span>, <span class="hljs-number">0.91</span>, <span class="hljs-number">0.23</span>], <span class="hljs-string">&quot;ratings&quot;</span>: []},
+    {<span class="hljs-string">&quot;pk&quot;</span>: <span class="hljs-number">3</span>, <span class="hljs-string">&quot;embedding&quot;</span>: [<span class="hljs-number">0.18</span>, <span class="hljs-number">0.11</span>, <span class="hljs-number">0.23</span>], <span class="hljs-string">&quot;ratings&quot;</span>: [<span class="hljs-literal">None</span>]},
+    {<span class="hljs-string">&quot;pk&quot;</span>: <span class="hljs-number">4</span>, <span class="hljs-string">&quot;embedding&quot;</span>: [<span class="hljs-number">0.45</span>, <span class="hljs-number">0.22</span>, <span class="hljs-number">0.88</span>], <span class="hljs-string">&quot;ratings&quot;</span>: <span class="hljs-literal">None</span>},
+]
+
+client.insert(collection_name=<span class="hljs-string">&quot;nullable_array_demo&quot;</span>, data=data)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-comment">// java</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
+    <span class="hljs-string">&quot;context&quot;</span>
+    <span class="hljs-string">&quot;fmt&quot;</span>
+
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/column&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
+)
+
+ctx, cancel := context.WithCancel(context.Background())
+<span class="hljs-keyword">defer</span> cancel()
+
+milvusAddr := <span class="hljs-string">&quot;http://localhost:19530&quot;</span>
+
+client, err := milvusclient.New(ctx, &amp;milvusclient.ClientConfig{
+    Address: milvusAddr,
+})
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    fmt.Println(err.Error())
+    <span class="hljs-comment">// handle error</span>
+}
+<span class="hljs-keyword">defer</span> client.Close(ctx)
+
+schema := entity.NewSchema().
+    WithField(entity.NewField().
+        WithName(<span class="hljs-string">&quot;pk&quot;</span>).
+        WithDataType(entity.FieldTypeInt64).
+        WithIsPrimaryKey(<span class="hljs-literal">true</span>)).
+    WithField(entity.NewField().
+        WithName(<span class="hljs-string">&quot;embedding&quot;</span>).
+        WithDataType(entity.FieldTypeFloatVector).
+        WithDim(<span class="hljs-number">3</span>)).
+    WithField(entity.NewField().
+        WithName(<span class="hljs-string">&quot;ratings&quot;</span>).
+        WithDataType(entity.FieldTypeArray).
+        WithElementType(entity.FieldTypeInt64).
+        WithMaxCapacity(<span class="hljs-number">5</span>).
+        WithNullable(<span class="hljs-literal">true</span>).
+<span class="highlighted-wrapper-line">        WithElementNullable(<span class="hljs-literal">true</span>))</span>
+
+indexOpt := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;nullable_array_demo&quot;</span>, <span class="hljs-string">&quot;embedding&quot;</span>, index.NewAutoIndex(entity.COSINE))
+err = client.CreateCollection(ctx, milvusclient.NewCreateCollectionOption(<span class="hljs-string">&quot;nullable_array_demo&quot;</span>, schema).
+    WithIndexOptions(indexOpt))
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    fmt.Println(err.Error())
+    <span class="hljs-comment">// handle error</span>
+}
+
+<span class="hljs-comment">// Compact mode: values hold non-null elements for non-null rows only;</span>
+<span class="hljs-comment">// elementValidData has one boolean per logical slot of each non-null row.</span>
+ratingsCol, err := column.NewElementNullableColumnInt64Array(
+    <span class="hljs-string">&quot;ratings&quot;</span>,
+    [][]<span class="hljs-type">int64</span>{{<span class="hljs-number">5</span>, <span class="hljs-number">3</span>}, {}, {}},
+    [][]<span class="hljs-type">bool</span>{{<span class="hljs-literal">false</span>, <span class="hljs-literal">true</span>, <span class="hljs-literal">true</span>}, {}, {<span class="hljs-literal">false</span>}},
+    column.WithRowValidData([]<span class="hljs-type">bool</span>{<span class="hljs-literal">true</span>, <span class="hljs-literal">true</span>, <span class="hljs-literal">true</span>, <span class="hljs-literal">false</span>}),
+)
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    fmt.Println(err.Error())
+    <span class="hljs-comment">// handle error</span>
+}
+
+_, err = client.Insert(ctx, milvusclient.NewColumnBasedInsertOption(<span class="hljs-string">&quot;nullable_array_demo&quot;</span>).
+    WithInt64Column(<span class="hljs-string">&quot;pk&quot;</span>, []<span class="hljs-type">int64</span>{<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>}).
+    WithFloatVectorColumn(<span class="hljs-string">&quot;embedding&quot;</span>, <span class="hljs-number">3</span>, [][]<span class="hljs-type">float32</span>{
+        {<span class="hljs-number">0.12</span>, <span class="hljs-number">0.34</span>, <span class="hljs-number">0.56</span>},
+        {<span class="hljs-number">0.78</span>, <span class="hljs-number">0.91</span>, <span class="hljs-number">0.23</span>},
+        {<span class="hljs-number">0.18</span>, <span class="hljs-number">0.11</span>, <span class="hljs-number">0.23</span>},
+        {<span class="hljs-number">0.45</span>, <span class="hljs-number">0.22</span>, <span class="hljs-number">0.88</span>},
+    }).
+    WithColumns(ratingsCol))
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    fmt.Println(err.Error())
+    <span class="hljs-comment">// handle error</span>
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-comment">// nodejs</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/collections/create&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;nullable_array_demo&quot;,
+    &quot;schema&quot;: {
+        &quot;autoID&quot;: false,
+        &quot;fields&quot;: [
+            {&quot;fieldName&quot;: &quot;pk&quot;, &quot;dataType&quot;: &quot;Int64&quot;, &quot;isPrimary&quot;: true},
+            {&quot;fieldName&quot;: &quot;embedding&quot;, &quot;dataType&quot;: &quot;FloatVector&quot;, &quot;elementTypeParams&quot;: {&quot;dim&quot;: 3}},
+            {
+                &quot;fieldName&quot;: &quot;ratings&quot;,
+                &quot;dataType&quot;: &quot;Array&quot;,
+                &quot;elementDataType&quot;: &quot;Int64&quot;,
+                &quot;nullable&quot;: true,
+                &quot;elementNullable&quot;: true,
+                &quot;elementTypeParams&quot;: {&quot;max_capacity&quot;: 5}
+            }
+        ]
+    },
+    &quot;indexParams&quot;: [
+        {&quot;fieldName&quot;: &quot;embedding&quot;, &quot;metricType&quot;: &quot;COSINE&quot;, &quot;indexType&quot;: &quot;AUTOINDEX&quot;}
+    ]
+}&#x27;</span>
+
+curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/insert&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;nullable_array_demo&quot;,
+    &quot;data&quot;: [
+        {&quot;pk&quot;: 1, &quot;embedding&quot;: [0.12, 0.34, 0.56], &quot;ratings&quot;: [null, 5, 3]},
+        {&quot;pk&quot;: 2, &quot;embedding&quot;: [0.78, 0.91, 0.23], &quot;ratings&quot;: []},
+        {&quot;pk&quot;: 3, &quot;embedding&quot;: [0.18, 0.11, 0.23], &quot;ratings&quot;: [null]},
+        {&quot;pk&quot;: 4, &quot;embedding&quot;: [0.45, 0.22, 0.88], &quot;ratings&quot;: null}
+    ]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<h3 id="Partial-upsert-and-PATHREPLACE" class="common-anchor-header">Partial upsert and PATH_REPLACE<button data-href="#Partial-upsert-and-PATHREPLACE" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Partial upsert (<code translate="no">partial_update=True</code>) supports element-nullable scalar <code translate="no">ARRAY</code> fields with the following rules:</p>
+<ul>
+<li><strong>Omitted array field</strong>: Updating another field while omitting an <code translate="no">element_nullable=True</code> array field preserves the stored array, including all of its null element slots.</li>
+<li><strong>Whole-field replacement</strong>: Providing a full array value in the upsert payload replaces the entire array and accepts null elements.</li>
+<li><strong>Single-slot replacement (<code translate="no">PATH_REPLACE</code>)</strong>: Replaces a single logical slot at zero-based path <code translate="no">[index]</code> with a one-slot operand, including changing a non-null element to <code translate="no">[None]</code> / <code translate="no">[null]</code> or changing a null slot to a non-null value. Targeting a null array row (<code translate="no">null parent</code>), an index outside the array length (<code translate="no">out of range</code>), or an operand that does not contain exactly one slot returns an input error.</li>
+<li><strong>Unsupported operators</strong>: <code translate="no">ARRAY_APPEND</code> and <code translate="no">ARRAY_REMOVE</code> are not supported on <code translate="no">element_nullable=True</code> array fields.</li>
+</ul>
+<p>The following example replaces <code translate="no">ratings[1]</code> with <code translate="no">null</code> and then replaces <code translate="no">ratings[0]</code> with <code translate="no">4</code> for entity <code translate="no">pk = 1</code> (changing <code translate="no">[None, 5, 3]</code> to <code translate="no">[None, None, 3]</code> and then <code translate="no">[4, None, 3]</code>):</p>
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> FieldOp
+
+<span class="hljs-comment"># Set logical slot 1 to None: [None, 5, 3] -&gt; [None, None, 3]</span>
+client.upsert(
+    collection_name=<span class="hljs-string">&quot;nullable_array_demo&quot;</span>,
+    data=[{<span class="hljs-string">&quot;pk&quot;</span>: <span class="hljs-number">1</span>, <span class="hljs-string">&quot;ratings&quot;</span>: [<span class="hljs-literal">None</span>]}],
+<span class="highlighted-wrapper-line">    field_ops={<span class="hljs-string">&quot;ratings&quot;</span>: FieldOp.path_replace(<span class="hljs-string">&quot;[1]&quot;</span>)},</span>
+)
+
+<span class="hljs-comment"># Set logical slot 0 to 4: [None, None, 3] -&gt; [4, None, 3]</span>
+client.upsert(
+    collection_name=<span class="hljs-string">&quot;nullable_array_demo&quot;</span>,
+    data=[{<span class="hljs-string">&quot;pk&quot;</span>: <span class="hljs-number">1</span>, <span class="hljs-string">&quot;ratings&quot;</span>: [<span class="hljs-number">4</span>]}],
+<span class="highlighted-wrapper-line">    field_ops={<span class="hljs-string">&quot;ratings&quot;</span>: FieldOp.path_replace(<span class="hljs-string">&quot;[0]&quot;</span>)},</span>
+)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-comment">// java</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go"><span class="hljs-comment">// Set logical slot 1 to null: [null, 5, 3] -&gt; [null, null, 3]</span>
+nullSlot, err := column.NewElementNullableColumnInt64Array(
+    <span class="hljs-string">&quot;ratings&quot;</span>,
+    [][]<span class="hljs-type">int64</span>{{}},
+    [][]<span class="hljs-type">bool</span>{{<span class="hljs-literal">false</span>}},
+)
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    fmt.Println(err.Error())
+    <span class="hljs-comment">// handle error</span>
+}
+
+_, err = client.Upsert(ctx, milvusclient.NewColumnBasedInsertOption(<span class="hljs-string">&quot;nullable_array_demo&quot;</span>).
+    WithInt64Column(<span class="hljs-string">&quot;pk&quot;</span>, []<span class="hljs-type">int64</span>{<span class="hljs-number">1</span>}).
+    WithColumns(nullSlot).
+<span class="highlighted-wrapper-line">    WithPathReplace(<span class="hljs-string">&quot;ratings&quot;</span>, <span class="hljs-string">&quot;[1]&quot;</span>))</span>
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    fmt.Println(err.Error())
+    <span class="hljs-comment">// handle error</span>
+}
+
+<span class="hljs-comment">// Set logical slot 0 to 4: [null, null, 3] -&gt; [4, null, 3]</span>
+valueSlot, err := column.NewElementNullableColumnInt64Array(
+    <span class="hljs-string">&quot;ratings&quot;</span>,
+    [][]<span class="hljs-type">int64</span>{{<span class="hljs-number">4</span>}},
+    [][]<span class="hljs-type">bool</span>{{<span class="hljs-literal">true</span>}},
+)
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    fmt.Println(err.Error())
+    <span class="hljs-comment">// handle error</span>
+}
+
+_, err = client.Upsert(ctx, milvusclient.NewColumnBasedInsertOption(<span class="hljs-string">&quot;nullable_array_demo&quot;</span>).
+    WithInt64Column(<span class="hljs-string">&quot;pk&quot;</span>, []<span class="hljs-type">int64</span>{<span class="hljs-number">1</span>}).
+    WithColumns(valueSlot).
+<span class="highlighted-wrapper-line">    WithPathReplace(<span class="hljs-string">&quot;ratings&quot;</span>, <span class="hljs-string">&quot;[0]&quot;</span>))</span>
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    fmt.Println(err.Error())
+    <span class="hljs-comment">// handle error</span>
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-comment">// nodejs</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-comment"># Set logical slot 1 to null: [null, 5, 3] -&gt; [null, null, 3]</span>
+curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/upsert&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;nullable_array_demo&quot;,
+    &quot;data&quot;: [
+        {&quot;pk&quot;: 1, &quot;ratings&quot;: [null]}
+    ],
+    &quot;fieldOps&quot;: [
+        {&quot;fieldName&quot;: &quot;ratings&quot;, &quot;op&quot;: &quot;PATH_REPLACE&quot;, &quot;path&quot;: &quot;[1]&quot;}
+    ]
+}&#x27;</span>
+
+<span class="hljs-comment"># Set logical slot 0 to 4: [null, null, 3] -&gt; [4, null, 3]</span>
+curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/upsert&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;nullable_array_demo&quot;,
+    &quot;data&quot;: [
+        {&quot;pk&quot;: 1, &quot;ratings&quot;: [4]}
+    ],
+    &quot;fieldOps&quot;: [
+        {&quot;fieldName&quot;: &quot;ratings&quot;, &quot;op&quot;: &quot;PATH_REPLACE&quot;, &quot;path&quot;: &quot;[0]&quot;}
+    ]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Filter expressions on <code translate="no">element_nullable=True</code> scalar <code translate="no">ARRAY</code> fields follow three-valued logic:</p>
+<ul>
+<li><strong>Row-level null checks</strong>: <code translate="no">ratings IS NULL</code> and <code translate="no">ratings IS NOT NULL</code> evaluate the whole array field. An empty array (<code translate="no">[]</code>) and an array containing only nulls (<code translate="no">[null]</code>) are non-null rows.</li>
+<li><strong>Subscript predicates</strong>: Predicates such as <code translate="no">ratings[0] &gt; 4</code> evaluate to <code translate="no">UNKNOWN</code> when the array row is null, the index is out of range, or the element at that index is null. Under three-valued logic, <code translate="no">not (ratings[0] &gt; 4)</code> also evaluates to <code translate="no">UNKNOWN</code> and does not match that row. The only exception is membership against an empty set: <code translate="no">ratings[0] in []</code> is always <code translate="no">false</code>, and <code translate="no">not (ratings[0] in [])</code> is always <code translate="no">true</code>.</li>
+<li><strong>Array membership operators</strong>: <code translate="no">ARRAY_CONTAINS</code>, <code translate="no">ARRAY_CONTAINS_ALL</code>, and <code translate="no">ARRAY_CONTAINS_ANY</code> never match null elements. On a non-null array row they return <code translate="no">true</code> or <code translate="no">false</code>; on a null array row they evaluate to <code translate="no">UNKNOWN</code>.</li>
+<li><strong>Array length</strong>: <code translate="no">ARRAY_LENGTH(ratings)</code> counts all logical slots, including null elements. For example, <code translate="no">ARRAY_LENGTH([null, 5, 3])</code> is <code translate="no">3</code> and <code translate="no">ARRAY_LENGTH([null])</code> is <code translate="no">1</code>.</li>
+</ul>
+<h3 id="Bulk-import-and-schema-evolution" class="common-anchor-header">Bulk import and schema evolution<button data-href="#Bulk-import-and-schema-evolution" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><ul>
+<li><strong>Bulk import</strong>: JSON, JSONL, CSV, and Parquet imports support top-level scalar <code translate="no">ARRAY</code> fields with <code translate="no">element_nullable=True</code>, including Parquet <code translate="no">List</code> and <code translate="no">FixedSizeList</code> columns (and all-null child columns). Null elements are accepted only when <code translate="no">element_nullable=True</code> and are rejected on non-element-nullable array fields rather than converted to zero values. Because row-level nullability is independent of <code translate="no">element_nullable</code>, a Parquet file may omit the column only when <code translate="no">nullable=True</code>.</li>
+<li><strong>Schema evolution</strong>: You can add a new top-level scalar <code translate="no">ARRAY</code> field with both <code translate="no">nullable=True</code> and <code translate="no">element_nullable=True</code> to an existing collection using <code translate="no">add_collection_field()</code>. Existing entities return <code translate="no">NULL</code> for the added field, while new entities can store null elements inside non-null arrays. For details, refer to <a href="/docs/ko/add-fields-to-an-existing-collection.md">Alter Collection Schema</a>.</li>
+</ul>

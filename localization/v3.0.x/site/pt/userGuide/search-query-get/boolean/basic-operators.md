@@ -106,7 +106,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;status == &quot;active&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-2-Filtering-with-not-equal-to-" class="common-anchor-header">Exemplo 2: Filtragem com «não é igual a» (<code translate="no">!=</code>)<button data-href="#Example-2-Filtering-with-not-equal-to-" class="anchor-icon" translate="no">
+<h3 id="Example-2-Filtering-with-not-equal-to-" class="common-anchor-header">Exemplo 2: Filtrar com «não é igual a» (<code translate="no">!=</code>)<button data-href="#Example-2-Filtering-with-not-equal-to-" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -359,6 +359,35 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;color in [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;]&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
+<p>Se o lado esquerdo for uma chave JSON que não existe numa entidade, tanto ` <code translate="no">in</code> ` como ` <code translate="no">not in</code> ` resultam em `UNKNOWN` segundo a lógica de três valores do SQL, e a entidade não é devolvida — ` <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> ` não corresponde a entidades cujo campo ` <code translate="no">metadata</code> ` não contenha a chave ` <code translate="no">k</code>`. Para mais detalhes, consulte <a href="/docs/pt/nullable-and-default.md">Campos nulos</a>.</p>
+<p>Para corresponder entidades que não possuem a chave, bem como entidades cujo valor da chave está fora da lista, combine uma verificação de existência da chave com ` <code translate="no">not in</code>`:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-type">String</span> <span class="hljs-variable">filter</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">filter := <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">filter</span> = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> filter = <span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-built_in">string</span> filter = <span class="hljs-string">&quot;(not exists metadata[\&quot;k\&quot;]) or (metadata[\&quot;k\&quot;] not in [\&quot;a\&quot;, \&quot;b\&quot;])&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;(not exists metadata[&quot;k&quot;]) or (metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;])&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>O operador « <code translate="no">exists</code> » verifica se uma chave JSON está presente numa entidade; assim, este filtro corresponde a entidades cujo campo « <code translate="no">metadata</code> » não contém a chave « <code translate="no">k</code> », bem como a entidades cujo valor « <code translate="no">k</code> » não consta da lista.</p>
 <h2 id="Pattern-matching-operators" class="common-anchor-header">Operadores de correspondência de padrões<button data-href="#Pattern-matching-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -376,9 +405,9 @@ summary: >-
       </svg>
     </button></h2><p>Os operadores de correspondência de padrões ajudam a filtrar valores de cadeia de caracteres com base em padrões com caracteres curinga ou expressões regulares.</p>
 <ul>
-<li><p><code translate="no">LIKE</code>: Utilizado para corresponder a padrões simples com caracteres curinga em valores de cadeia de caracteres. Por exemplo, « <code translate="no">name LIKE &quot;Prod%&quot;</code> » corresponde a valores que começam por « <code translate="no">Prod</code> ».</p></li>
+<li><p><code translate="no">LIKE</code>: Utilizado para corresponder a padrões simples com caracteres curinga em valores de cadeia de caracteres. Por exemplo, <code translate="no">name LIKE &quot;Prod%&quot;</code> corresponde a valores que começam por <code translate="no">Prod</code>.</p></li>
 <li><p><code translate="no">=~</code>: Utilizado para corresponder um valor de cadeia de caracteres a uma expressão regular RE2. Por exemplo, <code translate="no">code =~ &quot;E[0-9]{4}&quot;</code> corresponde a valores que contenham um código de erro como <code translate="no">E1001</code>.</p></li>
-<li><p><code translate="no">!~</code>: Utilizado para excluir valores de cadeia de caracteres que correspondam a uma expressão regular RE2. Isto é equivalente a <code translate="no">NOT (field =~ &quot;pattern&quot;)</code>.</p></li>
+<li><p><code translate="no">!~</code>: Utilizado para excluir valores de cadeia de caracteres que correspondam a uma expressão regular RE2. Isto é equivalente a « <code translate="no">NOT (field =~ &quot;pattern&quot;)</code> ».</p></li>
 </ul>
 <p>Para encontrar entidades em que <code translate="no">name</code> comece por <code translate="no">Prod</code>:</p>
 <div class="multipleCode">
@@ -461,7 +490,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;message !~ &quot;^DEBUG&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Para obter informações sobre sintaxe, escape, suporte a campos e opções de aceleração, tais como <code translate="no">NGRAM</code>, consulte <a href="/docs/pt/pattern-matching.md">Correspondência de Padrões</a>.</p>
+<p>Para obter informações sobre sintaxe, escape, suporte a campos e opções de aceleração, tais como <code translate="no">NGRAM</code>, consulte <a href="/docs/pt/pattern-matching.md">«Correspondência de Padrões</a>».</p>
 <h2 id="Arithmetic-operators" class="common-anchor-header">Operadores aritméticos<button data-href="#Arithmetic-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -477,7 +506,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Os operadores aritméticos permitem-lhe criar condições com base em cálculos que envolvem campos numéricos.</p>
+    </button></h2><p>Os operadores aritméticos permitem-lhe criar condições com base em cálculos que envolvam campos numéricos.</p>
 <h3 id="Supported-arithmetic-operators" class="common-anchor-header">Operadores aritméticos suportados<button data-href="#Supported-arithmetic-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -499,7 +528,7 @@ summary: >-
 <li><p><code translate="no">*</code> (Multiplicação)</p></li>
 <li><p><code translate="no">/</code> (Divisão)</p></li>
 <li><p><code translate="no">%</code> (Módulo)</p></li>
-<li><p><code translate="no">**</code> (Elevado a uma potência)</p></li>
+<li><p><code translate="no">**</code> (Elevamento a potência)</p></li>
 </ul>
 <h3 id="Example-1-Using-modulus-" class="common-anchor-header">Exemplo 1: Utilização do módulo (<code translate="no">%</code>)<button data-href="#Example-1-Using-modulus-" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -928,7 +957,7 @@ summary: >-
 <tr><th>Operador</th><th>Corresponde a</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">&lt;field&gt; IS NULL</code></td><td>Entidades cujo campo especificado tenha um valor NULL</td></tr>
+<tr><td><code translate="no">&lt;field&gt; IS NULL</code></td><td>Entidades cujo campo especificado tem um valor NULL</td></tr>
 <tr><td><code translate="no">&lt;field&gt; IS NOT NULL</code></td><td>Entidades cujo campo especificado tem um valor diferente de NULL</td></tr>
 </tbody>
 </table>
@@ -962,7 +991,7 @@ summary: >-
 <tr><td><code translate="no">3</code></td><td><code translate="no">&quot;book&quot;</code></td><td>NULL</td></tr>
 </tbody>
 </table>
-<p>A criação da coleção e a inserção de dados foram omitidas. Para essas etapas, consulte <a href="/docs/pt/nullable-and-default.md">«Campos nulos</a>».</p>
+<p>A criação da coleção e a inserção de dados foram omitidas. Para essas etapas, consulte <a href="/docs/pt/nullable-and-default.md">Campos nulos</a>.</p>
 <p>Para encontrar produtos que ainda necessitam de um vetor, chame <code translate="no">query()</code> com o filtro <code translate="no">embedding IS NULL</code>. Substitua <code translate="no">embedding</code> pelo nome do seu campo vetorial e ajuste as definições de ligação para o seu servidor. Neste exemplo, a consulta devolve o ID <code translate="no">3</code> porque o vetor desse produto é NULL.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -1167,7 +1196,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Os operadores verificam o valor do campo armazenado. No caso de um campo nulo sem valor predefinido, omitir o campo durante a inserção ou defini-lo explicitamente como NULL armazena NULL. Um valor predefinido configurado pode alterar o que é armazenado. Para mais detalhes, consulte <a href="/docs/pt/nullable-and-default.md">Campos nulos</a> e <a href="/docs/pt/default-values.md">valores predefinidos</a>.</p>
+    </button></h3><p>Os operadores verificam o valor do campo armazenado. Para um campo nulo sem valor predefinido, omitir o campo durante a inserção ou defini-lo explicitamente como NULL armazena NULL. Um valor predefinido configurado pode alterar o que é armazenado. Para mais detalhes, consulte <a href="/docs/pt/nullable-and-default.md">Campos nulos</a> e <a href="/docs/pt/default-values.md">valores predefinidos</a>.</p>
 <table>
 <thead>
 <tr><th>Tipo de campo</th><th>Comportamento de NULL</th></tr>
@@ -1226,7 +1255,7 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Faça referência a uma chave JSON ou a um elemento ARRAY diretamente na expressão. Por exemplo, para filtrar a chave <code translate="no">price</code> num campo JSON denominado <code translate="no">product</code>:</p>
+    </button></h2><p>Faça referência a uma chave JSON ou a um elemento ARRAY diretamente na expressão. Por exemplo, para filtrar a chave « <code translate="no">price</code> » num campo JSON denominado « <code translate="no">product</code> »:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -1296,6 +1325,6 @@ QueryResp results = <span class="hljs-keyword">await</span> client.QueryAsync(<s
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><strong>Existe algum limite para o comprimento da lista de valores de correspondência nas condições de filtro (por exemplo, filter=’color in ["red", "green", “blue”]')? O que devo fazer se a lista for demasiado longa?</strong></p>
+    </button></h2><p><strong>Existe algum limite para o comprimento da lista de valores de correspondência nas condições de filtragem (por exemplo, filter=’color in ["red", "green", “blue”]')? O que devo fazer se a lista for demasiado longa?</strong></p>
 <p>O Milvus não impõe um limite de comprimento à lista de valores de correspondência nas condições de filtragem. No entanto, uma lista excessivamente longa pode afetar significativamente o desempenho da consulta.
 Se a sua condição de filtragem incluir uma longa lista de valores de correspondência ou uma expressão complexa com muitos elementos, recomendamos a utilização <a href="/docs/pt/filtering-templating.md">de Modelos de Filtragem</a> para melhorar o desempenho da consulta.</p>

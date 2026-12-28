@@ -455,7 +455,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Um die skalare Filterung in JSON-Feldern zu beschleunigen, unterstützt Milvus <strong>die JSON-Pfadindizierung</strong>, bei der bestimmte JSON-Pfade mit einem deklarierten Skalartyp indiziert werden.</p>
+    </button></h2><p>Um die skalare Filterung in JSON-Feldern zu beschleunigen, unterstützt Milvus <strong>die JSON-Pfadindizierung</strong>, bei der bestimmte JSON-Pfade mit einem deklarierten Skalar-Typ indiziert werden.</p>
 <div class="alert note">
 <p>Die Indizierung von JSON-Feldern ist <strong>optional</strong>. Sie können auch ohne Index Abfragen oder Filter nach JSON-Pfaden durchführen, was jedoch aufgrund einer Brute-Force-Suche zu einer geringeren Leistung führen kann.</p>
 </div>
@@ -658,7 +658,7 @@ indexOpt2 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;p
      <td><p><code translate="no">"99.99"</code> in <code translate="no">99.99</code></p></td>
    </tr>
 </table>
-<h5 id="Example-Cast-string-numbers-to-double" class="common-anchor-header">Beispiel: Zahlen in Zeichenketten in „double“ umwandeln</h5><div class="multipleCode">
+<h5 id="Example-Cast-string-numbers-to-double" class="common-anchor-header">Beispiel: Zahlen aus Zeichenfolgen in „double“ umwandeln</h5><div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
  <a href="#javascript">   NodeJS</a>
@@ -814,7 +814,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Nachdem Sie JSON-Felder eingefügt und indiziert haben, können Sie anhand von Standard-Filterausdrücken mit JSON-Path-Syntax nach diesen filtern.</p>
+    </button></h2><p>Nachdem Sie JSON-Felder eingefügt und indiziert haben, können Sie diese mithilfe von Standardfilterausdrücken mit JSON-Path-Syntax filtern. Mitgliedschaftsfilter folgen einer besonderen Regel: Fehlt ein JSON-Schlüssel in einer Entität, werden sowohl „ <code translate="no">in</code> “ als auch „ <code translate="no">not in</code> “ gemäß der dreipoligen SQL-Logik als „UNKNOWN“ ausgewertet, und die Entität wird nicht zurückgegeben – „ <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> “ findet keine Übereinstimmungen mit Entitäten, deren Feld „ <code translate="no">metadata</code> “ den Schlüssel „ <code translate="no">k</code> “ nicht enthält. Weitere Informationen finden Sie unter <a href="/docs/de/nullable-and-default.md">„Nullfähige Felder</a>“.</p>
 <p>Beispiel:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -1026,7 +1026,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
         ></path>
       </svg>
     </button></h3><p>Milvus speichert alle indizierten numerischen Werte als Double-Werte.</p>
-<p>Wenn ein numerischer Wert <strong>2^53</strong> überschreitet, kann es zu Genauigkeitsverlusten kommen. Dieser Genauigkeitsverlust kann dazu führen, dass Filterabfragen Werte außerhalb des Bereichs nicht exakt abgleichen.</p>
+<p>Wenn ein numerischer Wert <strong>2^53</strong> überschreitet, kann es zu Genauigkeitsverlusten kommen. Dieser Genauigkeitsverlust kann dazu führen, dass Filterabfragen nicht exakt mit Werten außerhalb des Bereichs übereinstimmen.</p>
 <h3 id="Can-I-create-multiple-indexes-on-the-same-JSON-path-with-different-cast-types" class="common-anchor-header">Kann ich mehrere Indizes auf demselben JSON-Pfad mit unterschiedlichen Datentypen erstellen?<button data-href="#Can-I-create-multiple-indexes-on-the-same-JSON-path-with-different-cast-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

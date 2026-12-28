@@ -24,7 +24,7 @@ summary: >-
     </button></h1><p>Milvus nutzt Pulsar oder Kafka zur Verwaltung von Protokollen der letzten Änderungen, zur Ausgabe von Stream-Protokollen und zur Bereitstellung von Protokollabonnements. Pulsar ist das standardmäßige Nachrichtenspeichersystem. In diesem Abschnitt wird erläutert, wie Sie den Nachrichtenspeicher mit Docker Compose oder Helm konfigurieren.</p>
 <p>Sie können Pulsar mit <a href="https://docs.docker.com/get-started/overview/">Docker Compose</a> oder auf K8s konfigurieren und Kafka auf K8s einrichten.</p>
 <div class="alert note">
-<p><strong>Einschränkungen bei den Nachrichtenwarteschlangen</strong>: Beim Upgrade auf Milvus v2.6.27 müssen Sie Ihre aktuelle Wahl der Nachrichtenwarteschlange beibehalten. Ein Wechsel zwischen verschiedenen Nachrichtenwarteschlangensystemen während des Upgrades wird nicht unterstützt. Die Unterstützung für den Wechsel des Nachrichtenwarteschlangensystems wird in zukünftigen Versionen verfügbar sein.</p>
+<p><strong>Einschränkungen bei den Nachrichtenwarteschlangen</strong>: Beim Upgrade auf Milvus v2.6.28 müssen Sie Ihre aktuelle Wahl der Nachrichtenwarteschlange beibehalten. Ein Wechsel zwischen verschiedenen Nachrichtenwarteschlangensystemen während des Upgrades wird nicht unterstützt. Die Unterstützung für den Wechsel des Nachrichtenwarteschlangensystems wird in zukünftigen Versionen verfügbar sein.</p>
 </div>
 <h2 id="Configure-Pulsar-with-Docker-Compose" class="common-anchor-header">Pulsar mit Docker Compose konfigurieren<button data-href="#Configure-Pulsar-with-Docker-Compose" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -149,7 +149,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>Für Milvus-Cluster auf K8s können Sie Woodpecker mit demselben Befehl konfigurieren, mit dem Milvus gestartet wird. Alternativ können Sie Woodpecker mithilfe der Datei „ <code translate="no">values.yml</code> “ im Pfad „/charts/milvus“ im Repository <a href="https://github.com/milvus-io/milvus-helm">„milvus-helm“</a> konfigurieren, bevor Sie Milvus starten.</p>
-<p>Einzelheiten zur Konfiguration von Milvus mit Helm finden Sie unter <a href="/docs/de/v2.6.x/configure-helm.md">„Milvus mit Helm-Charts konfigurieren</a>“. Einzelheiten zu den Woodpecker-bezogenen Konfigurationselementen finden Sie unter <a href="/docs/de/v2.6.x/use-woodpecker.md">„Woodpecker-bezogene Konfigurationen</a>“.
+<p>Einzelheiten zur Konfiguration von Milvus mit Helm finden Sie unter <a href="/docs/de/v2.6.x/configure-helm.md">„Milvus mit Helm-Charts konfigurieren</a>“. Einzelheiten zu den Konfigurationselementen für Woodpecker finden Sie unter <a href="/docs/de/v2.6.x/use-woodpecker.md">„Woodpecker-bezogene Konfigurationen</a>“.
 |</p>
 <h3 id="Using-the-YAML-file" class="common-anchor-header">Verwendung der YAML-Datei<button data-href="#Using-the-YAML-file" class="anchor-icon" translate="no">
       <svg translate="no"

@@ -813,7 +813,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>بعد إدراج حقول JSON وفهرستها، يمكنك التصفية بناءً عليها باستخدام تعبيرات التصفية القياسية مع صيغة مسار JSON.</p>
+    </button></h2><p>بعد إدراج حقول JSON وفهرستها، يمكنك التصفية بناءً عليها باستخدام تعبيرات التصفية القياسية مع صيغة مسار JSON. تتبع عوامل تصفية العضوية قاعدة خاصة: إذا كان مفتاح JSON مفقودًا من كيان ما، فإن كل من <code translate="no">in</code> و <code translate="no">not in</code> يُقيّمان بقيمة UNKNOWN وفقًا لمنطق SQL ثلاثي القيم، ولا يتم إرجاع الكيان — <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> لا يتطابق مع الكيانات التي يفتقر حقل <code translate="no">metadata</code> الخاص بها إلى المفتاح <code translate="no">k</code>. لمزيد من التفاصيل، راجع <a href="/docs/ar/nullable-and-default.md">الحقول القابلة للقيمة الفارغة</a>.</p>
 <p>على سبيل المثال:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -845,7 +845,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <button class="copy-code-btn"></button></code></pre>
 <p>لاستخدام هذه التعبيرات في عملية بحث أو استعلام، تأكد مما يلي:</p>
 <ul>
-<li><p>أنك قد أنشأت فهرسًا لكل حقل متجه.</p></li>
+<li><p>أن تكون قد أنشأت فهرسًا لكل حقل متجه.</p></li>
 <li><p>تم تحميل المجموعة في الذاكرة.</p></li>
 </ul>
 <p>للحصول على قائمة كاملة بالمشغلات والتعبيرات المدعومة، راجع <a href="/docs/ar/json-operators.md">مشغلات JSON</a>.</p>
@@ -908,7 +908,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <li><p>يتم تعريف<strong>حقل JSON</strong> في المخطط. يجب عليك الإعلان عن الحقل صراحةً في المخطط.</p></li>
 <li><p>أما<strong>الحقل الديناميكي</strong> فهو كائن JSON مخفي (<code translate="no">$meta</code>) يقوم تلقائيًا بتخزين أي حقل غير محدد في المخطط.</p></li>
 </ul>
-<p>يدعم كلاهما الهياكل المتداخلة وفهرسة مسار JSON، لكن الحقول الديناميكية أكثر ملاءمةً للهياكل البيانات الاختيارية أو المتطورة.</p>
+<p>يدعم كلاهما الهياكل المتداخلة وفهرسة مسار JSON، لكن الحقول الديناميكية أكثر ملاءمة لهياكل البيانات الاختيارية أو المتطورة.</p>
 <p>يرجى الرجوع إلى " <a href="/docs/ar/enable-dynamic-field.md">الحقل الديناميكي</a> " للحصول على التفاصيل.</p>
 <h3 id="Are-there-any-limitations-on-the-size-of-a-JSON-field" class="common-anchor-header">هل توجد أي قيود على حجم حقل JSON؟<button data-href="#Are-there-any-limitations-on-the-size-of-a-JSON-field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -1057,7 +1057,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>قد تؤدي الأنواع غير المتسقة عبر الكيانات إلى <strong>فهرسة جزئية</strong>. على سبيل المثال، إذا تم تخزين <code translate="no">metadata[&quot;price&quot;]</code> كرقم (<code translate="no">99.99</code>) وكسلسلة (<code translate="no">&quot;99.99&quot;</code>)، وتم تعريف الفهرس بـ <code translate="no">json_cast_type=&quot;double&quot;</code> ، فسيتم فهرسة القيم الرقمية فقط. سيتم تخطي الإدخالات في شكل سلسلة ولن تظهر في نتائج التصفية.</p>
+    </button></h3><p>قد تؤدي الأنواع غير المتسقة عبر الكيانات إلى <strong>فهرسة جزئية</strong>. على سبيل المثال، إذا تم تخزين <code translate="no">metadata[&quot;price&quot;]</code> كرقم (<code translate="no">99.99</code>) وكسلسلة (<code translate="no">&quot;99.99&quot;</code>)، وتم تعريف الفهرس بـ <code translate="no">json_cast_type=&quot;double&quot;</code> ، فسيتم فهرسة القيم الرقمية فقط. وسيتم تخطي الإدخالات في شكل سلسلة ولن تظهر في نتائج التصفية.</p>
 <h3 id="Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="common-anchor-header">هل يمكنني استخدام عوامل التصفية بنوع مختلف عن نوع التحويل المفهرس؟<button data-href="#Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

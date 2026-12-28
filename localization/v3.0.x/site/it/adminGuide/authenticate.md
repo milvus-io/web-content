@@ -18,7 +18,7 @@ title: Autenticazione dell'accesso utente
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Questa guida spiega come gestire l'autenticazione degli utenti in Milvus, incluse l'abilitazione dell'autenticazione, la connessione come utente e la modifica delle credenziali utente.</p>
+    </button></h1><p>Questa guida spiega come gestire l'autenticazione degli utenti in Milvus, incluse le operazioni di abilitazione dell'autenticazione, connessione come utente e modifica delle credenziali utente.</p>
 <div class="alert note">
 <ul>
 <li><p>TLS e l'autenticazione utente sono due approcci di sicurezza distinti. Se nel sistema Milvus sono stati abilitati sia l'autenticazione utente che TLS, è necessario fornire un nome utente, una password e i percorsi dei file dei certificati. Per informazioni su come abilitare TLS, consultare la sezione <a href="/docs/it/tls.md">Crittografia in transito</a>.</p></li>
@@ -56,7 +56,7 @@ title: Autenticazione dell'accesso utente
 <button class="copy-code-btn"></button></code></pre>
 </div>
 <div class="filter-helm">
-<p>Per abilitare l’autenticazione utente sul proprio server Milvus, impostare authorizationEnabled su true nel file di configurazione di Milvus <code translate="no">values.yaml</code>. Per ulteriori informazioni sulle configurazioni, consultare la guida " <a href="https://milvus.io/docs/configure-helm.md?tab=component">Configurare Milvus con Helm Charts</a>".</p>
+<p>Per abilitare l’autenticazione utente sul proprio server Milvus, impostare authorizationEnabled su true nel file di configurazione di Milvus <code translate="no">values.yaml</code>. Per ulteriori informazioni sulle configurazioni, consultare <a href="https://milvus.io/docs/configure-helm.md?tab=component">Configurare Milvus con Helm Charts</a>.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">...</span>
 <span class="hljs-attr">extraConfigFiles:</span>
   <span class="hljs-attr">user.yaml:</span> <span class="hljs-string">|+
@@ -187,7 +187,7 @@ client = MilvusClient(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Per modificare la password di un utente, fornire la password attuale e una nuova password che soddisfi gli stessi <a href="/docs/it/authenticate.md#Password-requirements">requisiti</a>.</p>
+    </button></h2><p>Per modificare la password di un utente, specificare la password attuale e una nuova password che soddisfi gli stessi <a href="/docs/it/authenticate.md#Password-requirements">requisiti</a>.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># update password</span>
 
 client.update_password(
@@ -197,7 +197,7 @@ client.update_password(
 )
 <button class="copy-code-btn"></button></code></pre>
 <p>Per ulteriori informazioni sull'aggiornamento delle password degli utenti, consultare <a href="https://milvus.io/api-reference/pymilvus/v3.0.x/MilvusClient/Authentication/update_password.md">update_password()</a>.</p>
-<p>Se si dimentica la vecchia password, Milvus mette a disposizione un'opzione di configurazione che consente di designare determinati utenti come superutenti. In questo modo, non è più necessario inserire la vecchia password al momento della reimpostazione.</p>
+<p>Se si dimentica la vecchia password, Milvus mette a disposizione un'opzione di configurazione che consente di designare determinati utenti come superutenti. Ciò elimina la necessità di inserire la vecchia password al momento della reimpostazione.</p>
 <p>Per impostazione predefinita, il campo ` <code translate="no">common.security.superUsers</code> ` nel file di configurazione di Milvus è vuoto, il che significa che tutti gli utenti devono fornire la vecchia password al momento della reimpostazione. Tuttavia, è possibile designare utenti specifici come superutenti che non devono fornire la vecchia password. Nel frammento di codice riportato di seguito, <code translate="no">root</code> e <code translate="no">foo</code> sono designati come superutenti.</p>
 <p>È necessario aggiungere la voce di configurazione riportata di seguito nel file di configurazione di Milvus che regola il funzionamento dell’istanza di Milvus.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">common:</span>
@@ -265,7 +265,7 @@ client.list_users()
   <span class="hljs-attr">security:</span>
     <span class="hljs-attr">adminAuthEnabled:</span> <span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Con questa impostazione, i test di integrità e l’acquisizione delle metriche rimangono accessibili. Le richieste che non contengono né l’intestazione <code translate="no">Origin</code> né le intestazioni Fetch Metadata devono includere l’intestazione <code translate="no">X-Milvus-Admin-Request: true</code>. Aggiornare i client che chiamano questi endpoint, come gli script di spegnimento graduale e di profilazione, prima di attivare l’impostazione. La porta delle metriche utilizza ancora HTTP in chiaro, quindi esporla solo su una rete affidabile o dietro un proxy TLS. Questa impostazione non può essere modificata tramite <code translate="no">/management/config/alter</code>.</p>
+<p>Con questa impostazione, i test di integrità e l’acquisizione delle metriche rimangono accessibili. Le richieste che non contengono né l’intestazione <code translate="no">Origin</code> né le intestazioni Fetch Metadata devono includere l’intestazione <code translate="no">X-Milvus-Admin-Request: true</code>. Aggiornare i client che chiamano questi endpoint, come gli script di spegnimento graduale e di profilazione, prima di attivare l’impostazione. La porta delle metriche utilizza ancora HTTP standard, quindi esporla solo su una rete affidabile o dietro un proxy TLS. Questa impostazione non può essere modificata tramite <code translate="no">/management/config/alter</code>.</p>
 <h2 id="Cluster-diagnostics-authorization" class="common-anchor-header">Autorizzazione per la diagnostica del cluster<button data-href="#Cluster-diagnostics-authorization" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -292,13 +292,14 @@ client.list_users()
 <tr><td>Percorsi diagnostici della console web sulla porta delle metriche, sotto <code translate="no">/api/v1</code>: <code translate="no">/api/v1/_cluster/info</code>, <code translate="no">/api/v1/_qc/*</code>, <code translate="no">/api/v1/_qn/*</code>, <code translate="no">/api/v1/_dc/*</code>, <code translate="no">/api/v1/_dn/*</code>, <code translate="no">/api/v1/_index/list</code></td><td>Distribuzioni, destinazioni, repliche, gruppi di risorse, segmenti, attività e indici di QueryCoord, QueryNode, DataCoord e DataNode</td></tr>
 </tbody>
 </table>
-<p>Quando <code translate="no">common.security.authorizationEnabled</code> è <code translate="no">true</code>, tutte le operazioni sopra indicate richiedono i privilegi di amministratore del cluster. Un chiamante deve disporre di uno dei seguenti:</p>
+<p>A partire da Milvus v3.0.8, quando <code translate="no">common.security.authorizationEnabled</code> è impostato su <code translate="no">true</code>, tutte le operazioni sopra indicate richiedono i privilegi di amministratore del cluster. Un chiamante soddisfa una delle seguenti condizioni:</p>
 <ul>
-<li>L’utente <code translate="no">root</code>.</li>
-<li>L'appartenenza al gruppo di privilegi integrato " <code translate="no">ClusterAdmin</code> ", che comporta il privilegio " <code translate="no">ManageOwnership</code> ".</li>
-<li>Qualsiasi ruolo a cui sia stato concesso globalmente il privilegio " <code translate="no">ManageOwnership</code> ".</li>
+<li>Il chiamante è <code translate="no">root</code> (con l’impostazione predefinita <code translate="no">common.security.rootShouldBindRole: false</code>).</li>
+<li>Il chiamante possiede il ruolo integrato <code translate="no">admin</code>.</li>
+<li>Il chiamante possiede un ruolo a cui è stato concesso il gruppo di privilegi " <code translate="no">ClusterAdmin</code> " o il privilegio " <code translate="no">ManageOwnership</code> ", con sia " <code translate="no">db_name</code> " che " <code translate="no">collection_name</code> " impostati su " <code translate="no">*</code>".</li>
 </ul>
-<p>Questo controllo viene eseguito anche quando <code translate="no">adminAuthEnabled</code> è impostato su <code translate="no">false</code>. Con il filtro di gestione disattivato, la porta delle metriche autentica qualsiasi utente configurato: una richiesta che non contiene credenziali utente valide viene rifiutata con un codice di stato HTTP 401 a livello di autenticazione della porta, mentre una richiesta che supera l’autenticazione ma non possiede l’autorizzazione cluster-admin viene rifiutata con un codice di stato HTTP 403 da questo controllo. Con l’opzione « <code translate="no">adminAuthEnabled</code> » attivata, solo <code translate="no">root</code> supera il filtro di gestione in primo luogo, e tali richieste superano quindi questo controllo. Quando l’autorizzazione è disabilitata, non cambia nulla.</p>
+<p>Questo controllo riguarda solo gli endpoint sopra elencati.</p>
+<p>Questo controllo viene eseguito anche quando <code translate="no">adminAuthEnabled</code> è <code translate="no">false</code>. Con il gate di gestione disattivato, l’API della console web (<code translate="no">/api/v1/_*</code>) sulla porta delle metriche autentica qualsiasi utente configurato: una richiesta che non contiene credenziali utente valide viene rifiutata con un codice di stato HTTP 401 a livello di autenticazione della porta, mentre una richiesta che supera l’autenticazione ma non possiede l’autorizzazione cluster-admin viene rifiutata con un codice di stato HTTP 403 da questo controllo. Con l’opzione “ <code translate="no">adminAuthEnabled</code> ” attivata, solo <code translate="no">root</code> supera il filtro di gestione in primo luogo, e tali richieste superano quindi questo controllo. Quando l’autorizzazione è disabilitata, non cambia nulla.</p>
 <p>La diagnostica della console web è separata dallo scraping di Prometheus: i test di integrità e lo scraping delle metriche dalla porta delle metriche rimangono attivi indipendentemente da questa impostazione.</p>
 <h2 id="Limitations" class="common-anchor-header">Limitazioni<button data-href="#Limitations" class="anchor-icon" translate="no">
       <svg translate="no"

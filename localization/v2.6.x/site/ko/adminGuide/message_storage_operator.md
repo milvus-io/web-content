@@ -53,14 +53,14 @@ summary: Milvus Operator를 사용하여 메시지 저장소를 구성하는 방
 </table>
 <p>메시지 저장소를 지정할 때 다음과 같은 다른 제한 사항도 있습니다:</p>
 <ul>
-<li>Milvus 인스턴스 하나당 하나의 메시지 저장소만 지원됩니다. 하지만 하나의 인스턴스에 여러 메시지 저장소를 설정하는 방식에 대해서는 여전히 하위 호환성을 유지합니다. 우선순위는 다음과 같습니다:
+<li>Milvus 인스턴스 하나당 하나의 메시지 저장소만 지원됩니다. 하지만 하나의 인스턴스에 여러 메시지 저장소가 설정된 경우와의 하위 호환성은 여전히 유지됩니다. 우선순위는 다음과 같습니다:
 <ul>
 <li>독립 실행 모드: RocksMQ(기본값) &gt; Pulsar &gt; Kafka</li>
 <li>클러스터 모드: Pulsar (기본값) &gt; Kafka</li>
 </ul></li>
 <li>Milvus 시스템이 실행 중인 동안에는 메시지 저장소를 변경할 수 없습니다.</li>
 <li>Kafka 2.x 또는 3.x 버전만 지원됩니다.</li>
-<li><strong>업그레이드 제한 사항</strong>: <strong>메시지 큐 제한 사항</strong>: Milvus v2.6.27로 업그레이드할 때는 현재 사용 중인 메시지 큐를 그대로 유지해야 합니다. 업그레이드 과정에서 다른 메시지 큐 시스템으로 전환하는 것은 지원되지 않습니다. 메시지 큐 시스템 변경 기능은 향후 버전에서 제공될 예정입니다.</li>
+<li><strong>업그레이드 제한 사항</strong>: <strong>메시지 큐 제한 사항</strong>: Milvus v2.6.28로 업그레이드할 때는 현재 사용 중인 메시지 큐를 그대로 유지해야 합니다. 업그레이드 과정에서 다른 메시지 큐 시스템으로 전환하는 것은 지원되지 않습니다. 메시지 큐 시스템 변경 기능은 향후 버전에서 제공될 예정입니다.</li>
 </ul>
 <h2 id="Configure-RocksMQ" class="common-anchor-header">RocksMQ 구성<button data-href="#Configure-RocksMQ" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -81,7 +81,7 @@ summary: Milvus Operator를 사용하여 메시지 저장소를 구성하는 방
 <div class="alert note">
 <p>현재 Milvus Operator를 통해서만 Milvus 독립 실행형 버전의 메시지 저장소로 RocksMQ를 구성할 수 있습니다.</p>
 </div>
-<h4 id="Example" class="common-anchor-header">예시</h4><p>다음 예제는 RocksMQ 서비스를 구성하는 방법입니다.</p>
+<h4 id="Example" class="common-anchor-header">예</h4><p>다음 예제는 RocksMQ 서비스를 구성하는 방법입니다.</p>
 <pre><code translate="no" class="language-YAML"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1beta1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus</span>
 <span class="hljs-attr">metadata:</span>

@@ -27,7 +27,7 @@ summary: >-
 <div class="alert note">
 <p>لا تستطيع حقول JSON التعامل مع الهياكل المعقدة والمتداخلة، وتتعامل مع جميع الهياكل المتداخلة كسلاسل نصية عادية. لذلك، عند العمل مع حقول JSON، يُنصح بتجنب التداخل المفرط والتأكد من أن هياكل البيانات الخاصة بك مسطحة قدر الإمكان لتحقيق الأداء الأمثل.</p>
 </div>
-<h2 id="Available-JSON-Operators" class="common-anchor-header">عوامل JSON المتاحة<button data-href="#Available-JSON-Operators" class="anchor-icon" translate="no">
+<h2 id="Available-JSON-Operators" class="common-anchor-header">مشغلات JSON المتاحة<button data-href="#Available-JSON-Operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -48,6 +48,9 @@ summary: >-
 <li><p><a href="#JSONCONTAINSALL"><code translate="no">JSON_CONTAINS_ALL(identifier, expr)</code></a>: يضمن وجود جميع عناصر تعبير JSON المحدد في الحقل.</p></li>
 <li><p><a href="#JSONCONTAINSANY"><code translate="no">JSON_CONTAINS_ANY(identifier, expr)</code></a>: يقوم بتصفية الكيانات التي يوجد فيها عضو واحد على الأقل من تعبير JSON داخل الحقل.</p></li>
 </ul>
+<div class="alert note">
+<p>تعمل عوامل العضوية العامة <code translate="no">in</code> و <code translate="no">not in</code> أيضًا على مفاتيح JSON. إذا كان هناك مفتاح مفقود من حقل JSON الخاص بكيان ما، فإن كلا العاملين يُقيّمان بقيمة UNKNOWN وفقًا لمنطق SQL ثلاثي القيم، ولا يتم إرجاع الكيان — <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> لا يتطابق مع الكيانات التي يفتقر حقل <code translate="no">metadata</code> الخاص بها إلى المفتاح <code translate="no">k</code>. لمزيد من التفاصيل، راجع <a href="/docs/ar/nullable-and-default.md">الحقول القابلة للقيمة الفارغة</a>.</p>
+</div>
 <p>دعونا نستكشف هذه العوامل باستخدام أمثلة لنرى كيف يمكن تطبيقها في سيناريوهات واقعية.</p>
 <h2 id="JSONCONTAINS" class="common-anchor-header">JSON_CONTAINS<button data-href="#JSONCONTAINS" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -64,9 +67,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يتحقق عامل التشغيل <code translate="no">json_contains</code> من وجود عنصر أو مصفوفة فرعية محددة داخل حقل JSON. وهو مفيد عندما تريد التأكد من أن مصفوفة أو كائن JSON يحتوي على قيمة معينة.</p>
+    </button></h2><p>يتحقق عامل التشغيل <code translate="no">json_contains</code> من وجود عنصر أو مصفوفة فرعية معينة داخل حقل JSON. وهو مفيد عندما تريد التأكد من أن مصفوفة أو كائن JSON يحتوي على قيمة معينة.</p>
 <p><strong>مثال</strong></p>
-<p>تخيل أن لديك مجموعة من المنتجات، يحتوي كل منها على حقل <code translate="no">tags</code> الذي يتضمن مصفوفة JSON من السلاسل، مثل <code translate="no">[&quot;electronics&quot;, &quot;sale&quot;, &quot;new&quot;]</code>. وتريد تصفية المنتجات التي تحتوي على العلامة <code translate="no">&quot;sale&quot;</code>.</p>
+<p>تخيل أن لديك مجموعة من المنتجات، يحتوي كل منها على حقل <code translate="no">tags</code> الذي يتضمن مصفوفة JSON من السلاسل، مثل <code translate="no">[&quot;electronics&quot;, &quot;sale&quot;, &quot;new&quot;]</code>. وتريد تصفية المنتجات التي تحمل العلامة <code translate="no">&quot;sale&quot;</code>.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>

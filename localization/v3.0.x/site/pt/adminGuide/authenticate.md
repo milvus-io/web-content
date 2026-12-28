@@ -18,7 +18,7 @@ title: Autenticar o acesso do utilizador
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Este guia explica como gerir a autenticação de utilizadores no Milvus, incluindo a ativação da autenticação, a ligação como utilizador e a modificação das credenciais do utilizador.</p>
+    </button></h1><p>Este guia explica como gerir a autenticação de utilizadores no Milvus, incluindo a ativação da autenticação, a ligação como utilizador e a alteração das credenciais de utilizador.</p>
 <div class="alert note">
 <ul>
 <li><p>O TLS e a autenticação de utilizadores são duas abordagens de segurança distintas. Se tiver ativado tanto a autenticação de utilizadores como o TLS no seu sistema Milvus, deve fornecer um nome de utilizador, uma palavra-passe e os caminhos dos ficheiros de certificados. Para obter informações sobre como ativar o TLS, consulte <a href="/docs/pt/tls.md">«Encriptação em trânsito</a>».</p></li>
@@ -56,7 +56,7 @@ title: Autenticar o acesso do utilizador
 <button class="copy-code-btn"></button></code></pre>
 </div>
 <div class="filter-helm">
-<p>Para ativar a autenticação de utilizadores no seu servidor Milvus, defina authorizationEnabled como «true» no ficheiro de configuração do Milvus <code translate="no">values.yaml</code>. Para mais informações sobre configurações, consulte <a href="https://milvus.io/docs/configure-helm.md?tab=component">«Configurar o Milvus com Helm Charts</a>».</p>
+<p>Para ativar a autenticação de utilizadores no seu servidor Milvus, defina `authorizationEnabled` como `true` no ficheiro de configuração do Milvus <code translate="no">values.yaml</code>. Para mais informações sobre configurações, consulte <a href="https://milvus.io/docs/configure-helm.md?tab=component">«Configurar o Milvus com Helm Charts</a>».</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">...</span>
 <span class="hljs-attr">extraConfigFiles:</span>
   <span class="hljs-attr">user.yaml:</span> <span class="hljs-string">|+
@@ -67,7 +67,7 @@ title: Autenticar o acesso do utilizador
 <button class="copy-code-btn"></button></code></pre>
 </div>
 <div class="filter-operator">
-<p>Para ativar a autenticação, defina « <code translate="no">spec.config.common.security.authorizationEnabled</code> » como « <code translate="no">true</code> » no CRD « <code translate="no">Milvus</code> ». Para mais informações sobre o CRD do Milvus, consulte <a href="https://milvus.io/docs/configure_operator.md?tab=component">«Configurar o Milvus com o Milvus Operator</a>».</p>
+<p>Para ativar a autenticação, defina ` <code translate="no">spec.config.common.security.authorizationEnabled</code> ` como ` <code translate="no">true</code> ` no CRD ` <code translate="no">Milvus</code> `. Para mais informações sobre o CRD do Milvus, consulte <a href="https://milvus.io/docs/configure_operator.md?tab=component">«Configurar o Milvus com o Milvus Operator</a>».</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1beta1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus</span>
 <span class="hljs-attr">metadata:</span>
@@ -198,7 +198,7 @@ client.update_password(
 <button class="copy-code-btn"></button></code></pre>
 <p>Para mais informações sobre a atualização de palavras-passe de utilizadores, consulte <a href="https://milvus.io/api-reference/pymilvus/v3.0.x/MilvusClient/Authentication/update_password.md">update_password()</a>.</p>
 <p>Se se esquecer da sua palavra-passe antiga, o Milvus disponibiliza um item de configuração que lhe permite designar determinados utilizadores como superutilizadores. Isto elimina a necessidade de introduzir a palavra-passe antiga ao redefinir a palavra-passe.</p>
-<p>Por predefinição, o campo « <code translate="no">common.security.superUsers</code> » no ficheiro de configuração do Milvus está vazio, o que significa que todos os utilizadores têm de fornecer a palavra-passe antiga ao redefinirem a sua palavra-passe. No entanto, pode designar utilizadores específicos como superutilizadores, que não precisam de fornecer a palavra-passe antiga. No trecho de código abaixo, <code translate="no">root</code> e <code translate="no">foo</code> são designados como superutilizadores.</p>
+<p>Por predefinição, o campo « <code translate="no">common.security.superUsers</code> » no ficheiro de configuração do Milvus está vazio, o que significa que todos os utilizadores têm de fornecer a palavra-passe antiga ao redefinirem a sua palavra-passe. No entanto, pode designar utilizadores específicos como superutilizadores, que não precisam de fornecer a palavra-passe antiga. No trecho de código abaixo, « <code translate="no">root</code> » e « <code translate="no">foo</code> » são designados como superutilizadores.</p>
 <p>Deve adicionar o item de configuração abaixo no ficheiro de configuração do Milvus que rege o funcionamento da sua instância do Milvus.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">common:</span>
     <span class="hljs-attr">security:</span>
@@ -260,7 +260,7 @@ client.list_users()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>A porta de métricas (padrão <code translate="no">9091</code>) serve <code translate="no">/management/*</code>, <code translate="no">/log/level</code>, <code translate="no">/eventlog</code>, <code translate="no">/telemetry</code>, <code translate="no">/debug/pprof/*</code> e a consola web. A definição <code translate="no">common.security.adminAuthEnabled</code> controla se estes pontos finais requerem autenticação HTTP Básica <code translate="no">root</code>. O valor predefinido é <code translate="no">false</code>. Para ativá-la, adicione o seguinte ao ficheiro de configuração do Milvus:</p>
+    </button></h2><p>A porta de métricas (padrão <code translate="no">9091</code>) serve <code translate="no">/management/*</code>, <code translate="no">/log/level</code>, <code translate="no">/eventlog</code>, <code translate="no">/telemetry</code>, <code translate="no">/debug/pprof/*</code> e a consola web. A definição <code translate="no">common.security.adminAuthEnabled</code> controla se estes pontos finais exigem autenticação HTTP Básica <code translate="no">root</code>. O valor predefinido é <code translate="no">false</code>. Para ativá-la, adicione o seguinte ao ficheiro de configuração do Milvus:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">common:</span>
   <span class="hljs-attr">security:</span>
     <span class="hljs-attr">adminAuthEnabled:</span> <span class="hljs-literal">true</span>
@@ -289,16 +289,17 @@ client.list_users()
 <tbody>
 <tr><td><code translate="no">GetMetrics</code> (gRPC), incluindo a métrica <code translate="no">system_info</code> </td><td>Informações sobre o cluster e os nós comunicadas através da estrutura de métricas</td></tr>
 <tr><td><code translate="no">POST /v2/vectordb/quotacenter/describe</code> (RESTful; o servidor suporta-o com um RPC interno « <code translate="no">GetQuotaMetrics</code> »)</td><td>Métricas de quota e limitação de taxa do cluster</td></tr>
-<tr><td>Rotas de diagnóstico da consola Web na porta de métricas, em <code translate="no">/api/v1</code>: <code translate="no">/api/v1/_cluster/info</code>, <code translate="no">/api/v1/_qc/*</code>, <code translate="no">/api/v1/_qn/*</code>, <code translate="no">/api/v1/_dc/*</code>, <code translate="no">/api/v1/_dn/*</code>, <code translate="no">/api/v1/_index/list</code></td><td>Distribuições, destinos, réplicas, grupos de recursos, segmentos, tarefas e índices do QueryCoord, QueryNode, DataCoord e DataNode</td></tr>
+<tr><td>Rotas de diagnóstico da consola Web na porta de métricas, em <code translate="no">/api/v1</code>: <code translate="no">/api/v1/_cluster/info</code>, <code translate="no">/api/v1/_qc/*</code>, <code translate="no">/api/v1/_qn/*</code>, <code translate="no">/api/v1/_dc/*</code>, <code translate="no">/api/v1/_dn/*</code>, <code translate="no">/api/v1/_index/list</code></td><td>Distribuições, destinos, réplicas, grupos de recursos, segmentos, tarefas e índices de QueryCoord, QueryNode, DataCoord e DataNode</td></tr>
 </tbody>
 </table>
-<p>Quando <code translate="no">common.security.authorizationEnabled</code> é <code translate="no">true</code>, todas as ações acima referidas requerem privilégios de administrador do cluster. Um utilizador que efetua a chamada deve utilizar qualquer uma das seguintes identidades:</p>
+<p>A partir do Milvus v3.0.8, quando <code translate="no">common.security.authorizationEnabled</code> é <code translate="no">true</code>, todas as ações acima requerem privilégios de administrador do cluster. Um chamador passa em qualquer um dos seguintes casos:</p>
 <ul>
-<li>O utilizador « <code translate="no">root</code> ».</li>
-<li>Pertença ao grupo de privilégios integrado « <code translate="no">ClusterAdmin</code> », que inclui o privilégio « <code translate="no">ManageOwnership</code> ».</li>
-<li>Qualquer função à qual tenha sido atribuído o privilégio « <code translate="no">ManageOwnership</code> » globalmente.</li>
+<li>O chamador é o « <code translate="no">root</code> » (com o valor predefinido « <code translate="no">common.security.rootShouldBindRole: false</code> »).</li>
+<li>O chamador possui a função integrada « <code translate="no">admin</code> ».</li>
+<li>O chamador possui uma função à qual foi concedido o grupo de privilégios « <code translate="no">ClusterAdmin</code> » ou o privilégio « <code translate="no">ManageOwnership</code> », com « <code translate="no">db_name</code> » e « <code translate="no">collection_name</code> » definidos como « <code translate="no">*</code> ».</li>
 </ul>
-<p>Esta verificação é executada mesmo quando o <code translate="no">adminAuthEnabled</code> é <code translate="no">false</code>. Com o portão de gestão desativado, a porta de métricas autentica qualquer utilizador configurado: um pedido que não contenha credenciais de utilizador válidas é recusado com um código de estado HTTP 401 na camada de autenticação da porta, e um pedido que seja autenticado mas não possua a concessão cluster-admin é recusado com um código de estado HTTP 403 por esta verificação. Com a opção « <code translate="no">adminAuthEnabled</code> » ativada, apenas <code translate="no">root</code> passa pelo filtro de gestão inicialmente, e essas solicitações passam então por esta verificação. Quando a autorização está desativada, nada muda.</p>
+<p>Esta verificação abrange apenas os pontos finais acima indicados.</p>
+<p>Esta verificação é executada mesmo quando <code translate="no">adminAuthEnabled</code> é <code translate="no">false</code>. Com o gate de gestão desativado, a API da consola web (<code translate="no">/api/v1/_*</code>) na porta de métricas autentica qualquer utilizador configurado: um pedido que não contenha credenciais de utilizador válidas é recusado com um código HTTP 401 na camada de autenticação da porta, e um pedido que seja autenticado mas não possua a autorização «cluster-admin» é recusado com um código HTTP 403 por esta verificação. Com a opção « <code translate="no">adminAuthEnabled</code> » ativada, apenas <code translate="no">root</code> passa pelo gate de gestão inicialmente, e essas solicitações passam então por esta verificação. Quando a autorização está desativada, nada muda.</p>
 <p>Os diagnósticos da consola web são independentes da recolha de dados pelo Prometheus: as sondas de integridade e a recolha de métricas da porta de métricas permanecem ativas, independentemente desta configuração.</p>
 <h2 id="Limitations" class="common-anchor-header">Limitações<button data-href="#Limitations" class="anchor-icon" translate="no">
       <svg translate="no"

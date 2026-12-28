@@ -2,7 +2,9 @@
 id: use-json-fields.md
 title: JSONフィールド
 summary: >-
-  Milvusでは、JSONデータタイプを使用して、構造化されたデータを単一のフィールド内に格納し、インデックスを作成することができます。これにより、JSONインデックスによる効率的なフィルタリングを可能にしながら、ネストされた属性を持つ柔軟なスキーマが可能になります。
+  Milvus では、JSON
+  データ型を使用して、単一のフィールド内に構造化データを格納し、インデックスを作成することができます。これにより、ネストされた属性を含む柔軟なスキーマを実現しつつ、JSON
+  インデックスによる効率的なフィルタリングも可能になります。
 ---
 <h1 id="JSON-Field" class="common-anchor-header">JSONフィールド<button data-href="#JSON-Field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -19,8 +21,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvusでは、<code translate="no">JSON</code> データ型を使用して、構造化されたデータを単一のフィールド内に格納し、インデックスを作成することができます。これにより、JSONインデックスによる効率的なフィルタリングを可能にしながら、ネストされた属性を持つ柔軟なスキーマが可能になります。</p>
-<h2 id="What-is-a-JSON-field" class="common-anchor-header">JSONフィールドとは何ですか？<button data-href="#What-is-a-JSON-field" class="anchor-icon" translate="no">
+    </button></h1><p>Milvus では、<code translate="no">JSON</code> データ型を使用することで、単一のフィールド内に構造化データを格納し、インデックスを作成することができます。これにより、ネストされた属性を含む柔軟なスキーマを実現しつつ、JSONインデックスによる効率的なフィルタリングも可能になります。</p>
+<h2 id="What-is-a-JSON-field" class="common-anchor-header">JSONフィールドとは？<button data-href="#What-is-a-JSON-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -35,8 +37,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>JSONフィールドはMilvusのスキーマ定義フィールドで、構造化されたキーバリューのデータを格納します。値には、文字列、数値、ブーリアン、配列、または深くネストされたオブジェクトを含めることができます。</p>
-<p>以下はJSONフィールドがドキュメント内でどのように見えるかの例です：</p>
+    </button></h2><p>JSONフィールドとは、Milvusにおけるスキーマ定義済みのフィールドであり、構造化されたキー・バリューデータを格納します。値には、文字列、数値、ブール値、配列、あるいは深くネストされたオブジェクトを含めることができます。</p>
+<p>以下は、ドキュメント内のJSONフィールドの例です：</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;metadata&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;category&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;electronics&quot;</span><span class="hljs-punctuation">,</span>
@@ -56,10 +58,10 @@ summary: >-
   <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>この例では</p>
+<p>この例では：</p>
 <ul>
-<li><p><code translate="no">metadata</code> はスキーマで定義されたJSONフィールドです。</p></li>
-<li><p>フラットな値（例：<code translate="no">category</code> 、<code translate="no">in_stock</code> ）、配列（<code translate="no">tags</code> ）、ネストされたオブジェクト（<code translate="no">supplier</code> ）を格納することができます。</p></li>
+<li><p><code translate="no">metadata</code> は、スキーマで定義されたJSONフィールドです。</p></li>
+<li><p>フラットな値（例：<code translate="no">category</code> 、<code translate="no">in_stock</code> ）、配列（<code translate="no">tags</code> ）、およびネストされたオブジェクト（<code translate="no">supplier</code> ）を格納できます。</p></li>
 </ul>
 <h2 id="Define-a-JSON-field-in-the-schema" class="common-anchor-header">スキーマでJSONフィールドを定義する<button data-href="#Define-a-JSON-field-in-the-schema" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -76,15 +78,20 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>JSON フィールドを使用するには、コレクションスキーマで<code translate="no">DataType</code> を<code translate="no">JSON</code> と指定して明示的に定義します。</p>
-<p>以下の例では、これらのフィールドを含むスキーマでコレクションを作成します：</p>
+    </button></h2><p>JSONフィールドを使用するには、<code translate="no">DataType</code> を<code translate="no">JSON</code> として指定し、コレクションスキーマ内で明示的に定義します。</p>
+<p>以下の例では、以下のフィールドを含むスキーマを持つコレクションを作成しています:</p>
 <ul>
-<li><p>主キー (<code translate="no">product_id</code>)</p></li>
-<li><p><code translate="no">vector</code> フィールド（各コレクションに必須）</p></li>
-<li><p>フラット値、配列、ネストされたオブジェクトのような構造化データを格納できる<code translate="no">JSON</code> 型の<code translate="no">metadata</code> フィールド。</p></li>
+<li><p>主キー（<code translate="no">product_id</code> ）</p></li>
+<li><p><code translate="no">vector</code> フィールド（各コレクションで必須）</p></li>
+<li><p>`<code translate="no">JSON</code>` 型の `<code translate="no">metadata</code> ` フィールド。フラットな値、配列、ネストされたオブジェクトなどの構造化データを格納できます</p></li>
 </ul>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType
 
 client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>)
@@ -254,9 +261,9 @@ curl --request POST \
 
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>宣言されていないフィールドを柔軟に格納するために、ダイナミック・フィールド機能を有効にすることもできますが、JSONフィールドが機能するためには必須ではありません。詳細については、<a href="/docs/ja/v2.6.x/enable-dynamic-field.md">ダイナミック・フィールドを</a>参照してください。</p>
+<p>動的フィールド機能を有効にして、宣言されていないフィールドを柔軟に格納することもできますが、JSONフィールドが機能するために必須ではありません。詳細については、「<a href="/docs/ja/v2.6.x/enable-dynamic-field.md">動的フィールド</a>」を参照してください。</p>
 </div>
-<h2 id="Insert-entities-with-JSON-data" class="common-anchor-header">JSON データを持つエンティティの挿入<button data-href="#Insert-entities-with-JSON-data" class="anchor-icon" translate="no">
+<h2 id="Insert-entities-with-JSON-data" class="common-anchor-header">JSON データを含むエンティティを挿入する<button data-href="#Insert-entities-with-JSON-data" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -271,9 +278,14 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>コレクションが作成されたら、<code translate="no">metadata</code> JSONフィールドに構造化JSONオブジェクトを含むエンティティを挿入する。</p>
+    </button></h2><p>コレクションが作成されたら、<code translate="no">metadata</code> のJSONフィールドに構造化されたJSONオブジェクトを含むエンティティを挿入します。</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python">entities = [
     {
         <span class="hljs-string">&quot;product_id&quot;</span>: <span class="hljs-number">1</span>,
@@ -427,7 +439,7 @@ curl --request POST \
 }&quot;</span>
 
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Index-values-inside-the-JSON-field" class="common-anchor-header">JSONフィールド内のインデックス値<button data-href="#Index-values-inside-the-JSON-field" class="anchor-icon" translate="no">
+<h2 id="Index-values-inside-the-JSON-field" class="common-anchor-header">JSONフィールド内の値のインデックス作成<button data-href="#Index-values-inside-the-JSON-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -442,15 +454,15 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>JSONフィールドのスカラーフィルタリングを高速化するために、Milvusは以下のタイプのインデックスをサポートしています：</p>
+    </button></h2><p>JSONフィールドでのスカラーフィルタリングを高速化するため、Milvusでは以下の種類のインデックスをサポートしています：</p>
 <ul>
-<li><p><strong>JSONパスインデックス</strong>- 宣言されたスカラータイプで特定のJSONパスをインデックスします。</p></li>
-<li><p><strong>JSONフラットインデックス</strong>- 自動型推論でJSONオブジェクト全体（またはサブツリー）にインデックスを付けます。</p></li>
+<li><p><strong>JSONパスインデックス</strong>– 宣言されたスカラー型を持つ特定のJSONパスをインデックス化します。</p></li>
+<li><p><strong>JSONフラットインデックス</strong>– 自動型推論により、JSONオブジェクト全体（またはサブツリー）をインデックス化します。</p></li>
 </ul>
 <div class="alert note">
-<p>JSONフィールドのインデックスは<strong>オプション</strong>です。インデックスなしでも JSON パスによるクエリやフィルタリングは可能ですが、総当たり検索によりパフォーマンスが低下する可能性があります。</p>
+<p>JSONフィールドへのインデックス作成は<strong>任意</strong>です。インデックスがなくてもJSONパスによるクエリやフィルタリングは可能ですが、総当たり検索となるため、パフォーマンスが低下する可能性があります。</p>
 </div>
-<h3 id="Choose-between-path-index-and-flat-index--Milvus-26x" class="common-anchor-header">パスインデックスとフラットインデックスのどちらかを選択<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.6.x</span><button data-href="#Choose-between-path-index-and-flat-index--Milvus-26x" class="anchor-icon" translate="no">
+<h3 id="Choose-between-path-index-and-flat-index" class="common-anchor-header">パスインデックスとフラットインデックスの選択<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.6.x</span><button data-href="#Choose-between-path-index-and-flat-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -478,18 +490,18 @@ curl --request POST \
    </tr>
    <tr>
      <td><p>型の取り扱い</p></td>
-     <td><p><code translate="no">json_cast_type</code> （スカラー型）を宣言する</p></td>
-     <td><p>JSONでなければならない（自動型推論）</p></td>
+     <td><p><code translate="no">json_cast_type</code> （スカラー型）を宣言します</p></td>
+     <td><p>JSON形式である必要があります（自動型推論）</p></td>
    </tr>
    <tr>
-     <td><p>LHSとしての配列¹。</p></td>
-     <td><p>サポート</p></td>
-     <td><p>サポートされていない</p></td>
+     <td><p>左辺（LHS）としての配列¹</p></td>
+     <td><p>サポート対象</p></td>
+     <td><p>未対応</p></td>
    </tr>
    <tr>
-     <td><p>クエリー速度</p></td>
+     <td><p>クエリ速度</p></td>
      <td><p>インデックス付きパスでは<strong>高速</strong></p></td>
-     <td><p><strong>高いが</strong>、平均するとやや低い</p></td>
+     <td><p><strong>高速</strong>、平均的にはやや低め</p></td>
    </tr>
    <tr>
      <td><p>ディスク使用量</p></td>
@@ -497,24 +509,24 @@ curl --request POST \
      <td><p>高い</p></td>
    </tr>
 </table>
-<p>¹<em>LHSとしての配列は</em>、フィルター式の左辺がJSON配列であることを意味する：</p>
+<p>¹<em>LHS としての配列とは</em>、フィルタ式の左辺が JSON 配列であることを意味します。例：</p>
 <pre><code translate="no" class="language-plaintext">metadata[&quot;tags&quot;] == [&quot;clearance&quot;, &quot;summer_sale&quot;]
 json_contains(metadata[&quot;tags&quot;], &quot;clearance&quot;)
 <button class="copy-code-btn"></button></code></pre>
-<p>これらの場合、<code translate="no">metadata[&quot;tags&quot;]</code> は配列である。JSON フラットインデックスでは、このようなフィルターは高速化されません。代わりに、配列のキャスト型を持つ JSON パスインデックスを使用してください。</p>
-<p><strong>JSON パスインデックスは、次のような場合に使用します：</strong></p>
+<p>このような場合、<code translate="no">metadata[&quot;tags&quot;]</code> は配列となります。JSONフラットインデックスはこのようなフィルターを高速化しません。代わりに、配列キャスト型を指定したJSONパスインデックスを使用してください。</p>
+<p><strong>以下の場合は、JSONパスインデックスを使用してください：</strong></p>
 <ul>
-<li><p>クエリするホットキーを事前に知っている。</p></li>
-<li><p>左辺が配列であるフィルタを行う必要がある。</p></li>
-<li><p>ディスク使用量を最小限に抑えたい。</p></li>
+<li><p>クエリに使用するホットキーが事前に分かっている場合。</p></li>
+<li><p>左辺が配列である条件でフィルタリングする必要がある場合。</p></li>
+<li><p>ディスク使用量を最小限に抑えたい場合。</p></li>
 </ul>
-<p><strong>JSONフラットインデックスを使用する場合：</strong></p>
+<p><strong>JSONフラットインデックスを使用するケース：</strong></p>
 <ul>
-<li><p>サブツリー全体（ルートを含む）にインデックスを付けたい。</p></li>
-<li><p>JSON構造が頻繁に変更される。</p></li>
-<li><p>すべてのパスを宣言せずに、より広範なクエリーをカバーしたい場合。</p></li>
+<li><p>サブツリー全体（ルートを含む）をインデックス化したい場合。</p></li>
+<li><p>JSONの構造が頻繁に変更される場合。</p></li>
+<li><p>すべてのパスを明示的に宣言せずに、より広範囲のクエリをカバーしたい場合。</p></li>
 </ul>
-<h3 id="JSON-path-indexing" class="common-anchor-header">JSON パスインデックス<button data-href="#JSON-path-indexing" class="anchor-icon" translate="no">
+<h3 id="JSON-path-indexing" class="common-anchor-header">JSONパスインデックス<button data-href="#JSON-path-indexing" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -529,29 +541,29 @@ json_contains(metadata[&quot;tags&quot;], &quot;clearance&quot;)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>JSONパスインデックスを作成するには、次のように指定します：</p>
+    </button></h3><p>JSON パスインデックスを作成するには、以下を指定します:</p>
 <ul>
-<li><p><strong>JSON パス</strong>(<code translate="no">json_path</code>)：インデックスを作成したい JSON オブジェクト内のキーまたはネストされたフィールドへのパス。</p>
+<li><p><strong>JSONパス</strong>（<code translate="no">json_path</code> ）：インデックスを作成したいJSONオブジェクト内のキーまたはネストされたフィールドへのパス。</p>
 <ul>
-<li><p>例</p>
+<li><p>例：</p>
 <ul>
 <li><p>キーの場合、<code translate="no">metadata[&quot;category&quot;]</code></p></li>
-<li><p>入れ子フィールドの場合、<code translate="no">metadata[&quot;contact&quot;][&quot;email&quot;]</code></p></li>
+<li><p>ネストされたフィールドの場合は、<code translate="no">metadata[&quot;contact&quot;][&quot;email&quot;]</code></p></li>
 </ul>
-<p>これは、インデックス作成エンジンがJSON構造内のどこを探すべきかを定義します。</p></li>
+<p>これにより、インデックスエンジンがJSON構造内のどこを調べるべきかが定義されます。</p></li>
 </ul></li>
-<li><p><strong>JSONキャストタイプ</strong>(<code translate="no">json_cast_type</code>)：Milvusが指定されたパスの値を解釈し、インデックスを作成する際に使用するデータ型。</p>
+<li><p><strong>JSON キャスト型</strong>(<code translate="no">json_cast_type</code>): 指定されたパスにある値を解釈およびインデックス作成する際に、Milvus が使用するデータ型。</p>
 <ul>
-<li><p>この型は、インデックスされるフィールドの実際のデータ型と一致しなければなりません。インデックス作成中にデータ型を別のものに変換したい場合は、<a href="/docs/ja/v2.6.x/use-json-fields.md#Use-JSON-cast-functions-for-type-conversion">キャスト関数の使用を</a>検討してください。</p></li>
+<li><p>この型は、インデックス登録対象のフィールドの実際のデータ型と一致している必要があります。インデックス登録中にデータ型を別の型に変換したい場合は、<a href="/docs/ja/v2.6.x/use-json-fields.md#Use-JSON-cast-functions-for-type-conversion">キャスト関数の使用</a>を検討してください。</p></li>
 <li><p>完全なリストについては、<a href="/docs/ja/v2.6.x/use-json-fields.md#Supported-JSON-cast-types">以下を</a>参照してください。</p></li>
 </ul></li>
 </ul>
-<h4 id="Supported-JSON-cast-types" class="common-anchor-header">サポートされるJSONキャスト型</h4><p>キャスト型は大文字と小文字を区別しません。以下の型がサポートされています：</p>
+<h4 id="Supported-JSON-cast-types" class="common-anchor-header">サポートされている JSON キャスト型</h4><p>キャスト型は大文字と小文字を区別しません。以下の型がサポートされています：</p>
 <table>
    <tr>
      <th><p>キャスト型</p></th>
      <th><p>説明</p></th>
-     <th><p>JSON 値の例</p></th>
+     <th><p>JSON値の例</p></th>
    </tr>
    <tr>
      <td><p><code translate="no">bool</code></p></td>
@@ -561,7 +573,7 @@ json_contains(metadata[&quot;tags&quot;], &quot;clearance&quot;)
    <tr>
      <td><p><code translate="no">double</code></p></td>
      <td><p>数値（整数または浮動小数点数）</p></td>
-     <td><p><code translate="no">42</code> <code translate="no">99.99</code> 、<code translate="no">-15.5</code></p></td>
+     <td><p><code translate="no">42</code>、<code translate="no">99.99</code> 、<code translate="no">-15.5</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">varchar</code></p></td>
@@ -585,11 +597,16 @@ json_contains(metadata[&quot;tags&quot;], &quot;clearance&quot;)
    </tr>
 </table>
 <div class="alert note">
-<p>配列は、最適なインデックス作成のために、同じ型の要素を含むべきである。詳細は「<a href="/docs/ja/v2.6.x/array_data_type.md">配列フィールド</a>」を参照。</p>
+<p>インデックス操作を最適化するには、配列には同じ型の要素を含める必要があります。詳細については、「<a href="/docs/ja/v2.6.x/array_data_type.md">配列フィールド</a>」を参照してください。</p>
 </div>
-<h4 id="Example-Create-JSON-path-indexes" class="common-anchor-header">例JSONパス・インデックスの作成</h4><p>はじめに説明した<code translate="no">metadata</code> JSON構造を使用して、さまざまなJSONパスにインデックスを作成する例を示します：</p>
+<h4 id="Example-Create-JSON-path-indexes" class="common-anchor-header">例：JSONパスインデックスの作成</h4><p>冒頭で紹介した「<code translate="no">metadata</code> 」というJSON構造を用いて、さまざまなJSONパスに対してインデックスを作成する方法の例を以下に示します。</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Index the category field as a string</span>
 index_params = client.prepare_index_params()
 
@@ -693,8 +710,8 @@ indexOpt2 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;p
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h4 id="Use-JSON-cast-functions-for-type-conversion--Milvus-2514+" class="common-anchor-header">型変換にJSONキャスト関数を使用する<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.5.14+</span></h4><p>JSONフィールドキーに不正な形式の値（文字列として格納された数値など）が含まれている場合、インデックス作成時にキャスト関数を使用して値を変換できます。</p>
-<h5 id="Supported-cast-functions" class="common-anchor-header">サポートされるキャスト関数</h5><p>キャスト関数は大文字と小文字を区別しません。以下の型がサポートされています：</p>
+<h4 id="Use-JSON-cast-functions-for-type-conversion" class="common-anchor-header">型変換にはJSONキャスト関数を使用する<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.5.14+</span></h4><p>JSONフィールドのキーに形式が正しくない値（例：文字列として格納された数値）が含まれている場合、キャスト関数を使用してインデックス作成時に値を変換できます。</p>
+<h5 id="Supported-cast-functions" class="common-anchor-header">サポートされているキャスト関数</h5><p>キャスト関数は大文字小文字を区別しません。以下の型がサポートされています：</p>
 <table>
    <tr>
      <th><p>キャスト関数</p></th>
@@ -703,12 +720,17 @@ indexOpt2 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;p
    </tr>
    <tr>
      <td><p><code translate="no">"STRING_TO_DOUBLE"</code></p></td>
-     <td><p>文字列 → 数値（double）</p></td>
-     <td><p><code translate="no">"99.99"</code> を次のように変換します。<code translate="no">99.99</code></p></td>
+     <td><p>文字列 → 数値 (double)</p></td>
+     <td><p><code translate="no">"99.99"</code> を<code translate="no">99.99</code></p></td>
    </tr>
 </table>
-<h5 id="Example-Cast-string-numbers-to-double" class="common-anchor-header">例文字列の数値を double に変換</h5><div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+<h5 id="Example-Cast-string-numbers-to-double" class="common-anchor-header">例：文字列の数値をdouble型に変換する</h5><div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Convert string numbers to double for indexing</span>
 index_params.add_index(
     field_name=<span class="hljs-string">&quot;metadata&quot;</span>,
@@ -765,11 +787,11 @@ indexOpt3 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;p
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
 <ul>
-<li><p><code translate="no">json_cast_type</code> パラメータは必須で、キャスト関数の出力型と同じでなければならない。</p></li>
-<li><p>変換に失敗した場合（例：数値以外の文字列）、その値はスキップされ、インデックス化されません。</p></li>
+<li><p><code translate="no">json_cast_type</code> パラメータは必須であり、キャスト関数の出力型と同じでなければなりません。</p></li>
+<li><p>変換に失敗した場合（例：数値ではない文字列）、その値はスキップされ、インデックス登録されません。</p></li>
 </ul>
 </div>
-<h3 id="JSON-flat-indexing--Milvus-26x" class="common-anchor-header">JSONフラットインデックス<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.6.x</span><button data-href="#JSON-flat-indexing--Milvus-26x" class="anchor-icon" translate="no">
+<h3 id="JSON-flat-indexing" class="common-anchor-header">JSONのフラットインデックス<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.6.x</span><button data-href="#JSON-flat-indexing" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -784,35 +806,40 @@ indexOpt3 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;p
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><strong>JSONフラットインデックスでは</strong>、MilvusはJSON構造を<em>平坦化</em>し、各値の型を自動的に推論することで、JSONオブジェクトパス内のすべてのキーと値のペア（ネストされたオブジェクトを含む）にインデックスを付けます。</p>
-<h4 id="How-flattening-and-type-inference-work" class="common-anchor-header">フラット化と型推論の仕組み</h4><p>オブジェクトパス上にJSONフラットインデックスを作成すると、Milvusは以下の処理を行います：</p>
+    </button></h3><p><strong>JSONのフラットインデックス作成</strong>では、MilvusはJSON構造を<em>フラット化し</em>、各値の型を自動的に推論することで、JSONオブジェクトのパス内にあるすべてのキー・値ペア（ネストされたオブジェクトを含む）をインデックス化します。</p>
+<h4 id="How-flattening-and-type-inference-work" class="common-anchor-header">フラット化と型推論の仕組み</h4><p>オブジェクトパスに対して JSON フラットインデックスを作成すると、Milvus は以下の処理を行います。</p>
 <ol>
-<li><p><strong>フラット化</strong>- 指定された<code translate="no">json_path</code> から再帰的にオブジェクトを走査し、入れ子になったキーと値のペアを完全修飾パスとして抽出します。先の<code translate="no">metadata</code> の例を使用すると</p>
+<li><p><strong>フラット化</strong>– 指定された<code translate="no">json_path</code> を起点としてオブジェクトを再帰的に探索し、ネストされたキー・値ペアを完全修飾パスとして抽出します。前述の<code translate="no">metadata</code> の例を使用すると：</p>
 <pre><code translate="no" class="language-json"><span class="hljs-attr">&quot;metadata&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;category&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;electronics&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;price&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">99.99</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;supplier&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;country&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;USA&quot;</span> <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>になります：</p>
+<p>は、次のように変換されます：</p>
 <pre><code translate="no" class="language-plaintext">metadata[&quot;category&quot;] = &quot;electronics&quot;
 metadata[&quot;price&quot;] = 99.99
 metadata[&quot;supplier&quot;][&quot;country&quot;] = &quot;USA&quot;
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p><strong>型を自動的に推測する</strong>- Milvusは各値に対して、以下の順序で型を決定します：</p>
+<li><p><strong>型の自動推論</strong>– 各値について、Milvusは以下の順序で型を決定します：</p>
 <pre><code translate="no" class="language-plaintext">unsigned integer → signed integer → floating-point → string
 <button class="copy-code-btn"></button></code></pre>
-<p>値に適合する最初の型がインデックス作成に使用されます。</p>
-<p>つまり、推論される型は常に<strong>この4つのうちの1</strong>つになります。</p>
-<p>型推論は<strong>文書ごとに</strong>行われるため、同じパスでも文書によって推論される型が異なることがあります。</p>
-<p>型推論の後、平坦化されたデータは、推論された型を持つ用語として内部的に表現されます：</p>
+<p>値に一致する最初の型がインデックス作成に使用されます。</p>
+<p>つまり、推論された型は常に<strong>以下の4つのいずれか</strong>になります。</p>
+<p>型推論は<strong>ドキュメントごとに</strong>実行されるため、同じパスであってもドキュメントごとに推論される型が異なる場合があります。</p>
+<p>型推論の後、フラット化されたデータは、推論された型を持つ項として内部的に表現されます。例えば：</p>
 <pre><code translate="no" class="language-plaintext">(&quot;category&quot;, Text, &quot;electronics&quot;)
 (&quot;price&quot;, Double, 99.99)
 (&quot;supplier.country&quot;, Text, &quot;USA&quot;)
 <button class="copy-code-btn"></button></code></pre></li>
 </ol>
-<h4 id="Example-Create-JSON-flat-index" class="common-anchor-header">例JSONフラット・インデックスの作成</h4><div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+<h4 id="Example-Create-JSON-flat-index" class="common-anchor-header">例：JSONフラットインデックスの作成</h4><div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># 1. Create a flat index on the root object of the JSON column (covers the entire JSON subtree)</span>
 index_params.add_index(
     field_name=<span class="hljs-string">&quot;metadata&quot;</span>,
@@ -858,9 +885,14 @@ index_params.add_index(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>インデックスパラメータを定義したら、<code translate="no">create_index()</code> を使用してコレクションに適用できます：</p>
+    </button></h3><p>インデックスパラメータを定義した後、<code translate="no">create_index()</code> を使用してコレクションにインデックスを適用できます：</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python">client.create_index(
     collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,
     index_params=index_params
@@ -904,7 +936,7 @@ curl --request POST \
   \&quot;indexParams\&quot;: <span class="hljs-variable">$indexParams</span>
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Filter-by-JSON-field-values" class="common-anchor-header">JSON フィールド値によるフィルター<button data-href="#Filter-by-JSON-field-values" class="anchor-icon" translate="no">
+<h2 id="Filter-by-JSON-field-values" class="common-anchor-header">JSONフィールドの値によるフィルタリング<button data-href="#Filter-by-JSON-field-values" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -919,10 +951,15 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>JSONフィールドを挿入してインデックスを作成した後、JSONパス構文を使用した標準的なフィルター式を使用して、JSONフィールドにフィルターをかけることができます。</p>
-<p>例えば</p>
+    </button></h2><p>JSONフィールドの挿入とインデックス作成が完了したら、JSONパス構文を使用した標準のフィルタ式でそれらに基づいてフィルタリングできます。 メンバーシップフィルターには特別なルールがあります。エンティティにJSONキーが存在しない場合、<code translate="no">in</code> および<code translate="no">not in</code> は、SQLの3値論理の下でUNKNOWNと評価され、そのエンティティは返されません。つまり、<code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> は、<code translate="no">metadata</code> フィールドにキー<code translate="no">k</code> が存在しないエンティティには一致しません。詳細については、<a href="/docs/ja/v2.6.x/nullable-and-default.md">「Nullable Fields</a>」を参照してください。</p>
+<p>例：</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;metadata[&quot;category&quot;] == &quot;electronics&quot;&#x27;</span>
 <span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;metadata[&quot;price&quot;] &gt; 50&#x27;</span>
 <span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;json_contains(metadata[&quot;tags&quot;], &quot;featured&quot;)&#x27;</span>
@@ -944,13 +981,13 @@ filter := <span class="hljs-string">&#x27;json_contains(metadata[&quot;tags&quot
 <span class="hljs-built_in">export</span> filterPrice=<span class="hljs-string">&#x27;metadata[&quot;price&quot;] &gt; 50&#x27;</span>
 <span class="hljs-built_in">export</span> filterTags=<span class="hljs-string">&#x27;json_contains(metadata[&quot;tags&quot;], &quot;featured&quot;)&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>検索やクエリでこれらの式を使用するには、以下を確認してください：</p>
+<p>検索やクエリでこれらの式を使用するには、次の点を確認してください：</p>
 <ul>
-<li><p>各ベクトル・フィールドにインデックスが作成されている。</p></li>
-<li><p>コレクションがメモリにロードされている。</p></li>
+<li><p>各ベクトルフィールドに対してインデックスを作成していること。</p></li>
+<li><p>コレクションがメモリに読み込まれていること。</p></li>
 </ul>
-<p>サポートされている演算子および式の完全なリストについては、<a href="/docs/ja/v2.6.x/json-operators.md">JSON 演算</a>子を参照してください。</p>
-<h2 id="Pull-it-all-together" class="common-anchor-header">すべてをまとめる<button data-href="#Pull-it-all-together" class="anchor-icon" translate="no">
+<p>サポートされている演算子および式の完全な一覧については、「<a href="/docs/ja/v2.6.x/json-operators.md">JSON 演算子</a>」を参照してください。</p>
+<h2 id="Pull-it-all-together" class="common-anchor-header">まとめ<button data-href="#Pull-it-all-together" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -965,17 +1002,17 @@ filter := <span class="hljs-string">&#x27;json_contains(metadata[&quot;tags&quot
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>ここまでで、JSON フィールド内に構造化値を定義、挿入、およびオプションでインデックスを作成する方法を学びました。</p>
-<p>実際のアプリケーションでワークフローを完成させるには、次のことも行う必要があります：</p>
+    </button></h2><p>ここまでで、JSONフィールド内で構造化された値を定義、挿入し、必要に応じてインデックスを付与する方法について学びました。</p>
+<p>実際のアプリケーションでワークフローを完了するには、さらに次の操作も行う必要があります。</p>
 <ul>
-<li><p><strong>ベクトルフィールドにインデックスを作成する</strong>（コレクション内の各ベクトルフィールドに必須）。</p>
-<p><a href="/docs/ja/v2.6.x/create-collection.md#Optional-Set-Index-Parameters">インデックス・パラメータの設定</a>」を参照。</p></li>
-<li><p><strong>コレクションをロードする。</strong></p>
-<p><a href="/docs/ja/v2.6.x/load-and-release.md">Load &amp; Releaseを</a>参照。</p></li>
-<li><p><strong>JSONパスフィルタを使用した検索またはクエリ</strong></p>
-<p><a href="/docs/ja/v2.6.x/filtered-search.md">フィルタ検索と</a> <a href="/docs/ja/v2.6.x/json-operators.md">JSON 演算</a>子を参照してください。</p></li>
+<li><p><strong>ベクトルフィールドにインデックスを作成する</strong>（コレクション内の各ベクトルフィールドに対して必須）</p>
+<p>「<a href="/docs/ja/v2.6.x/create-collection.md#Optional-Set-Index-Parameters">インデックスパラメータの設定</a>」を参照してください</p></li>
+<li><p><strong>コレクションを読み込む</strong></p>
+<p>「<a href="/docs/ja/v2.6.x/load-and-release.md">読み込みと解放</a>」を参照</p></li>
+<li><p><strong>JSONパスフィルターを使用した検索またはクエリの実行</strong></p>
+<p>「<a href="/docs/ja/v2.6.x/filtered-search.md">フィルタ検索</a>と<a href="/docs/ja/v2.6.x/json-operators.md">JSON演算子</a>」を参照してください</p></li>
 </ul>
-<h2 id="FAQ" class="common-anchor-header">FAQ<button data-href="#FAQ" class="anchor-icon" translate="no">
+<h2 id="FAQ" class="common-anchor-header">よくある質問<button data-href="#FAQ" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -990,7 +1027,7 @@ filter := <span class="hljs-string">&#x27;json_contains(metadata[&quot;tags&quot
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="What-are-the-differences-between-a-JSON-field-and-the-dynamic-field" class="common-anchor-header">JSONフィールドとダイナミックフィールドの違いは何ですか？<button data-href="#What-are-the-differences-between-a-JSON-field-and-the-dynamic-field" class="anchor-icon" translate="no">
+    </button></h2><h3 id="What-are-the-differences-between-a-JSON-field-and-the-dynamic-field" class="common-anchor-header">JSONフィールドと動的フィールドの違いは何ですか？<button data-href="#What-are-the-differences-between-a-JSON-field-and-the-dynamic-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1006,12 +1043,12 @@ filter := <span class="hljs-string">&#x27;json_contains(metadata[&quot;tags&quot
         ></path>
       </svg>
     </button></h3><ul>
-<li><p><strong>JSONフィールドは</strong>スキーマ定義です。スキーマで明示的にフィールドを宣言する必要があります。</p></li>
-<li><p><strong>ダイナミック・フィールドは</strong>、スキーマで定義されていないフィールドを自動的に格納する隠しJSONオブジェクト(<code translate="no">$meta</code>)です。</p></li>
+<li><p><strong>JSONフィールドは</strong>スキーマで定義されます。スキーマ内でそのフィールドを明示的に宣言する必要があります。</p></li>
+<li><p><strong>動的フィールドは</strong>、スキーマで定義されていないフィールドを自動的に格納する、非表示の JSON オブジェクト (<code translate="no">$meta</code>) です。</p></li>
 </ul>
-<p>どちらも入れ子構造やJSONパス・インデックスをサポートしていますが、ダイナミック・フィールドの方がオプションや進化するデータ構造に適しています。</p>
-<p>詳細は<a href="/docs/ja/v2.6.x/enable-dynamic-field.md">ダイナミック・フィールドを</a>参照してください。</p>
-<h3 id="Are-there-any-limitations-on-the-size-of-a-JSON-field" class="common-anchor-header">JSONフィールドのサイズに制限はありますか？<button data-href="#Are-there-any-limitations-on-the-size-of-a-JSON-field" class="anchor-icon" translate="no">
+<p>どちらもネストされた構造や JSON パスによるインデックス指定をサポートしていますが、動的フィールドは、オプションのデータ構造や変化し続けるデータ構造に適しています。</p>
+<p>詳細については、「<a href="/docs/ja/v2.6.x/enable-dynamic-field.md">動的フィールド</a>」を参照してください。</p>
+<h3 id="Are-there-any-limitations-on-the-size-of-a-JSON-field" class="common-anchor-header">JSON フィールドのサイズに制限はありますか？<button data-href="#Are-there-any-limitations-on-the-size-of-a-JSON-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1026,8 +1063,8 @@ filter := <span class="hljs-string">&#x27;json_contains(metadata[&quot;tags&quot
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>あります。各JSONフィールドは65,536バイトに制限されています。</p>
-<h3 id="Does-a-JSON-field-support-setting-a-default-value" class="common-anchor-header">JSONフィールドはデフォルト値の設定をサポートしていますか？<button data-href="#Does-a-JSON-field-support-setting-a-default-value" class="anchor-icon" translate="no">
+    </button></h3><p>はい。各 JSON フィールドは 65,536 バイトに制限されています。</p>
+<h3 id="Does-a-JSON-field-support-setting-a-default-value" class="common-anchor-header">JSON フィールドでは、デフォルト値の設定はサポートされていますか？<button data-href="#Does-a-JSON-field-support-setting-a-default-value" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1042,9 +1079,9 @@ filter := <span class="hljs-string">&#x27;json_contains(metadata[&quot;tags&quot
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>いいえ、JSONフィールドはデフォルト値をサポートしていません。ただし、フィールドの定義時に<code translate="no">nullable=True</code> を設定して、空の入力を許可することはできます。</p>
-<p>詳細については、「<a href="/docs/ja/v2.6.x/nullable-and-default.md">Nullable &amp; Default</a>」を参照してください。</p>
-<h3 id="Are-there-any-naming-conventions-for-JSON-field-keys" class="common-anchor-header">JSONフィールド・キーの命名規則はありますか？<button data-href="#Are-there-any-naming-conventions-for-JSON-field-keys" class="anchor-icon" translate="no">
+    </button></h3><p>いいえ、JSON フィールドはデフォルト値をサポートしていません。ただし、フィールドの定義時に `<code translate="no">nullable=True</code> ` を設定することで、空のエントリを許可することができます。</p>
+<p>詳細については、「<a href="/docs/ja/v2.6.x/nullable-and-default.md">Nullable およびデフォルト値</a>」を参照してください。</p>
+<h3 id="Are-there-any-naming-conventions-for-JSON-field-keys" class="common-anchor-header">JSONフィールドのキーには命名規則はありますか？<button data-href="#Are-there-any-naming-conventions-for-JSON-field-keys" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1059,13 +1096,13 @@ filter := <span class="hljs-string">&#x27;json_contains(metadata[&quot;tags&quot
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>はい、クエリとインデックス作成の互換性を確保するためです：</p>
+    </button></h3><p>はい。クエリやインデックス作成との互換性を確保するため、以下のルールに従ってください：</p>
 <ul>
-<li><p>JSONキーには、文字、数字、アンダースコアのみを使用してください。</p></li>
-<li><p>JSONキーには、文字、数字、アンダースコアのみを使用してください。特殊文字、スペース、ドット（<code translate="no">.</code> 、<code translate="no">/</code> など）の使用は避けてください。</p></li>
-<li><p>互換性のないキーは、フィルタ式において解析上の問題を引き起こす可能性があります。</p></li>
+<li><p>JSONキーには、英字、数字、およびアンダースコアのみを使用してください。</p></li>
+<li><p>特殊文字、スペース、ドット（<code translate="no">.</code> 、<code translate="no">/</code> など）の使用は避けてください。</p></li>
+<li><p>互換性のないキーを使用すると、フィルタ式で解析上の問題が発生する可能性があります。</p></li>
 </ul>
-<h3 id="How-does-Milvus-handle-string-values-in-JSON-fields" class="common-anchor-header">MilvusはJSONフィールド内の文字列値をどのように扱いますか?<button data-href="#How-does-Milvus-handle-string-values-in-JSON-fields" class="anchor-icon" translate="no">
+<h3 id="How-does-Milvus-handle-string-values-in-JSON-fields" class="common-anchor-header">MilvusはJSONフィールド内の文字列値をどのように処理しますか？<button data-href="#How-does-Milvus-handle-string-values-in-JSON-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1080,14 +1117,14 @@ filter := <span class="hljs-string">&#x27;json_contains(metadata[&quot;tags&quot
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Milvusは文字列値をJSON入力と同じように保存します。文字列が不適切に引用符で囲まれていると、パース時にエラーが発生する可能性があります。</p>
-<p><strong>有効な文字列の例</strong></p>
+    </button></h3><p>Milvus は、JSON 入力に記述されているとおりに、意味的な変換を行うことなく文字列値を保存します。引用符が適切に指定されていない文字列は、解析中にエラーを引き起こす可能性があります。</p>
+<p><strong>有効な文字列の例</strong>：</p>
 <pre><code translate="no" class="language-plaintext">&quot;a\&quot;b&quot;, &quot;a&#x27;b&quot;, &quot;a\\b&quot;
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>無効な文字列の例</strong></p>
+<p><strong>無効な文字列の例</strong>：</p>
 <pre><code translate="no" class="language-plaintext">&#x27;a&quot;b&#x27;, &#x27;a\&#x27;b&#x27;
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="What-filtering-logic-does-Milvus-use-for-indexed-JSON-paths" class="common-anchor-header">Milvusはインデックス付きJSONパスにどのようなフィルタリングロジックを使用しますか？<button data-href="#What-filtering-logic-does-Milvus-use-for-indexed-JSON-paths" class="anchor-icon" translate="no">
+<h3 id="What-filtering-logic-does-Milvus-use-for-indexed-JSON-paths" class="common-anchor-header">Milvusは、インデックス化されたJSONパスに対してどのようなフィルタリングロジックを使用していますか？<button data-href="#What-filtering-logic-does-Milvus-use-for-indexed-JSON-paths" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1103,14 +1140,14 @@ filter := <span class="hljs-string">&#x27;json_contains(metadata[&quot;tags&quot
         ></path>
       </svg>
     </button></h3><ul>
-<li><p><strong>数値インデックス</strong>：</p>
-<p>インデックスが<code translate="no">json_cast_type=&quot;double&quot;</code> で作成された場合、数値フィルタ条件 (<code translate="no">&gt;</code>,<code translate="no">&lt;</code>,<code translate="no">== 42</code> など) だけがインデックスを利用します。数値以外の条件は、ブルートフォーススキャンにフォールバックする可能性があります。</p></li>
-<li><p><strong>文字列インデックス</strong>：</p>
-<p>文字列インデクシング: インデックスが<code translate="no">json_cast_type=&quot;varchar&quot;</code> を使用している場合、文字列フィルタ条件のみが インデックスの恩恵を受ける。</p></li>
-<li><p><strong>ブールインデックス</strong>：</p>
-<p>ブールインデクシングは文字列インデクシングと似た振る舞いをし、条件が厳密に真か偽に一致するときのみインデックスを使用する。</p></li>
+<li><p><strong>数値インデックス</strong>:</p>
+<p><code translate="no">json_cast_type=&quot;double&quot;</code> でインデックスが作成された場合、数値フィルタ条件（例：<code translate="no">&gt;</code> 、<code translate="no">&lt;</code> 、<code translate="no">== 42</code> ）のみが当該インデックスを活用します。数値以外の条件では、総当たりスキャンに切り替わる可能性があります。</p></li>
+<li><p><strong>文字列インデックス</strong>:</p>
+<p>インデックスが<code translate="no">json_cast_type=&quot;varchar&quot;</code> を使用している場合、文字列のフィルタ条件のみがそのインデックスの恩恵を受けます。その他の型については、総当たりスキャンに切り替わる可能性があります。</p></li>
+<li><p><strong>ブールインデックス</strong>:</p>
+<p>ブール型インデックスの動作は文字列インデックスと同様であり、条件が厳密に true または false に一致する場合にのみインデックスが使用されます。</p></li>
 </ul>
-<h3 id="What-about-numeric-precision-when-indexing-JSON-fields" class="common-anchor-header">JSONフィールドのインデックスを作成する際の数値精度についてはどうでしょうか？<button data-href="#What-about-numeric-precision-when-indexing-JSON-fields" class="anchor-icon" translate="no">
+<h3 id="What-about-numeric-precision-when-indexing-JSON-fields" class="common-anchor-header">JSONフィールドのインデックス作成時の数値の精度はどうなりますか？<button data-href="#What-about-numeric-precision-when-indexing-JSON-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1125,9 +1162,9 @@ filter := <span class="hljs-string">&#x27;json_contains(metadata[&quot;tags&quot
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Milvusはインデックスされたすべての数値をdoubleとして保存します。</p>
-<p>数値が<strong>2^53を</strong>超えると、精度を失う可能性があります。この精度の低下により、フィルタクエリが範囲外の値に正確にマッチしなくなる可能性があります。</p>
-<h3 id="Can-I-create-multiple-indexes-on-the-same-JSON-path-with-different-cast-types" class="common-anchor-header">同じJSONパスに異なるキャスト・タイプで複数のインデックスを作成できますか？<button data-href="#Can-I-create-multiple-indexes-on-the-same-JSON-path-with-different-cast-types" class="anchor-icon" translate="no">
+    </button></h3><p>Milvusは、インデックス化されたすべての数値をdouble型として格納します。</p>
+<p>数値が<strong>2^53</strong> を超える場合、精度が失われる可能性があります。この精度の損失により、範囲外の値に対してフィルタクエリが正確に一致しなくなることがあります。</p>
+<h3 id="Can-I-create-multiple-indexes-on-the-same-JSON-path-with-different-cast-types" class="common-anchor-header">同じJSONパスに対して、異なるキャスト型で複数のインデックスを作成できますか？<button data-href="#Can-I-create-multiple-indexes-on-the-same-JSON-path-with-different-cast-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1142,8 +1179,8 @@ filter := <span class="hljs-string">&#x27;json_contains(metadata[&quot;tags&quot
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>いいえ、各 JSON パスがサポートする<strong>インデックスは 1 つだけです</strong>。データに一致する 1 つの<code translate="no">json_cast_type</code> を選択する必要があります。異なるキャスト・タイプで同じパスに複数のインデックスを作成することはサポートされていません。</p>
-<h3 id="What-if-values-on-a-JSON-path-have-inconsistent-types" class="common-anchor-header">JSON パス上の値に一貫性のない型がある場合はどうなりますか？<button data-href="#What-if-values-on-a-JSON-path-have-inconsistent-types" class="anchor-icon" translate="no">
+    </button></h3><p>いいえ、各JSONパスでサポートされる<strong>インデックスは1つだけです</strong>。データに一致する<code translate="no">json_cast_type</code> を1つ選択する必要があります。同じパスに対して異なるキャストタイプで複数のインデックスを作成することはサポートされていません。</p>
+<h3 id="What-if-values-on-a-JSON-path-have-inconsistent-types" class="common-anchor-header">JSONパスの値の型が不一致の場合はどうなりますか？<button data-href="#What-if-values-on-a-JSON-path-have-inconsistent-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1158,8 +1195,8 @@ filter := <span class="hljs-string">&#x27;json_contains(metadata[&quot;tags&quot
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>エンティティ間で型が一貫していないと、<strong>部分的なインデックスが作成さ</strong>れる可能性があります。たとえば、<code translate="no">metadata[&quot;price&quot;]</code> が数値 (<code translate="no">99.99</code>) と文字列 (<code translate="no">&quot;99.99&quot;</code>) の両方として格納され、インデックスが<code translate="no">json_cast_type=&quot;double&quot;</code> で定義されている場合、数値のみがインデックス化されます。文字列形式のエントリはスキップされ、フィルタ結果には表示されません。</p>
-<h3 id="Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="common-anchor-header">インデックス付きキャスト型とは異なる型のフィルタを使用できますか?<button data-href="#Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="anchor-icon" translate="no">
+    </button></h3><p>エンティティ間で型が不一致の場合、<strong>部分的なインデックス作成</strong>につながる可能性があります。たとえば、<code translate="no">metadata[&quot;price&quot;]</code> が数値（<code translate="no">99.99</code> ）と文字列（<code translate="no">&quot;99.99&quot;</code> ）の両方の形式で保存されており、インデックスが<code translate="no">json_cast_type=&quot;double&quot;</code> で定義されている場合、数値のみがインデックス化されます。文字列形式のエントリはスキップされ、フィルタ結果には表示されません。</p>
+<h3 id="Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="common-anchor-header">インデックスのキャスト型とは異なる型のフィルターを使用することはできますか？<button data-href="#Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1174,4 +1211,4 @@ filter := <span class="hljs-string">&#x27;json_contains(metadata[&quot;tags&quot
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>フィルター式がインデックスの<code translate="no">json_cast_type</code> と異なる型を使用する場合、システムは<strong>インデックスを使用</strong>せず、データが許す限り、より遅いブルートフォーススキャンにフォールバックする可能性があります。最高のパフォーマンスを得るためには、フィルタ式を常にインデックスのキャスト型に合わせてください。</p>
+    </button></h3><p>フィルタ式で、インデックスの<code translate="no">json_cast_type</code> とは異なる型が使用されている場合、システムは<strong>インデックスを使用せず</strong>、データが許す限り、より低速な総当たりスキャンに切り替わる可能性があります。最高のパフォーマンスを得るためには、常にフィルタ式をインデックスのキャスト型に合わせるようにしてください。</p>

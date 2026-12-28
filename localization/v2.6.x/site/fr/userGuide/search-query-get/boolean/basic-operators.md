@@ -226,7 +226,8 @@ summary: >-
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;color in [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;]&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Cette fonctionnalité est utile lorsque vous souhaitez vérifier si une valeur figure dans une liste de valeurs.</p>
-<h3 id="Example-2-Using-LIKE-for-Pattern-Matching" class="common-anchor-header">Exemple 2 : utilisation de l’ <code translate="no">LIKE</code> pour la correspondance de motifs<button data-href="#Example-2-Using-LIKE-for-Pattern-Matching" class="anchor-icon" translate="no">
+<p>Si le côté gauche est une clé JSON qui n’existe pas dans une entité, les expressions « <code translate="no">in</code> » et « <code translate="no">not in</code> » sont toutes deux évaluées à UNKNOWN selon la logique à trois valeurs SQL, et l’entité n’est pas renvoyée — « <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> » ne correspond pas aux entités dont le champ « <code translate="no">metadata</code> » ne contient pas la clé « <code translate="no">k</code> ». Pour plus de détails, consultez la section <a href="/docs/fr/v2.6.x/nullable-and-default.md">Champs pouvant prendre la valeur NULL</a>.</p>
+<h3 id="Example-2-Using-LIKE-for-Pattern-Matching" class="common-anchor-header">Exemple 2 : Utilisation de « <code translate="no">LIKE</code> » pour la correspondance de motifs<button data-href="#Example-2-Using-LIKE-for-Pattern-Matching" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -241,11 +242,11 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>L'opérateur « <code translate="no">LIKE</code> » est utilisé pour la correspondance de motifs dans les champs de type chaîne de caractères. Il permet de faire correspondre des sous-chaînes situées à différentes positions dans le texte : en tant que <strong>préfixe</strong>, <strong>infixe</strong> ou <strong>suffixe</strong>. L'opérateur « <code translate="no">LIKE</code> » utilise le symbole « <code translate="no">%</code> » comme caractère générique, qui peut correspondre à un nombre quelconque de caractères (y compris zéro).</p>
+    </button></h3><p>L’opérateur <code translate="no">LIKE</code> est utilisé pour la correspondance de motifs dans les champs de type chaîne. Il permet de faire correspondre des sous-chaînes situées à différentes positions dans le texte : en tant que <strong>préfixe</strong>, <strong>infixe</strong> ou <strong>suffixe</strong>. L’opérateur <code translate="no">LIKE</code> utilise le symbole <code translate="no">%</code> comme caractère générique, qui peut correspondre à un nombre quelconque de caractères (y compris zéro).</p>
 <div class="alert note">
-<p>Dans la plupart des cas, la correspondance <strong>en infixe</strong> ou <strong>en suffixe</strong> est nettement plus lente que la correspondance en préfixe. Utilisez-les avec prudence si les performances sont cruciales.</p>
+<p>Dans la plupart des cas, la correspondance <strong>d’infixe</strong> ou <strong>de suffixe</strong> est nettement plus lente que la correspondance de préfixe. Utilisez-les avec prudence si les performances sont essentielles.</p>
 </div>
-<h3 id="Prefix-Match-Starts-With" class="common-anchor-header">Correspondance de préfixe (commence par)<button data-href="#Prefix-Match-Starts-With" class="anchor-icon" translate="no">
+<h3 id="Prefix-Match-Starts-With" class="common-anchor-header">Correspondance préfixe (commence par)<button data-href="#Prefix-Match-Starts-With" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -260,7 +261,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Pour effectuer une correspondance <strong>par préfixe</strong>, où la chaîne commence par un motif donné, vous pouvez placer le motif au début et utiliser « <code translate="no">%</code> » pour faire correspondre tous les caractères qui le suivent. Par exemple, pour trouver tous les produits dont l’ <code translate="no">name</code> commence par « Prod » :</p>
+    </button></h3><p>Pour effectuer une correspondance <strong>par préfixe</strong>, où la chaîne commence par un motif donné, vous pouvez placer ce motif au début et utiliser « <code translate="no">%</code> » pour faire correspondre tous les caractères qui le suivent. Par exemple, pour trouver tous les produits dont l’ <code translate="no">name</code> commence par « Prod » :</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;name LIKE &quot;Prod%&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Cela permettra de trouver tous les produits dont le nom commence par « Prod », tels que « Produit A », « Produit B », etc.</p>
@@ -378,7 +379,7 @@ summary: >-
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;price ** 2 &gt; 1000&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Les opérateurs arithmétiques ne prennent en charge que les expressions impliquant un <strong>seul champ et une constante</strong>. Les expressions combinant arithmétiquement deux champs — telles que <code translate="no">price * quantity &gt; 100</code> — ne sont actuellement pas prises en charge et renverront une erreur. Si vous devez filtrer sur une valeur dérivée calculée à partir de plusieurs champs, envisagez de stocker la valeur précalculée en tant que champ scalaire distinct au moment de l’insertion.</p>
+<p>Les opérateurs arithmétiques ne prennent en charge que les expressions impliquant un <strong>seul champ et une constante</strong>. Les expressions combinant arithmétiquement deux champs — telles que ` <code translate="no">price * quantity &gt; 100</code> ` — ne sont actuellement pas prises en charge et renverront une erreur. Si vous devez filtrer sur une valeur dérivée calculée à partir de plusieurs champs, envisagez de stocker la valeur précalculée en tant que champ scalaire distinct au moment de l’insertion.</p>
 </div>
 <h2 id="Logical-Operators" class="common-anchor-header">Opérateurs logiques<button data-href="#Logical-Operators" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -416,7 +417,7 @@ summary: >-
 <li><p><code translate="no">OR</code>: Combine des conditions dont au moins une doit être vraie.</p></li>
 <li><p><code translate="no">NOT</code>: Nie une condition.</p></li>
 </ul>
-<h3 id="Example-1-Using-AND-to-Combine-Conditions" class="common-anchor-header">Exemple 1 : utilisation de « <code translate="no">AND</code> » pour combiner des conditions<button data-href="#Example-1-Using-AND-to-Combine-Conditions" class="anchor-icon" translate="no">
+<h3 id="Example-1-Using-AND-to-Combine-Conditions" class="common-anchor-header">Exemple 1 : utilisation de <code translate="no">AND</code> pour combiner des conditions<button data-href="#Example-1-Using-AND-to-Combine-Conditions" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -449,7 +450,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Pour rechercher tous les produits dont la couleur ( <code translate="no">color</code> ) est « rouge » ou « bleu » :</p>
+    </button></h3><p>Pour rechercher tous les produits dont la couleur ( <code translate="no">color</code> ) est soit « rouge », soit « bleu » :</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;color == &quot;red&quot; OR color == &quot;blue&quot;&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="Example-3-Using-NOT-to-Exclude-a-Condition" class="common-anchor-header">Exemple 3 : Utilisation de « <code translate="no">NOT</code> » pour exclure une condition<button data-href="#Example-3-Using-NOT-to-Exclude-a-Condition" class="anchor-icon" translate="no">
@@ -491,7 +492,7 @@ summary: >-
 <li><p><code translate="no">IS NOT NULL</code>: Identifie les entités dont un champ spécifique contient une valeur autre que null, ce qui signifie que le champ possède une valeur valide et définie.</p></li>
 </ul>
 <div class="alert note">
-<p>Ces opérateurs ne distinguent pas la casse ; vous pouvez donc utiliser « <code translate="no">IS NULL</code> » ou « <code translate="no">is null</code> », ainsi que « <code translate="no">IS NOT NULL</code> » ou « <code translate="no">is not null</code> ».</p>
+<p>Ces opérateurs ne sont pas sensibles à la casse ; vous pouvez donc utiliser « <code translate="no">IS NULL</code> » ou « <code translate="no">is null</code> », ainsi que « <code translate="no">IS NOT NULL</code> » ou « <code translate="no">is not null</code> ».</p>
 </div>
 <h3 id="Regular-Scalar-Fields-with-Null-Values" class="common-anchor-header">Champs scalaires classiques avec des valeurs nulles<button data-href="#Regular-Scalar-Fields-with-Null-Values" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -518,7 +519,7 @@ summary: >-
 <p>Pour récupérer les entités pour lesquelles le champ « <code translate="no">description</code> » n’est pas nul :</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;description IS NOT NULL&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Pour récupérer les entités dont le champ « <code translate="no">description</code> » n’est pas nul et dont le champ « <code translate="no">price</code> » est supérieur à 10 :</p>
+<p>Pour récupérer les entités pour lesquelles le champ « <code translate="no">description</code> » n’est pas nul et le champ « <code translate="no">price</code> » est supérieur à 10 :</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;description IS NOT NULL AND price &gt; 10&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="JSON-Fields-with-Null-Values" class="common-anchor-header">Champs JSON avec des valeurs nulles<button data-href="#JSON-Fields-with-Null-Values" class="anchor-icon" translate="no">
@@ -577,7 +578,7 @@ summary: >-
 <span class="hljs-comment">#     &quot;{&#x27;metadata&#x27;: None, &#x27;pk&#x27;: 3}&quot;</span>
 <span class="hljs-comment"># ]</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>Exemple 2 : récupérer les entités dont les métadonnées ne sont pas nulles</strong></p>
+<p><strong>Exemple 2 : Récupérer les entités dont les métadonnées ne sont pas nulles</strong></p>
 <p>Pour rechercher les entités dont le champ « <code translate="no">metadata</code> » n’est pas nul :</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;metadata IS NOT NULL&#x27;</span>
 
@@ -666,7 +667,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Bien que les opérateurs de base de Milvus soient polyvalents et puissent s’appliquer à des champs scalaires, ils peuvent également être utilisés efficacement avec les clés et les index des champs JSON et ARRAY.</p>
+    </button></h2><p>Bien que les opérateurs de base de Milvus soient polyvalents et puissent être appliqués à des champs scalaires, ils peuvent également être utilisés efficacement avec les clés et les index des champs JSON et ARRAY.</p>
 <p>Par exemple, si vous disposez d’un champ « <code translate="no">product</code> » contenant plusieurs clés telles que « <code translate="no">price</code> », « <code translate="no">model</code> » et « <code translate="no">tags</code> », référencez toujours la clé directement :</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;product[&quot;price&quot;] &gt; 1000&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>

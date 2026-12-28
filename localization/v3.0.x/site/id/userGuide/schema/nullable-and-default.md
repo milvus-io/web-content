@@ -44,10 +44,10 @@ summary: >-
       </svg>
     </button></h2><ul>
 <li><p>Mulai dari Milvus 3.0.0, bidang <a href="/docs/id/array-of-structs.md">StructArray</a> induk dapat bersifat nullable. Tetapkan ` <code translate="no">nullable=True</code> ` pada bidang StructArray induk, bukan pada subbidang individual. Nilai NULL berlaku untuk seluruh bidang StructArray, bukan untuk elemen Struct individual, dan Milvus secara internal meneruskan sifat nullable induk ke subbidangnya. Bidang StructArray yang ditambahkan ke koleksi yang sudah ada harus dapat bernilai NULL agar entitas yang sudah ada dapat mengembalikan NULL untuk bidang baru tersebut. Mulai dari Milvus 3.0.6, subbidang juga dapat mengizinkan nilai NULL pada elemen Struct individu: ` <code translate="no">nullable=True</code> ` pada subbidang skalar atau vektor, ` <code translate="no">element_nullable=True</code> ` pada subbidang array; elemen Struct itu sendiri tetap tidak boleh bernilai NULL. Untuk detailnya, lihat <a href="/docs/id/structarray-limits.md#Nullable-and-dynamic-schema-limits">Batasan StructArray</a>.</p></li>
-<li><p>Atribut nullable ditentukan saat bidang dibuat dan tidak dapat diubah setelahnya. Anda tidak dapat mengaktifkan atau menonaktifkan nullability untuk bidang yang sudah ada.</p></li>
-<li><p>Bidang yang ditandai sebagai nullable tidak dapat digunakan sebagai kunci partisi. Bidang kunci partisi harus selalu berisi nilai yang valid dan bukan null. Untuk informasi lebih lanjut, lihat <a href="/docs/id/use-partition-key.md">Gunakan Kunci Partisi</a>.</p></li>
+<li><p>Atribut ` <code translate="no">nullable</code> ` dan ` <code translate="no">element_nullable</code> ` ditentukan saat bidang dibuat dan tidak dapat diubah setelahnya. Anda tidak dapat mengaktifkan atau menonaktifkan nullability tingkat baris atau tingkat elemen untuk bidang yang sudah ada.</p></li>
+<li><p>Bidang yang ditandai sebagai nullable tidak dapat digunakan sebagai kunci partisi. Bidang kunci partisi harus selalu berisi nilai yang valid dan tidak null. Untuk informasi lebih lanjut, lihat <a href="/docs/id/use-partition-key.md">Gunakan Kunci Partisi</a>.</p></li>
 </ul>
-<h2 id="What-is-a-nullable-field" class="common-anchor-header">Apa itu bidang nullable?<button data-href="#What-is-a-nullable-field" class="anchor-icon" translate="no">
+<h2 id="What-is-a-nullable-field" class="common-anchor-header">Apa itu bidang yang dapat bernilai null?<button data-href="#What-is-a-nullable-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -62,8 +62,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Di Milvus, apakah suatu bidang diizinkan menyimpan nilai NULL dikendalikan oleh atribut bidang tingkat skema bernama ` <code translate="no">nullable</code>`.</p>
-<p>Ketika sebuah bidang didefinisikan dengan ` <code translate="no">nullable=True</code>`, Milvus mengizinkan nilai bidang tersebut tidak ada selama proses pengambilan data. Dalam praktiknya, Milvus memperlakukan dua masukan berikut sebagai setara dan menyimpan nilai bidang sebagai NULL:</p>
+    </button></h2><p>Di Milvus, apakah suatu bidang diizinkan untuk menyimpan nilai NULL dikendalikan oleh atribut bidang tingkat skema bernama ` <code translate="no">nullable</code>`.</p>
+<p>Ketika sebuah bidang didefinisikan dengan ` <code translate="no">nullable=True</code>`, Milvus mengizinkan nilai bidang tersebut tidak ada selama proses pengambilan data. Dalam praktiknya, Milvus memperlakukan dua masukan berikut sebagai setara dan menyimpan nilai bidang tersebut sebagai NULL:</p>
 <ul>
 <li>Kolom tersebut dihilangkan dari entitas masukan.</li>
 <li>Bidang tersebut secara eksplisit ditetapkan ke NULL (misalnya, ` <code translate="no">None</code> ` dalam Python).</li>
@@ -938,8 +938,8 @@ Console.WriteLine(res);
 <p>Untuk menemukan entitas yang bidang ` <code translate="no">embedding</code> `-nya bernilai NULL, gunakan ` <code translate="no">query()</code> ` dengan filter ` <code translate="no">embedding IS NULL</code>`. Filter ini juga berlaku di ` <code translate="no">search()</code>`. Namun, pencarian pada ` <code translate="no">embedding</code> ` dengan filter ini tidak akan menghasilkan hasil: entitas tanpa nilai ` <code translate="no">embedding</code> ` tidak memiliki vektor untuk dibandingkan dengan vektor kueri.</p>
 <p>Untuk tipe yang didukung, sintaks, dan contoh, lihat <a href="/docs/id/basic-operators.md#IS-NULL-and-IS-NOT-NULL-operators">operator IS NULL dan IS NOT NULL</a>.</p>
 </div>
-<p>Untuk bidang skalar yang didefinisikan dengan ` <code translate="no">nullable=True</code>`, kondisi perbandingan seperti ` <code translate="no">age &gt; 18</code> ` atau ` <code translate="no">status == &quot;active&quot;</code> ` tidak akan cocok dengan entitas di mana bidang yang dibandingkan bernilai `NULL`.</p>
-<p>Misalnya, untuk bidang skalar yang dapat bernilai NULL <code translate="no">age</code>, filter berikut memilih entitas yang usianya lebih dari 18:</p>
+<p>Untuk bidang skalar yang didefinisikan dengan ` <code translate="no">nullable=True</code>`, kondisi perbandingan seperti ` <code translate="no">age &gt; 18</code> ` atau ` <code translate="no">status == &quot;active&quot;</code> ` tidak akan cocok dengan entitas di mana bidang yang dibandingkan bernilai `NULL`. Ekspresi filter Milvus mengikuti logika tiga nilai SQL: sebuah predikat dievaluasi menjadi TRUE, FALSE, atau UNKNOWN, dan perbandingan terhadap nilai NULL — atau terhadap kunci JSON yang tidak ada — dievaluasi menjadi UNKNOWN. Pada tahap penyaringan akhir, hanya entitas yang predikatnya menghasilkan nilai TRUE yang dikembalikan; baik FALSE maupun UNKNOWN dikecualikan.</p>
+<p>Misalnya, dengan bidang skalar yang dapat bernilai NULL <code translate="no">age</code>, filter berikut memilih entitas yang usianya lebih dari 18:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -974,7 +974,7 @@ Console.WriteLine(res);
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># Use in query/search filter parameter, for example:</span>
 <span class="hljs-comment"># &quot;filter&quot;: &quot;age &gt; 18&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Entitas yang memiliki nilai ` <code translate="no">age</code> ` sebagai `NULL` tidak termasuk dalam hasil karena nilai `NULL` tidak memenuhi kondisi filter.</p>
+<p>Entitas yang memiliki nilai ` <code translate="no">age</code> ` sebagai `NULL` dikecualikan dari hasil karena perbandingan tersebut menghasilkan nilai `UNKNOWN`, bukan `TRUE`.</p>
 <p>Demikian pula, pemeriksaan kesamaan tidak cocok dengan nilai NULL. Contohnya:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -1009,8 +1009,10 @@ Console.WriteLine(res);
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># &quot;filter&quot;: &quot;status == \&quot;active\&quot;&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Entitas yang memiliki nilai ` <code translate="no">status</code> ` sebagai NULL dikecualikan dari hasil.</p>
-<h2 id="Nullable-fields-and-default-values" class="common-anchor-header">Kolom yang dapat bernilai NULL dan nilai default<button data-href="#Nullable-fields-and-default-values" class="anchor-icon" translate="no">
+<p>Entitas yang memiliki nilai <code translate="no">status</code> sebagai NULL dikecualikan dari hasil.</p>
+<p>Menegasikan predikat tidak membuat nilai NULL cocok. ` <code translate="no">NOT UNKNOWN</code> ` tetap dievaluasi sebagai `UNKNOWN`, sehingga predikat yang dinegasikan seperti ` <code translate="no">!=</code> ` dan ` <code translate="no">not in</code> ` tidak mengembalikan entitas yang nilainya NULL atau yang kunci JSON-nya hilang. Misalnya, filter ` <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> ` tidak cocok dengan entitas yang bidang ` <code translate="no">metadata</code> `-nya tidak memiliki kunci ` <code translate="no">k</code>`: pemeriksaan keanggotaan dievaluasi menjadi `UNKNOWN`, dan menafikan `UNKNOWN` tetap menghasilkan `UNKNOWN`.</p>
+<p>UNKNOWN berlaku di luar bidang skalar yang dapat bernilai null: <a href="/docs/id/array_data_type.md#Nullable-elements-in-ARRAY-fields">Elemen yang dapat bernilai null dalam bidang ARRAY</a> dan <a href="/docs/id/struct-array-operators.md#Null-values-in-element-level-predicates--Milvus-306">nilai Null dalam predikat tingkat elemen</a> menjelaskan bagaimana elemen ARRAY yang bernilai null dan nilai subbidang StructArray yang bernilai null dievaluasi.</p>
+<h2 id="Element-level-nullability-for-ARRAY-fields" class="common-anchor-header">Kemampuan menjadi null pada tingkat elemen untuk bidang ARRAY<button data-href="#Element-level-nullability-for-ARRAY-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1025,7 +1027,20 @@ Console.WriteLine(res);
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Ketika baik ` <code translate="no">nullable</code> ` maupun ` <code translate="no">default_value</code> ` dikonfigurasi untuk suatu bidang, aturan berikut menentukan cara Milvus menangani masukan NULL atau nilai bidang yang hilang selama penyisipan.</p>
+    </button></h2><p>Mulai dari Milvus v3.0.8, selain " <code translate="no">nullable</code>" tingkat baris, bidang skalar tingkat atas tunggal <code translate="no">ARRAY</code> dapat mengatur " <code translate="no">element_nullable=True</code> " (<code translate="no">element_nullable=True</code> di PyMilvus v3.0.3 dan seterusnya, <code translate="no">WithElementNullable(true)</code> di Go SDK, <code translate="no">&quot;elementNullable&quot;: true</code> di RESTful API v2) untuk memungkinkan elemen individu di dalam array non-null menjadi " <code translate="no">NULL</code>".</p>
+<p><code translate="no">nullable</code> dan <code translate="no">element_nullable</code> dikonfigurasi secara terpisah:</p>
+<table>
+<thead>
+<tr><th><code translate="no">nullable</code></th><th><code translate="no">element_nullable</code></th><th>Perilaku</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">True</code></td><td><code translate="no">False</code></td><td>Seluruh bidang array dapat berupa <code translate="no">NULL</code> atau diabaikan; elemen di dalam array yang tidak null tidak dapat berupa <code translate="no">NULL</code>.</td></tr>
+<tr><td><code translate="no">False</code></td><td><code translate="no">True</code></td><td>Setiap entitas harus menyediakan array yang tidak kosong, dan elemen-elemen individual di dalam array tersebut dapat berupa " <code translate="no">NULL</code> " (misalnya, " <code translate="no">[10, None, 30]</code>").</td></tr>
+<tr><td><code translate="no">True</code></td><td><code translate="no">True</code></td><td>Baik bidang array secara keseluruhan maupun elemen-elemen individual di dalam array yang tidak kosong dapat berupa <code translate="no">NULL</code>.</td></tr>
+</tbody>
+</table>
+<p>Ketika <code translate="no">element_nullable=True</code>, baris null (<code translate="no">None</code> / <code translate="no">null</code>), array kosong (<code translate="no">[]</code>), dan array yang berisi elemen null (<code translate="no">[None]</code> / <code translate="no">[null]</code>) merupakan keadaan yang berbeda, dan <code translate="no">max_capacity</code> menghitung semua slot logis termasuk elemen null. Operator pembaruan parsial <code translate="no">ARRAY_APPEND</code> / <code translate="no">ARRAY_REMOVE</code> tidak didukung pada bidang array <code translate="no">element_nullable=True</code>, dan indeks skalar juga tidak didukung pada bidang tersebut (filter tingkat elemen pada bidang ini selalu dievaluasi terhadap data mentah). Untuk contoh skema, <code translate="no">PATH_REPLACE</code>, semantik penyaringan, impor massal, dan batasan, lihat <a href="/docs/id/array_data_type.md#Nullable-elements-in-ARRAY-fields">Elemen nullable dalam bidang ARRAY</a>.</p>
+<p>Ketika baik " <code translate="no">nullable</code> " maupun " <code translate="no">default_value</code> " dikonfigurasi untuk suatu bidang, aturan berikut menentukan cara Milvus menangani input NULL atau nilai bidang yang hilang selama penyisipan.</p>
 <table>
 <thead>
 <tr><th>Nullable diaktifkan</th><th>Nilai default</th><th>Masukan pengguna (NULL atau diabaikan)</th><th>Hasil</th></tr>

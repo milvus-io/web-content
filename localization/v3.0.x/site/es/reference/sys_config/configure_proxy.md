@@ -2,7 +2,7 @@
 id: configure_proxy.md
 related_key: configure
 group: system_configuration.md
-summary: Aprende a configurar el proxy para Milvus.
+summary: Descubre cómo configurar el proxy para Milvus.
 ---
 <h1 id="proxy-related-Configurations" class="common-anchor-header">Configuraciones relacionadas con el proxy<button data-href="#proxy-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -19,7 +19,7 @@ summary: Aprende a configurar el proxy para Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Configuración relacionada con el proxy, utilizada para validar las solicitudes de los clientes y reducir los resultados devueltos.</p>
+    </button></h1><p>Configuración relacionada con el proxy, utilizada para validar las solicitudes de los clientes y reducir el número de resultados devueltos.</p>
 <h2 id="proxyexprParseCacheenabled" class="common-anchor-header"><code translate="no">proxy.exprParseCache.enabled</code><button data-href="#proxyexprParseCacheenabled" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -73,7 +73,7 @@ summary: Aprende a configurar el proxy para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Número máximo de árboles de análisis de expresiones y errores de análisis almacenados en caché por proceso. Si se introducen valores no positivos o no válidos, se utiliza 1024. Las entradas conservan el tiempo de vida (TTL) existente de 10 minutos. Se capturan en el primer análisis de la expresión; inicializa la tabla de parámetros con la configuración deseada antes del análisis. Es necesario reiniciar el sistema.      </td>
+      <td>        Número máximo de árboles de análisis de expresiones y errores de análisis almacenados en caché por proceso. Si se introducen valores no positivos o no válidos, se utiliza 1024. Las entradas conservan el tiempo de vida (TTL) existente de 10 minutos. Se capturan en el primer análisis de la expresión; inicializa la tabla de parámetros con la configuración deseada antes del análisis. Se requiere reinicio.      </td>
       <td>1024</td>
     </tr>
   </tbody>
@@ -160,7 +160,7 @@ summary: Aprende a configurar el proxy para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Intervalo con el que el proxy sincroniza el tick de tiempo, unidad: ms.      </td>
+      <td>        Intervalo en el que el proxy sincroniza el tick de tiempo, unidad: ms.      </td>
       <td>200</td>
     </tr>
   </tbody>
@@ -510,7 +510,7 @@ summary: Aprende a configurar el proxy para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        omitir la ruta URL del registro de gin      </td>
+      <td>        omitir la ruta URL para el registro de gin      </td>
       <td>/</td>
     </tr>
   </tbody>
@@ -807,8 +807,8 @@ summary: Aprende a configurar el proxy para Milvus.
     <tr>
       <td>
         <li>Habilita los intentos de búsqueda/consulta con cobertura entre réplicas, independientemente de <code translate="no">proxy.replicaSelectionPolicy</code>. El valor por defecto cambió de <code translate="no">false</code> a <code translate="no">true</code> en Milvus 3.0.8.</li>
-        <li>Cuando una solicitud de canal ha esperado más tiempo que el retraso de protección (véase <code translate="no">proxy.hedging.minDelay</code>) y existe una réplica alternativa válida, el proxy envía como máximo un intento adicional a dicha réplica; el primer intento de publicar un resultado prevalece y el otro se descarta.</li>
-        <li>Esa única protección se contabiliza en todas las rondas de reintentos de la solicitud de canal. Cuando las coberturas recientes rara vez tienen éxito (tasa de éxito inferior al 30 %), se suprimen las coberturas, salvo por una tasa de sondeo del 10 %, de modo que el tráfico en buen estado supone una sobrecarga mínima; las solicitudes rezagadas que ya han esperado más tiempo del indicado en <code translate="no">max(minDelay, p99)</code> siguen estando cubiertas. Los canales con una única réplica siguen una ruta rápida sin temporizador de cobertura.</li>
+        <li>Cuando una solicitud de canal ha esperado más tiempo que el retraso de cobertura (véase <code translate="no">proxy.hedging.minDelay</code>) y existe una réplica alternativa válida, el proxy envía como máximo un intento adicional a dicha réplica; el primer intento de publicar un resultado prevalece y el otro se descarta.</li>
+        <li>Esa única protección se contabiliza a lo largo de todas las rondas de reintentos de la solicitud de canal. Cuando las protecciones recientes rara vez tienen éxito (tasa de éxito inferior al 30 %), se suprimen, salvo por una tasa de sondeo del 10 %, de modo que el tráfico en buen estado supone una sobrecarga mínima. Los canales con una única réplica siguen una ruta rápida sin temporizador de protección.</li>
       </td>
       <td>true</td>
     </tr>
@@ -838,7 +838,7 @@ summary: Aprende a configurar el proxy para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Tiempo mínimo de espera antes de enviar un intento con protección; el retraso real es el mayor entre `minDelay` y la latencia p99 reciente del mismo canal y clase de solicitud.      </td>
+      <td>        Tiempo de espera mínimo antes de enviar un intento con protección; el retraso real es el mayor entre `minDelay` y la latencia p99 reciente del mismo canal y clase de solicitud.      </td>
       <td>200 ms</td>
     </tr>
   </tbody>
@@ -986,7 +986,7 @@ summary: Aprende a configurar el proxy para Milvus.
       <td>
         <li>Número máximo de entradas de resultado, normalmente Nq * TopK * GroupSize. </li>      
         <li>El procesamiento de un gran número de entradas de resultado requiere más memoria y tiempo. </li>      
-        <li>Si el número de entradas de resultado supera este límite, la búsqueda se rechazará.</li>      
+        <li>Si el número de entradas de resultado supera este límite, la búsqueda será rechazada.</li>      
         <li>Queda desactivada si el valor es menor o igual a 0.</li>      </td>
       <td>-1</td>
     </tr>
@@ -1020,7 +1020,7 @@ summary: Aprende a configurar el proxy para Milvus.
         <li>Número máximo de entradas de resultados de SearchAggregation, calculado como Nq * DerivedTopK * DerivedGroupSize.</li>      
         <li>DerivedTopK es el producto de todos los tamaños de los niveles de agregación. DerivedGroupSize es el tamaño máximo de top_hits en todos los niveles, o 1 cuando top_hits no existe.</li>      
         <li>Si el número de entradas de resultados derivadas supera este límite, se rechazará la solicitud de agregación de búsqueda.</li>      
-        <li>Se desactiva si el valor es menor o igual a 0.</li>      </td>
+        <li>Desactivado si el valor es menor o igual a 0.</li>      </td>
       <td>10000</td>
     </tr>
   </tbody>
@@ -1252,7 +1252,7 @@ summary: Aprende a configurar el proxy para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        El intervalo de tiempo permitido para la subida de los archivos de registro de acceso. Si el tiempo de subida de un archivo de registro supera este intervalo, el archivo se eliminará. Si se establece el valor en 0, se desactiva esta función.      </td>
+      <td>        El intervalo de tiempo permitido para la subida de archivos de registro de acceso. Si el tiempo de subida de un archivo de registro supera este intervalo, el archivo se eliminará. Si se establece el valor en 0, se desactiva esta función.      </td>
       <td>0</td>
     </tr>
   </tbody>
@@ -1513,7 +1513,7 @@ summary: Aprende a configurar el proxy para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        La proporción mínima de datos necesaria para devolver un resultado de búsqueda parcial en lugar de dar un error. El valor por defecto, « <code translate="no">1</code> », desactiva los resultados parciales: una búsqueda falla cuando la distribución de fragmentos no es totalmente operativa. Cualquier valor inferior a 1, incluido <code translate="no">0</code>, habilita los resultados parciales. Cuando este valor es inferior a 1, las búsquedas no esperan a que los datos de streaming más recientes sean visibles y, en su lugar, leen en la marca de tiempo actual. La cobertura se comprueba con respecto al recuento de filas de segmentos sellados cargados en dos etapas: la admisión de fragmentos requiere que la proporción de carga en todo el canal alcance este valor, y cuando las subtareas de búsqueda de segmentos fallan o los segmentos sellados necesarios están fuera de línea o aún se están cargando, se devuelve un resultado parcial si los segmentos necesarios, tras el filtrado y la poda de particiones, cumplen la proporción (evaluada por sub-solicitud en la búsqueda híbrida). Una búsqueda que se limite únicamente a segmentos en crecimiento sigue fallando incluso con ` <code translate="no">0</code>`. A pesar del prefijo « <code translate="no">proxy.</code> », este parámetro se define en la configuración de QueryNode y es leído por los QueryNodes; se puede actualizar en tiempo real.      </td>
+      <td>        La proporción mínima de datos necesaria para devolver un resultado de búsqueda parcial en lugar de dar un error. El valor por defecto, « <code translate="no">1</code> », desactiva los resultados parciales: una búsqueda falla cuando la distribución de fragmentos no es totalmente operativa. Cualquier valor inferior a 1, incluido <code translate="no">0</code>, habilita los resultados parciales. Cuando este valor es inferior a 1, las búsquedas no esperan a que los datos de streaming más recientes sean visibles, sino que se leen en la marca de tiempo actual. La cobertura se comprueba con respecto al recuento de filas de segmentos sellados cargados en dos etapas: la admisión de fragmentos requiere que la proporción de carga en todo el canal alcance este valor, y cuando las subtareas de búsqueda de segmentos fallan o los segmentos sellados necesarios están fuera de línea o aún se están cargando, se devuelve un resultado parcial si los segmentos necesarios, tras el filtrado y la poda de particiones, cumplen la proporción (evaluada por sub-solicitud en la búsqueda híbrida). Una búsqueda que se limite únicamente a segmentos en crecimiento sigue fallando incluso con ` <code translate="no">0</code>`. A pesar del prefijo « <code translate="no">proxy.</code> », este parámetro se define en la configuración de QueryNode y es leído por los QueryNodes; se puede actualizar en tiempo real.      </td>
       <td>1</td>
     </tr>
   </tbody>
@@ -1694,9 +1694,9 @@ summary: Aprende a configurar el proxy para Milvus.
       <td>
         <li>API REST de alto nivel: restaura el comportamiento de gestión de valores de las versiones anteriores a la validación de inserción REST</li>      
         <li>. Cuando se establece en «true», el servidor mantiene el comportamiento flexible anterior: un campo no nulo que falte o esté en nulo se</li>      
-        <li>almacena como un valor vacío; los enteros fuera de rango se redondean en lugar de ser rechazados; los números llegan a los campos VarChar y JSON</li>      
+        <li>almacena como un valor vacío; los enteros fuera de rango se redondean en lugar de rechazarse; los números llegan a los campos VarChar y JSON</li>      
         <li>a través de su representación float64, y los enteros demasiado grandes para el motor JSON se convierten en 0. Se trata de una solución temporal</li>      
-        <li>para los clientes que aún no se han corregido: cada uno de esos comportamientos modifica de forma silenciosa lo que se almacena.</li>      </td>
+        <li>para los clientes que aún no se han corregido: cada uno de esos comportamientos modifica silenciosamente lo que se almacena.</li>      </td>
       <td>false</td>
     </tr>
   </tbody>

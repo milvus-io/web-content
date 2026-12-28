@@ -70,8 +70,8 @@ title: Управление группами ресурсов
 <p><code translate="no">.requests.nodeNum &lt; nodeNumOfResourceGroup &lt; .limits.nodeNum.</code></p>
 <p>За исключением следующих случаев:</p>
 <ul>
-<li>Когда количество узлов запросов (QueryNodes) в кластере Milvus недостаточно, т. е. <code translate="no">NumOfQueryNode &lt; sum(.requests.nodeNum)</code>, всегда будут группы ресурсов, не имеющие достаточного количества узлов запросов.</li>
-<li>Когда количество узлов запросов (QueryNodes) в кластере Milvus превышает необходимое, т. е. <code translate="no">NumOfQueryNode &gt; sum(.limits.nodeNum)</code>, избыточные узлы запросов всегда будут в первую очередь размещаться в группе <strong> ресурсов __default_resource_group</strong>.</li>
+<li>Когда количество узлов запросов (QueryNodes) в кластере Milvus недостаточно, т. е. <code translate="no">NumOfQueryNode &lt; sum(.requests.nodeNum)</code>, всегда будут существовать группы ресурсов, не имеющие достаточного количества узлов запросов.</li>
+<li>Когда количество узлов запросов (QueryNodes) в кластере Milvus превышает необходимое, т. е. <code translate="no">NumOfQueryNode &gt; sum(.limits.nodeNum)</code>, избыточные узлы запросов всегда будут сначала размещаться в группе <strong> ресурсов __default_resource_group</strong>.</li>
 </ul>
 <p>Конечно, если количество QueryNodes в кластере изменится, Milvus будет постоянно пытаться адаптироваться, чтобы соответствовать конечным условиям. Поэтому вы можете сначала применить изменения конфигурации групп ресурсов, а затем выполнить масштабирование QueryNodes.</p>
 <h2 id="Use-declarative-api-to-manage-resource-group" class="common-anchor-header">Используйте декларативный API для управления группой ресурсов<button data-href="#Use-declarative-api-to-manage-resource-group" class="anchor-icon" translate="no">
@@ -90,7 +90,7 @@ title: Управление группами ресурсов
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>Все примеры кода на этой странице приведены для PyMilvus версии 2.6.18. Перед их запуском обновите свою установку PyMilvus.</p>
+<p>Все примеры кода на этой странице приведены для PyMilvus версии 2.6.19. Перед их запуском обновите свою установку PyMilvus.</p>
 </div>
 <ol>
 <li><p>Создание группы ресурсов.</p>
@@ -235,7 +235,7 @@ except Exception:
 Ниже приведена рекомендуемая практика управления узлами запросов (QueryNodes) в облачной среде:</p>
 <ol>
 <li><p>По умолчанию Milvus создает группу <strong> ресурсов __default_resource_group</strong>. Эту группу ресурсов нельзя удалить, она также служит группой ресурсов по умолчанию для загрузки всех коллекций, и ей всегда назначаются избыточные узлы QueryNode. Поэтому мы можем создать группу ресурсов в режиме ожидания для хранения неиспользуемых ресурсов QueryNode, предотвращая их захват группой <strong>__default_resource_group</strong>.</p>
-<p>Кроме того, если строго соблюдать ограничение <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code>, можно точно контролировать распределение узлов QueryNode в кластере. Предположим, что в данный момент в кластере находится только один узел QueryNode, и инициализируем кластер.
+<p>Кроме того, если строго соблюдать ограничение <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code>, можно точно контролировать распределение QueryNodes в кластере. Предположим, что в данный момент в кластере находится только один QueryNode, и инициализируем кластер.
 Вот пример настройки:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.client.types <span class="hljs-keyword">import</span> ResourceGroupConfig
 
@@ -300,7 +300,7 @@ scale_to(<span class="hljs-number">5</span>)
 <span class="hljs-comment"># rg1 has 3 nodes, rg2 has 1 node, __default_resource_group has 1 node.</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>Уменьшение масштаба кластера</p>
-<p>Аналогичным образом мы можем установить правила уменьшения масштаба, которые отдают приоритет выбору узлов QueryNodes из группы ресурсов <strong>__pending_nodes</strong>. Эту информацию можно получить с помощью API <code translate="no">describe_resource_group</code>. Достижение цели уменьшения масштаба указанной группы ресурсов.</p>
+<p>Аналогичным образом мы можем установить правила уменьшения масштаба, которые отдают приоритет выбору узлов запросов из группы ресурсов <strong>`__pending_nodes`</strong>. Эту информацию можно получить с помощью API <code translate="no">describe_resource_group</code>. Достижение цели уменьшения масштаба указанной группы ресурсов.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># scale rg1 from 3 nodes into 2 nodes</span>
 milvus_client.update_resource_groups({
     <span class="hljs-string">&quot;rg1&quot;</span>: ResourceGroupConfig(

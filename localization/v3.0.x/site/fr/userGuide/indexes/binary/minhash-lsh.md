@@ -61,7 +61,7 @@ summary: >-
     </button></h3><p>La similarité de Jaccard mesure le chevauchement entre deux ensembles A et B, formellement défini comme suit :</p>
 <p><span class="katex-display" translate="no"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>J</mi><mo stretchy="false">(</mo><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∣</mi><mi>A</mi><mo>∩</mo><mi>B</mi><mi mathvariant="normal">∣</mi></mrow><mrow><mi mathvariant="normal">∣</mi><mi>A</mi><mo>∪</mo><mi>B</mi><mi mathvariant="normal">∣</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">J(A, B) = \frac{|A \cap B|}{|A \cup B|}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∪</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord">∣</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∩</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord">∣</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
 <p>Sa valeur varie de 0 (ensembles totalement disjoints) à 1 (ensembles identiques).</p>
-<p>Cependant, le calcul exact de la similarité de Jaccard entre toutes les paires de documents dans des ensembles de données à grande échelle est très coûteux en termes de calcul —<strong>O(n²)</strong> en temps et en mémoire lorsque <strong>n</strong> est grand. Cela rend son utilisation irréalisable pour des cas d’utilisation tels que le nettoyage de corpus d’entraînement de modèles de langage à grande échelle (LLM) ou l’analyse de documents à l’échelle du Web.</p>
+<p>Cependant, le calcul exact de la similarité de Jaccard entre toutes les paires de documents dans des ensembles de données à grande échelle est très coûteux en termes de ressources informatiques :<strong>O(n²)</strong> en temps et en mémoire lorsque <strong>n</strong> est grand. Cela rend son utilisation irréalisable pour des cas d’utilisation tels que le nettoyage de corpus d’entraînement de modèles de langage à grande échelle (LLM) ou l’analyse de documents à l’échelle du Web.</p>
 <h3 id="MinHash-signatures-Approximate-Jaccard-similarity" class="common-anchor-header">Signatures MinHash : approximation de la similarité de Jaccard<button data-href="#MinHash-signatures-Approximate-Jaccard-similarity" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -95,7 +95,7 @@ summary: >-
   
  </span></p>
 <div class="alert note">
-<p>Le nombre de fonctions de hachage utilisées détermine la dimensionnalité de la signature MinHash. Des dimensions plus élevées offrent une meilleure précision d’approximation, au prix d’une augmentation des besoins en stockage et en calcul.</p>
+<p>Le nombre de fonctions de hachage utilisées détermine la dimensionnalité de la signature MinHash. Des dimensions plus élevées offrent une meilleure précision d’approximation, au prix d’un stockage et d’un calcul accrus.</p>
 </div>
 <h3 id="LSH-for-MinHash" class="common-anchor-header">LSH pour MinHash<button data-href="#LSH-for-MinHash" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -148,7 +148,7 @@ summary: >-
    <span>Flux de travail LSH 2</span>
   
  </span></p>
-<p>Ensuite, chaque bande est hachée dans différents compartiments à l'aide d'une fonction de hachage. Les paires de documents partageant un même compartiment sont sélectionnées comme candidates à la similarité. Dans l'exemple ci-dessous, le document A et le document B sont sélectionnés comme candidats à la similarité, car leurs résultats de hachage entrent en collision dans <strong>la bande 0</strong>:</p>
+<p>Ensuite, chaque bande est hachée dans différents compartiments à l'aide d'une fonction de hachage. Les paires de documents partageant un même compartiment sont sélectionnées comme candidates à la similarité. Dans l'exemple ci-dessous, le document A et le document B sont sélectionnés comme candidats à la similarité, car leurs résultats de hachage coïncident dans <strong>la bande 0</strong>:</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="/docs/v3.0.x/assets/lsh-workflow-3.png" alt="Lsh Workflow 3" class="doc-image" id="lsh-workflow-3" /> 
@@ -156,7 +156,7 @@ summary: >-
   
  </span></p>
 <div class="alert note">
-<p>Le nombre de bandes est contrôlé par le paramètre « <code translate="no">mh_lsh_band</code> ». Pour plus d’informations, reportez-vous à la section <a href="/docs/fr/minhash-lsh.md#Index-building-params">«Paramètres de création d’index</a>».</p>
+<p>Le nombre de bandes est contrôlé par le paramètre « <code translate="no">mh_lsh_band</code> ». Pour plus d’informations, consultez la section <a href="/docs/fr/minhash-lsh.md#Index-building-params">«Paramètres de création d’index</a>».</p>
 </div>
 <h3 id="MHJACCARD-Comparing-MinHash-signatures" class="common-anchor-header">MHJACCARD : comparaison des signatures MinHash<button data-href="#MHJACCARD-Comparing-MinHash-signatures" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -211,7 +211,7 @@ summary: >-
 <li><p><strong>Génération de signatures MinHash</strong>: calculer les signatures MinHash pour chaque segment ou enregistrement.</p></li>
 <li><p><strong>Conversion en vecteur binaire</strong>: conversion de la signature en un vecteur binaire compatible avec Milvus.</p></li>
 <li><p><strong>Recherche avant insertion</strong>: utiliser l’index LSH MinHash pour rechercher dans la collection cible les quasi-doublons de l’élément entrant.</p></li>
-<li><p><strong>Insertion et stockage</strong>: insérer uniquement les éléments uniques dans la collection. Ceux-ci deviennent alors consultables pour de futurs contrôles de déduplication.</p></li>
+<li><p><strong>Insertion et stockage</strong>: insérez uniquement les éléments uniques dans la collection. Ceux-ci deviennent alors consultables pour de futurs contrôles de déduplication.</p></li>
 </ol>
 <h2 id="Prerequisites" class="common-anchor-header">Prérequis<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -257,7 +257,7 @@ summary: >-
 <li><p>Utiliser des outils distribués (par exemple, Spark, Ray) pour les ensembles de données à grande échelle</p></li>
 <li><p>Mettre en œuvre une logique personnalisée (NumPy, C++, etc.) si l'optimisation des performances est essentielle</p></li>
 </ul>
-<p>Dans ce guide, nous utilisons <code translate="no">datasketch</code> pour des raisons de simplicité et de compatibilité avec le format d'entrée de Milvus.</p>
+<p>Dans ce guide, nous utilisons <code translate="no">datasketch</code> pour des raisons de simplicité et de compatibilité avec le format d’entrée de Milvus.</p>
 <h3 id="Install-required-libraries" class="common-anchor-header">Installez les bibliothèques requises<button data-href="#Install-required-libraries" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -304,7 +304,7 @@ HASH_BIT_WIDTH = <span class="hljs-number">64</span>
         m.update(token.encode(<span class="hljs-string">&quot;utf8&quot;</span>))
     <span class="hljs-keyword">return</span> m.hashvalues.astype(<span class="hljs-string">&#x27;&gt;u8&#x27;</span>).tobytes()  <span class="hljs-comment"># Returns 2048 bytes</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Chaque signature fait 256 × 64 bits = 2 048 octets. Cette chaîne d’octets peut être directement insérée dans un champ « <code translate="no">BINARY_VECTOR</code> ». Pour plus d’informations sur les vecteurs binaires utilisés dans Milvus, consultez la section <a href="/docs/fr/binary-vector.md">Vecteur binaire</a>.</p>
+<p>Chaque signature fait 256 × 64 bits = 2 048 octets. Cette chaîne d’octets peut être directement insérée dans un champ « <code translate="no">BINARY_VECTOR</code> ». Pour plus d’informations sur les vecteurs binaires utilisés dans Milvus, consultez la section « <a href="/docs/fr/binary-vector.md">Vecteur binaire</a> ».</p>
 <h3 id="Optional-Prepare-raw-token-sets-for-refined-search" class="common-anchor-header">(Facultatif) Préparer des ensembles de tokens bruts (pour une recherche affinée)<button data-href="#Optional-Prepare-raw-token-sets-for-refined-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -347,7 +347,7 @@ HASH_BIT_WIDTH = <span class="hljs-number">64</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Une fois que vos vecteurs MinHash et vos ensembles de tokens d'origine sont prêts, vous pouvez les stocker, les indexer et effectuer des recherches à l'aide de Milvus avec l'<code translate="no">MINHASH_LSH</code>.</p>
+    </button></h2><p>Une fois vos vecteurs MinHash et vos ensembles de tokens d'origine prêts, vous pouvez les stocker, les indexer et effectuer des recherches à l'aide de Milvus avec l'<code translate="no">MINHASH_LSH</code>.</p>
 <h3 id="Connect-to-your-cluster" class="common-anchor-header">Connectez-vous à votre cluster<button data-href="#Connect-to-your-cluster" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1017,7 +1017,7 @@ curl --request POST \
 --header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
 --data <span class="hljs-string">&#x27;{&quot;collectionName&quot;: &quot;minhash_demo&quot;}&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h4 id="52-Approximate-search-LSH-only" class="common-anchor-header">5.2 Recherche approximative (LSH uniquement)</h4><p>Cette méthode est rapide et évolutive, mais peut omettre des correspondances proches ou inclure des faux positifs :</p>
+<h4 id="52-Approximate-search-LSH-only" class="common-anchor-header">5.2 Recherche approximative (LSH uniquement)</h4><p>Cette méthode est rapide et évolutive, mais peut passer à côté de correspondances proches ou inclure des faux positifs :</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -1176,7 +1176,7 @@ curl --request POST \
     \&quot;outputFields\&quot;: [\&quot;doc_id\&quot;, \&quot;document\&quot;]
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h4 id="53-Refined-search-recommended-for-accuracy" class="common-anchor-header">5.3 Recherche affinée (recommandée pour la précision) :</h4><p>Elle permet une comparaison de Jaccard précise à l’aide des ensembles de tokens originaux stockés dans Milvus. Elle est légèrement plus lente, mais recommandée pour les tâches où la qualité est primordiale :</p>
+<h4 id="53-Refined-search-recommended-for-accuracy" class="common-anchor-header">5.3 Recherche affinée (recommandée pour la précision) :</h4><p>Elle permet une comparaison Jaccard précise à l’aide des ensembles de tokens originaux stockés dans Milvus. Elle est légèrement plus lente, mais recommandée pour les tâches où la qualité est primordiale :</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -1408,20 +1408,20 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_code_in_mem</code></p></td>
-     <td><p>Indique s’il faut stocker les codes de hachage LSH dans la mémoire anonyme (<code translate="no">true</code>) ou utiliser le mappage mémoire (<code translate="no">false</code>).</p></td>
+     <td><p>Indique s’il faut stocker les codes de hachage LSH en mémoire anonyme (<code translate="no">true</code>) ou utiliser le mappage mémoire (<code translate="no">false</code>).</p></td>
      <td><p>true, false</p></td>
      <td><p>Utilisez <code translate="no">false</code> pour les grands ensembles de données (&gt; 1 million d’ensembles) afin de réduire l’utilisation de la mémoire. Utilisez <code translate="no">true</code> pour les ensembles de données plus petits nécessitant une vitesse de recherche maximale.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_shared_bloom_filter</code></p></td>
      <td><p>Détermine si toutes les bandes LSH partagent un seul filtre de Bloom (<code translate="no">true</code>) au lieu d’un filtre de Bloom par bande (<code translate="no">false</code>). Le partage d’un seul filtre réduit la mémoire utilisée par les filtres de Bloom proportionnellement au nombre de bandes. Prend effet lors du chargement de l’index.</p></td>
-     <td><p>true, false<p><strong>Valeur par défaut</strong>: <code translate="no">false</code></p></td>
+     <td><p>true, false</p><p><strong>Valeur par défaut</strong>: <code translate="no">false</code></p></td>
      <td><p>Définissez la valeur sur <code translate="no">true</code> pour les grands ensembles de données comportant de nombreuses bandes afin de réduire la mémoire utilisée par les filtres de Bloom. Conservez la valeur par défaut <code translate="no">false</code> pour réduire la charge de recherche sur les petits ensembles de données.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_aligned_block_size</code></p></td>
      <td><p>Taille de bloc (en octets) utilisée pour organiser les données de bande LSH lors de l’écriture des fichiers d’index. Détermine le format des données de l’index sur le disque.</p></td>
-     <td><p>[4096, <em>int_max</em>]<p><strong>Valeur par défaut</strong>: <code translate="no">4096</code></p></td>
+     <td><p>[4096, <em>int_max</em>]</p><p><strong>Valeur par défaut</strong>: <code translate="no">4096</code></p></td>
      <td><p>Conservez la valeur par défaut <code translate="no">4096</code>, qui aligne les fichiers d’index sur la taille de page de stockage de 4 Ko. Des valeurs plus élevées peuvent réduire les lectures de pages partielles, au prix de fichiers d’index plus volumineux.</p></td>
    </tr>
    <tr>
@@ -1433,8 +1433,8 @@ curl --request POST \
    <tr>
      <td><p><code translate="no">mh_lsh_bloom_false_positive_prob</code></p></td>
      <td><p>Probabilité de faux positifs pour le filtre de Bloom utilisé dans l’optimisation des compartiments LSH.</p></td>
-     <td><p>[0,0 ; 1,0]<p><strong>Valeur par défaut</strong>: <code translate="no">0.01</code></p></td>
-     <td><p>Utilisez « <code translate="no">0.01</code> » pour un équilibre entre utilisation de la mémoire et précision. Des valeurs plus faibles (<code translate="no">0.001</code>) réduisent les faux positifs mais augmentent la consommation de mémoire. Des valeurs plus élevées (<code translate="no">0.05</code>) économisent de la mémoire mais peuvent réduire la précision.</p></td>
+     <td><p>[0,0 ; 1,0]</p><p><strong>Valeur par défaut</strong>: <code translate="no">0.01</code></p></td>
+     <td><p>Utilisez « <code translate="no">0.01</code> » pour un équilibre entre utilisation de la mémoire et précision. Des valeurs plus faibles (<code translate="no">0.001</code>) réduisent les faux positifs mais augmentent la consommation de mémoire. Des valeurs plus élevées (<code translate="no">0.05</code>) permettent d’économiser de la mémoire mais peuvent réduire la précision.</p></td>
    </tr>
 </table>
 <h3 id="Index-specific-search-params" class="common-anchor-header">Paramètres de recherche spécifiques à l’index<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
@@ -1469,8 +1469,8 @@ curl --request POST \
    <tr>
      <td><p><code translate="no">refine_k</code></p></td>
      <td><p>Nombre de résultats candidats à récupérer avant l'affinage par Jaccard. Ne s'applique que lorsque <code translate="no">mh_search_with_jaccard</code> est défini sur <code translate="no">true</code>.</p></td>
-     <td><p>[1, <em>int_max</em>]<p><strong>Valeur par défaut</strong>: <code translate="no">1</code></p></td>
-     <td><p>Définissez cette valeur entre 2 et 5 fois la valeur souhaitée <em>pour top_k</em> afin d’obtenir un bon équilibre entre le rappel et les performances. Des valeurs plus élevées améliorent le rappel mais augmentent le coût de calcul.</p></td>
+     <td><p>[1, <em>int_max</em>]</p><p><strong>Valeur par défaut</strong>: <code translate="no">1</code></p></td>
+     <td><p>Définissez cette valeur entre 2 et 5 fois la valeur souhaitée <em>pour `top_k`</em> afin d’obtenir un bon équilibre entre le rappel et les performances. Des valeurs plus élevées améliorent le rappel mais augmentent le coût de calcul.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_batch_search</code></p></td>

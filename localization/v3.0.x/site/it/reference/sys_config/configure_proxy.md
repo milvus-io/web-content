@@ -19,7 +19,7 @@ summary: Scopri come configurare il proxy per Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Configurazione relativa al proxy, utilizzata per convalidare le richieste dei client e ridurre il numero di risultati restituiti.</p>
+    </button></h1><p>Configurazioni relative al proxy, utilizzate per convalidare le richieste dei client e ridurre il numero di risultati restituiti.</p>
 <h2 id="proxyexprParseCacheenabled" class="common-anchor-header"><code translate="no">proxy.exprParseCache.enabled</code><button data-href="#proxyexprParseCacheenabled" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -131,7 +131,7 @@ summary: Scopri come configurare il proxy per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Costo massimo stimato in byte conservati per una singola voce della cache di analisi delle espressioni. I valori non positivi o non validi utilizzano 8388608 (8 MiB), limitati a proxy.exprParseCache.maxBytes. Le espressioni più grandi vengono comunque analizzate normalmente senza essere memorizzate nella cache. È necessario riavviare il sistema.      </td>
+      <td>        Costo massimo stimato in byte conservati per una singola voce della cache di analisi delle espressioni. Se si specificano valori non positivi o non validi, verrà utilizzato il valore 8388608 (8 MiB), limitato a proxy.exprParseCache.maxBytes. Le espressioni più grandi vengono comunque analizzate normalmente senza essere memorizzate nella cache. È necessario riavviare il sistema.      </td>
       <td>8388608</td>
     </tr>
   </tbody>
@@ -421,7 +421,7 @@ summary: Scopri come configurare il proxy per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Il budget in byte per i filtri di grandi dimensioni a livello di richiesta. Limita in modo indipendente la dimensione serializzata aggregata dei piani che includono filtri di appartenenza e la dimensione decodificata stimata aggregata dei filtri Roaring. Il proxy verifica i piani assemblati con proto.Size prima di proto.Marshal, mentre le sotto-ricerche ibride e i filtri di punteggio condividono i totali applicabili. Deve essere un valore positivo; i valori non validi vengono sostituiti con 128 MiB.      </td>
+      <td>        Il budget per i filtri di grandi dimensioni a livello di richiesta, espresso in byte. Limita in modo indipendente la dimensione serializzata aggregata dei piani che includono filtri di appartenenza e la dimensione decodificata stimata aggregata dei filtri Roaring. Il proxy verifica i piani assemblati con proto.Size prima di proto.Marshal, mentre le sotto-ricerche ibride e i filtri di punteggio condividono i totali applicabili. Deve essere un valore positivo; i valori non validi vengono sostituiti con 128 MiB.      </td>
       <td>134217728</td>
     </tr>
   </tbody>
@@ -807,8 +807,8 @@ summary: Scopri come configurare il proxy per Milvus.
     <tr>
       <td>
         <li>Abilita i tentativi di ricerca/query con copertura tra le repliche, indipendentemente da <code translate="no">proxy.replicaSelectionPolicy</code>. Il valore predefinito è cambiato da <code translate="no">false</code> a <code translate="no">true</code> in Milvus 3.0.8.</li>
-        <li>Quando una richiesta di canale ha atteso più a lungo del ritardo di hedging (vedere <code translate="no">proxy.hedging.minDelay</code>) ed esiste una replica alternativa idonea, il proxy invia al massimo un ulteriore tentativo verso di essa; il primo tentativo di pubblicare un risultato prevale e l’altro viene scartato.</li>
-        <li>L'unico tentativo di hedge viene conteggiato su tutti i cicli di riprova della richiesta di canale. Quando gli hedge recenti vincono raramente (tasso di successo inferiore al 30%), gli hedge vengono soppressi tranne che per un tasso di sondaggio del 10%, in modo che il traffico regolare paghi un overhead minimo; le richieste di coda che hanno già atteso più a lungo di <code translate="no">max(minDelay, p99)</code> vengono comunque sottoposte a hedge. I canali con una singola replica seguono un percorso veloce senza timer di hedge.</li>
+        <li>Quando una richiesta di canale ha atteso più a lungo del ritardo di hedging (vedere <code translate="no">proxy.hedging.minDelay</code>) ed esiste una replica alternativa idonea, il proxy invia al massimo un tentativo aggiuntivo verso di essa; il primo tentativo di pubblicare un risultato prevale e l’altro viene scartato.</li>
+        <li>L'unico hedge viene conteggiato su tutti i round di riprova della richiesta di canale. Quando gli hedge recenti vincono raramente (tasso di successo inferiore al 30%), gli hedge vengono soppressi tranne che per un tasso di sondaggio del 10%, in modo che il traffico sano comporti un overhead minimo. I canali con una singola replica seguono un percorso veloce senza timer di hedge.</li>
       </td>
       <td>true</td>
     </tr>
@@ -838,7 +838,7 @@ summary: Scopri come configurare il proxy per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Attesa minima prima di inviare un tentativo con hedge; il ritardo effettivo è pari al massimo tra minDelay e la latenza p99 recente dello stesso canale e della stessa classe di richiesta.      </td>
+      <td>        Attesa minima prima di inviare un tentativo con hedge; il ritardo effettivo è pari al massimo tra `minDelay` e la latenza p99 recente dello stesso canale e della stessa classe di richiesta.      </td>
       <td>200 ms</td>
     </tr>
   </tbody>
@@ -867,7 +867,7 @@ summary: Scopri come configurare il proxy per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Opzione che determina se il proxy deve utilizzare la chiave di partizione per la raccolta      </td>
+      <td>        Opzione che determina se il proxy deve utilizzare la chiave di partizione per la collezione      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -984,8 +984,8 @@ summary: Scopri come configurare il proxy per Milvus.
   <tbody>
     <tr>
       <td>
-        <li>numero massimo di voci di risultato, in genere Nq * TopK * GroupSize. </li>      
-        <li>L'elaborazione di un numero elevato di voci di risultato comporta un costo aggiuntivo in termini di memoria e tempo. </li>      
+        <li>numero massimo di voci del risultato, in genere Nq * TopK * GroupSize. </li>      
+        <li>L'elaborazione di un numero elevato di voci di risultato comporta un consumo aggiuntivo di memoria e di tempo. </li>      
         <li>Se il numero di voci dei risultati supera questo limite, la ricerca verrà rifiutata.</li>      
         <li>Disabilitato se il valore è minore o uguale a 0.</li>      </td>
       <td>-1</td>
@@ -1194,7 +1194,7 @@ summary: Scopri come configurare il proxy per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Intervallo di tempo massimo consentito per la rotazione di un singolo file di log di accesso. Al raggiungimento dell’intervallo di tempo specificato, viene avviato un processo di rotazione che comporta la creazione di un nuovo file di log di accesso e la chiusura di quello precedente. Unità: secondi      </td>
+      <td>        Intervallo di tempo massimo consentito per la rotazione di un singolo file di log di accesso. Al raggiungimento dell'intervallo di tempo specificato, viene avviato un processo di rotazione che comporta la creazione di un nuovo file di log di accesso e la chiusura di quello precedente. Unità: secondi      </td>
       <td>0</td>
     </tr>
   </tbody>
@@ -1455,7 +1455,7 @@ summary: Scopri come configurare il proxy per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        soglia per il rilevamento delle query lente in secondi. Per le richieste Search/HybridSearch, il tempo viene diviso per nq per ottenere una misurazione più accurata per ogni singola query. Attiva il log delle query lente, la visualizzazione nell'interfaccia utente web e le metriche.      </td>
+      <td>        soglia per il rilevamento delle query lente in secondi. Per le richieste Search/HybridSearch, il tempo viene diviso per nq per ottenere una misurazione più accurata per ogni singola query. Attiva il log delle query lente, la visualizzazione nell'interfaccia Web e le metriche.      </td>
       <td>1</td>
     </tr>
   </tbody>
@@ -1513,7 +1513,7 @@ summary: Scopri come configurare il proxy per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Il rapporto minimo di dati richiesto per restituire un risultato di ricerca parziale anziché generare un errore. Il valore predefinito <code translate="no">1</code> disabilita i risultati parziali: una ricerca fallisce quando la distribuzione degli shard non è completamente operativa. Qualsiasi valore inferiore a 1, compreso <code translate="no">0</code>, abilita i risultati parziali. Quando questo valore è inferiore a 1, le ricerche non attendono che gli ultimi dati in streaming diventino visibili, ma leggono invece al timestamp corrente. La copertura viene verificata rispetto al conteggio delle righe dei segmenti sigillati caricati in due fasi: l'ammissione dello shard richiede che il rapporto di caricamento a livello di canale raggiunga questo valore e, quando le attività secondarie di ricerca dei segmenti falliscono o i segmenti sigillati richiesti sono offline o ancora in fase di caricamento, viene restituito un risultato parziale se i segmenti richiesti, dopo il filtraggio e la potatura delle partizioni, soddisfano il rapporto (valutato per ogni sotto-richiesta nella ricerca ibrida). Una ricerca solo su segmenti in crescita fallisce comunque anche se <code translate="no">0</code>. Nonostante il prefisso <code translate="no">proxy.</code>, questo parametro è definito nella configurazione del QueryNode e letto dai QueryNode; è aggiornabile a caldo.      </td>
+      <td>        Il rapporto minimo di dati richiesto per restituire un risultato di ricerca parziale anziché generare un errore. Il valore predefinito <code translate="no">1</code> disabilita i risultati parziali: una ricerca fallisce quando la distribuzione degli shard non è completamente operativa. Qualsiasi valore inferiore a 1, compreso <code translate="no">0</code>, abilita i risultati parziali. Quando questo valore è inferiore a 1, le ricerche non attendono che i dati di streaming più recenti diventino visibili, ma leggono invece quelli relativi al timestamp corrente. La copertura viene verificata rispetto al conteggio delle righe dei segmenti sigillati caricati in due fasi: l'ammissione dello shard richiede che il rapporto di caricamento a livello di canale raggiunga questo valore e, quando le attività secondarie di ricerca dei segmenti falliscono o i segmenti sigillati richiesti sono offline o ancora in fase di caricamento, viene restituito un risultato parziale se i segmenti richiesti, dopo il filtraggio e il pruning delle partizioni, soddisfano il rapporto (valutato per ogni sotto-richiesta nella ricerca ibrida). Una ricerca solo su segmenti in crescita fallisce comunque anche se <code translate="no">0</code>. Nonostante il prefisso <code translate="no">proxy.</code>, questo parametro è definito nella configurazione del QueryNode e letto dai QueryNode; è aggiornabile a caldo.      </td>
       <td>1</td>
     </tr>
   </tbody>
@@ -1575,7 +1575,7 @@ summary: Scopri come configurare il proxy per Milvus.
         <li>Se registrare /v1/vector/* sulla porta HTTP del proxy e /api/v1/_* sulla porta delle metriche.</li>      
         <li>La disabilitazione richiede un riavvio e lascia disponibili i listener HTTP, /v2/vectordb/*, le sonde e le metriche.</li>      
         <li>L'API REST /api/v1/* (senza trattino basso) è stata rimossa indipendentemente da questa impostazione.</li>      
-        <li>I comandi relativi ai dati e alla telemetria della WebUI richiedono queste API da console; disabilitare anche proxy.http.enableWebUI per nascondere le pagine.</li>      </td>
+        <li>I comandi relativi ai dati e alla telemetria dell’interfaccia utente web (WebUI) richiedono queste API da console; disabilitare anche proxy.http.enableWebUI per nascondere le pagine.</li>      </td>
       <td>true</td>
     </tr>
   </tbody>

@@ -2,7 +2,7 @@
 id: json-operators.md
 title: JSON-Operatoren
 summary: >-
-  Milvus unterstützt erweiterte Operatoren für die Abfrage und Filterung von
+  Milvus unterstützt erweiterte Operatoren zum Abfragen und Filtern von
   JSON-Feldern, wodurch sich die Plattform ideal für die Verwaltung komplexer,
   strukturierter Daten eignet. Diese Operatoren ermöglichen eine äußerst
   effektive Abfrage von JSON-Dokumenten, sodass Sie Entitäten anhand bestimmter
@@ -51,7 +51,10 @@ summary: >-
 <li><p><a href="#JSONCONTAINSALL"><code translate="no">JSON_CONTAINS_ALL(identifier, expr)</code></a>: Stellt sicher, dass alle Elemente des angegebenen JSON-Ausdrucks im Feld vorhanden sind.</p></li>
 <li><p><a href="#JSONCONTAINSANY"><code translate="no">JSON_CONTAINS_ANY(identifier, expr)</code></a>: Filtert Entitäten heraus, bei denen mindestens ein Element des JSON-Ausdrucks im Feld vorhanden ist.</p></li>
 </ul>
-<p>Sehen wir uns diese Operatoren anhand von Beispielen an, um zu verstehen, wie sie in praktischen Szenarien angewendet werden können.</p>
+<div class="alert note">
+<p>Die allgemeinen Mitgliedschaftsoperatoren „ <code translate="no">in</code> “ und „ <code translate="no">not in</code> “ funktionieren ebenfalls mit JSON-Schlüsseln. Fehlt ein Schlüssel im JSON-Feld einer Entität, ergeben beide Operatoren unter der dreipoligen SQL-Logik den Wert „UNKNOWN“, und die Entität wird nicht zurückgegeben – „ <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> “ findet keine Übereinstimmungen mit Entitäten, deren Feld „ <code translate="no">metadata</code> “ den Schlüssel „ <code translate="no">k</code> “ nicht enthält. Weitere Informationen finden Sie unter <a href="/docs/de/nullable-and-default.md">„Nullfähige Felder</a>“.</p>
+</div>
+<p>Lassen Sie uns diese Operatoren anhand von Beispielen näher betrachten, um zu sehen, wie sie in praktischen Szenarien angewendet werden können.</p>
 <h2 id="JSONCONTAINS" class="common-anchor-header">JSON_CONTAINS<button data-href="#JSONCONTAINS" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -69,7 +72,7 @@ summary: >-
       </svg>
     </button></h2><p>Der Operator „ <code translate="no">json_contains</code> “ prüft, ob ein bestimmtes Element oder Unterarray in einem JSON-Feld vorhanden ist. Er ist nützlich, wenn Sie sicherstellen möchten, dass ein JSON-Array oder -Objekt einen bestimmten Wert enthält.</p>
 <p><strong>Beispiel</strong></p>
-<p>Stellen Sie sich vor, Sie haben eine Sammlung von Produkten, von denen jedes ein Feld „ <code translate="no">tags</code> “ besitzt, das ein JSON-Array aus Zeichenketten enthält, beispielsweise <code translate="no">[&quot;electronics&quot;, &quot;sale&quot;, &quot;new&quot;]</code>. Sie möchten Produkte filtern, die das Tag <code translate="no">&quot;sale&quot;</code> haben.</p>
+<p>Stellen Sie sich vor, Sie haben eine Sammlung von Produkten, von denen jedes ein Feld „ <code translate="no">tags</code> “ besitzt, das ein JSON-Array aus Zeichenketten enthält, beispielsweise <code translate="no">[&quot;electronics&quot;, &quot;sale&quot;, &quot;new&quot;]</code>. Sie möchten Produkte herausfiltern, die das Tag „ <code translate="no">&quot;sale&quot;</code> “ haben.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -122,7 +125,7 @@ filter=<span class="hljs-string">&#x27;json_contains(product[&quot;tags&quot;], 
       </svg>
     </button></h2><p>Der Operator „ <code translate="no">json_contains_all</code> “ stellt sicher, dass alle Elemente eines angegebenen JSON-Ausdrucks im Zielfeld vorhanden sind. Er ist besonders nützlich, wenn Sie mehrere Werte innerhalb eines JSON-Arrays abgleichen müssen.</p>
 <p><strong>Beispiel</strong></p>
-<p>Um beim Szenario mit den Produkt-Tags zu bleiben: Wenn Sie alle Produkte finden möchten, die die Tags „ <code translate="no">&quot;electronics&quot;</code> “, „ <code translate="no">&quot;sale&quot;</code> “ und „ <code translate="no">&quot;new&quot;</code> “ haben, können Sie den Operator „ <code translate="no">json_contains_all</code> “ verwenden.</p>
+<p>Um beim Szenario mit den Produkt-Tags anzuknüpfen: Wenn Sie alle Produkte finden möchten, die die Tags „ <code translate="no">&quot;electronics&quot;</code> “, „ <code translate="no">&quot;sale&quot;</code> “ und „ <code translate="no">&quot;new&quot;</code> “ haben, können Sie den Operator „ <code translate="no">json_contains_all</code> “ verwenden.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>

@@ -45,8 +45,11 @@ summary: >-
 <ul>
 <li><p><a href="#JSONCONTAINS"><code translate="no">JSON_CONTAINS(identifier, expr)</code></a>: 필드 내에서 지정된 JSON 표현식이 발견되는 엔티티를 필터링합니다.</p></li>
 <li><p><a href="#JSONCONTAINSALL"><code translate="no">JSON_CONTAINS_ALL(identifier, expr)</code></a>: 지정된 JSON 표현식의 모든 요소가 필드에 포함되어 있는지 확인합니다.</p></li>
-<li><p><a href="#JSONCONTAINSANY"><code translate="no">JSON_CONTAINS_ANY(identifier, expr)</code></a>: 필드 내에 JSON 표현식의 구성원 중 적어도 하나가 존재하는 엔티티를 필터링합니다.</p></li>
+<li><p><a href="#JSONCONTAINSANY"><code translate="no">JSON_CONTAINS_ANY(identifier, expr)</code></a>: 필드 내에 JSON 표현식의 구성 요소 중 적어도 하나가 존재하는 엔티티를 필터링합니다.</p></li>
 </ul>
+<div class="alert note">
+<p>일반 멤버십 연산자인 ` <code translate="no">in</code> ` 및 ` <code translate="no">not in</code> `도 JSON 키에 적용됩니다. 엔티티의 JSON 필드에서 키가 누락된 경우, 두 연산자 모두 SQL 3치 논리에 따라 `UNKNOWN`으로 평가되며 해당 엔티티는 반환되지 않습니다. 즉, ` <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> `은 ` <code translate="no">metadata</code> ` 필드에 ` <code translate="no">k</code>` 키가 없는 엔티티와는 일치하지 않습니다. 자세한 내용은 <a href="/docs/ko/nullable-and-default.md">‘Nullable Fields’를</a> 참조하십시오.</p>
+</div>
 <p>실제 상황에서 이러한 연산자가 어떻게 적용되는지 예제를 통해 살펴보겠습니다.</p>
 <h2 id="JSONCONTAINS" class="common-anchor-header">JSON_CONTAINS<button data-href="#JSONCONTAINS" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -63,9 +66,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">json_contains</code> 연산자는 특정 요소나 하위 배열이 JSON 필드 내에 존재하는지 확인합니다. JSON 배열이나 객체에 특정 값이 포함되어 있는지 확인하고자 할 때 유용합니다.</p>
+    </button></h2><p><code translate="no">json_contains</code> 연산자는 JSON 필드 내에 특정 요소나 하위 배열이 존재하는지 확인합니다. JSON 배열이나 객체에 특정 값이 포함되어 있는지 확인하고자 할 때 유용합니다.</p>
 <p><strong>예시</strong></p>
-<p>각각 <code translate="no">[&quot;electronics&quot;, &quot;sale&quot;, &quot;new&quot;]</code> 와 같은 문자열로 구성된 JSON 배열을 포함하는 <code translate="no">tags</code> 필드를 가진 제품 컬렉션이 있다고 가정해 봅시다. <code translate="no">&quot;sale&quot;</code> 태그가 있는 제품을 필터링하고자 합니다.</p>
+<p>각각 <code translate="no">[&quot;electronics&quot;, &quot;sale&quot;, &quot;new&quot;]</code> 와 같은 문자열로 구성된 JSON 배열을 포함하는 ` <code translate="no">tags</code> ` 필드를 가진 제품 컬렉션이 있다고 가정해 봅시다. 여기서 ` <code translate="no">&quot;sale&quot;</code>` 태그가 있는 제품을 필터링하고자 합니다.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -116,7 +119,7 @@ filter=<span class="hljs-string">&#x27;json_contains(product[&quot;tags&quot;], 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">json_contains_all</code> 연산자는 지정된 JSON 표현식의 모든 요소가 대상 필드에 존재하는지 확인합니다. 이는 JSON 배열 내의 여러 값을 일치시켜야 할 때 특히 유용합니다.</p>
+    </button></h2><p><code translate="no">json_contains_all</code> 연산자는 지정된 JSON 표현식의 모든 요소가 대상 필드에 포함되어 있는지 확인합니다. 이 연산자는 JSON 배열 내의 여러 값을 일치시켜야 할 때 특히 유용합니다.</p>
 <p><strong>예시</strong></p>
 <p>앞서 언급한 상품 태그 시나리오를 이어가면, <code translate="no">&quot;electronics&quot;</code>, <code translate="no">&quot;sale&quot;</code>, <code translate="no">&quot;new&quot;</code> 태그를 모두 가진 모든 상품을 찾으려면 <code translate="no">json_contains_all</code> 연산자를 사용할 수 있습니다.</p>
 <div class="multipleCode">
