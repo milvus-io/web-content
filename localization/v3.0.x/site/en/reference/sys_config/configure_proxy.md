@@ -808,7 +808,7 @@ summary: Learn how to configure proxy for Milvus.
       <td>
         <li>Enable hedged Search/Query attempts across replicas, independent of <code translate="no">proxy.replicaSelectionPolicy</code>. The default changed from <code translate="no">false</code> to <code translate="no">true</code> in Milvus 3.0.8.</li>
         <li>When a channel request has waited longer than the hedge delay (see <code translate="no">proxy.hedging.minDelay</code>) and a qualified alternative replica exists, the proxy dispatches at most one additional attempt to it; the first attempt to publish a result wins and the other is discarded.</li>
-        <li>The one hedge is counted across all retry rounds of the channel request. When recent hedges rarely win (win rate below 30%), hedges are suppressed except for a 10% probe rate, so healthy traffic pays little overhead; tail requests that have already waited longer than <code translate="no">max(minDelay, p99)</code> are still hedged. Channels with a single replica take a fast path without a hedge timer.</li>
+        <li>The one hedge is counted across all retry rounds of the channel request. When recent hedges rarely win (win rate below 30%), hedges are suppressed except for a 10% probe rate, so healthy traffic pays little overhead. Channels with a single replica take a fast path without a hedge timer.</li>
       </td>
       <td>true</td>
     </tr>
